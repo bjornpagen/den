@@ -819,22 +819,34 @@ export const exclusiveBy = <I>(key: (input: I) => string): Exclusive<I> => ({
 })
 
 /**
+ * A flow as a precondition names it: the flow's own value, declared before the root that names it, so the flows
+ * preconditions name form no cycle and no flow names itself. A root that named its own flow, or a flow whose roots
+ * name it back, would read the steps a racing admission writes; under READ COMMITTED two such admissions could each
+ * read the other's flow idle and both be admitted. With no cycle, nothing an admission reads is written by an
+ * admission that reads what it writes, so read and admitted apart, every admission is still ordered at its reading.
+ */
+interface Named {
+	readonly _tag: "Flow"
+	readonly name: string
+}
+
+/**
  * What must hold for a root to be admitted: nothing, or that the flows it names have nothing pending, a read that must
  * be empty (W4: no Timeback or QTI step pending). A root whose precondition does not hold waits, and is admitted once
- * it does.
+ * it does. It gates the admission only: a step of a named flow started after the reading runs beside the root.
  */
 export type Precondition =
 	| { readonly kind: "none" }
-	| { readonly kind: "idle"; readonly flows: readonly [string, ...Array<string>] }
+	| { readonly kind: "idle"; readonly flows: readonly [Named, ...Array<Named>] }
 
 /** Admitted with no precondition. */
 export const unconditional: Precondition = { kind: "none" }
 
-/** Admitted only while every flow named has no step pending. */
-export const idle = (...flows: readonly [string, ...Array<string>]): Precondition => {
-	Arr.forEach(flows, (name) => named("idle", name))
-	return { kind: "idle", flows }
-}
+/** Admitted only on a reading at which every flow named, each by its value, has no step pending. */
+export const idle = (...flows: readonly [Named, ...Array<Named>]): Precondition => ({
+	kind: "idle",
+	flows
+})
 
 /** What a scope kind declares: its input, children, start and finish. */
 export interface ScopeShape<

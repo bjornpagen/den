@@ -1361,7 +1361,8 @@ export const lower = (flow: AnyFlow): Lowered => {
 								onSome: (key) => ({ kind: "derived" as const, key })
 							}),
 							exclusive: j.exclusive.kind === "exclusive",
-							idle: j.precondition.kind === "idle" ? j.precondition.flows : []
+							idle:
+								j.precondition.kind === "idle" ? Arr.map(j.precondition.flows, (f) => f.name) : []
 						})
 					: Option.none(),
 			input: inputOf(j.name),

@@ -14,19 +14,27 @@ import {
 	HashSet,
 	Option,
 	Order,
+	Schema,
 	Stream,
 	String as Str
 } from "effect"
+import { flow } from "#algebra/flow.ts"
 import {
 	always,
+	given,
 	idle,
 	none,
+	operator,
 	type Precondition,
 	type Resource,
 	resource,
+	root,
+	shared,
 	unconditional,
 	utcHours,
-	type Window
+	type Window,
+	writer,
+	writesNothing
 } from "#algebra/kinds.ts"
 import { eligible, isOpen, opensAt } from "#runtime/eligible.ts"
 import {
@@ -76,6 +84,34 @@ import { FlowName, type Wake, wakeText } from "#transport.ts"
  */
 
 const flowName = FlowName.make("Elig")
+
+/** The flow a precondition names, declared before the roots that name it. */
+const other = flow("Other", {
+	writes: writer<{ readonly name: "loader" }>("loader"),
+	kinds: [
+		root("OtherRun", {
+			trigger: operator,
+			from: given,
+			input: Schema.Struct({}),
+			children: [],
+			start: () => [],
+			exclusive: shared,
+			window: always,
+			precondition: unconditional,
+			finish: {
+				reads: [],
+				output: Schema.Struct({}),
+				error: Schema.Never,
+				uses: [],
+				retry: none,
+				waits: none,
+				writes: writesNothing,
+				body: () => Effect.succeed({ output: {} })
+			}
+		})
+	],
+	edges: []
+})
 
 /** A fake ledger: the declarations eligibility reads, and nothing else, which no case calls. */
 const unread = () => Effect.die("eligibility reads only the snapshot")
@@ -289,7 +325,7 @@ const built = (w: World): Built => {
 		onSome: (s) => utcHours(s.opens, Math.min(24, s.opens + s.length))
 	})
 	const runRoot = rootOf(window, unconditional)
-	const syncRoot = rootOf(always, idle("Other"))
+	const syncRoot = rootOf(always, idle(other))
 	const runners = runnersOf(w.seats)
 	const scopes: Array<ScopeView> = []
 	const steps: Array<Snapshot<never>["steps"][number]> = []
@@ -303,10 +339,10 @@ const built = (w: World): Built => {
 	const secondKey = exclusiveId(flowName, "Sync", "k1")
 	const keyOf = (k: number) => (k === 0 ? firstKey : secondKey)
 	for (const { value: r, index: i } of indexed(w.roots)) {
-		const root = rootScope(flowName, "Run", `r${i}`)
+		const run = rootScope(flowName, "Run", `r${i}`)
 		scopes.push({
 			place: "root",
-			scope: root,
+			scope: run,
 			kind: "Run",
 			key: `r${i}`,
 			at: at(r.age - 10),
@@ -318,9 +354,9 @@ const built = (w: World): Built => {
 			continue
 		}
 		for (const { value: s, index: j } of indexed(r.steps)) {
-			const step = startedStep(root, j)
+			const step = startedStep(run, j)
 			kinds.set(g.Sha256.toHex(step), s.kind)
-			steps.push({ step, root, runner: runners[s.kind], scope: root, due: at(s.due) })
+			steps.push({ step, root: run, runner: runners[s.kind], scope: run, due: at(s.due) })
 			if (s.awaiting) {
 				awaiting.push(step)
 			}
@@ -338,17 +374,23 @@ const built = (w: World): Built => {
 				}
 			}
 		}
-		const finish = finishStep(root)
+		const finish = finishStep(run)
 		kinds.set(g.Sha256.toHex(finish), "RunFinish")
-		steps.push({ step: finish, root, runner: runners.RunFinish, scope: root, due: at(r.age - 10) })
+		steps.push({
+			step: finish,
+			root: run,
+			runner: runners.RunFinish,
+			scope: run,
+			due: at(r.age - 10)
+		})
 		for (const j of ordinals(r.batches)) {
-			const batch = startedScope(root, 100 + j)
-			scopes.push({ place: "child", scope: batch, kind: "Batch", parent: root })
+			const batch = startedScope(run, 100 + j)
+			scopes.push({ place: "child", scope: batch, kind: "Batch", parent: run })
 			const batchFinish = finishStep(batch)
 			kinds.set(g.Sha256.toHex(batchFinish), "BatchFinish")
 			steps.push({
 				step: batchFinish,
-				root,
+				root: run,
 				runner: runners.BatchFinish,
 				scope: batch,
 				due: at(r.age - 10)

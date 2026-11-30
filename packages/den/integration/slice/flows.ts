@@ -536,7 +536,7 @@ const Gold = root("Gold", {
 	start: (input) => [Build.of(input)],
 	exclusive: shared,
 	window: always,
-	precondition: idle("Chain"),
+	precondition: idle(chain),
 	finish: {
 		reads: [],
 		output: Finished,

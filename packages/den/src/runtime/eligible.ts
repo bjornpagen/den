@@ -189,7 +189,7 @@ export const eligible = <R>(ledger: Ledger<R>, snapshot: Snapshot<R>, now: Insta
 		const precondition = s.runner.precondition
 		return !(
 			precondition.kind === "idle" &&
-			Arr.some(precondition.flows, (f) => Arr.contains(snapshot.busy, f))
+			Arr.some(precondition.flows, (f) => Arr.contains(snapshot.busy, f.name))
 		)
 	})
 

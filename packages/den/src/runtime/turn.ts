@@ -1070,7 +1070,7 @@ const serveAdmit = <R>(
 		const precondition = root.precondition
 		if (precondition.kind === "idle") {
 			const busy = yield* readOr(ledger.busy, wake)
-			if (Arr.some(precondition.flows, (f) => Arr.contains(busy, f))) {
+			if (Arr.some(precondition.flows, (f) => Arr.contains(busy, f.name))) {
 				return served({ kind: "waiting", wake, why: "precondition", until: Option.none() })
 			}
 		}
