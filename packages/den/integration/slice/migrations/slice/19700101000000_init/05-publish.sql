@@ -6060,89 +6060,89 @@ COMMENT ON FUNCTION "slice"."__judge_review_live_key_resource_seat_dmizyold6c"("
 
 COMMENT ON FUNCTION "slice"."__judge_review_live_key_resource_seat_puym2rczsg"("slice"."__delta_news_review_hold_ui5fpfekfn"[]) IS 'the rule judge''s block of rule key ReviewLive(resource, seat) over the rows a write adds to ReviewHold';
 
-COMMENT ON FUNCTION "slice"."__judge_assign_assignment_input_l6dyll7jmc"("slice"."__delta_news_assign_assignment_input_ygnhvqewxu"[], "slice"."__delta_olds_assign_assignment_input_mode_nearest_mpkwruylrr"[], "slice"."__delta_olds_assign_assignment_input_mode_within_vjraiix3dm"[]) IS 'the rule judge of the deltas of AssignAssignmentInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_assign_assignment_input_l6dyll7jmc"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignAssignmentInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_assign_assignment_input_wipyhtri6k"("slice"."__delta_olds_assign_assignment_input_j6bpslocbl"[], "slice"."__delta_news_assign_assignment_input_mode_nearest_222ouzrr6m"[], "slice"."__delta_news_assign_assignment_input_mode_within_dp7gguljme"[]) IS 'the rule judge of the deltas of AssignAssignmentInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_assign_assignment_input_wipyhtri6k"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignAssignmentInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_input_f5yha6q2iw"("slice"."__delta_news_assign_decide_input_jfl5ysmwsy"[], "slice"."__delta_olds_assign_decide_input_mode_nearest_opbi3ubof4"[], "slice"."__delta_olds_assign_decide_input_mode_within_swtn3ffz4v"[], "slice"."__delta_news_assign_embed_input_zmdovgoj33"[], "slice"."__delta_olds_assign_embed_input_mode_nearest_ajulpavw4t"[], "slice"."__delta_olds_assign_embed_input_mode_within_mj4usjhefl"[], "slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the rule judge of the deltas of AssignDecideInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_assign_decide_input_f5yha6q2iw"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignDecideInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_input_cnwadowtlp"("slice"."__delta_olds_assign_decide_input_bwguu4gncv"[], "slice"."__delta_news_assign_decide_input_mode_nearest_hbq5ebmzm7"[], "slice"."__delta_news_assign_decide_input_mode_within_5serdc7z7y"[]) IS 'the rule judge of the deltas of AssignDecideInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_assign_decide_input_cnwadowtlp"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignDecideInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_output_r453hkirf4"("slice"."__delta_news_assign_decide_output_3ac6vlflix"[], "slice"."__delta_olds_assign_decide_output_stage_rest_wdhpmli5l2"[], "slice"."__delta_olds_assign_decide_output_stage_serve_bak2tw2piy"[]) IS 'the rule judge of the deltas of AssignDecideOutput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_assign_decide_output_r453hkirf4"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignDecideOutput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_output_a4paqfrexm"("slice"."__delta_olds_assign_decide_output_hry5fplupx"[], "slice"."__delta_news_assign_decide_output_stage_rest_64yda3fhlj"[], "slice"."__delta_news_assign_decide_output_stage_serve_srpacrfigs"[]) IS 'the rule judge of the deltas of AssignDecideOutput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_assign_decide_output_a4paqfrexm"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignDecideOutput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_assign_done_bixyhuvtjv"("slice"."__delta_news_assign_done_4jyjm5vsyi"[], "slice"."__delta_news_assign_failed_syt7inbxn7"[], "slice"."__delta_olds_assign_result_xxr4tvfqbc"[]) IS 'the rule judge of the deltas of AssignDone and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_assign_done_bixyhuvtjv"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignDone and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_assign_embed_input_4q5d5vr7eo"("slice"."__delta_olds_assign_embed_input_f5ve3ejiir"[], "slice"."__delta_news_assign_embed_input_mode_nearest_cdfjwsvhka"[], "slice"."__delta_news_assign_embed_input_mode_within_t6ykk53tkb"[]) IS 'the rule judge of the deltas of AssignEmbedInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_assign_embed_input_4q5d5vr7eo"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignEmbedInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_assign_root_rz4vg62wkx"("slice"."__delta_news_assign_root_n3e573yuho"[]) IS 'the rule judge of the deltas of AssignRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_assign_root_rz4vg62wkx"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_chain_done_qg7npatbfy"("slice"."__delta_news_chain_done_h2rwbjw5s6"[], "slice"."__delta_news_chain_failed_qd3opuak3m"[], "slice"."__delta_olds_chain_result_hsvvk6io2f"[]) IS 'the rule judge of the deltas of ChainDone and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_chain_done_qg7npatbfy"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ChainDone and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_chain_page_input_hywt4zw5iq"("slice"."__delta_news_chain_page_input_asn3qao3vx"[], "slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the rule judge of the deltas of ChainPageInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_chain_page_input_hywt4zw5iq"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ChainPageInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_chain_root_eo6ggmem42"("slice"."__delta_news_chain_root_qgd7zuqnft"[]) IS 'the rule judge of the deltas of ChainRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_chain_root_eo6ggmem42"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ChainRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_clock_chime_input_kuxbi5qg32"("slice"."__delta_news_clock_chime_input_cj2pmaeqnw"[], "slice"."__delta_news_clock_close_input_dxs6jckwgz"[], "slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the rule judge of the deltas of ClockChimeInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_clock_chime_input_kuxbi5qg32"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ClockChimeInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_clock_done_ov7z34wzuf"("slice"."__delta_news_clock_done_dteey6qagz"[], "slice"."__delta_news_clock_failed_nmp5du74hb"[], "slice"."__delta_olds_clock_result_rmzu3jtfxn"[]) IS 'the rule judge of the deltas of ClockDone and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_clock_done_ov7z34wzuf"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ClockDone and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_clock_hourly_key_esolz3eg7j"("slice"."__delta_news_clock_hourly_key_5ltiorkpp5"[]) IS 'the rule judge of the deltas of ClockHourlyKey and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_clock_hourly_key_esolz3eg7j"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ClockHourlyKey and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_clock_root_tmxe27v5sf"("slice"."__delta_news_clock_root_ph4g3ulltv"[]) IS 'the rule judge of the deltas of ClockRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_clock_root_tmxe27v5sf"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ClockRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_batch_input_onullx3lxd"("slice"."__delta_news_fan_batch_input_xjl4ee6vcj"[], "slice"."__delta_olds_fan_within_3bi3ex3oid"[]) IS 'the rule judge of the deltas of FanBatchInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_batch_input_onullx3lxd"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanBatchInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_claim_gnmffngh4d"("slice"."__delta_news_fan_claim_t5q4supubm"[]) IS 'the rule judge of the deltas of FanClaim and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_claim_gnmffngh4d"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanClaim and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_done_jupntepxzh"("slice"."__delta_news_fan_done_7ceojovz3x"[], "slice"."__delta_news_fan_failed_jx6nkel2hf"[], "slice"."__delta_olds_fan_result_az3luw73vx"[]) IS 'the rule judge of the deltas of FanDone and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_done_jupntepxzh"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanDone and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_dust_input_w4wrnlus2y"("slice"."__delta_news_fan_dust_input_b5utugp46z"[], "slice"."__delta_news_fan_mop_input_p56rkq2zzm"[], "slice"."__delta_news_fan_square_input_hcz3x475s5"[], "slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the rule judge of the deltas of FanDustInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_dust_input_w4wrnlus2y"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanDustInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_ended_jycwpgl2nt"("slice"."__delta_olds_fan_ended_43ljvcgfjg"[]) IS 'the rule judge of the deltas of FanEnded and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_ended_jycwpgl2nt"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanEnded and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_held_emswoqftwo"("slice"."__delta_olds_fan_held_o7bjksce5l"[]) IS 'the rule judge of the deltas of FanHeld and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_held_emswoqftwo"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanHeld and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_hold_5mptg7tnnq"("slice"."__delta_news_fan_hold_dkrbgb234w"[]) IS 'the rule judge of the deltas of FanHold and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_hold_5mptg7tnnq"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanHold and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_root_cpkhsqhan7"("slice"."__delta_news_fan_root_huyxhfzerb"[]) IS 'the rule judge of the deltas of FanRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_root_cpkhsqhan7"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_wanted_key_7izqoykds7"("slice"."__delta_news_fan_wanted_key_ej5sixx6sb"[]) IS 'the rule judge of the deltas of FanWantedKey and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_wanted_key_7izqoykds7"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanWantedKey and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_retry_brittle_input_tnk2gve44s"("slice"."__delta_news_retry_brittle_input_bu3us45qwc"[], "slice"."__delta_news_retry_patient_input_qjh5q7yr6r"[], "slice"."__delta_news_retry_polite_input_la2wessehu"[], "slice"."__delta_news_retry_steadfast_input_q5r4gph4gf"[], "slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the rule judge of the deltas of RetryBrittleInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_retry_brittle_input_tnk2gve44s"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of RetryBrittleInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_retry_done_6waqln72r5"("slice"."__delta_news_retry_done_6p5rgadurk"[], "slice"."__delta_news_retry_failed_fg24jstmmn"[], "slice"."__delta_olds_retry_result_mrab6zb5av"[]) IS 'the rule judge of the deltas of RetryDone and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_retry_done_6waqln72r5"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of RetryDone and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_retry_root_5gwxlt3elm"("slice"."__delta_news_retry_root_imqbne2vnh"[]) IS 'the rule judge of the deltas of RetryRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_retry_root_5gwxlt3elm"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of RetryRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_analyze_input_jpbdsjds3r"("slice"."__delta_news_review_analyze_input_iosstcyu4k"[], "slice"."__delta_news_review_gather_input_v7hjuahx5v"[], "slice"."__delta_news_review_save_input_e3m6d7oh7g"[], "slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the rule judge of the deltas of ReviewAnalyzeInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_analyze_input_jpbdsjds3r"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewAnalyzeInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_claim_gnp3n3qlmy"("slice"."__delta_news_review_claim_um2kgybpli"[]) IS 'the rule judge of the deltas of ReviewClaim and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_claim_gnp3n3qlmy"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewClaim and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_done_fyvq576okh"("slice"."__delta_news_review_done_blesqrzd4q"[], "slice"."__delta_news_review_failed_rxnwx25da4"[], "slice"."__delta_olds_review_result_2ph262c37o"[]) IS 'the rule judge of the deltas of ReviewDone and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_done_fyvq576okh"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewDone and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_ended_37qbh5q6h5"("slice"."__delta_olds_review_ended_xkcklzn5p4"[]) IS 'the rule judge of the deltas of ReviewEnded and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_ended_37qbh5q6h5"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewEnded and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_held_3dbncphqwm"("slice"."__delta_olds_review_held_hyjlqphj5e"[]) IS 'the rule judge of the deltas of ReviewHeld and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_held_3dbncphqwm"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewHeld and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_hold_gqc6c5gh3l"("slice"."__delta_news_review_hold_ui5fpfekfn"[]) IS 'the rule judge of the deltas of ReviewHold and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_hold_gqc6c5gh3l"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewHold and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_questions_input_rgsgv2vkfr"("slice"."__delta_news_review_questions_input_k2edcuthcf"[], "slice"."__delta_olds_review_within_btoalxjcwi"[]) IS 'the rule judge of the deltas of ReviewQuestionsInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_questions_input_rgsgv2vkfr"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewQuestionsInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_root_k6o7dsh5uw"("slice"."__delta_news_review_root_iwdy5aju6i"[]) IS 'the rule judge of the deltas of ReviewRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_root_k6o7dsh5uw"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_sync_build_input_zbmd73fyxj"("slice"."__delta_news_sync_build_input_dchfnojkw3"[], "slice"."__delta_news_sync_copy_input_gb73i54bd2"[], "slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the rule judge of the deltas of SyncBuildInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_sync_build_input_zbmd73fyxj"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of SyncBuildInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_sync_done_cli726wfb5"("slice"."__delta_news_sync_done_bzfotc3ioa"[], "slice"."__delta_news_sync_failed_ktwjp7vbbg"[], "slice"."__delta_olds_sync_result_u3qghclc2w"[]) IS 'the rule judge of the deltas of SyncDone and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_sync_done_cli726wfb5"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of SyncDone and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_sync_root_gjr6nkkd2g"("slice"."__delta_news_sync_root_vthg7tzqs2"[]) IS 'the rule judge of the deltas of SyncRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_sync_root_gjr6nkkd2g"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of SyncRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_writeback_deliver_input_7ygucmklde"("slice"."__delta_news_writeback_deliver_input_mu32g7dkd2"[], "slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the rule judge of the deltas of WritebackDeliverInput and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_writeback_deliver_input_7ygucmklde"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of WritebackDeliverInput and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_writeback_done_g4febfj5yf"("slice"."__delta_news_writeback_done_4uaxjmf775"[], "slice"."__delta_news_writeback_failed_jw6wzdvqfr"[], "slice"."__delta_olds_writeback_result_xuzqnbgixz"[]) IS 'the rule judge of the deltas of WritebackDone and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_writeback_done_g4febfj5yf"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of WritebackDone and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_writeback_root_qjdt44ct6a"("slice"."__delta_news_writeback_root_eyums3lvxg"[]) IS 'the rule judge of the deltas of WritebackRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_writeback_root_qjdt44ct6a"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of WritebackRoot and the relations its rules join it to';
 
 COMMENT ON TABLE "slice"."__judge_arm_p3zzoycg3t" IS 'the rule judge''s arm of schema Slice';
 
