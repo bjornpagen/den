@@ -372,15 +372,32 @@ export const fanDenPrograms = Object.freeze({
 			.find({ scope, kind, key, at })
 	}),
 	fanExclusiveKeyOf: g.query(fanGraph).rule((r) => {
-		const { root, scope, key, id } = g.v(FanExclusiveKey, "fanExclusiveKey")
+		const { root, scope, key, id, at } = g.v(FanExclusiveKey, "fanExclusiveKey")
 		return r
-			.match(FanExclusiveKey, { root, scope, key, id })
+			.match(FanExclusiveKey, { root, scope, key, id, at })
 			.where(
 				r.eq(root, r.param("root", FanExclusiveKey.fields.root)),
 				r.eq(scope, r.param("scope", FanExclusiveKey.fields.scope))
 			)
-			.find({ root, scope, key, id })
+			.find({ root, scope, key, id, at })
 	}),
+	fanQueueHead: g
+		.query(fanGraph)
+		.rule((r) => {
+			const { root, scope, key, id, at } = g.v(FanExclusiveKey, "fanExclusiveKey")
+			return r
+				.match(FanExclusiveKey, { root, scope, key, id, at })
+				.where(
+					r.eq(scope, root),
+					r.eq(id, r.param("id", FanExclusiveKey.fields.id)),
+					r.ge(at, r.param("from", FanExclusiveKey.fields.at)),
+					r.not(FanAdmitted, { root, scope: root }),
+					r.not(FanSkipped, { root, scope: root })
+				)
+				.find({ root, at })
+		})
+		.orderBy(["at", "asc"], ["root", "asc"])
+		.take(1),
 	fanFinishedRoots: g
 		.query(fanGraph)
 		.rule((r) => {
@@ -511,11 +528,11 @@ export const fanDenPrograms = Object.freeze({
 				.find({ resource, seat, step, root, attempt, until })
 		}),
 		exclusives: g.query(FanDen).rule((r) => {
-			const { kind, key, turn, scope } = g.v(FanExclusive, "fanExclusive")
+			const { kind, key, turn, scope, at } = g.v(FanExclusive, "fanExclusive")
 			return r
-				.match(FanExclusive, { kind, key, turn, scope })
+				.match(FanExclusive, { kind, key, turn, scope, at })
 				.where(r.not(FanReleased, { kind, key, turn }))
-				.find({ kind, key, turn, scope })
+				.find({ kind, key, turn, scope, at })
 		}),
 		paused: g.query(FanDen).rule((r) => {
 			const { target, turn } = g.v(FanPaused, "fanPaused")
@@ -892,16 +909,37 @@ export const fanDenWorkload = g.workload(FanDen, fanDenPrograms)
 export const fanCoordinatorPrograms = Object.freeze({
 	fanHoldExclusive: g.ChangeSet.empty(fanCoordination).insert(FanExclusive, []),
 	fanReleaseExclusive: g.ChangeSet.empty(fanCoordination).insert(FanReleased, []),
-	fanExclusiveTurns: g.query(fanCoordination).rule((r) => {
-		const { kind, key, turn } = g.v(FanExclusive, "fanExclusive")
-		return r.match(FanExclusive, { kind, key, turn }).find({ kind, key, turn: r.max(turn) })
+	fanSeatTurn: g
+		.query(fanCoordination)
+		.rule((r) => {
+			const { kind, key, turn, scope, at } = g.v(FanExclusive, "fanExclusive")
+			return r
+				.match(FanExclusive, { kind, key, turn, scope, at })
+				.where(
+					r.eq(kind, r.param("kind", FanExclusive.fields.kind)),
+					r.eq(key, r.param("key", FanExclusive.fields.key))
+				)
+				.find({ turn, scope, at })
+		})
+		.orderBy(["turn", "desc"])
+		.take(1),
+	fanReleasedOf: g.query(fanCoordination).rule((r) => {
+		const { kind, key, turn } = g.v(FanReleased, "fanReleased")
+		return r
+			.match(FanReleased, { kind, key, turn })
+			.where(
+				r.eq(kind, r.param("kind", FanReleased.fields.kind)),
+				r.eq(key, r.param("key", FanReleased.fields.key)),
+				r.eq(turn, r.param("turn", FanReleased.fields.turn))
+			)
+			.find({ turn })
 	}),
 	fanExclusives: g.query(fanCoordination).rule((r) => {
-		const { kind, key, turn, scope } = g.v(FanExclusive, "fanExclusive")
+		const { kind, key, turn, scope, at } = g.v(FanExclusive, "fanExclusive")
 		return r
-			.match(FanExclusive, { kind, key, turn, scope })
+			.match(FanExclusive, { kind, key, turn, scope, at })
 			.where(r.not(FanReleased, { kind, key, turn }))
-			.find({ kind, key, turn, scope })
+			.find({ kind, key, turn, scope, at })
 	}),
 	fanPromote: g.clocked(
 		g.ChangeSet.empty(fanCoordination).insert(
@@ -1114,7 +1152,7 @@ export const fanRequests = Object.freeze({
 					.match(requested, { root, scope, key, id })
 					.match(derived, { batch: derivedBatch, size: derivedSize })
 					.where(r.not(FanRoot, { root }))
-					.find({ root, scope, key, id })
+					.find({ root, scope, key, id, at: r.param("denNow", FanExclusiveKey.fields.at) })
 			})
 		)
 		.insert(

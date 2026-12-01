@@ -220,7 +220,8 @@ export const writebackLedger = (h: WritebackHandles) => {
 			)
 	}
 	const coordination: Ledger<never>["coordination"] = {
-		exclusiveTurns: Effect.succeed([]),
+		seatTurn: () => Effect.succeedNone,
+		released: () => Effect.succeed(false),
 		exclusives: Effect.succeed([]),
 		paused: pauseChains.live,
 		holdExclusive: () => Effect.void,
@@ -610,6 +611,7 @@ export const writebackLedger = (h: WritebackHandles) => {
 					}
 				})
 			),
+		queueHead: () => Effect.succeedNone,
 		finishedRoots: Effect.map(
 			settled(h.den.writebackFinishedRoots.once({ params: {}, facts: {} })),
 			(rows) => Arr.map(rowsOf(rows), (row) => row.scope)

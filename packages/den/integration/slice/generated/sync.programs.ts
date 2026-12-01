@@ -334,15 +334,32 @@ export const syncDenPrograms = Object.freeze({
 			.find({ scope, kind, key, at })
 	}),
 	syncExclusiveKeyOf: g.query(syncGraph).rule((r) => {
-		const { root, scope, key, id } = g.v(SyncExclusiveKey, "syncExclusiveKey")
+		const { root, scope, key, id, at } = g.v(SyncExclusiveKey, "syncExclusiveKey")
 		return r
-			.match(SyncExclusiveKey, { root, scope, key, id })
+			.match(SyncExclusiveKey, { root, scope, key, id, at })
 			.where(
 				r.eq(root, r.param("root", SyncExclusiveKey.fields.root)),
 				r.eq(scope, r.param("scope", SyncExclusiveKey.fields.scope))
 			)
-			.find({ root, scope, key, id })
+			.find({ root, scope, key, id, at })
 	}),
+	syncQueueHead: g
+		.query(syncGraph)
+		.rule((r) => {
+			const { root, scope, key, id, at } = g.v(SyncExclusiveKey, "syncExclusiveKey")
+			return r
+				.match(SyncExclusiveKey, { root, scope, key, id, at })
+				.where(
+					r.eq(scope, root),
+					r.eq(id, r.param("id", SyncExclusiveKey.fields.id)),
+					r.ge(at, r.param("from", SyncExclusiveKey.fields.at)),
+					r.not(SyncAdmitted, { root, scope: root }),
+					r.not(SyncSkipped, { root, scope: root })
+				)
+				.find({ root, at })
+		})
+		.orderBy(["at", "asc"], ["root", "asc"])
+		.take(1),
 	syncFinishedRoots: g
 		.query(syncGraph)
 		.rule((r) => {
@@ -452,11 +469,11 @@ export const syncDenPrograms = Object.freeze({
 			return r.match(SyncExclusiveKey, { scope, key, id }).find({ scope, key, id })
 		}),
 		exclusives: g.query(SyncDen).rule((r) => {
-			const { kind, key, turn, scope } = g.v(SyncExclusive, "syncExclusive")
+			const { kind, key, turn, scope, at } = g.v(SyncExclusive, "syncExclusive")
 			return r
-				.match(SyncExclusive, { kind, key, turn, scope })
+				.match(SyncExclusive, { kind, key, turn, scope, at })
 				.where(r.not(SyncReleased, { kind, key, turn }))
-				.find({ kind, key, turn, scope })
+				.find({ kind, key, turn, scope, at })
 		}),
 		paused: g.query(SyncDen).rule((r) => {
 			const { target, turn } = g.v(SyncPaused, "syncPaused")
@@ -526,7 +543,7 @@ export const syncDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope, key, id })
 						.where(r.not(SyncRoot, { root }))
-						.find({ root, scope, key, id })
+						.find({ root, scope, key, id, at: r.param("denNow", SyncExclusiveKey.fields.at) })
 				})
 			)
 			.insert(
@@ -640,7 +657,7 @@ export const syncDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope, key, id })
 						.where(r.not(SyncRoot, { root }))
-						.find({ root, scope, key, id })
+						.find({ root, scope, key, id, at: r.param("denNow", SyncExclusiveKey.fields.at) })
 				})
 			)
 			.insert(
@@ -721,16 +738,37 @@ export const syncDenWorkload = g.workload(SyncDen, syncDenPrograms)
 export const syncCoordinatorPrograms = Object.freeze({
 	syncHoldExclusive: g.ChangeSet.empty(syncCoordination).insert(SyncExclusive, []),
 	syncReleaseExclusive: g.ChangeSet.empty(syncCoordination).insert(SyncReleased, []),
-	syncExclusiveTurns: g.query(syncCoordination).rule((r) => {
-		const { kind, key, turn } = g.v(SyncExclusive, "syncExclusive")
-		return r.match(SyncExclusive, { kind, key, turn }).find({ kind, key, turn: r.max(turn) })
+	syncSeatTurn: g
+		.query(syncCoordination)
+		.rule((r) => {
+			const { kind, key, turn, scope, at } = g.v(SyncExclusive, "syncExclusive")
+			return r
+				.match(SyncExclusive, { kind, key, turn, scope, at })
+				.where(
+					r.eq(kind, r.param("kind", SyncExclusive.fields.kind)),
+					r.eq(key, r.param("key", SyncExclusive.fields.key))
+				)
+				.find({ turn, scope, at })
+		})
+		.orderBy(["turn", "desc"])
+		.take(1),
+	syncReleasedOf: g.query(syncCoordination).rule((r) => {
+		const { kind, key, turn } = g.v(SyncReleased, "syncReleased")
+		return r
+			.match(SyncReleased, { kind, key, turn })
+			.where(
+				r.eq(kind, r.param("kind", SyncReleased.fields.kind)),
+				r.eq(key, r.param("key", SyncReleased.fields.key)),
+				r.eq(turn, r.param("turn", SyncReleased.fields.turn))
+			)
+			.find({ turn })
 	}),
 	syncExclusives: g.query(syncCoordination).rule((r) => {
-		const { kind, key, turn, scope } = g.v(SyncExclusive, "syncExclusive")
+		const { kind, key, turn, scope, at } = g.v(SyncExclusive, "syncExclusive")
 		return r
-			.match(SyncExclusive, { kind, key, turn, scope })
+			.match(SyncExclusive, { kind, key, turn, scope, at })
 			.where(r.not(SyncReleased, { kind, key, turn }))
-			.find({ kind, key, turn, scope })
+			.find({ kind, key, turn, scope, at })
 	}),
 	syncPromote: g.clocked(
 		g.ChangeSet.empty(syncCoordination).insert(

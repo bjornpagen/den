@@ -1,7 +1,7 @@
 import * as g from "@bjornpagen/grizzle"
 import { Array as Arr, Effect, Option } from "effect"
 import type { Contended, Resource } from "#algebra/kinds.ts"
-import type { Instant } from "#runtime/identity.ts"
+import { type Instant, instantOf } from "#runtime/identity.ts"
 import type {
 	ExclusiveAt,
 	ExclusiveRow,
@@ -86,51 +86,58 @@ export const seatTaken = (flow: string, error: Settled): boolean =>
 		return own.kind === "key" && own.side.relation === `${flow}Live`
 	})
 
-/** The live turn of the exclusivity seat `seat`, if one holds it. */
-const liveExclusive = <R>(
-	ledger: Ledger<R>,
-	seat: ExclusiveAt
-): Effect.Effect<Option.Option<ExclusiveRow>, Settled> =>
-	Effect.map(ledger.coordination.exclusives, (rows) =>
-		Arr.findFirst(rows, (row) => row.kind === seat.kind && g.Sha256.equals(row.key, seat.key))
-	)
+/** How a take of an exclusivity seat ended: `held`, a live turn of the taker's holds it; or `taken`, another's does. */
+export type Seated =
+	| { readonly kind: "held" }
+	| { readonly kind: "taken"; readonly by: ExclusiveRow }
 
 /**
- * Takes the exclusivity seat `(kind, key)` for `scope`: held when a live turn of `scope`'s holds it, from this call or
- * an earlier one, not held when another scope's live turn does. A free seat is taken at its next turn; a turn another
- * scope took first refuses the take on its key, and the seat is judged again from a fresh read.
+ * Takes the exclusivity seat `(kind, key)` for `scope`, a root requested at `at`: held when a live turn of `scope`'s
+ * holds it, from this call or an earlier one, taken when another scope's live turn does. The seat's latest turn is
+ * live while it is not given back; a free seat is taken at its next turn. A turn another scope took first refuses the
+ * take on its key, and the seat is judged again from a fresh read. Each read is one probe of the seat's own chain.
  */
 export const holdExclusive = <R>(
 	ledger: Ledger<R>,
-	seat: ExclusiveAt & { readonly scope: g.Sha256 }
-): Effect.Effect<boolean, Settled> =>
+	seat: ExclusiveAt & { readonly scope: g.Sha256; readonly at: Instant }
+): Effect.Effect<Seated, Settled> =>
 	Effect.gen(function* () {
-		const live = yield* liveExclusive(ledger, seat)
-		if (Option.isSome(live)) {
-			return g.Sha256.equals(live.value.scope, seat.scope)
+		const latest = yield* ledger.coordination.seatTurn(seat)
+		if (Option.isSome(latest) && !(yield* ledger.coordination.released(latest.value))) {
+			return g.Sha256.equals(latest.value.scope, seat.scope)
+				? { kind: "held" as const }
+				: { kind: "taken" as const, by: latest.value }
 		}
-		const turns = yield* ledger.coordination.exclusiveTurns
-		const turn = nextTurn(
-			Option.map(
-				Arr.findFirst(turns, (t) => t.kind === seat.kind && g.Sha256.equals(t.key, seat.key)),
-				(t) => t.turn
-			)
-		)
+		const turn = nextTurn(Option.map(latest, (t) => t.turn))
 		return yield* ledger.coordination
-			.holdExclusive({
-				kind: seat.kind,
-				key: seat.key,
-				turn,
-				scope: seat.scope
-			})
+			.holdExclusive({ kind: seat.kind, key: seat.key, turn, scope: seat.scope, at: seat.at })
 			.pipe(
-				Effect.as(true),
+				Effect.as<Seated>({ kind: "held" }),
 				Effect.catchIf(
 					(error: Settled) => refusedOnKey(error, [`${ledger.flow}Exclusive`]),
 					() => holdExclusive(ledger, seat)
 				)
 			)
 	})
+
+/**
+ * Where an exclusivity seat's queue resumes after its latest turn: that turn's holder's request instant, since every
+ * root requested before it was admitted before it; the epoch, every instant, before the seat's first turn.
+ */
+export const queueFrom = (latest: Option.Option<ExclusiveRow>): Instant =>
+	Option.match(latest, { onNone: () => instantOf(0), onSome: (turn) => turn.at })
+
+/**
+ * The head of the queue of the seat `(kind, key)`, the root its admission lets in next: the seat's latest turn, then
+ * the first root waiting from its holder's request instant (queueFrom), two probes whatever the seat's history.
+ */
+export const queueHeadOf = <R>(
+	ledger: Ledger<R>,
+	seat: ExclusiveAt
+): Effect.Effect<Option.Option<{ readonly scope: g.Sha256; readonly at: Instant }>, Settled> =>
+	Effect.flatMap(ledger.coordination.seatTurn(seat), (latest) =>
+		ledger.queueHead({ key: seat.key, from: queueFrom(latest) })
+	)
 
 /** A root's exclusivity seat as its admission meets it: the key its scopes share and how it meets the seat held. */
 export interface ContendedSeat {

@@ -424,10 +424,36 @@ export const fanLedger = (h: FanHandles) => {
 			)
 	}
 	const coordination: Ledger<never>["coordination"] = {
-		exclusiveTurns: Effect.map(
-			settled(h.coordinator.fanExclusiveTurns.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ kind: row.kind, key: row.key, turn: row.turn }))
-		),
+		seatTurn: (seat) =>
+			Option.match(rootKindOf(seat.kind), {
+				onNone: () => Effect.succeedNone,
+				onSome: (kind) =>
+					Effect.map(
+						settled(h.coordinator.fanSeatTurn.once({ params: { kind, key: seat.key }, facts: {} })),
+						(rows) =>
+							Option.map(one(rows), (row) => ({
+								kind: seat.kind,
+								key: seat.key,
+								turn: row.turn,
+								scope: row.scope,
+								at: row.at
+							}))
+					)
+			}),
+		released: (turn) =>
+			Option.match(rootKindOf(turn.kind), {
+				onNone: () => Effect.succeed(false),
+				onSome: (kind) =>
+					Effect.map(
+						settled(
+							h.coordinator.fanReleasedOf.once({
+								params: { kind, key: turn.key, turn: turn.turn },
+								facts: {}
+							})
+						),
+						(rows) => Option.isSome(one(rows))
+					)
+			}),
 		exclusives: Effect.map(
 			settled(h.coordinator.fanExclusives.once({ params: {}, facts: {} })),
 			(rows) =>
@@ -435,7 +461,8 @@ export const fanLedger = (h: FanHandles) => {
 					kind: row.kind,
 					key: row.key,
 					turn: row.turn,
-					scope: row.scope
+					scope: row.scope,
+					at: row.at
 				}))
 		),
 		paused: pauseChains.live,
@@ -447,7 +474,7 @@ export const fanLedger = (h: FanHandles) => {
 						facts: {
 							insert: {
 								FanExclusive: Arr.flatMap(exclusiveTurnsOf([row]), (turn) => [
-									{ ...turn, scope: row.scope }
+									{ ...turn, scope: row.scope, at: row.at }
 								])
 							}
 						}
@@ -1327,6 +1354,11 @@ export const fanLedger = (h: FanHandles) => {
 						}
 					}
 				})
+			),
+		queueHead: (seat) =>
+			Effect.map(
+				settled(h.den.fanQueueHead.once({ params: { id: seat.key, from: seat.from }, facts: {} })),
+				(rows) => Option.map(one(rows), (row) => ({ scope: row.root, at: row.at }))
 			),
 		finishedRoots: Effect.map(
 			settled(h.den.fanFinishedRoots.once({ params: {}, facts: {} })),

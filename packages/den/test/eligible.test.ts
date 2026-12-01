@@ -178,12 +178,14 @@ const ledger: Ledger<never> = {
 	refuse: unread,
 	exhaust: unread,
 	skip: unread,
+	queueHead: unread,
 	finishedRoots: Effect.die("eligibility reads a snapshot, never the finished roots"),
 	retire: unread,
 	snapshot: Effect.die("eligibility reads only the snapshot"),
 	changes: Stream.empty,
 	coordination: {
-		exclusiveTurns: Effect.die("unread"),
+		seatTurn: unread,
+		released: unread,
 		exclusives: Effect.die("unread"),
 		paused: Effect.die("unread"),
 		holdExclusive: unread,
@@ -431,7 +433,8 @@ const built = (w: World): Built => {
 			scope: Option.getOrElse(
 				Option.flatMap(e.holder, (h) => Arr.get(syncs, h)),
 				() => dead
-			)
+			),
+			at: now
 		})),
 		(a, b) => g.Sha256.equals(a.key, b.key)
 	)

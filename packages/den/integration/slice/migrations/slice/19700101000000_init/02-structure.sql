@@ -620,6 +620,7 @@ CREATE TABLE "slice_den"."fan_exclusive" (
   "key" "slice"."__sha256" NOT NULL,
   "turn" "slice"."__domain_azhscbpabj" NOT NULL,
   "scope" "slice"."__sha256" NOT NULL,
+  "at" "slice"."__domain_gb3yxhowih" NOT NULL,
   "__pred_turn_qryngij6c4" bigint GENERATED ALWAYS AS (CASE WHEN "turn" > 0::bigint THEN "turn"::numeric - (1::bigint)::numeric END) STORED,
   CONSTRAINT "__fan_exclusive_pk_m6sgdzlvmh" PRIMARY KEY ("kind", "key", "turn")
 );
@@ -629,6 +630,7 @@ CREATE TABLE "slice_den"."fan_exclusive_key" (
   "scope" "slice"."__sha256" NOT NULL,
   "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
   "id" "slice"."__sha256" NOT NULL,
+  "at" "slice"."__domain_gb3yxhowih" NOT NULL,
   CONSTRAINT "__fan_exclusive_key_pk_dqq46aar7y" PRIMARY KEY ("root", "scope")
 );
 
@@ -1175,6 +1177,7 @@ CREATE TABLE "slice_den"."sync_exclusive" (
   "key" "slice"."__sha256" NOT NULL,
   "turn" "slice"."__domain_azhscbpabj" NOT NULL,
   "scope" "slice"."__sha256" NOT NULL,
+  "at" "slice"."__domain_gb3yxhowih" NOT NULL,
   "__pred_turn_qryngij6c4" bigint GENERATED ALWAYS AS (CASE WHEN "turn" > 0::bigint THEN "turn"::numeric - (1::bigint)::numeric END) STORED,
   CONSTRAINT "__sync_exclusive_pk_joiibnjuvf" PRIMARY KEY ("kind", "key", "turn")
 );
@@ -1184,6 +1187,7 @@ CREATE TABLE "slice_den"."sync_exclusive_key" (
   "scope" "slice"."__sha256" NOT NULL,
   "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
   "id" "slice"."__sha256" NOT NULL,
+  "at" "slice"."__domain_gb3yxhowih" NOT NULL,
   CONSTRAINT "__sync_exclusive_key_pk_dba4nxbky5" PRIMARY KEY ("root", "scope")
 );
 

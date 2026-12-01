@@ -270,9 +270,13 @@ export interface ExclusiveTurn extends ExclusiveAt {
 	readonly turn: bigint
 }
 
-/** An exclusivity seat's live turn, not released, and the scope holding it. */
+/**
+ * An exclusivity seat's turn and the scope that took it, with that root's request instant, where the seat's queue
+ * resumes once the turn is given back.
+ */
 export interface ExclusiveRow extends ExclusiveTurn {
 	readonly scope: g.Sha256
+	readonly at: Instant
 }
 
 /** A pause's turn: a resource, a pause handle or a root kind, paused at a turn until that turn is resumed. */
@@ -326,11 +330,14 @@ export interface Snapshot<R> {
 
 /**
  * den's coordinator role: the seat module's calls, each certified READ COMMITTED. An exclusivity seat and a pause are
- * each a chain of turns, inserted and never deleted: a read of each chain's latest turn, a read of its live turns, a
- * take of turns, and an end of turns. A step's seats are its claim's, written and given back by den's role.
+ * each a chain of turns, inserted and never deleted: a read of a seat's latest turn and of whether a turn was given
+ * back, a read of the live turns, a take of turns, and an end of turns. A step's seats are its claim's, written and given back by den's role.
  */
 export interface Coordination {
-	readonly exclusiveTurns: Effect.Effect<ReadonlyArray<ExclusiveTurn>, Settled>
+	/** An exclusivity seat's latest turn, none before its first: one probe of the seat's chain. */
+	readonly seatTurn: (seat: ExclusiveAt) => Effect.Effect<Option.Option<ExclusiveRow>, Settled>
+	/** Whether an exclusivity seat's turn was given back: one probe of its key. */
+	readonly released: (turn: ExclusiveTurn) => Effect.Effect<boolean, Settled>
 	readonly exclusives: Effect.Effect<ReadonlyArray<ExclusiveRow>, Settled>
 	readonly paused: Effect.Effect<ReadonlyArray<PauseRow>, Settled>
 	readonly holdExclusive: (row: ExclusiveRow) => Effect.Effect<void, Settled>
@@ -429,6 +436,14 @@ export interface Ledger<R> {
 		scope: g.Sha256,
 		by: g.Sha256
 	) => Effect.Effect<gRuntime.WriteOutcome<unknown>, Settled>
+	/**
+	 * The head of an exclusivity seat's queue from the instant `from`: its first requested root, by request instant then
+	 * root key, at or after `from`, none when no root waits there. One probe of the seat's key rows by instant.
+	 */
+	readonly queueHead: (seat: {
+		readonly key: g.Sha256
+		readonly from: Instant
+	}) => Effect.Effect<Option.Option<{ readonly scope: g.Sha256; readonly at: Instant }>, Settled>
 	/**
 	 * The roots whose graphs have ended (a finish with its result, or recorded skipped) and are not yet retired, a
 	 * retirement's candidates.

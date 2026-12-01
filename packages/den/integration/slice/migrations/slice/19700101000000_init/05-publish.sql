@@ -421,12 +421,12 @@ CREATE VIEW "__slice_den"."fan_ended" ("root", "step", "attempt") AS
 SELECT "v141"."root", "v141"."step", "v141"."attempt"
 FROM "slice_den"."fan_ended" AS "v141";
 
-CREATE VIEW "__slice_den"."fan_exclusive" ("kind", "kind_name", "key", "turn", "scope") AS
-SELECT "v142"."kind", ("slice"."__fan_root_kind_names_jqlbcidhe6"())["v142"."kind" + 1]::"pg_catalog"."text", "v142"."key", "v142"."turn", "v142"."scope"
+CREATE VIEW "__slice_den"."fan_exclusive" ("kind", "kind_name", "key", "turn", "scope", "at") AS
+SELECT "v142"."kind", ("slice"."__fan_root_kind_names_jqlbcidhe6"())["v142"."kind" + 1]::"pg_catalog"."text", "v142"."key", "v142"."turn", "v142"."scope", "v142"."at"
 FROM "slice_den"."fan_exclusive" AS "v142";
 
-CREATE VIEW "__slice_den"."fan_exclusive_key" ("root", "scope", "key", "id") AS
-SELECT "v143"."root", "v143"."scope", "v143"."key", "v143"."id"
+CREATE VIEW "__slice_den"."fan_exclusive_key" ("root", "scope", "key", "id", "at") AS
+SELECT "v143"."root", "v143"."scope", "v143"."key", "v143"."id", "v143"."at"
 FROM "slice_den"."fan_exclusive_key" AS "v143";
 
 CREATE VIEW "__slice_den"."fan_exhausted" ("root", "step") AS
@@ -709,12 +709,12 @@ CREATE VIEW "__slice_den"."sync_ended" ("root", "step", "attempt") AS
 SELECT "v256"."root", "v256"."step", "v256"."attempt"
 FROM "slice_den"."sync_ended" AS "v256";
 
-CREATE VIEW "__slice_den"."sync_exclusive" ("kind", "kind_name", "key", "turn", "scope") AS
-SELECT "v257"."kind", ("slice"."__sync_root_kind_names_drp422srbk"())["v257"."kind" + 1]::"pg_catalog"."text", "v257"."key", "v257"."turn", "v257"."scope"
+CREATE VIEW "__slice_den"."sync_exclusive" ("kind", "kind_name", "key", "turn", "scope", "at") AS
+SELECT "v257"."kind", ("slice"."__sync_root_kind_names_drp422srbk"())["v257"."kind" + 1]::"pg_catalog"."text", "v257"."key", "v257"."turn", "v257"."scope", "v257"."at"
 FROM "slice_den"."sync_exclusive" AS "v257";
 
-CREATE VIEW "__slice_den"."sync_exclusive_key" ("root", "scope", "key", "id") AS
-SELECT "v258"."root", "v258"."scope", "v258"."key", "v258"."id"
+CREATE VIEW "__slice_den"."sync_exclusive_key" ("root", "scope", "key", "id", "at") AS
+SELECT "v258"."root", "v258"."scope", "v258"."key", "v258"."id", "v258"."at"
 FROM "slice_den"."sync_exclusive_key" AS "v258";
 
 CREATE VIEW "__slice_den"."sync_exhausted" ("root", "step") AS
@@ -3680,7 +3680,7 @@ COMMENT ON TYPE "slice"."__delta_news_fan_ended_4yqc7gkrhg" IS 'delta of news of
 
 COMMENT ON TYPE "slice"."__delta_olds_fan_ended_43ljvcgfjg" IS 'delta of olds of FanEnded';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_exclusive_key_wolrdenhad" IS 'delta of news of FanExclusiveKey';
+COMMENT ON TYPE "slice"."__delta_news_fan_exclusive_key_wbubt52egc" IS 'delta of news of FanExclusiveKey';
 
 COMMENT ON TYPE "slice"."__delta_news_fan_exhausted_xzqhlpqv43" IS 'delta of news of FanExhausted';
 
@@ -3962,7 +3962,7 @@ COMMENT ON TYPE "slice"."__delta_news_sync_ended_k65tyajmzs" IS 'delta of news o
 
 COMMENT ON TYPE "slice"."__delta_olds_sync_ended_rghto3vli4" IS 'delta of olds of SyncEnded';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_exclusive_key_zxfsyy5sci" IS 'delta of news of SyncExclusiveKey';
+COMMENT ON TYPE "slice"."__delta_news_sync_exclusive_key_7u5neb4r7n" IS 'delta of news of SyncExclusiveKey';
 
 COMMENT ON TYPE "slice"."__delta_news_sync_exhausted_et7f36qois" IS 'delta of news of SyncExhausted';
 
@@ -5460,6 +5460,8 @@ COMMENT ON INDEX "slice_den"."__fan_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_ro
 
 COMMENT ON INDEX "slice_den"."__fan_exclusive_ix_kind_key_pred_turn_qryngij_6_c_4_vboqjsyskn" IS 'btree index FanExclusive(kind, key, __pred_turn_qryngij6c4)';
 
+COMMENT ON INDEX "slice_den"."__fan_exclusive_key_ix_id_at_root_bmmdlg5iwa" IS 'btree index FanExclusiveKey(id, at, root)';
+
 COMMENT ON INDEX "slice_den"."__fan_fan_run_input_ix_scope_rgmbrwdcvq" IS 'btree index FanFanRunInput(scope)';
 
 COMMENT ON INDEX "slice_den"."__fan_hold_ix_resource_seat_s7bnw22355" IS 'btree index FanHold(resource, seat)';
@@ -5533,6 +5535,8 @@ COMMENT ON INDEX "slice_den"."__sync_claim_ix_root_step_until_dyjqsqcxg7" IS 'bt
 COMMENT ON INDEX "slice_den"."__sync_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_2krihntk52" IS 'btree index SyncClaim(step, __pred_attempt_oey4tm5xyl, __root_yewsvvtcyz)';
 
 COMMENT ON INDEX "slice_den"."__sync_exclusive_ix_kind_key_pred_turn_qryngij_6_c_4_xscx3i4mti" IS 'btree index SyncExclusive(kind, key, __pred_turn_qryngij6c4)';
+
+COMMENT ON INDEX "slice_den"."__sync_exclusive_key_ix_id_at_root_an2wev4w6e" IS 'btree index SyncExclusiveKey(id, at, root)';
 
 COMMENT ON INDEX "slice_den"."__sync_gold_input_ix_scope_5czwxdxbjp" IS 'btree index SyncGoldInput(scope)';
 
@@ -6550,7 +6554,7 @@ COMMENT ON FUNCTION "slice"."__probe_fan_ended_in_fan_claim_cneuzfxdyl"("slice".
 
 COMMENT ON FUNCTION "slice"."__probe_fan_ended_in_fan_claim_ohb6ovtcnb"("slice"."__delta_news_fan_ended_4yqc7gkrhg"[]) IS 'the row probe of rule FanEnded(root, step, attempt) in FanClaim(root, step, attempt) over the rows a write adds to FanEnded';
 
-COMMENT ON FUNCTION "slice"."__probe_fan_exclusive_key_in_fan_scope_ul6ey2sgp4"("slice"."__delta_news_fan_exclusive_key_wolrdenhad"[]) IS 'the row probe of rule FanExclusiveKey(root, scope) in FanScope(root, scope) over the rows a write adds to FanExclusiveKey';
+COMMENT ON FUNCTION "slice"."__probe_fan_exclusive_key_in_fan_scope_doh77vcd2a"("slice"."__delta_news_fan_exclusive_key_wbubt52egc"[]) IS 'the row probe of rule FanExclusiveKey(root, scope) in FanScope(root, scope) over the rows a write adds to FanExclusiveKey';
 
 COMMENT ON FUNCTION "slice"."__probe_fan_exclusive_key_v5hksytsl4"() IS 'row probe of FanExclusiveKey';
 
@@ -7488,7 +7492,7 @@ COMMENT ON FUNCTION "slice"."__probe_sync_ended_in_sync_claim_opp5yf5rs5"("slice
 
 COMMENT ON FUNCTION "slice"."__probe_sync_ended_in_sync_claim_scazw3cywo"("slice"."__delta_news_sync_ended_k65tyajmzs"[]) IS 'the row probe of rule SyncEnded(root, step, attempt) in SyncClaim(root, step, attempt) over the rows a write adds to SyncEnded';
 
-COMMENT ON FUNCTION "slice"."__probe_sync_exclusive_key_in_sync_scope_mnapx36hve"("slice"."__delta_news_sync_exclusive_key_zxfsyy5sci"[]) IS 'the row probe of rule SyncExclusiveKey(root, scope) in SyncScope(root, scope) over the rows a write adds to SyncExclusiveKey';
+COMMENT ON FUNCTION "slice"."__probe_sync_exclusive_key_in_sync_scope_lleatmyuu7"("slice"."__delta_news_sync_exclusive_key_7u5neb4r7n"[]) IS 'the row probe of rule SyncExclusiveKey(root, scope) in SyncScope(root, scope) over the rows a write adds to SyncExclusiveKey';
 
 COMMENT ON FUNCTION "slice"."__probe_sync_exclusive_key_juiscqdrgh"() IS 'row probe of SyncExclusiveKey';
 

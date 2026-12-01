@@ -30,7 +30,7 @@ export const SyncRequestedWith = g.relation(
 )
 export const SyncExclusiveKey = g.relation(
 	"SyncExclusiveKey",
-	{ root: g.sha256, scope: g.sha256, key: Text, id: g.sha256 },
+	{ root: g.sha256, scope: g.sha256, key: Text, id: g.sha256, at: DenInstant },
 	["root", "scope"]
 )
 export const SyncAdmitted = g.relation("SyncAdmitted", { root: g.sha256, scope: g.sha256 }, [
@@ -148,7 +148,13 @@ export const SyncGoldFinishOutput = g
 	.relation("SyncGoldFinishOutput", { root: g.sha256, step: g.sha256 }, ["root", "step"])
 export const SyncExclusive = g.relation(
 	"SyncExclusive",
-	{ kind: g.closedId(SyncRootKind), key: g.sha256, turn: g.natural, scope: g.sha256 },
+	{
+		kind: g.closedId(SyncRootKind),
+		key: g.sha256,
+		turn: g.natural,
+		scope: g.sha256,
+		at: DenInstant
+	},
 	["kind", "key", "turn"]
 )
 export const SyncReleased = g.relation(

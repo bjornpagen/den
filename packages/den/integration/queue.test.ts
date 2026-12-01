@@ -5,12 +5,13 @@ import { FlowName } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
-import { boolean, finite, type Gen } from "@bjornpagen/testing/gen"
+import { boolean, finite, type Gen, int } from "@bjornpagen/testing/gen"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { Array as Arr, Effect, Option, Order, Result } from "effect"
 import { buildNumberParser } from "#integration/slice/contracts.ts"
-import { ringOnAndDrain } from "#integration/support/run.ts"
-import { openLedgers, sliceCase } from "#integration/support/slice.ts"
+import { ringAndDrain, ringOnAndDrain } from "#integration/support/run.ts"
+import { openLedgers, openSyncDen, sliceCase } from "#integration/support/slice.ts"
+import { queueFrom } from "#runtime/seats.ts"
 import { longestLeaseMillis } from "#runtime/turn.ts"
 
 /**
@@ -179,9 +180,115 @@ export const aWaitingSeatAdmitsItsQueueOneAtATimeInRequestOrder = property.exhau
 		kills: [
 			{
 				file: "packages/den/src/runtime/turn.ts",
-				original: '\t\t\tif (!held && contended === "wait") {',
-				replacement: '\t\t\tif (!held && contended === "skip") {',
+				original: '\t\t\tif (seated.kind === "taken" && contended === "wait") {',
+				replacement: '\t\t\tif (seated.kind === "taken" && contended === "skip") {',
 				why: "A waiting seat behaves as a skipping one: a build requested while another lives is recorded skipped and never runs; the property fails (lane DENRACE)."
+			}
+		]
+	}
+)
+
+/** Every node of an executed plan, the root first. */
+const nodesOf = <N extends { readonly children: ReadonlyArray<N> }>(plan: N): ReadonlyArray<N> => [
+	plan,
+	...Arr.flatMap(plan.children, nodesOf)
+]
+
+/**
+ * A seat's queue head reads its key rows from its latest holder on alone: whatever the seat's history (one to three
+ * builds that ran and finished before), the head of a held seat with two builds waiting behind it is read by one probe
+ * of the key rows' (seat, instant) range from the holder's request instant (queueFrom over the seat's latest turn),
+ * which visits the holder's row and the head's, never an earlier build's. The bound: the probe's range opens at the
+ * holder, so it visits the holder and the head, 2 rows, each judged once against the admitted roots (the plan's
+ * probes of SyncAdmitted, one loop a visited row); the history's rows lie before it.
+ *
+ * Oracle (specification): the head is the first waiter, and the read visits exactly 2 key rows, the holder's and the
+ * head's, for every history.
+ *
+ * Box: its suite's, every case of it.
+ */
+export const aQueueHeadReadsTheSeatsKeyRowsFromItsLatestHolderOnAlone = property.exhaust(
+	finite(int(1, 3)),
+	{
+		box: "one to three Gold builds run to their end, then a held seat with two builds waiting behind it",
+		needs: { slice: sliceCase },
+		situations: ["one build before", "several builds before"] satisfies ReadonlyArray<
+			Reached<"one build before" | "several builds before">
+		>,
+		check:
+			({ slice }, c: Case<"one build before" | "several builds before">) =>
+			(history) =>
+				Effect.flatMap(slice, (services) =>
+					Effect.provideContext(
+						Effect.gen(function* () {
+							c.note(history === 1 ? "one build before" : "several builds before")
+							const { sync, ledgers } = yield* openLedgers
+							const den = yield* openSyncDen
+							const at = yield* sync.ledger.now
+							const ends = instantOf(Number(at) + longestLeaseMillis)
+							const request = (n: number) =>
+								sync.request.Gold(`gold-${n}`, {
+									build: Result.getOrThrow(buildNumberParser.parse(BigInt(n)))
+								})
+							yield* Effect.forEach(
+								Array.from({ length: history }, (_, i) => i + 1),
+								(n) => Effect.flatMap(request(n), (r) => ringAndDrain(ledgers, [r])),
+								{ discard: true }
+							)
+							const holder = yield* request(history + 1)
+							const ahead = yield* request(history + 2)
+							yield* request(history + 3)
+							const held = yield* serve(
+								ledgers,
+								{ _tag: "Admit", flow: FlowName.make("Sync"), scope: holder.scope },
+								ends
+							)
+							assert.equal(held.ending.kind, "admitted")
+							const view = yield* sync.ledger.scopeOf({ root: holder.scope, scope: holder.scope })
+							const id = Option.getOrThrow(
+								Option.flatMap(view, (v) => (v.place === "root" ? v.exclusive : Option.none()))
+							)
+							const latest = yield* sync.ledger.coordination.seatTurn({ kind: "Gold", key: id })
+							const input = { params: { id, from: queueFrom(latest) }, facts: {} }
+							const head = yield* den.workload.syncQueueHead.once(input)
+							assert.deepEqual(
+								Arr.map([...head], (h) => g.Sha256.toHex(h.root)),
+								[g.Sha256.toHex(ahead.scope)]
+							)
+							const executed = yield* den.workload.syncQueueHead.explainAnalyze(input)
+							const nodes = Arr.flatMap(executed, (st) => nodesOf(st.plan))
+							const visited = Arr.reduce(
+								Arr.filter(nodes, (n) => n.on.kind !== "none" && n.on.relation === "SyncAdmitted"),
+								0,
+								(sum, n) => sum + n.actual.loops
+							)
+							assert.equal(
+								visited,
+								2,
+								`the head's read visited ${visited} key rows over ${history} builds before, where the holder's and the head's are 2; its nodes: ${Arr.join(
+									Arr.map(
+										nodes,
+										(n) =>
+											`${n.node}${n.on.kind === "none" ? "" : ` of ${n.on.relation}`} x${n.actual.loops}`
+									),
+									", "
+								)}`
+							)
+						}),
+						services
+					)
+				),
+		oracle: {
+			kind: "specification",
+			name: "the head is the first waiter, read from the latest holder's key row on, 2 key rows visited"
+		},
+		kept: [],
+		kills: [
+			{
+				file: "packages/den/src/runtime/seats.ts",
+				original: "onSome: (turn) => turn.at",
+				replacement: "onSome: () => instantOf(0)",
+				why: "A queue's head is read from the epoch, not from its latest holder: its probe returns every earlier build's key row, the history's, and the budget fails (lane DENRACE)."
 			}
 		]
 	}

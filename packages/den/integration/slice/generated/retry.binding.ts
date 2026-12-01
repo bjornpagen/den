@@ -341,7 +341,8 @@ export const retryLedger = (h: RetryHandles) => {
 			)
 	}
 	const coordination: Ledger<never>["coordination"] = {
-		exclusiveTurns: Effect.succeed([]),
+		seatTurn: () => Effect.succeedNone,
+		released: () => Effect.succeed(false),
 		exclusives: Effect.succeed([]),
 		paused: pauseChains.live,
 		holdExclusive: () => Effect.void,
@@ -1272,6 +1273,7 @@ export const retryLedger = (h: RetryHandles) => {
 					}
 				})
 			),
+		queueHead: () => Effect.succeedNone,
 		finishedRoots: Effect.map(
 			settled(h.den.retryFinishedRoots.once({ params: {}, facts: {} })),
 			(rows) => Arr.map(rowsOf(rows), (row) => row.scope)

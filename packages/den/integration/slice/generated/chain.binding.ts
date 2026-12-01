@@ -341,7 +341,8 @@ export const chainLedger = (h: ChainHandles) => {
 			)
 	}
 	const coordination: Ledger<never>["coordination"] = {
-		exclusiveTurns: Effect.succeed([]),
+		seatTurn: () => Effect.succeedNone,
+		released: () => Effect.succeed(false),
 		exclusives: Effect.succeed([]),
 		paused: pauseChains.live,
 		holdExclusive: () => Effect.void,
@@ -1095,6 +1096,7 @@ export const chainLedger = (h: ChainHandles) => {
 					}
 				})
 			),
+		queueHead: () => Effect.succeedNone,
 		finishedRoots: Effect.map(
 			settled(h.den.chainFinishedRoots.once({ params: {}, facts: {} })),
 			(rows) => Arr.map(rowsOf(rows), (row) => row.scope)

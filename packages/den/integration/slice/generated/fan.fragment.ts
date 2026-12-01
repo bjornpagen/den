@@ -51,7 +51,7 @@ export const FanWithin = g.relation(
 )
 export const FanExclusiveKey = g.relation(
 	"FanExclusiveKey",
-	{ root: g.sha256, scope: g.sha256, key: Text, id: g.sha256 },
+	{ root: g.sha256, scope: g.sha256, key: Text, id: g.sha256, at: DenInstant },
 	["root", "scope"]
 )
 export const FanAdmitted = g.relation("FanAdmitted", { root: g.sha256, scope: g.sha256 }, [
@@ -211,7 +211,13 @@ const FanHold = g.relation(
 )
 export const FanExclusive = g.relation(
 	"FanExclusive",
-	{ kind: g.closedId(FanRootKind), key: g.sha256, turn: g.natural, scope: g.sha256 },
+	{
+		kind: g.closedId(FanRootKind),
+		key: g.sha256,
+		turn: g.natural,
+		scope: g.sha256,
+		at: DenInstant
+	},
 	["kind", "key", "turn"]
 )
 export const FanReleased = g.relation(

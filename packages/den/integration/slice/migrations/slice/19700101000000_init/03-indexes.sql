@@ -80,6 +80,8 @@ CREATE INDEX "__fan_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_root_eihagatfae" O
 
 CREATE INDEX "__fan_exclusive_ix_kind_key_pred_turn_qryngij_6_c_4_vboqjsyskn" ON "slice_den"."fan_exclusive" USING btree ("kind", "key", "__pred_turn_qryngij6c4");
 
+CREATE INDEX "__fan_exclusive_key_ix_id_at_root_bmmdlg5iwa" ON "slice_den"."fan_exclusive_key" USING btree ("id", "at", "root");
+
 CREATE INDEX "__fan_fan_run_input_ix_scope_rgmbrwdcvq" ON "slice_den"."__fan_fan_run_input_lbk743wucv" USING btree ("scope");
 
 CREATE INDEX "__fan_hold_ix_resource_seat_s7bnw22355" ON "slice_den"."fan_hold" USING btree ("resource", "seat");
@@ -153,6 +155,8 @@ CREATE INDEX "__sync_claim_ix_root_step_until_dyjqsqcxg7" ON "slice_den"."sync_c
 CREATE INDEX "__sync_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_2krihntk52" ON "slice_den"."sync_claim" USING btree ("step", "__pred_attempt_oey4tm5xyl", "__root_yewsvvtcyz");
 
 CREATE INDEX "__sync_exclusive_ix_kind_key_pred_turn_qryngij_6_c_4_xscx3i4mti" ON "slice_den"."sync_exclusive" USING btree ("kind", "key", "__pred_turn_qryngij6c4");
+
+CREATE INDEX "__sync_exclusive_key_ix_id_at_root_an2wev4w6e" ON "slice_den"."sync_exclusive_key" USING btree ("id", "at", "root");
 
 CREATE INDEX "__sync_gold_input_ix_scope_5czwxdxbjp" ON "slice_den"."__sync_gold_input_3odt2l5j2i" USING btree ("scope");
 

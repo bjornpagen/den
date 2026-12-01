@@ -269,10 +269,38 @@ export const syncLedger = (h: SyncHandles) => {
 			)
 	}
 	const coordination: Ledger<never>["coordination"] = {
-		exclusiveTurns: Effect.map(
-			settled(h.coordinator.syncExclusiveTurns.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ kind: row.kind, key: row.key, turn: row.turn }))
-		),
+		seatTurn: (seat) =>
+			Option.match(rootKindOf(seat.kind), {
+				onNone: () => Effect.succeedNone,
+				onSome: (kind) =>
+					Effect.map(
+						settled(
+							h.coordinator.syncSeatTurn.once({ params: { kind, key: seat.key }, facts: {} })
+						),
+						(rows) =>
+							Option.map(one(rows), (row) => ({
+								kind: seat.kind,
+								key: seat.key,
+								turn: row.turn,
+								scope: row.scope,
+								at: row.at
+							}))
+					)
+			}),
+		released: (turn) =>
+			Option.match(rootKindOf(turn.kind), {
+				onNone: () => Effect.succeed(false),
+				onSome: (kind) =>
+					Effect.map(
+						settled(
+							h.coordinator.syncReleasedOf.once({
+								params: { kind, key: turn.key, turn: turn.turn },
+								facts: {}
+							})
+						),
+						(rows) => Option.isSome(one(rows))
+					)
+			}),
 		exclusives: Effect.map(
 			settled(h.coordinator.syncExclusives.once({ params: {}, facts: {} })),
 			(rows) =>
@@ -280,7 +308,8 @@ export const syncLedger = (h: SyncHandles) => {
 					kind: row.kind,
 					key: row.key,
 					turn: row.turn,
-					scope: row.scope
+					scope: row.scope,
+					at: row.at
 				}))
 		),
 		paused: pauseChains.live,
@@ -292,7 +321,7 @@ export const syncLedger = (h: SyncHandles) => {
 						facts: {
 							insert: {
 								SyncExclusive: Arr.flatMap(exclusiveTurnsOf([row]), (turn) => [
-									{ ...turn, scope: row.scope }
+									{ ...turn, scope: row.scope, at: row.at }
 								])
 							}
 						}
@@ -860,6 +889,11 @@ export const syncLedger = (h: SyncHandles) => {
 						}
 					}
 				})
+			),
+		queueHead: (seat) =>
+			Effect.map(
+				settled(h.den.syncQueueHead.once({ params: { id: seat.key, from: seat.from }, facts: {} })),
+				(rows) => Option.map(one(rows), (row) => ({ scope: row.root, at: row.at }))
 			),
 		finishedRoots: Effect.map(
 			settled(h.den.syncFinishedRoots.once({ params: {}, facts: {} })),

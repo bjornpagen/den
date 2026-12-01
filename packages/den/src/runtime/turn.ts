@@ -27,7 +27,6 @@ import type {
 	RootView,
 	ScopeKey,
 	SeatAt,
-	Snapshot,
 	SpawnDue,
 	Spawned,
 	StepKey,
@@ -39,7 +38,7 @@ import {
 	contendedSeat,
 	exclusiveOf,
 	holdExclusive,
-	queuedBehind,
+	queueHeadOf,
 	releaseExclusive,
 	seatsFor,
 	seatTaken
@@ -982,9 +981,8 @@ const waitersOf = <R>(
 ): Effect.Effect<ReadonlyArray<Onward>> =>
 	Arr.isReadonlyArrayEmpty(freed)
 		? Effect.succeed([])
-		: eligibleOf(
-				ledger,
-				(snapshot) => (wake) =>
+		: Effect.zipWith(ledger.snapshot, ledger.now, (snapshot, at) => {
+				const waits = (wake: Wake): boolean =>
 					wake._tag === "Step" &&
 					Arr.some(
 						snapshot.steps,
@@ -994,47 +992,33 @@ const waitersOf = <R>(
 								Arr.some(freed, (seat) => seat.resource === r.name)
 							)
 					)
-			)
+				return Arr.map(Arr.filter(eligible(ledger, snapshot, at).wakes, waits), (wake): Onward => ({
+					wake,
+					delay: Duration.zero
+				}))
+			}).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward> => []))
 
 /**
- * The roots a finish's end rings, once it gave back the exclusivity seats `freed`: the admissions eligibility finds due
- * at a fresh reading of the scheduler's snapshot whose root contends for one of them, which for a waiting seat is its
- * queue's head. A root that met its seat held ended waiting and rang nothing, so the end of the holder rings the next,
- * as that end made it eligible; without it, a queue would admit one root per census tick. A read that fails rings
- * nothing: the census heals it.
+ * The roots a finish's end rings, once it gave back the exclusivity seats `freed`: each seat's queue head from its
+ * holder's request instant (queueFrom), one probe a seat. A root that met its seat held ended waiting and rang nothing,
+ * so the end of the holder rings the next, as that end made it eligible; without it, a queue would admit one root per
+ * census tick. A read that fails rings nothing: the census heals it.
  */
 const queuedOn = <R>(
 	ledger: Ledger<R>,
 	freed: ReadonlyArray<ExclusiveRow>
 ): Effect.Effect<ReadonlyArray<Onward>> =>
-	Arr.isReadonlyArrayEmpty(freed)
-		? Effect.succeed([])
-		: eligibleOf(
-				ledger,
-				(snapshot) => (wake) =>
-					wake._tag === "Admit" &&
-					Arr.some(
-						snapshot.scopes,
-						(s) =>
-							s.place === "root" &&
-							g.Sha256.equals(s.scope, wake.scope) &&
-							Option.exists(s.exclusive, (key) =>
-								Arr.some(freed, (f) => f.kind === s.kind && g.Sha256.equals(f.key, key))
-							)
-					)
-			)
-
-/** The wakes eligibility finds due at a fresh reading of the scheduler's snapshot that `picks` keeps, each rung at once. */
-const eligibleOf = <R>(
-	ledger: Ledger<R>,
-	picks: (snapshot: Snapshot<R>) => (wake: Wake) => boolean
-): Effect.Effect<ReadonlyArray<Onward>> =>
-	Effect.zipWith(ledger.snapshot, ledger.now, (snapshot, at) =>
-		Arr.map(Arr.filter(eligible(ledger, snapshot, at).wakes, picks(snapshot)), (wake): Onward => ({
-			wake,
-			delay: Duration.zero
-		}))
-	).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward> => []))
+	Effect.map(
+		Effect.forEach(freed, (f) =>
+			Effect.map(ledger.queueHead({ key: f.key, from: f.at }), (head): ReadonlyArray<Onward> =>
+				Arr.map(Option.toArray(head), (h) => ({
+					wake: { _tag: "Admit", flow: ledger.flow, scope: h.scope },
+					delay: Duration.zero
+				}))
+			).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward> => []))
+		),
+		Arr.flatten
+	)
 
 /**
  * What an ending rings on: a step's end settles its scope; a retry or a timed wait rings its own next attempt; and an
@@ -1081,8 +1065,8 @@ const settledOn = <R>(
 /**
  * Serves one wake of a root's admission: refuses a root already admitted or skipped, waits for its window, its pause and
  * its precondition (the flows it names idle), and, when another live root of its kind holds its exclusivity seat,
- * records it skipped, or, for a seat it waits for, waits, as it does behind an earlier root of the seat's queue
- * (queuedBehind over one reading of the scheduler's snapshot); the seat's turn key lets one taker in. Otherwise it writes its start's children at every depth and every finish, and rings them on, or its
+ * records it skipped, or, for a seat it waits for, waits, as it does behind an earlier root of the seat's queue (its
+ * head read by two probes, queueHeadOf); the seat's turn key lets one taker in. Otherwise it writes its start's children at every depth and every finish, and rings them on, or its
  * finish at once when it started nothing.
  */
 const serveAdmit = <R>(
@@ -1122,35 +1106,26 @@ const serveAdmit = <R>(
 		const seat = contendedSeat(view)
 		if (Option.isSome(seat)) {
 			const { key, contended } = seat.value
-			const queued = (): Ending => ({
-				kind: "waiting",
-				wake,
-				why: "exclusive",
-				until: Option.none()
-			})
+			const waiting = served({ kind: "waiting", wake, why: "exclusive", until: Option.none() })
 			if (contended === "wait") {
-				const snapshot = yield* readOr(ledger.snapshot, wake)
-				if (queuedBehind(view, key, snapshot.scopes)) {
-					return served(queued())
+				const head = yield* readOr(queueHeadOf(ledger, { kind: view.kind, key }), wake)
+				if (Option.exists(head, (h) => !g.Sha256.equals(h.scope, scope))) {
+					return waiting
 				}
 			}
-			const held = yield* readOr(holdExclusive(ledger, { kind: view.kind, key, scope }), wake)
-			if (!held && contended === "wait") {
-				return served(queued())
+			const seated = yield* readOr(
+				holdExclusive(ledger, { kind: view.kind, key, scope, at: view.at }),
+				wake
+			)
+			if (seated.kind === "taken" && contended === "wait") {
+				return waiting
 			}
-			if (!held) {
-				const holders = yield* readOr(ledger.coordination.exclusives, wake)
-				const by = Arr.findFirst(
-					holders,
-					(e) => e.kind === view.kind && g.Sha256.equals(e.key, key)
-				)
-				if (Option.isNone(by)) {
-					return served({ kind: "waiting", wake, why: "exclusive", until: Option.none() })
-				}
-				const skipped = yield* recorded(ledger, ledger.skip(scope, by.value.scope), wake, {
+			if (seated.kind === "taken") {
+				const by = seated.by.scope
+				const skipped = yield* recorded(ledger, ledger.skip(scope, by), wake, {
 					kind: "skipped",
 					wake,
-					by: by.value.scope
+					by
 				})
 				return served(skipped)
 			}

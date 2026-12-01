@@ -681,7 +681,8 @@ export const lower = (flow: AnyFlow): Lowered => {
 					fields: [
 						{ name: "scope", type: scopeKey },
 						{ name: "key", type: text },
-						{ name: "id", type: seatKey }
+						{ name: "id", type: seatKey },
+						{ name: "at", type: instant }
 					],
 					key: ["scope"]
 				})
@@ -1481,7 +1482,10 @@ export const lower = (flow: AnyFlow): Lowered => {
 					{ name: "kind", type: { kind: "closed", roster: name("RootKind") } },
 					{ name: "key", type: seatKey }
 				],
-				[{ name: "scope", type: scopeKey }]
+				[
+					{ name: "scope", type: scopeKey },
+					{ name: "at", type: instant }
+				]
 			)
 		)
 	}

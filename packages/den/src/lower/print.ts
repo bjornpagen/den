@@ -410,6 +410,14 @@ const fieldNamesOf = (l: Lowered, relation: string): ReadonlyArray<string> =>
 	Arr.map(relationFieldsOf(l, relation), (f) => f.name)
 
 /**
+ * The fields of a relation a root's request writes that its request stamps with its own reading of the database's
+ * clock, the Root's instant, rather than takes from its rows: an exclusivity key's `at`, the instant its seat's queue
+ * orders it by.
+ */
+const stampedOf = (P: string, relation: string): ReadonlyArray<string> =>
+	relation === `${P}ExclusiveKey` ? ["at"] : []
+
+/**
  * The rows a root's request writes beside its Root, each relation beside its printed rows, the one list its printed
  * ChangeSet and its printed parameters follow, each guarded by the absence of its Root: its root scope's row, its
  * exclusivity keys where it holds a seat, and a given root's input rows (a derived root's are its read's,
@@ -616,10 +624,15 @@ const requestOfRoot = (l: Lowered, j: JoinIR, over: string): string => {
 	const { ${entries(fields)} } = g.v(requested, "requested")`
 	const derived = derivedOf(l, j)
 	const guarded = (relation: string): string => {
-		const fields = fieldNamesOf(l, relation)
+		const stamped = stampedOf(P, relation)
+		const fields = Arr.filter(fieldNamesOf(l, relation), (f) => !Arr.contains(stamped, f))
+		const found = [
+			...Arr.map(fields, entry),
+			...Arr.map(stamped, (f) => `${f}: r.param("${denClock}", ${relation}.fields.${f})`)
+		]
 		return `.insert(${relation}, g.query(${over}).rule((r) => {
 	${relationOf(relation, fields)}${derived.declare}
-	return r.match(requested, { ${entries(fields)} })${derived.match}.where(r.not(${root}, { root })).find({ ${entries(fields)} })
+	return r.match(requested, { ${entries(fields)} })${derived.match}.where(r.not(${root}, { root })).find({ ${commas(found)} })
 }))`
 	}
 	/**
@@ -959,6 +972,34 @@ const latestOf = (role: string, held: string, coordinates: ReadonlyArray<string>
 	return r.match(${held}, { ${entries([...coordinates, "turn"])} }).find({ ${commas([...Arr.map(coordinates, entry), "turn: r.max(turn)"])} })
 })`
 
+/**
+ * A query over `role` of the head of an exclusivity seat's queue from the instant `from`: the first root, by request
+ * instant then root key, whose key row names the seat `id`, requested at or after `from` and neither admitted nor
+ * skipped. Its range starts at the seat's latest turn's request instant, so one probe of the key rows' (seat, instant)
+ * range reaches the head past the latest holder alone, never the seat's earlier roots.
+ */
+const queueHeadOf = (role: string, r: (s: string) => string): string => {
+	const keys = r("ExclusiveKey")
+	return `g.query(${role}).rule((r) => {
+	const { root, scope, key, id, at } = g.v(${keys}, ${q(lower1(keys))})
+	return r.match(${keys}, { root, scope, key, id, at }).where(r.eq(scope, root), r.eq(id, r.param("id", ${keys}.fields.id)), r.ge(at, r.param("from", ${keys}.fields.at)), r.not(${r("Admitted")}, { root, scope: root }), r.not(${r("Skipped")}, { root, scope: root })).find({ root, at })
+}).orderBy(["at", "asc"], ["root", "asc"]).take(1)`
+}
+
+/** A query over `role` of an exclusivity seat's latest turn, its holder and the holder's request instant: one probe. */
+const seatTurnOf = (role: string, held: string): string =>
+	`g.query(${role}).rule((r) => {
+	const { kind, key, turn, scope, at } = g.v(${held}, ${q(lower1(held))})
+	return r.match(${held}, { kind, key, turn, scope, at }).where(r.eq(kind, r.param("kind", ${held}.fields.kind)), r.eq(key, r.param("key", ${held}.fields.key))).find({ turn, scope, at })
+}).orderBy(["turn", "desc"]).take(1)`
+
+/** A query over `role` of whether an exclusivity seat's turn was released: its row, by its whole key. */
+const releasedOf = (role: string, ended: string): string =>
+	`g.query(${role}).rule((r) => {
+	const { kind, key, turn } = g.v(${ended}, ${q(lower1(ended))})
+	return r.match(${ended}, { kind, key, turn }).where(r.eq(kind, r.param("kind", ${ended}.fields.kind)), r.eq(key, r.param("key", ${ended}.fields.key)), r.eq(turn, r.param("turn", ${ended}.fields.turn))).find({ turn })
+})`
+
 /** A live hold's fields: its seat, the claim that holds it and its claim's lease. */
 const seatFields = ["resource", "seat", "step", "root", "attempt", "until"] as const
 
@@ -1292,7 +1333,9 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 		...(exclusiveKeys ? [`keys: ${allOf(n.den, r("ExclusiveKey"), ["scope", "key", "id"])}`] : []),
 		...Arr.map(Option.toArray(l.seats), (st) => `holds: ${liveHoldsOf(n.den, st)}`),
 		...(has(r("Exclusive"))
-			? [`exclusives: ${liveOf(n.den, r("Exclusive"), r("Released"), ["kind", "key"], ["scope"])}`]
+			? [
+					`exclusives: ${liveOf(n.den, r("Exclusive"), r("Released"), ["kind", "key"], ["scope", "at"])}`
+				]
 			: []),
 		`paused: ${liveOf(n.den, r("Paused"), r("Resumed"), ["target"], [])}`,
 		...Arr.map(l.idle, (f) => `${busyName(f)}: ${shared.busy(f)}`),
@@ -1378,7 +1421,10 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 			standingRootsOf(n.graph, r, [`r.eq(scope, r.param("root", ${r("Root")}.fields.root))`])
 		],
 		...(exclusiveKeys
-			? [[n.program("ExclusiveKeyOf"), ownedBy(l, n.graph, r("ExclusiveKey"), "scope")] as const]
+			? [
+					[n.program("ExclusiveKeyOf"), ownedBy(l, n.graph, r("ExclusiveKey"), "scope")] as const,
+					[n.program("QueueHead"), queueHeadOf(n.graph, r)] as const
+				]
 			: []),
 		[
 			n.program("FinishedRoots"),
@@ -1632,10 +1678,11 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 		coordinatorPrograms.push(
 			[n.program("HoldExclusive"), insertInto(r("Exclusive"))],
 			[n.program("ReleaseExclusive"), insertInto(r("Released"))],
-			[n.program("ExclusiveTurns"), latestOf(n.coordination, r("Exclusive"), ["kind", "key"])],
+			[n.program("SeatTurn"), seatTurnOf(n.coordination, r("Exclusive"))],
+			[n.program("ReleasedOf"), releasedOf(n.coordination, r("Released"))],
 			[
 				n.program("Exclusives"),
-				liveOf(n.coordination, r("Exclusive"), r("Released"), ["kind", "key"], ["scope"])
+				liveOf(n.coordination, r("Exclusive"), r("Released"), ["kind", "key"], ["scope", "at"])
 			]
 		)
 	}
@@ -2415,14 +2462,17 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 	const coordination = lines([
 		"{",
 		exclusives
-			? `\texclusiveTurns: ${read("ExclusiveTurns", "{ kind: row.kind, key: row.key, turn: row.turn }")},`
-			: "\texclusiveTurns: Effect.succeed([]),",
+			? `\tseatTurn: (seat) => Option.match(rootKindOf(seat.kind), { onNone: () => Effect.succeedNone, onSome: (kind) => Effect.map(${call("SeatTurn", "{ params: { kind, key: seat.key }, facts: {} }")}, (rows) => Option.map(one(rows), (row) => ({ kind: seat.kind, key: seat.key, turn: row.turn, scope: row.scope, at: row.at }))) }),`
+			: "\tseatTurn: () => Effect.succeedNone,",
 		exclusives
-			? `\texclusives: ${read("Exclusives", "{ kind: row.kind, key: row.key, turn: row.turn, scope: row.scope }")},`
+			? `\treleased: (turn) => Option.match(rootKindOf(turn.kind), { onNone: () => Effect.succeed(false), onSome: (kind) => Effect.map(${call("ReleasedOf", "{ params: { kind, key: turn.key, turn: turn.turn }, facts: {} }")}, (rows) => Option.isSome(one(rows))) }),`
+			: "\treleased: () => Effect.succeed(false),",
+		exclusives
+			? `\texclusives: ${read("Exclusives", "{ kind: row.kind, key: row.key, turn: row.turn, scope: row.scope, at: row.at }")},`
 			: "\texclusives: Effect.succeed([]),",
 		"\tpaused: pauseChains.live,",
 		exclusives
-			? `\tholdExclusive: (row) => ${write("HoldExclusive", `${r("Exclusive")}: Arr.flatMap(exclusiveTurnsOf([row]), (turn) => [{ ...turn, scope: row.scope }])`)},`
+			? `\tholdExclusive: (row) => ${write("HoldExclusive", `${r("Exclusive")}: Arr.flatMap(exclusiveTurnsOf([row]), (turn) => [{ ...turn, scope: row.scope, at: row.at }])`)},`
 			: "\tholdExclusive: () => Effect.void,",
 		exclusives
 			? `\treleaseExclusive: (rows) => ${write("ReleaseExclusive", `${r("Released")}: exclusiveTurnsOf(rows)`)},`
@@ -2702,6 +2752,9 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		`\t\trefuse: ({ step, root, attempt }, law) => settled(h.den.${n.program("Refuse")}.once({ params: {}, facts: { insert: { ${r("Result")}: [{ step, root, outcome: "failed" }], ${r("Failed")}: [{ step, root }], ${r("Held")}: [{ step, root, attempt }], ${r("Refusal")}: [{ step, root, law }] } } })),`,
 		`\t\tskip: (scope, by) => settled(h.den.${n.program("Skip")}.once({ params: {}, facts: { insert: { ${r("Skipped")}: [{ scope, by, root: scope }] } } })),`,
 		`\t\texhaust: ({ step, root, attempt }) => settled(h.den.${n.program("Exhaust")}.once({ params: {}, facts: { insert: { ${r("Result")}: [{ step, root, outcome: "failed" }], ${r("Failed")}: [{ step, root }], ${r("Held")}: [{ step, root, attempt }], ${r("Exhausted")}: [{ step, root }] } } })),`,
+		exclusiveKeys
+			? `\t\tqueueHead: (seat) => Effect.map(settled(h.den.${n.program("QueueHead")}.once({ params: { id: seat.key, from: seat.from }, facts: {} })), (rows) => Option.map(one(rows), (row) => ({ scope: row.root, at: row.at }))),`
+			: "\t\tqueueHead: () => Effect.succeedNone,",
 		`\t\tfinishedRoots: Effect.map(settled(h.den.${n.program("FinishedRoots")}.once({ params: {}, facts: {} })), (rows) => Arr.map(rowsOf(rows), (row) => row.scope)),`,
 		`\t\tretire: (root) => settled(h.retirer.${n.program("Retire")}.once({ params: { root }, facts: {} })),`,
 		`\t\tsnapshot: ${indented("\t\t")(snapshot)},`,
