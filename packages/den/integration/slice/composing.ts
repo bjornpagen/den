@@ -11,7 +11,7 @@ import { Order, Want } from "#integration/slice/relations.ts"
  * fan's Wanted request and the chain's Ordered request insert, as den's programs list them (`fanRequestWrites`,
  * `chainRequestWrites`).
  */
-export const composerInserts = [
+const composerInserts = [
 	"Want",
 	...fanRequestWrites.Wanted,
 	"Order",
@@ -23,7 +23,7 @@ export const composerInserts = [
  * `composerInserts`, so a derived app root's request composes into its writes, as metis's student role inserts what its
  * proctored submit requests.
  */
-export const Composer = g.role(App, "composer", g.wholeEntriesOf(App), { insert: composerInserts })
+const Composer = g.role(App, "composer", g.wholeEntriesOf(App), { insert: composerInserts })
 
 /**
  * The composing role's programs: the app's want of a batch with the fan's Wanted request sequenced after it, so the
@@ -31,7 +31,7 @@ export const Composer = g.role(App, "composer", g.wholeEntriesOf(App), { insert:
  * beside it. A role's programs are its own, so a configuration of another role of the same name and lists takes them
  * over it.
  */
-export const composerPrograms = (composer: typeof Composer) =>
+const composerPrograms = (composer: typeof Composer) =>
 	g.workload(composer, {
 		wantRun: g.clocked(
 			g.ChangeSet.sequence(g.ChangeSet.empty(composer).insert(Want, []), fanRequests.Wanted),

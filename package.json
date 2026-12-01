@@ -18,7 +18,7 @@
 		"prepare": "effect-tsgo patch",
 		"check": "toolchain-turbo run typecheck workspace-gate oxlint format dead-code architecture dedupe load --filter=./packages/* --filter=// --continue=dependencies-successful",
 		"check:full": "toolchain-turbo run typecheck workspace-gate oxlint format dead-code architecture dedupe load --filter=./packages/* --filter=// --continue=dependencies-successful --force",
-		"trunk": "pnpm check && pnpm test && pnpm --dir packages/den exec toolchain-pg settle && pnpm test:network",
+		"trunk": "pnpm check && pnpm test",
 		"types": "toolchain-turbo run typecheck --filter=./packages/* --filter=//",
 		"typecheck": "toolchain-typecheck",
 		"workspace-gate": "workspace-gate",
@@ -29,10 +29,8 @@
 		"architecture": "toolchain-fallow architecture",
 		"dedupe": "pnpm dedupe --check",
 		"test": "toolchain-turbo run test --filter=./packages/*",
-		"test:network": "pnpm --filter @bjornpagen/den test:network",
 		"fuzz": "node vendor/toolchain/packages/testing/scripts/fuzz.ts",
-		"land": "sh vendor/toolchain/packages/devtools/bin/land.sh",
-		"pg": "pnpm --filter @bjornpagen/den pg"
+		"land": "sh vendor/toolchain/packages/devtools/bin/land.sh"
 	},
 	"devDependencies": {
 		"@bjornpagen/devtools": "workspace:*",

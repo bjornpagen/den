@@ -13,7 +13,6 @@ pnpm types            # after every edit: every project's typecheck
 pnpm check            # the gate, which a push runs
 pnpm check:full       # the same past turbo's cache, which a push runs once a day
 pnpm test             # the suites that need no database
-pnpm test:network     # on den's own PostgreSQL 19 cluster (packages/den/pg.config.ts), made by its first need
 ```
 
 Requires Node 26 or later and pnpm at the version `packageManager` pins.

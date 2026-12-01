@@ -57,15 +57,7 @@ export default defineConfig(
 				cases: ["packages/den-model/src/", "packages/edullm/"],
 				dictionaries: []
 			},
-			"single-permit-owners": {
-				owners: [
-					{
-						file: "packages/den/integration/support/runner.ts",
-						reason:
-							"An owner session's turn (ownerSession's `turn`): one connection's wire carries one statement and its answer at a time, so the toolchain's concurrent callers of the session take turns on it."
-					}
-				]
-			},
+			"single-permit-owners": { owners: [] },
 			"test-no-prose-search": {
 				fields: ["capability", "what"],
 				textHelpers: ["containsText", "lacksText", "contains", "lacks"],
@@ -76,13 +68,6 @@ export default defineConfig(
 		ownPlugins: [],
 		tests: { library: "installed", clockFree: [] },
 		overrides: [
-			{
-				files: ["packages/den/integration/support/slice.ts"],
-				rules: active({
-					/** A case moves the database's clock by the time its TestClock has travelled (Offset, offsetLayer): reading Effect's Clock is this support module's job, and under a test it is the TestClock the case moves, never the machine's. */
-					"testing/no-wall-clock-verdict": "off"
-				})
-			},
 			{
 				files: ["packages/edullm/src/fingerprint.ts"],
 				rules: active({

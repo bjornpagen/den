@@ -250,10 +250,10 @@ export const chain = flow("Chain", {
  * @quote Two resources of two seats each: two leases meet at a seat as often as they miss it.
  * @verified 2026-11-11
  */
-export const poolSeats = 2
+const poolSeats = 2
 
 /** The fan flow's one resource, its Pool. */
-export const pool = resource("Pool", poolSeats)
+const pool = resource("Pool", poolSeats)
 
 /** Squares one number of a batch, holding a seat of the Pool while it runs. */
 const Square = step(
@@ -559,7 +559,7 @@ export const sync = flow("Sync", { writes: loader, kinds: [Copy, SyncRun, Build,
  * a source that refuses each key's calls for now, each naming when to call again in its headers, one a call while they
  * last.
  */
-export class Faults extends Context.Service<
+class Faults extends Context.Service<
 	Faults,
 	{
 		readonly dies: (key: string) => Effect.Effect<boolean>

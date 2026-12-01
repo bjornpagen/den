@@ -1,12 +1,13 @@
 {
 	"$schema": "./node_modules/fallow/schema.json",
 	// The commit gate's AST-only oxlint configuration, which the gate names by path; the vertical slice's grizzle config,
-	// which the integration suites hand the grizzle CLI by path (integration/support/slice.ts); each package's runner
-	// config, which toolchain-test loads by its path at the package root.
+	// which `generate:slice` hands the grizzle CLI by path, and the modules it generates, den generate's committed
+	// output, typechecked as the API den generates; each package's runner config, which toolchain-test loads by
+	// its path at the package root.
 	"entry": [
 		"oxlint.ast.config.ts",
 		"packages/den/integration/slice/grizzle.config.ts",
-		"packages/den/test.config.ts",
+		"packages/den/integration/slice/generated/*.ts",
 		"packages/den-model/test.config.ts",
 		"packages/edullm/test.config.ts"
 	],

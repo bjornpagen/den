@@ -293,9 +293,6 @@ importers:
       '@bjornpagen/testing':
         specifier: workspace:*
         version: link:../../vendor/toolchain/packages/testing
-      '@den/model':
-        specifier: workspace:*
-        version: link:../den-model
       '@effect/platform-node':
         specifier: 'catalog:'
         version: 4.1.4(effect@4.1.4)(redis@6.3.1)

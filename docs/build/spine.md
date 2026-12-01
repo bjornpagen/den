@@ -51,18 +51,7 @@ and `grizzle check` passes.
   its count and total, and the edge `Saved` from `Questions` spawns the group's `Save` in the review from that output;
   the root's finish reads every group's ending with its output and every save, and inserts `Summary`.
 
-The cluster: `packages/den/pg.config.ts`, the testing library's `localCluster` (`toolchain-pg init`, `start`, `stop`,
-`status`, `psql`, `admin`, `reset`, `env`, run as `pnpm pg …`), made and started by the runner's first need; the build
-`vendor/grizzle`'s `scripts/pg/pin.env` pins, its state under `~/.local/var/toolchain-pg/5443`, port 5443, verify-full
-TLS with its own CA (grizzle speaks nothing else), PostgreSQL's default wal_level, replica, which PostgreSQL 19 decodes
-logically on its own once a replication slot asks, a replication slot and walsender per worker,
-`max_pred_locks_per_transaction = 2048`, owner role `den_dev` and the template `den_template` with pgvector in
-`vector_ext`. Each test file creates a database of its own from the template, runs
-`grizzle migrate` from the committed migrations under a role prefix of its own (roles are cluster-wide), gives its
-logins passwords, and runs `grizzle uninstall` and drops the database when it ends. grizzle's cluster (5433) is never
-touched.
-
-Commands: `pnpm test` (unit), `pnpm test:network` (the slice), `pnpm --filter @bjornpagen/den generate:slice` (den
+Commands: `pnpm test` (unit), `pnpm --filter @bjornpagen/den generate:slice` (den
 generate, each module formatted by the repository's oxfmt to its fixed point), and in `integration/slice`, `pnpm exec grizzle generate|check grizzle.config.ts`.
 
 ## The graph as relations
@@ -233,22 +222,6 @@ output into `select(PResult, outcome = done)`) certifies.
 Every case is a search on `@bjornpagen/testing`. Unit (`pnpm test`): the wake contract (decode ∘ encode = id, and a key names
 one wake), the flow's declaration checks (exhausted, one fault at a time), derived identity, and lowering (every name
 prefixed, every law over the fragment's own relations, an Option a relation of its own, the merge refusing a clash).
-PostgreSQL (`pnpm test:network`, six files, each its own database):
-
-- `chain.test.ts`: results are typed rows (each page's `seq` and `items`, read by the app's own query joining den's
-  relations); each page's items commit with its result; one finish; the cursor moved; a rerun (the same root key, every
-  page's first wake rung again) changes nothing, every wake ending `lost`.
-- `fan.test.ts`: a batch's finish runs once after all its squares (its tally counts every one), the root's after the
-  batch's, an empty batch included; a rerun changes nothing.
-- `stale.test.ts`: a stale claimer, in either commit order, ends `lost`; the winner's attempt is held; a forged attempt
-  loses its claim.
-- `claim.test.ts`: two claimers of a step's first attempt, every interleaving of their moves (`interleave`, `every`):
-  one claim at attempt 0, the other refused as a race lost.
-- `census.test.ts`: every wake dropped, and a holder dead after its claim: ticks heal the run, never ringing a standing
-  lease, and the dead holder's step is claimed again at attempt 1, its lapse recorded in that claim.
-- `certification.test.ts`: as above.
-
-`pnpm check`: 20 of 21 tasks pass; `dead-code` fails only on the fallow finding above.
 
 ## What wave 2 builds next
 

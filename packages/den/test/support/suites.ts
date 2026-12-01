@@ -4,7 +4,7 @@
  * that never ends, and decides no verdict of a case that does.
  *
  * @limitKind measured
- * @owner den's suites (packages/den/test, packages/den/integration, packages/den-vercel/test)
+ * @owner den's suites (packages/den/test, packages/den-vercel/test)
  * @unit milliseconds
  * @scope one case or shrink candidate of one search of den's suites
  * @evidence packages/den/out/case-hang/20261116T072705Z/ in den's checkout on cassowary, the uncommitted record of
