@@ -9,6 +9,7 @@ import type {
 	HoldRow,
 	Ledger,
 	RootView,
+	ScopeKey,
 	ScopeView,
 	SeatAt
 } from "#runtime/ledger.ts"
@@ -197,13 +198,39 @@ export const releaseExclusive = <R>(
 		? Effect.void
 		: ledger.coordination.releaseExclusive(rows).pipe(Effect.ignore)
 
-/** The live exclusivity seat a scope holds, if it holds one. */
+/**
+ * The live exclusivity seat a finished scope holds, if it holds one: a root's own seat, whose key its view names, held
+ * while the seat's latest turn is the root's and not given back. Its reads are the root's view and two probes of its
+ * own seat's chain, whatever other seats live; a child scope holds none.
+ */
 export const exclusiveOf = <R>(
 	ledger: Ledger<R>,
-	scope: g.Sha256
+	at: ScopeKey
 ): Effect.Effect<ReadonlyArray<ExclusiveRow>, Settled> =>
-	Effect.map(ledger.coordination.exclusives, (rows) =>
-		Arr.filter(rows, (row) => g.Sha256.equals(row.scope, scope))
+	Effect.flatMap(ledger.scopeOf(at), (viewed) =>
+		Option.match(
+			Option.flatMap(viewed, (view) =>
+				view.place === "root"
+					? Option.map(view.exclusive, (key) => ({ kind: view.kind, key }))
+					: Option.none()
+			),
+			{
+				onNone: () => Effect.succeed([]),
+				onSome: (seat) =>
+					Effect.flatMap(ledger.coordination.seatTurn(seat), (latest) =>
+						Option.match(
+							Option.filter(latest, (turn) => g.Sha256.equals(turn.scope, at.scope)),
+							{
+								onNone: () => Effect.succeed([]),
+								onSome: (turn) =>
+									Effect.map(ledger.coordination.released(turn), (released) =>
+										released ? [] : [turn]
+									)
+							}
+						)
+					)
+			}
+		)
 	)
 
 /**

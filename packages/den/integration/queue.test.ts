@@ -7,10 +7,16 @@ import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { boolean, finite, type Gen, int } from "@bjornpagen/testing/gen"
 import { type Case, property } from "@bjornpagen/testing/property"
-import { Array as Arr, Effect, Option, Order, Result } from "effect"
+import { Array as Arr, Effect, Option, Order, Ref, Result } from "effect"
 import { buildNumberParser } from "#integration/slice/contracts.ts"
+import { SyncRootKind } from "#integration/slice/generated/sync.fragment.ts"
 import { ringAndDrain, ringOnAndDrain } from "#integration/support/run.ts"
-import { openLedgers, openSyncDen, sliceCase } from "#integration/support/slice.ts"
+import {
+	openLedgers,
+	openSyncCoordinator,
+	openSyncDen,
+	sliceCase
+} from "#integration/support/slice.ts"
 import { queueFrom } from "#runtime/seats.ts"
 import { longestLeaseMillis } from "#runtime/turn.ts"
 
@@ -289,6 +295,127 @@ export const aQueueHeadReadsTheSeatsKeyRowsFromItsLatestHolderOnAlone = property
 				original: "onSome: (turn) => turn.at",
 				replacement: "onSome: () => instantOf(0)",
 				why: "A queue's head is read from the epoch, not from its latest holder: its probe returns every earlier build's key row, the history's, and the budget fails (lane DENRACE)."
+			}
+		]
+	}
+)
+
+/**
+ * A finish gives back its own seat by probes of that seat alone: one to three other syncs hold seats of their own
+ * relations, live while the case runs, and a sync of one more relation runs to its end. Its finish reads its root's
+ * view, its seat's latest turn and whether that turn was given back, and never every live seat, so its seat is free
+ * after it whatever else lives. The bound: one probe of the seat's chain, which visits its one latest turn.
+ *
+ * Oracle (specification): the drain of the sync reads no live seat but its own (no read of every live seat, one read
+ * of its seat's latest turn), its seat's latest turn given back after it, and the latest-turn read visits 1 turn row
+ * whatever the other live seats.
+ *
+ * Box: its suite's, every case of it.
+ */
+export const aFinishGivesBackItsOwnSeatByProbesOfThatSeatAlone = property.exhaust(
+	finite(int(1, 3)),
+	{
+		box: "one to three syncs holding seats of their own relations, beside one more sync run to its end",
+		needs: { slice: sliceCase },
+		situations: ["one other seat live", "several other seats live"] satisfies ReadonlyArray<
+			Reached<"one other seat live" | "several other seats live">
+		>,
+		check:
+			({ slice }, c: Case<"one other seat live" | "several other seats live">) =>
+			(others) =>
+				Effect.flatMap(slice, (services) =>
+					Effect.provideContext(
+						Effect.gen(function* () {
+							c.note(others === 1 ? "one other seat live" : "several other seats live")
+							const { sync, ledgers } = yield* openLedgers
+							const coordinator = yield* openSyncCoordinator
+							const at = yield* sync.ledger.now
+							const ends = instantOf(Number(at) + longestLeaseMillis)
+							const admit = (scope: g.Sha256) =>
+								serve(ledgers, { _tag: "Admit", flow: FlowName.make("Sync"), scope }, ends)
+							const requestOf = (n: number) =>
+								sync.request.SyncRun(`rel-${n}`, { relation: `rel-${n}`, run: BigInt(n) })
+							yield* Effect.forEach(
+								Array.from({ length: others }, (_, i) => i + 1),
+								(n) =>
+									Effect.flatMap(requestOf(n), (r) =>
+										Effect.map(admit(r.scope), (s) => assert.equal(s.ending.kind, "admitted"))
+									),
+								{ discard: true }
+							)
+							const target = yield* requestOf(0)
+							const held = yield* admit(target.scope)
+							assert.equal(held.ending.kind, "admitted")
+							const allSeats = yield* Ref.make(0)
+							const seatTurns = yield* Ref.make(0)
+							const counted = {
+								...sync.ledger.coordination,
+								exclusives: Effect.tap(sync.ledger.coordination.exclusives, () =>
+									Ref.update(allSeats, (n) => n + 1)
+								),
+								seatTurn: (seat: Parameters<typeof sync.ledger.coordination.seatTurn>[0]) =>
+									Effect.tap(sync.ledger.coordination.seatTurn(seat), () =>
+										Ref.update(seatTurns, (n) => n + 1)
+									)
+							}
+							const countedLedgers = Arr.map(ledgers, (ledger) =>
+								ledger.flow === sync.ledger.flow ? { ...ledger, coordination: counted } : ledger
+							)
+							yield* ringOnAndDrain(countedLedgers, held)
+							const readAllSeats = yield* Ref.get(allSeats)
+							const readSeatTurns = yield* Ref.get(seatTurns)
+							assert.deepEqual(
+								[readAllSeats, readSeatTurns],
+								[0, 1],
+								"the finish read no live seat but its own: no read of every live seat, one of its seat's latest turn"
+							)
+							const view = yield* sync.ledger.scopeOf({ root: target.scope, scope: target.scope })
+							const id = Option.getOrThrow(
+								Option.flatMap(view, (v) => (v.place === "root" ? v.exclusive : Option.none()))
+							)
+							const turn = yield* sync.ledger.coordination.seatTurn({ kind: "SyncRun", key: id })
+							const latest = Option.getOrThrow(turn)
+							const released = yield* sync.ledger.coordination.released(latest)
+							assert.ok(released, "its seat given back")
+							const kind = Option.getOrThrow(
+								Arr.findFirst(SyncRootKind.handles, (handle) => handle === "SyncRun")
+							)
+							const executed = yield* coordinator.workload.syncSeatTurn.explainAnalyze({
+								params: { kind, key: id },
+								facts: {}
+							})
+							const visited = Arr.reduce(
+								Arr.filter(
+									Arr.flatMap(executed, (st) => nodesOf(st.plan)),
+									(n) =>
+										n.on.kind !== "none" &&
+										n.on.relation === "SyncExclusive" &&
+										n.node !== "Bitmap Index Scan"
+								),
+								0,
+								(sum, n) => sum + n.actual.rows * n.actual.loops
+							)
+							assert.equal(
+								visited,
+								1,
+								`the seat's latest-turn read visited ${visited} turn rows beside ${others} other live seats`
+							)
+						}),
+						services
+					)
+				),
+		oracle: {
+			kind: "specification",
+			name: "a finish reads only its own seat: no read of every live seat, one latest-turn probe visiting 1 row"
+		},
+		kept: [],
+		kills: [
+			{
+				file: "packages/den/src/runtime/seats.ts",
+				original: "\tEffect.flatMap(ledger.scopeOf(at), (viewed) =>",
+				replacement:
+					"\tEffect.flatMap(Effect.andThen(ledger.coordination.exclusives, ledger.scopeOf(at)), (viewed) =>",
+				why: "A finish reads every live seat to find its own, as it did before its seat was read by key; the property fails (lane DENRACE)."
 			}
 		]
 	}

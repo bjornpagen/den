@@ -600,7 +600,7 @@ const settled = <R>(
 					: Option.none()
 			return [...children, ...Option.toArray(finish)]
 		}
-		const freed = yield* exclusiveOf(ledger, scope)
+		const freed = yield* exclusiveOf(ledger, { root, scope })
 		yield* releaseExclusive(ledger, freed)
 		const parent = yield* Effect.map(ledger.scopeOf({ root, scope }), Option.flatMap(parentOf))
 		const upward = Option.isSome(parent) ? yield* ready(parent.value) : Option.none()

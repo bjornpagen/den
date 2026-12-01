@@ -113,6 +113,11 @@ export const openSyncDen = Effect.flatMap(Instant, (instant) =>
 	gRuntime.Db.openMoved(WorkerServed.roles.sync_den, {}, instant)
 )
 
+/** The Sync flow's coordinator role, opened as every Db of a case is, whose reads a suite runs under EXPLAIN ANALYZE. */
+export const openSyncCoordinator = Effect.flatMap(Instant, (instant) =>
+	gRuntime.Db.openMoved(WorkerServed.roles.sync_coordinator, {}, instant)
+)
+
 /** The slice's directory, where its migrations and a suite's configuration lie. */
 const sliceDir = `${import.meta.dirname}/../slice`
 
