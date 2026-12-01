@@ -161,7 +161,7 @@ const fanRunningRead = g.query(FanDen).rule((r) => {
 		.find({ scope })
 })
 
-const fanLatestServed = g.query(FanDen).rule((r) => {
+const fanLatestServed = g.query(fanCoordination).rule((r) => {
 	const { environment, at } = g.v(FanServed, "served")
 	return r
 		.match(FanServed, { environment, at })
@@ -188,7 +188,7 @@ export const fanDenPrograms = Object.freeze({
 						{ environment, at }
 					)
 					.match(FanServed, { environment, at, deployment })
-					.find({ deployment })
+					.find({ deployment, at })
 			})
 		}),
 		{ "now.denNow": "millis" },
@@ -941,16 +941,45 @@ export const fanCoordinatorPrograms = Object.freeze({
 			.where(r.not(FanReleased, { kind, key, turn }))
 			.find({ kind, key, turn, scope, at })
 	}),
-	fanPromote: g.clocked(
+	fanPromoteFirst: g.clocked(
 		g.ChangeSet.empty(fanCoordination).insert(
 			FanServed,
 			g.query(fanCoordination).rule((r) =>
-				r.find({
-					environment: r.param("environment", FanServed.fields.environment),
-					at: r.param("denNow", FanServed.fields.at),
-					deployment: r.param("deployment", FanServed.fields.deployment)
-				})
+				r
+					.where(
+						r.not(FanServed, {
+							environment: r.param("environment", FanServed.fields.environment)
+						})
+					)
+					.find({
+						environment: r.param("environment", FanServed.fields.environment),
+						at: r.param("denNow", FanServed.fields.at),
+						deployment: r.param("deployment", FanServed.fields.deployment)
+					})
 			)
+		),
+		{ denNow: "millis" },
+		{ denNow: denInstantKey }
+	),
+	fanPromoteAfter: g.clocked(
+		g.ChangeSet.empty(fanCoordination).insert(
+			FanServed,
+			g.query(fanCoordination).rule((r) => {
+				const { environment, at: latest } = g.v(FanServed, "served")
+				return r
+					.match(
+						fanLatestServed.bind({
+							environment: r.param("environment", FanServed.fields.environment)
+						}),
+						{ environment, at: latest }
+					)
+					.where(r.eq(latest, r.param("after", FanServed.fields.at)))
+					.find({
+						environment,
+						at: r.param("denNow", FanServed.fields.at),
+						deployment: r.param("deployment", FanServed.fields.deployment)
+					})
+			})
 		),
 		{ denNow: "millis" },
 		{ denNow: denInstantKey }

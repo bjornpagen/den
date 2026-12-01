@@ -1293,10 +1293,13 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	return r.match(${app}.relations.${f}Step, { root, step }).where(r.not(${app}.relations.${f}Result, { root, step })).find({ step })
 })`
 	]
-	/** The instant each environment's latest promotion was served from: the one its deployment serves. */
+	/**
+	 * The instant each environment's latest promotion was served from: the one its deployment serves, which a turn's
+	 * reading reads and a promotion after it names.
+	 */
 	const latestServed = [
 		`${Str.uncapitalize(P)}LatestServed`,
-		`g.query(${n.den}).rule((r) => {
+		`g.query(${n.coordination}).rule((r) => {
 	const { environment, at } = g.v(${r("Served")}, "served")
 	return r
 		.match(${r("Served")}, { environment, at })
@@ -1367,7 +1370,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 			return r
 				.match(${latestServed[0]}.bind({ environment: r.param("environment", ${r("Served")}.fields.environment) }), { environment, at })
 				.match(${r("Served")}, { environment, at, deployment })
-				.find({ deployment })
+				.find({ deployment, at })
 		})
 	}),
 	{ "now.${denClock}": "millis" },
@@ -1699,8 +1702,18 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	}
 	coordinatorPrograms.push(
 		[
-			n.program("Promote"),
-			`g.clocked(g.ChangeSet.empty(${n.coordination}).insert(${r("Served")}, g.query(${n.coordination}).rule((r) => r.find({ environment: r.param("environment", ${r("Served")}.fields.environment), at: r.param("${denClock}", ${r("Served")}.fields.at), deployment: r.param("deployment", ${r("Served")}.fields.deployment) }))), { ${denClock}: "millis" }, { ${denClock}: denInstantKey })`
+			n.program("PromoteFirst"),
+			`g.clocked(g.ChangeSet.empty(${n.coordination}).insert(${r("Served")}, g.query(${n.coordination}).rule((r) => r.where(r.not(${r("Served")}, { environment: r.param("environment", ${r("Served")}.fields.environment) })).find({ environment: r.param("environment", ${r("Served")}.fields.environment), at: r.param("${denClock}", ${r("Served")}.fields.at), deployment: r.param("deployment", ${r("Served")}.fields.deployment) }))), { ${denClock}: "millis" }, { ${denClock}: denInstantKey })`
+		],
+		[
+			n.program("PromoteAfter"),
+			`g.clocked(g.ChangeSet.empty(${n.coordination}).insert(${r("Served")}, g.query(${n.coordination}).rule((r) => {
+	const { environment, at: latest } = g.v(${r("Served")}, "served")
+	return r
+		.match(${latestServed[0]}.bind({ environment: r.param("environment", ${r("Served")}.fields.environment) }), { environment, at: latest })
+		.where(r.eq(latest, r.param("after", ${r("Served")}.fields.at)))
+		.find({ environment, at: r.param("${denClock}", ${r("Served")}.fields.at), deployment: r.param("deployment", ${r("Served")}.fields.deployment) })
+})), { ${denClock}: "millis" }, { ${denClock}: denInstantKey })`
 		],
 		[n.program("Pause"), insertInto(r("Paused"))],
 		[n.program("Resume"), insertInto(r("Resumed"))],
@@ -2733,8 +2746,8 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		`\tconst ledger: Ledger<FlowNeeds<typeof ${F}>, typeof ${n.rostered}> = {`,
 		`\t\tflow: ${n.rostered},`,
 		`\t\tnow: Effect.flatMap(settled(h.den.${n.program("Now")}.once({ params: {}, facts: {} })), readingOf),`,
-		`\t\treading: (environment) => Effect.flatMap(settled(h.den.${n.program("Reading")}.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })), (rows) => Effect.flatMap(only(rows), (row) => Effect.map(readingOf(row.now), (now) => ({ now, serving: Option.map(Arr.head(row.serving), (served) => served.deployment) })))),`,
-		`\t\tpromote: (host) => Effect.asVoid(settled(h.coordinator.${n.program("Promote")}.once({ params: { environment: mintEnvironment(host.environment), deployment: mintDeployment(host.deployment) }, facts: {} }))),`,
+		`\t\treading: (environment) => Effect.flatMap(settled(h.den.${n.program("Reading")}.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })), (rows) => Effect.flatMap(only(rows), (row) => Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) })))),`,
+		`\t\tpromote: (host, over) => Effect.asVoid(Option.match(over, { onNone: () => settled(h.coordinator.${n.program("PromoteFirst")}.once({ params: { environment: mintEnvironment(host.environment), deployment: mintDeployment(host.deployment) }, facts: {} })), onSome: (after) => settled(h.coordinator.${n.program("PromoteAfter")}.once({ params: { environment: mintEnvironment(host.environment), deployment: mintDeployment(host.deployment), after }, facts: {} })) })),`,
 		`\t\tauthenticated: Effect.asVoid(settled(h.commits.${n.program("Authenticated")}.once({ params: {}, facts: {} }))),`,
 		resources
 			? `\t\tholds: Effect.map(settled(h.den.${n.program("Holds")}.once({ params: {}, facts: {} })), rowsOf),`

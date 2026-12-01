@@ -179,7 +179,7 @@ export const SyncResumed = g.relation(
 export const SyncServed = g.relation(
 	"SyncServed",
 	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "deployment"]
+	["environment", "at"]
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -403,8 +403,7 @@ export const syncCoordination = g.fragment(
 			g.on(SyncReleased, "kind", "key", "turn")
 		),
 		g.contained(g.on(SyncResumed, "target", "turn"), g.on(SyncPaused, "target", "turn")),
-		g.contained(g.on(SyncPaused, "target", g.pred("turn")), g.on(SyncResumed, "target", "turn")),
-		g.key(g.on(SyncServed, "environment", "at"))
+		g.contained(g.on(SyncPaused, "target", g.pred("turn")), g.on(SyncResumed, "target", "turn"))
 	]
 )
 

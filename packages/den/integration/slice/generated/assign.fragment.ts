@@ -304,7 +304,7 @@ export const AssignResumed = g.relation(
 export const AssignServed = g.relation(
 	"AssignServed",
 	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "deployment"]
+	["environment", "at"]
 )
 
 /** The records of the rows step Decide's read `nearest` found, grizzle's of its query: each column the query's own field, each attachment a relation under its owner, its name grizzle's, keyed by a row's digest alone, so every root that found a row shares it. */
@@ -829,11 +829,7 @@ export const assignCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(AssignResumed, "target", "turn"), g.on(AssignPaused, "target", "turn")),
-		g.contained(
-			g.on(AssignPaused, "target", g.pred("turn")),
-			g.on(AssignResumed, "target", "turn")
-		),
-		g.key(g.on(AssignServed, "environment", "at"))
+		g.contained(g.on(AssignPaused, "target", g.pred("turn")), g.on(AssignResumed, "target", "turn"))
 	]
 )
 

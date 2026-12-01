@@ -171,7 +171,7 @@ export const ClockResumed = g.relation(
 export const ClockServed = g.relation(
 	"ClockServed",
 	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "deployment"]
+	["environment", "at"]
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -391,8 +391,7 @@ export const clockCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(ClockResumed, "target", "turn"), g.on(ClockPaused, "target", "turn")),
-		g.contained(g.on(ClockPaused, "target", g.pred("turn")), g.on(ClockResumed, "target", "turn")),
-		g.key(g.on(ClockServed, "environment", "at"))
+		g.contained(g.on(ClockPaused, "target", g.pred("turn")), g.on(ClockResumed, "target", "turn"))
 	]
 )
 

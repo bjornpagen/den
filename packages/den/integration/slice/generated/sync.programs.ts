@@ -143,7 +143,7 @@ const syncBusyChainRead = g.query(SyncDen).rule((r) => {
 		.find({ step })
 })
 
-const syncLatestServed = g.query(SyncDen).rule((r) => {
+const syncLatestServed = g.query(syncCoordination).rule((r) => {
 	const { environment, at } = g.v(SyncServed, "served")
 	return r
 		.match(SyncServed, { environment, at })
@@ -170,7 +170,7 @@ export const syncDenPrograms = Object.freeze({
 						{ environment, at }
 					)
 					.match(SyncServed, { environment, at, deployment })
-					.find({ deployment })
+					.find({ deployment, at })
 			})
 		}),
 		{ "now.denNow": "millis" },
@@ -770,16 +770,45 @@ export const syncCoordinatorPrograms = Object.freeze({
 			.where(r.not(SyncReleased, { kind, key, turn }))
 			.find({ kind, key, turn, scope, at })
 	}),
-	syncPromote: g.clocked(
+	syncPromoteFirst: g.clocked(
 		g.ChangeSet.empty(syncCoordination).insert(
 			SyncServed,
 			g.query(syncCoordination).rule((r) =>
-				r.find({
-					environment: r.param("environment", SyncServed.fields.environment),
-					at: r.param("denNow", SyncServed.fields.at),
-					deployment: r.param("deployment", SyncServed.fields.deployment)
-				})
+				r
+					.where(
+						r.not(SyncServed, {
+							environment: r.param("environment", SyncServed.fields.environment)
+						})
+					)
+					.find({
+						environment: r.param("environment", SyncServed.fields.environment),
+						at: r.param("denNow", SyncServed.fields.at),
+						deployment: r.param("deployment", SyncServed.fields.deployment)
+					})
 			)
+		),
+		{ denNow: "millis" },
+		{ denNow: denInstantKey }
+	),
+	syncPromoteAfter: g.clocked(
+		g.ChangeSet.empty(syncCoordination).insert(
+			SyncServed,
+			g.query(syncCoordination).rule((r) => {
+				const { environment, at: latest } = g.v(SyncServed, "served")
+				return r
+					.match(
+						syncLatestServed.bind({
+							environment: r.param("environment", SyncServed.fields.environment)
+						}),
+						{ environment, at: latest }
+					)
+					.where(r.eq(latest, r.param("after", SyncServed.fields.at)))
+					.find({
+						environment,
+						at: r.param("denNow", SyncServed.fields.at),
+						deployment: r.param("deployment", SyncServed.fields.deployment)
+					})
+			})
 		),
 		{ denNow: "millis" },
 		{ denNow: denInstantKey }

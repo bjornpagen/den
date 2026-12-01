@@ -143,7 +143,7 @@ const chainRunningRead = g.query(ChainDen).rule((r) => {
 		.find({ scope })
 })
 
-const chainLatestServed = g.query(ChainDen).rule((r) => {
+const chainLatestServed = g.query(chainCoordination).rule((r) => {
 	const { environment, at } = g.v(ChainServed, "served")
 	return r
 		.match(ChainServed, { environment, at })
@@ -170,7 +170,7 @@ export const chainDenPrograms = Object.freeze({
 						{ environment, at }
 					)
 					.match(ChainServed, { environment, at, deployment })
-					.find({ deployment })
+					.find({ deployment, at })
 			})
 		}),
 		{ "now.denNow": "millis" },
@@ -694,16 +694,45 @@ export const chainDenPrograms = Object.freeze({
 export const chainDenWorkload = g.workload(ChainDen, chainDenPrograms)
 
 export const chainCoordinatorPrograms = Object.freeze({
-	chainPromote: g.clocked(
+	chainPromoteFirst: g.clocked(
 		g.ChangeSet.empty(chainCoordination).insert(
 			ChainServed,
 			g.query(chainCoordination).rule((r) =>
-				r.find({
-					environment: r.param("environment", ChainServed.fields.environment),
-					at: r.param("denNow", ChainServed.fields.at),
-					deployment: r.param("deployment", ChainServed.fields.deployment)
-				})
+				r
+					.where(
+						r.not(ChainServed, {
+							environment: r.param("environment", ChainServed.fields.environment)
+						})
+					)
+					.find({
+						environment: r.param("environment", ChainServed.fields.environment),
+						at: r.param("denNow", ChainServed.fields.at),
+						deployment: r.param("deployment", ChainServed.fields.deployment)
+					})
 			)
+		),
+		{ denNow: "millis" },
+		{ denNow: denInstantKey }
+	),
+	chainPromoteAfter: g.clocked(
+		g.ChangeSet.empty(chainCoordination).insert(
+			ChainServed,
+			g.query(chainCoordination).rule((r) => {
+				const { environment, at: latest } = g.v(ChainServed, "served")
+				return r
+					.match(
+						chainLatestServed.bind({
+							environment: r.param("environment", ChainServed.fields.environment)
+						}),
+						{ environment, at: latest }
+					)
+					.where(r.eq(latest, r.param("after", ChainServed.fields.at)))
+					.find({
+						environment,
+						at: r.param("denNow", ChainServed.fields.at),
+						deployment: r.param("deployment", ChainServed.fields.deployment)
+					})
+			})
 		),
 		{ denNow: "millis" },
 		{ denNow: denInstantKey }

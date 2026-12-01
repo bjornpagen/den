@@ -1222,46 +1222,51 @@ export const serve = <R, F extends string>(
 }
 
 /**
- * Whether a promotion was refused on a key of its row, `<P>Served`'s: its deployment holds its row already, served or
- * replaced, or another promotion took its instant. Neither wrote anything, and neither is a failure of the promotion:
- * the first is the promotion it asked for standing, and the second is a promotion of another deployment at the same
- * instant, its order between the two arbitrary, after which this deployment's next tick promotes it if it is new.
+ * The deploy step's promotion of the deployment `Host` names to serve its environment, in every flow the app runs, where
+ * `serves` answers that the environment's front door serves this deployment now (den-vercel's alias probe, which asks
+ * the production alias which deployment it serves): from then on a turn on any other deployment of the environment
+ * ends `replaced`, writing nothing and ringing nothing, so a replaced deployment's chains, its census's among them, end
+ * at their next ring. A flow its environment already serves this deployment in is left as it stands, and `serves` is
+ * asked once, only where some flow is not. Each flow's environment is read before `serves` is asked, and its promotion
+ * names the latest promotion that reading showed (Ledger's promote), so a promotion written after it, the new
+ * deployment's once the alias moved, leaves this one writing nothing: a late tick on a deployment the alias has left
+ * never takes the environment back, whatever order the database commits the two in, and a rollback, which moves the
+ * alias back, promotes the deployment it moved back to.
  */
-const promotionStands = (flow: string, error: Settled): boolean =>
-	error._tag === "refused" &&
-	Arr.some(
-		refusedLaws(error.refused),
-		({ law }) =>
-			(law.kind === "primaryKey" && law.relation === `${flow}Served`) ||
-			(law.kind === "key" && law.side.relation === `${flow}Served`)
-	)
+export const promoteIf = <R, F extends string, E, RS>(
+	ledgers: Ledgers<R, F>,
+	serves: Effect.Effect<boolean, E, RS>
+): Effect.Effect<void, Settled | E, Host | RS> =>
+	Effect.gen(function* () {
+		const host = yield* Host
+		const asked = yield* Effect.cached(serves)
+		yield* Effect.forEach(
+			ledgersIn(ledgers),
+			(ledger) =>
+				Effect.gen(function* () {
+					const reading = yield* ledger.reading(host.environment)
+					const serving = Option.map(reading.serving, (s) => s.deployment)
+					if (Option.contains(serving, host.deployment)) {
+						return
+					}
+					if (yield* asked) {
+						yield* ledger.promote(
+							host,
+							Option.map(reading.serving, (s) => s.at)
+						)
+					}
+				}),
+			{ discard: true }
+		)
+	})
 
 /**
- * The deploy step's promotion of the deployment `Host` names to serve its environment, in every flow the app runs: from
- * then on a turn on any other deployment of the environment ends `replaced`, writing nothing and ringing nothing, so a
- * replaced deployment's chains, its census's among them, end at their next ring. A deployment is promoted once, and its
- * promotion's instant is its generation: a promotion of a deployment the environment already holds is refused on the
- * key of its row and changes nothing (promotionStands), so a late tick on an old deployment after a newer one replaced
- * it never takes the environment back. Its order is Vercel's: a deployment's cron calls it only once Vercel has pointed
- * the crons at that deployment, after it pointed them at every deployment it promoted before, so a deployment's first
- * promotion follows its predecessors'. A rollback to a deployment the environment held is a new deployment's promotion
- * (a redeploy), never the old one's again.
+ * The promotion of the deployment `Host` names to serve its environment, in every flow the app runs, unasked: a deploy
+ * step that knows its deployment is the one its environment's front door serves (promoteIf, its `serves` always yes).
  */
 export const promote = <R, F extends string>(
 	ledgers: Ledgers<R, F>
-): Effect.Effect<void, Settled, Host> =>
-	Effect.flatMap(Host, (host) =>
-		Effect.forEach(
-			ledgersIn(ledgers),
-			(ledger) =>
-				Effect.catchIf(
-					ledger.promote(host),
-					(error) => promotionStands(ledger.flow, error),
-					() => Effect.void
-				),
-			{ discard: true }
-		)
-	)
+): Effect.Effect<void, Settled, Host> => promoteIf(ledgers, Effect.succeed(true))
 
 /**
  * One invocation of `budget`: serves the wake it was woken for, then continues with the first of each turn's onward
@@ -1287,7 +1292,7 @@ export const invoke = <R, F extends string>(
 			Effect.flatMap(readOr(ledger.reading(host.environment), serving), (reading) =>
 				Option.match(reading.serving, {
 					onNone: () => Effect.fail<Ending<F>>({ kind: "unserved", wake: serving }),
-					onSome: (deployment) =>
+					onSome: ({ deployment }) =>
 						deployment === host.deployment
 							? Effect.succeed(reading.now)
 							: Effect.fail<Ending<F>>({ kind: "replaced", wake: serving, by: deployment })

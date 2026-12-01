@@ -323,15 +323,18 @@
   the replaced deployment's chains, its census's among them, end at their next ring, and the serving deployment's
   census heals what they left.
   - Rejected: a Vercel API call on a turn's path; the environment's variables alone, which name no replacement.
-- **A deployment is promoted once, and never takes its environment back (grizzle main's ruling, 2026-12-01, on metis's
-  R54).** Vercel moves an environment's domains before it points the crons at the new deployment, so an old
-  deployment's late cron tick lands after the new one's. `<P>Served` is keyed by environment and deployment, and by
-  environment and instant: a deployment's first promotion's instant is its generation, and a promotion of a deployment
-  the environment holds, or at an instant another promotion took, is refused on that key in its one statement and
-  changes nothing. The order of first promotions is Vercel's: a deployment's cron calls it only after Vercel pointed the
-  crons at it, after every deployment it promoted before. A rollback is a redeploy, a new deployment.
-  - Rejected: comparing hosts' clocks or Vercel's creation times, which no deployment reads; probing the production
-    alias on each tick, a network call the census route would wait on.
+- **A deployment is promoted where the production alias serves it (grizzle main's ruling, 2026-12-01, on metis's
+  R54).** Vercel tells a running deployment nothing when the alias moves, and it moves an environment's domains before
+  it points the crons at the new deployment, so a cron call is no proof that its deployment is production: an old
+  deployment's late tick lands after the alias left it. den-vercel's `whoami` route answers the deployment it runs on,
+  and a tick's promotion (`promoteIf` over `aliasServes`) asks the production alias's `whoami` which deployment it
+  serves, promoting only where it is this one, so a rollback, which moves the alias back, promotes its target. A
+  promotion reads each flow's environment before it asks and names the latest promotion that reading showed, writing
+  only where that one is still the latest (`<P>PromoteFirst`, `<P>PromoteAfter`), so a promotion decided before
+  another deployment's promotion landed writes nothing.
+  - Rejected: a deployment promoted once, its first promotion its generation, under which Instant Rollback cannot
+    promote the deployment it moves back to; comparing hosts' clocks or Vercel's creation times, which no deployment
+    reads; a Vercel API token in the deployment's environment, where the alias answers without one.
 - **An app's flows are one roster, generated with them (grizzle main's ruling, 2026-12-01, on metis's R55).** `den
   generate` takes the app's whole set of flows and writes, beside each flow's modules, the app's roster module: `Flow`,
   the union of their names, and `ledgersOf`, the one constructor of the app's `Ledgers`, a ledger of every flow it

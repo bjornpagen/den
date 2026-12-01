@@ -162,7 +162,7 @@ const assignRunningRead = g.query(AssignDen).rule((r) => {
 		.find({ scope })
 })
 
-const assignLatestServed = g.query(AssignDen).rule((r) => {
+const assignLatestServed = g.query(assignCoordination).rule((r) => {
 	const { environment, at } = g.v(AssignServed, "served")
 	return r
 		.match(AssignServed, { environment, at })
@@ -189,7 +189,7 @@ export const assignDenPrograms = Object.freeze({
 						{ environment, at }
 					)
 					.match(AssignServed, { environment, at, deployment })
-					.find({ deployment })
+					.find({ deployment, at })
 			})
 		}),
 		{ "now.denNow": "millis" },
@@ -878,16 +878,45 @@ export const assignDenPrograms = Object.freeze({
 export const assignDenWorkload = g.workload(AssignDen, assignDenPrograms)
 
 export const assignCoordinatorPrograms = Object.freeze({
-	assignPromote: g.clocked(
+	assignPromoteFirst: g.clocked(
 		g.ChangeSet.empty(assignCoordination).insert(
 			AssignServed,
 			g.query(assignCoordination).rule((r) =>
-				r.find({
-					environment: r.param("environment", AssignServed.fields.environment),
-					at: r.param("denNow", AssignServed.fields.at),
-					deployment: r.param("deployment", AssignServed.fields.deployment)
-				})
+				r
+					.where(
+						r.not(AssignServed, {
+							environment: r.param("environment", AssignServed.fields.environment)
+						})
+					)
+					.find({
+						environment: r.param("environment", AssignServed.fields.environment),
+						at: r.param("denNow", AssignServed.fields.at),
+						deployment: r.param("deployment", AssignServed.fields.deployment)
+					})
 			)
+		),
+		{ denNow: "millis" },
+		{ denNow: denInstantKey }
+	),
+	assignPromoteAfter: g.clocked(
+		g.ChangeSet.empty(assignCoordination).insert(
+			AssignServed,
+			g.query(assignCoordination).rule((r) => {
+				const { environment, at: latest } = g.v(AssignServed, "served")
+				return r
+					.match(
+						assignLatestServed.bind({
+							environment: r.param("environment", AssignServed.fields.environment)
+						}),
+						{ environment, at: latest }
+					)
+					.where(r.eq(latest, r.param("after", AssignServed.fields.at)))
+					.find({
+						environment,
+						at: r.param("denNow", AssignServed.fields.at),
+						deployment: r.param("deployment", AssignServed.fields.deployment)
+					})
+			})
 		),
 		{ denNow: "millis" },
 		{ denNow: denInstantKey }

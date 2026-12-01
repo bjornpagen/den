@@ -1768,6 +1768,23 @@
 			"use": "equality lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "target"
+				},
+				{
+					"dir": "asc",
+					"expr": "turn"
+				}
+			],
+			"method": "btree",
+			"relation": "AssignPaused",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 3,
 			"keys": [
 				{
@@ -2096,23 +2113,6 @@
 				{
 					"dir": "asc",
 					"expr": "at"
-				}
-			],
-			"method": "btree",
-			"relation": "AssignServed",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
-					"expr": "environment"
-				},
-				{
-					"dir": "asc",
-					"expr": "deployment"
 				}
 			],
 			"method": "btree",
@@ -3619,6 +3619,23 @@
 			"use": "key lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "target"
+				},
+				{
+					"dir": "asc",
+					"expr": "turn"
+				}
+			],
+			"method": "btree",
+			"relation": "ChainPaused",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 3,
 			"keys": [
 				{
@@ -3960,23 +3977,6 @@
 				{
 					"dir": "asc",
 					"expr": "at"
-				}
-			],
-			"method": "btree",
-			"relation": "ChainServed",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
-					"expr": "environment"
-				},
-				{
-					"dir": "asc",
-					"expr": "deployment"
 				}
 			],
 			"method": "btree",
@@ -5050,6 +5050,23 @@
 			"use": "key lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "target"
+				},
+				{
+					"dir": "asc",
+					"expr": "turn"
+				}
+			],
+			"method": "btree",
+			"relation": "ClockPaused",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 3,
 			"keys": [
 				{
@@ -5361,23 +5378,6 @@
 				{
 					"dir": "asc",
 					"expr": "at"
-				}
-			],
-			"method": "btree",
-			"relation": "ClockServed",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
-					"expr": "environment"
-				},
-				{
-					"dir": "asc",
-					"expr": "deployment"
 				}
 			],
 			"method": "btree",
@@ -6176,6 +6176,27 @@
 			"use": "take seek"
 		},
 		{
+			"fixed": 3,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "kind"
+				},
+				{
+					"dir": "asc",
+					"expr": "key"
+				},
+				{
+					"dir": "asc",
+					"expr": "turn"
+				}
+			],
+			"method": "btree",
+			"relation": "FanExclusive",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 5,
 			"keys": [
 				{
@@ -6765,6 +6786,23 @@
 			"use": "equality lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "target"
+				},
+				{
+					"dir": "asc",
+					"expr": "turn"
+				}
+			],
+			"method": "btree",
+			"relation": "FanPaused",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 3,
 			"keys": [
 				{
@@ -6825,6 +6863,27 @@
 				{
 					"dir": "asc",
 					"expr": "kind"
+				},
+				{
+					"dir": "asc",
+					"expr": "turn"
+				}
+			],
+			"method": "btree",
+			"relation": "FanReleased",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 3,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "kind"
+				},
+				{
+					"dir": "asc",
+					"expr": "key"
 				},
 				{
 					"dir": "asc",
@@ -7127,23 +7186,6 @@
 				{
 					"dir": "asc",
 					"expr": "at"
-				}
-			],
-			"method": "btree",
-			"relation": "FanServed",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
-					"expr": "environment"
-				},
-				{
-					"dir": "asc",
-					"expr": "deployment"
 				}
 			],
 			"method": "btree",
@@ -8716,6 +8758,23 @@
 			"use": "equality lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "target"
+				},
+				{
+					"dir": "asc",
+					"expr": "turn"
+				}
+			],
+			"method": "btree",
+			"relation": "RetryPaused",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 3,
 			"keys": [
 				{
@@ -9146,23 +9205,6 @@
 				{
 					"dir": "asc",
 					"expr": "at"
-				}
-			],
-			"method": "btree",
-			"relation": "RetryServed",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
-					"expr": "environment"
-				},
-				{
-					"dir": "asc",
-					"expr": "deployment"
 				}
 			],
 			"method": "btree",
@@ -10528,6 +10570,23 @@
 			"use": "key lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "target"
+				},
+				{
+					"dir": "asc",
+					"expr": "turn"
+				}
+			],
+			"method": "btree",
+			"relation": "ReviewPaused",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 4,
 			"keys": [
 				{
@@ -11330,23 +11389,6 @@
 				{
 					"dir": "asc",
 					"expr": "at"
-				}
-			],
-			"method": "btree",
-			"relation": "ReviewServed",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
-					"expr": "environment"
-				},
-				{
-					"dir": "asc",
-					"expr": "deployment"
 				}
 			],
 			"method": "btree",
@@ -12364,6 +12406,27 @@
 			"use": "take seek"
 		},
 		{
+			"fixed": 3,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "kind"
+				},
+				{
+					"dir": "asc",
+					"expr": "key"
+				},
+				{
+					"dir": "asc",
+					"expr": "turn"
+				}
+			],
+			"method": "btree",
+			"relation": "SyncExclusive",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 5,
 			"keys": [
 				{
@@ -12776,6 +12839,23 @@
 			"use": "equality lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "target"
+				},
+				{
+					"dir": "asc",
+					"expr": "turn"
+				}
+			],
+			"method": "btree",
+			"relation": "SyncPaused",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 3,
 			"keys": [
 				{
@@ -12836,6 +12916,27 @@
 				{
 					"dir": "asc",
 					"expr": "kind"
+				},
+				{
+					"dir": "asc",
+					"expr": "turn"
+				}
+			],
+			"method": "btree",
+			"relation": "SyncReleased",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 3,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "kind"
+				},
+				{
+					"dir": "asc",
+					"expr": "key"
 				},
 				{
 					"dir": "asc",
@@ -13121,23 +13222,6 @@
 				{
 					"dir": "asc",
 					"expr": "at"
-				}
-			],
-			"method": "btree",
-			"relation": "SyncServed",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
-					"expr": "environment"
-				},
-				{
-					"dir": "asc",
-					"expr": "deployment"
 				}
 			],
 			"method": "btree",
@@ -14060,6 +14144,23 @@
 			"use": "equality lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "target"
+				},
+				{
+					"dir": "asc",
+					"expr": "turn"
+				}
+			],
+			"method": "btree",
+			"relation": "WritebackPaused",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 3,
 			"keys": [
 				{
@@ -14371,23 +14472,6 @@
 				{
 					"dir": "asc",
 					"expr": "at"
-				}
-			],
-			"method": "btree",
-			"relation": "WritebackServed",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
-					"expr": "environment"
-				},
-				{
-					"dir": "asc",
-					"expr": "deployment"
 				}
 			],
 			"method": "btree",
@@ -15221,7 +15305,6 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_scope_pk_xytntbncid","on":{"name":"assign_scope","schema":"slice_den"}},"text":"primary key of AssignScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_scope_key_scope_6ayivwnr6w","on":{"name":"assign_scope","schema":"slice_den"}},"text":"key AssignScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_served_pk_gahaxyiegw","on":{"name":"assign_served","schema":"slice_den"}},"text":"primary key of AssignServed"},
-			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_served_key_environment_at_br2oglxiei","on":{"name":"assign_served","schema":"slice_den"}},"text":"key AssignServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_skipped_pk_5qhgbueof7","on":{"name":"assign_skipped","schema":"slice_den"}},"text":"primary key of AssignSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_start_step_pk_jjcfkvptmp","on":{"name":"assign_start_step","schema":"slice_den"}},"text":"primary key of AssignStartStep"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_start_step_key_root_step_n7nc3rlewh","on":{"name":"assign_start_step","schema":"slice_den"}},"text":"key AssignStartStep(root, step)"},
@@ -15249,7 +15332,6 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_scope_pk_fxzt444lf6","on":{"name":"chain_scope","schema":"slice_den"}},"text":"primary key of ChainScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_scope_key_scope_w373uqpwyq","on":{"name":"chain_scope","schema":"slice_den"}},"text":"key ChainScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_served_pk_wzbdafznld","on":{"name":"chain_served","schema":"slice_den"}},"text":"primary key of ChainServed"},
-			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_served_key_environment_at_4w4zebp5cc","on":{"name":"chain_served","schema":"slice_den"}},"text":"key ChainServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_skipped_pk_cjdtdttlyx","on":{"name":"chain_skipped","schema":"slice_den"}},"text":"primary key of ChainSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_start_step_pk_dgda7shxb4","on":{"name":"chain_start_step","schema":"slice_den"}},"text":"primary key of ChainStartStep"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_start_step_key_root_step_ncsd5g5nar","on":{"name":"chain_start_step","schema":"slice_den"}},"text":"key ChainStartStep(root, step)"},
@@ -15276,7 +15358,6 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_scope_pk_dux445xz6c","on":{"name":"clock_scope","schema":"slice_den"}},"text":"primary key of ClockScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_scope_key_scope_ikor7cy7lf","on":{"name":"clock_scope","schema":"slice_den"}},"text":"key ClockScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_served_pk_t5lm3cvd5b","on":{"name":"clock_served","schema":"slice_den"}},"text":"primary key of ClockServed"},
-			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_served_key_environment_at_hauem2zi7l","on":{"name":"clock_served","schema":"slice_den"}},"text":"key ClockServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_skipped_pk_2whj2jo6zo","on":{"name":"clock_skipped","schema":"slice_den"}},"text":"primary key of ClockSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_start_step_pk_qgw6bnuo54","on":{"name":"clock_start_step","schema":"slice_den"}},"text":"primary key of ClockStartStep"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_start_step_key_root_step_pknqcsg3yv","on":{"name":"clock_start_step","schema":"slice_den"}},"text":"key ClockStartStep(root, step)"},
@@ -15308,7 +15389,6 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_scope_pk_7bvjfihnef","on":{"name":"fan_scope","schema":"slice_den"}},"text":"primary key of FanScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_scope_key_scope_ehh72plhww","on":{"name":"fan_scope","schema":"slice_den"}},"text":"key FanScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_served_pk_hcfoxxhdsr","on":{"name":"fan_served","schema":"slice_den"}},"text":"primary key of FanServed"},
-			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_served_key_environment_at_vujtfmazkz","on":{"name":"fan_served","schema":"slice_den"}},"text":"key FanServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_skipped_pk_22erbmfzer","on":{"name":"fan_skipped","schema":"slice_den"}},"text":"primary key of FanSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_start_scope_pk_nnms2gjwyi","on":{"name":"fan_start_scope","schema":"slice_den"}},"text":"primary key of FanStartScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_start_scope_key_root_child_7zmuuriysl","on":{"name":"fan_start_scope","schema":"slice_den"}},"text":"key FanStartScope(root, child)"},
@@ -15338,7 +15418,6 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_scope_pk_fgji2phvxy","on":{"name":"retry_scope","schema":"slice_den"}},"text":"primary key of RetryScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_scope_key_scope_cxzylhyf64","on":{"name":"retry_scope","schema":"slice_den"}},"text":"key RetryScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_served_pk_wgxtug7z34","on":{"name":"retry_served","schema":"slice_den"}},"text":"primary key of RetryServed"},
-			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_served_key_environment_at_zs4j33ki7m","on":{"name":"retry_served","schema":"slice_den"}},"text":"key RetryServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_skipped_pk_au5z33ql7a","on":{"name":"retry_skipped","schema":"slice_den"}},"text":"primary key of RetrySkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_start_step_pk_mp77csmi26","on":{"name":"retry_start_step","schema":"slice_den"}},"text":"primary key of RetryStartStep"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_start_step_key_root_step_zrielh73lq","on":{"name":"retry_start_step","schema":"slice_den"}},"text":"key RetryStartStep(root, step)"},
@@ -15367,7 +15446,6 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_scope_pk_grsivyyp7b","on":{"name":"review_scope","schema":"slice_den"}},"text":"primary key of ReviewScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_scope_key_scope_zikoayu732","on":{"name":"review_scope","schema":"slice_den"}},"text":"key ReviewScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_served_pk_bkbrtbk3k7","on":{"name":"review_served","schema":"slice_den"}},"text":"primary key of ReviewServed"},
-			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_served_key_environment_at_j2urakxp5h","on":{"name":"review_served","schema":"slice_den"}},"text":"key ReviewServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_skipped_pk_ymsn25w74u","on":{"name":"review_skipped","schema":"slice_den"}},"text":"primary key of ReviewSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_start_scope_pk_qlm2r5uhqp","on":{"name":"review_start_scope","schema":"slice_den"}},"text":"primary key of ReviewStartScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_start_scope_key_root_child_cz7ajv7kqf","on":{"name":"review_start_scope","schema":"slice_den"}},"text":"key ReviewStartScope(root, child)"},
@@ -15400,7 +15478,6 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_scope_pk_bg72sm6p4z","on":{"name":"sync_scope","schema":"slice_den"}},"text":"primary key of SyncScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_scope_key_scope_wd7ijpypy3","on":{"name":"sync_scope","schema":"slice_den"}},"text":"key SyncScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_served_pk_ed5gkrpyzv","on":{"name":"sync_served","schema":"slice_den"}},"text":"primary key of SyncServed"},
-			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_served_key_environment_at_3kbjxk2orn","on":{"name":"sync_served","schema":"slice_den"}},"text":"key SyncServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_skipped_pk_yutjqacvws","on":{"name":"sync_skipped","schema":"slice_den"}},"text":"primary key of SyncSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_start_step_pk_4dv7h6kuu3","on":{"name":"sync_start_step","schema":"slice_den"}},"text":"primary key of SyncStartStep"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_start_step_key_root_step_otrdmdbrol","on":{"name":"sync_start_step","schema":"slice_den"}},"text":"key SyncStartStep(root, step)"},
@@ -15427,7 +15504,6 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_scope_pk_aywjorzcsy","on":{"name":"writeback_scope","schema":"slice_den"}},"text":"primary key of WritebackScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_scope_key_scope_lessf5blgh","on":{"name":"writeback_scope","schema":"slice_den"}},"text":"key WritebackScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_served_pk_pw2fwekjjm","on":{"name":"writeback_served","schema":"slice_den"}},"text":"primary key of WritebackServed"},
-			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_served_key_environment_at_scdyousa7k","on":{"name":"writeback_served","schema":"slice_den"}},"text":"key WritebackServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_skipped_pk_3pijvusl26","on":{"name":"writeback_skipped","schema":"slice_den"}},"text":"primary key of WritebackSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_start_step_pk_sp7hkcjz7m","on":{"name":"writeback_start_step","schema":"slice_den"}},"text":"primary key of WritebackStartStep"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_start_step_key_root_step_td6hftw5pk","on":{"name":"writeback_start_step","schema":"slice_den"}},"text":"key WritebackStartStep(root, step)"},
@@ -23550,7 +23626,7 @@
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__assign_served_pk_gahaxyiegw"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__assign_served_key_environment_at_br2oglxiei"}],"table":{"name":"assign_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__assign_served_pk_gahaxyiegw"},"secondary":[],"table":{"name":"assign_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.assign_served",
 				"kind": "table"
@@ -23832,7 +23908,7 @@
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__chain_served_pk_wzbdafznld"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__chain_served_key_environment_at_4w4zebp5cc"}],"table":{"name":"chain_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__chain_served_pk_wzbdafznld"},"secondary":[],"table":{"name":"chain_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.chain_served",
 				"kind": "table"
@@ -24102,7 +24178,7 @@
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__clock_served_pk_t5lm3cvd5b"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__clock_served_key_environment_at_hauem2zi7l"}],"table":{"name":"clock_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__clock_served_pk_t5lm3cvd5b"},"secondary":[],"table":{"name":"clock_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.clock_served",
 				"kind": "table"
@@ -24428,7 +24504,7 @@
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__fan_served_pk_hcfoxxhdsr"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__fan_served_key_environment_at_vujtfmazkz"}],"table":{"name":"fan_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__fan_served_pk_hcfoxxhdsr"},"secondary":[],"table":{"name":"fan_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.fan_served",
 				"kind": "table"
@@ -24724,7 +24800,7 @@
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__retry_served_pk_wgxtug7z34"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__retry_served_key_environment_at_zs4j33ki7m"}],"table":{"name":"retry_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__retry_served_pk_wgxtug7z34"},"secondary":[],"table":{"name":"retry_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.retry_served",
 				"kind": "table"
@@ -25008,7 +25084,7 @@
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__review_served_pk_bkbrtbk3k7"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__review_served_key_environment_at_j2urakxp5h"}],"table":{"name":"review_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__review_served_pk_bkbrtbk3k7"},"secondary":[],"table":{"name":"review_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.review_served",
 				"kind": "table"
@@ -25346,7 +25422,7 @@
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__sync_served_pk_ed5gkrpyzv"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__sync_served_key_environment_at_3kbjxk2orn"}],"table":{"name":"sync_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__sync_served_pk_ed5gkrpyzv"},"secondary":[],"table":{"name":"sync_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.sync_served",
 				"kind": "table"
@@ -25616,7 +25692,7 @@
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__writeback_served_pk_pw2fwekjjm"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__writeback_served_key_environment_at_scdyousa7k"}],"table":{"name":"writeback_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__writeback_served_pk_pw2fwekjjm"},"secondary":[],"table":{"name":"writeback_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.writeback_served",
 				"kind": "table"
@@ -30205,14 +30281,6 @@
 			},
 			{
 				"after": [
-					"table:slice_den.assign_served"
-				],
-				"ddl": [],
-				"ident": "constraint:slice_den.assign_served.__assign_served_key_environment_at_br2oglxiei",
-				"kind": "unique"
-			},
-			{
-				"after": [
 					"table:slice_den.assign_start_step"
 				],
 				"ddl": [],
@@ -30253,14 +30321,6 @@
 			},
 			{
 				"after": [
-					"table:slice_den.chain_served"
-				],
-				"ddl": [],
-				"ident": "constraint:slice_den.chain_served.__chain_served_key_environment_at_4w4zebp5cc",
-				"kind": "unique"
-			},
-			{
-				"after": [
 					"table:slice_den.chain_start_step"
 				],
 				"ddl": [],
@@ -30297,14 +30357,6 @@
 				],
 				"ddl": [],
 				"ident": "constraint:slice_den.clock_scope.__clock_scope_key_scope_ikor7cy7lf",
-				"kind": "unique"
-			},
-			{
-				"after": [
-					"table:slice_den.clock_served"
-				],
-				"ddl": [],
-				"ident": "constraint:slice_den.clock_served.__clock_served_key_environment_at_hauem2zi7l",
 				"kind": "unique"
 			},
 			{
@@ -30381,14 +30433,6 @@
 			},
 			{
 				"after": [
-					"table:slice_den.fan_served"
-				],
-				"ddl": [],
-				"ident": "constraint:slice_den.fan_served.__fan_served_key_environment_at_vujtfmazkz",
-				"kind": "unique"
-			},
-			{
-				"after": [
 					"table:slice_den.fan_start_scope"
 				],
 				"ddl": [],
@@ -30433,14 +30477,6 @@
 				],
 				"ddl": [],
 				"ident": "constraint:slice_den.retry_scope.__retry_scope_key_scope_cxzylhyf64",
-				"kind": "unique"
-			},
-			{
-				"after": [
-					"table:slice_den.retry_served"
-				],
-				"ddl": [],
-				"ident": "constraint:slice_den.retry_served.__retry_served_key_environment_at_zs4j33ki7m",
 				"kind": "unique"
 			},
 			{
@@ -30517,14 +30553,6 @@
 			},
 			{
 				"after": [
-					"table:slice_den.review_served"
-				],
-				"ddl": [],
-				"ident": "constraint:slice_den.review_served.__review_served_key_environment_at_j2urakxp5h",
-				"kind": "unique"
-			},
-			{
-				"after": [
 					"table:slice_den.review_start_scope"
 				],
 				"ddl": [],
@@ -30573,14 +30601,6 @@
 			},
 			{
 				"after": [
-					"table:slice_den.sync_served"
-				],
-				"ddl": [],
-				"ident": "constraint:slice_den.sync_served.__sync_served_key_environment_at_3kbjxk2orn",
-				"kind": "unique"
-			},
-			{
-				"after": [
 					"table:slice_den.sync_start_step"
 				],
 				"ddl": [],
@@ -30617,14 +30637,6 @@
 				],
 				"ddl": [],
 				"ident": "constraint:slice_den.writeback_scope.__writeback_scope_key_scope_lessf5blgh",
-				"kind": "unique"
-			},
-			{
-				"after": [
-					"table:slice_den.writeback_served"
-				],
-				"ddl": [],
-				"ident": "constraint:slice_den.writeback_served.__writeback_served_key_environment_at_scdyousa7k",
 				"kind": "unique"
 			},
 			{
@@ -32692,6 +32704,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.assign_paused"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"assign_paused","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.assign_paused.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.assign_refusal"
 				],
 				"ddl": [
@@ -32731,6 +32756,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.assign_resumed"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"assign_resumed","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.assign_resumed.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.assign_retry"
 				],
 				"ddl": [
@@ -32763,6 +32801,19 @@
 					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"assign_scope","schema":"slice_den"}}
 				],
 				"ident": "trigger:slice_den.assign_scope.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
+					"table:slice_den.assign_served"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"assign_served","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.assign_served.__isolation",
 				"kind": "isolationTrigger"
 			},
 			{
@@ -32939,6 +32990,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.chain_paused"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"chain_paused","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.chain_paused.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.chain_refusal"
 				],
 				"ddl": [
@@ -32978,6 +33042,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.chain_resumed"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"chain_resumed","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.chain_resumed.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.chain_retry"
 				],
 				"ddl": [
@@ -33010,6 +33087,19 @@
 					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"chain_scope","schema":"slice_den"}}
 				],
 				"ident": "trigger:slice_den.chain_scope.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
+					"table:slice_den.chain_served"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"chain_served","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.chain_served.__isolation",
 				"kind": "isolationTrigger"
 			},
 			{
@@ -33173,6 +33263,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.clock_paused"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"clock_paused","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.clock_paused.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.clock_refusal"
 				],
 				"ddl": [
@@ -33212,6 +33315,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.clock_resumed"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"clock_resumed","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.clock_resumed.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.clock_retry"
 				],
 				"ddl": [
@@ -33244,6 +33360,19 @@
 					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"clock_scope","schema":"slice_den"}}
 				],
 				"ident": "trigger:slice_den.clock_scope.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
+					"table:slice_den.clock_served"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"clock_served","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.clock_served.__isolation",
 				"kind": "isolationTrigger"
 			},
 			{
@@ -33342,6 +33471,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.fan_exclusive"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"fan_exclusive","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.fan_exclusive.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.fan_exclusive_key"
 				],
 				"ddl": [
@@ -33433,12 +33575,38 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.fan_paused"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"fan_paused","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.fan_paused.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.fan_refusal"
 				],
 				"ddl": [
 					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"fan_refusal","schema":"slice_den"}}
 				],
 				"ident": "trigger:slice_den.fan_refusal.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
+					"table:slice_den.fan_released"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"fan_released","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.fan_released.__isolation",
 				"kind": "isolationTrigger"
 			},
 			{
@@ -33465,6 +33633,19 @@
 					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"fan_result","schema":"slice_den"}}
 				],
 				"ident": "trigger:slice_den.fan_result.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
+					"table:slice_den.fan_resumed"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"fan_resumed","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.fan_resumed.__isolation",
 				"kind": "isolationTrigger"
 			},
 			{
@@ -33504,6 +33685,19 @@
 					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"fan_scope","schema":"slice_den"}}
 				],
 				"ident": "trigger:slice_den.fan_scope.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
+					"table:slice_den.fan_served"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"fan_served","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.fan_served.__isolation",
 				"kind": "isolationTrigger"
 			},
 			{
@@ -33693,6 +33887,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.retry_paused"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"retry_paused","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.retry_paused.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.retry_refusal"
 				],
 				"ddl": [
@@ -33732,6 +33939,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.retry_resumed"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"retry_resumed","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.retry_resumed.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.retry_retry"
 				],
 				"ddl": [
@@ -33764,6 +33984,19 @@
 					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"retry_scope","schema":"slice_den"}}
 				],
 				"ident": "trigger:slice_den.retry_scope.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
+					"table:slice_den.retry_served"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"retry_served","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.retry_served.__isolation",
 				"kind": "isolationTrigger"
 			},
 			{
@@ -33940,6 +34173,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.review_paused"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"review_paused","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.review_paused.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.review_refusal"
 				],
 				"ddl": [
@@ -33979,6 +34225,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.review_resumed"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"review_resumed","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.review_resumed.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.review_retry"
 				],
 				"ddl": [
@@ -34011,6 +34270,19 @@
 					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"review_scope","schema":"slice_den"}}
 				],
 				"ident": "trigger:slice_den.review_scope.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
+					"table:slice_den.review_served"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"review_served","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.review_served.__isolation",
 				"kind": "isolationTrigger"
 			},
 			{
@@ -34135,6 +34407,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.sync_exclusive"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"sync_exclusive","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.sync_exclusive.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.sync_exclusive_key"
 				],
 				"ddl": [
@@ -34213,12 +34498,38 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.sync_paused"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"sync_paused","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.sync_paused.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.sync_refusal"
 				],
 				"ddl": [
 					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"sync_refusal","schema":"slice_den"}}
 				],
 				"ident": "trigger:slice_den.sync_refusal.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
+					"table:slice_den.sync_released"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"sync_released","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.sync_released.__isolation",
 				"kind": "isolationTrigger"
 			},
 			{
@@ -34245,6 +34556,19 @@
 					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"sync_result","schema":"slice_den"}}
 				],
 				"ident": "trigger:slice_den.sync_result.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
+					"table:slice_den.sync_resumed"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"sync_resumed","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.sync_resumed.__isolation",
 				"kind": "isolationTrigger"
 			},
 			{
@@ -34284,6 +34608,19 @@
 					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"sync_scope","schema":"slice_den"}}
 				],
 				"ident": "trigger:slice_den.sync_scope.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
+					"table:slice_den.sync_served"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"sync_served","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.sync_served.__isolation",
 				"kind": "isolationTrigger"
 			},
 			{
@@ -34447,6 +34784,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.writeback_paused"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"writeback_paused","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.writeback_paused.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.writeback_refusal"
 				],
 				"ddl": [
@@ -34486,6 +34836,19 @@
 					"function:slice.__require_serializable",
 					"schema:slice",
 					"schema:slice_den",
+					"table:slice_den.writeback_resumed"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"writeback_resumed","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.writeback_resumed.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
 					"table:slice_den.writeback_retry"
 				],
 				"ddl": [
@@ -34518,6 +34881,19 @@
 					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"writeback_scope","schema":"slice_den"}}
 				],
 				"ident": "trigger:slice_den.writeback_scope.__isolation",
+				"kind": "isolationTrigger"
+			},
+			{
+				"after": [
+					"function:slice.__require_serializable",
+					"schema:slice",
+					"schema:slice_den",
+					"table:slice_den.writeback_served"
+				],
+				"ddl": [
+					{"function":{"name":"__require_serializable","schema":"slice"},"kind":"createGuardTrigger","name":"__isolation","table":{"name":"writeback_served","schema":"slice_den"}}
+				],
+				"ident": "trigger:slice_den.writeback_served.__isolation",
 				"kind": "isolationTrigger"
 			},
 			{
@@ -70871,7 +71247,7 @@
 	},
 	"schema": "slice",
 	"schemaName": "Slice",
-	"seal": "3326270b3187e66f8411577fef4bd77af2e702bd0dd92f24a575157fcab95f9d",
+	"seal": "1e997c5afd65eb26062a778a6d420328d523cbd9b03e334f2b9d058e1faf1321",
 	"theory": {
 		"laws": {
 			"__assign_admitted_in_assign_scope_k674zmpvkp": {
@@ -71542,11 +71918,7 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__assign_served_key_environment_at_xt3etifttg": {
-				"kind": "native",
-				"shape": "key"
-			},
-			"__assign_served_pk_environment_deployment_jtvri4v2pr": {
+			"__assign_served_pk_environment_at_jnwmqjcobx": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -72074,11 +72446,7 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__chain_served_key_environment_at_2lgciej23l": {
-				"kind": "native",
-				"shape": "key"
-			},
-			"__chain_served_pk_environment_deployment_znhuk3nu47": {
+			"__chain_served_pk_environment_at_scwedmshxk": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -72471,11 +72839,7 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__clock_served_key_environment_at_uhfs2vrbr5": {
-				"kind": "native",
-				"shape": "key"
-			},
-			"__clock_served_pk_environment_deployment_2m7raurecl": {
+			"__clock_served_pk_environment_at_awypt2z2hi": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -72983,11 +73347,7 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__fan_served_key_environment_at_eyseuitnuo": {
-				"kind": "native",
-				"shape": "key"
-			},
-			"__fan_served_pk_environment_deployment_bow47i73yj": {
+			"__fan_served_pk_environment_at_v5ylsoqbdv": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -73558,11 +73918,7 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__retry_served_key_environment_at_cafs7rksic": {
-				"kind": "native",
-				"shape": "key"
-			},
-			"__retry_served_pk_environment_deployment_gnowsmdkti": {
+			"__retry_served_pk_environment_at_cdinmfhvgl": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -74159,11 +74515,7 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__review_served_key_environment_at_i7gsncyzdh": {
-				"kind": "native",
-				"shape": "key"
-			},
-			"__review_served_pk_environment_deployment_izw2siobfq": {
+			"__review_served_pk_environment_at_qdetbaeiwi": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -74644,11 +74996,7 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__sync_served_key_environment_at_lckirwom6m": {
-				"kind": "native",
-				"shape": "key"
-			},
-			"__sync_served_pk_environment_deployment_6jb4eqsgod": {
+			"__sync_served_pk_environment_at_igbvepwoca": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -74998,11 +75346,7 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__writeback_served_key_environment_at_jdsntjgsuu": {
-				"kind": "native",
-				"shape": "key"
-			},
-			"__writeback_served_pk_environment_deployment_ausqwd7pth": {
+			"__writeback_served_pk_environment_at_dmezpz6uk4": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -76848,7 +77192,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"deployment"
+					"at"
 				]
 			},
 			"AssignSkipped": {
@@ -78488,7 +78832,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"deployment"
+					"at"
 				]
 			},
 			"ChainSkipped": {
@@ -79626,7 +79970,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"deployment"
+					"at"
 				]
 			},
 			"ClockSittingFinishOutput": {
@@ -81150,7 +81494,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"deployment"
+					"at"
 				]
 			},
 			"FanSkipped": {
@@ -82742,7 +83086,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"deployment"
+					"at"
 				]
 			},
 			"RetrySkipped": {
@@ -84407,7 +84751,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"deployment"
+					"at"
 				]
 			},
 			"ReviewSkipped": {
@@ -85851,7 +86195,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"deployment"
+					"at"
 				]
 			},
 			"SyncSkipped": {
@@ -86903,7 +87247,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"deployment"
+					"at"
 				]
 			},
 			"WritebackSkipped": {
@@ -87109,7 +87453,7 @@
 				]
 			}
 		},
-		"schema": "820562ea2bc335d3627b20a50ba283d5f4cd0ee455f087dec9718baff89262e2",
+		"schema": "70eb38c612c5de1681d200727429695a923d519af2cf012b5a41757dae04346f",
 		"spellings": {}
 	},
 	"workload": {
@@ -93698,7 +94042,25 @@
 				]
 			},
 			"assignPause": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "AssignPaused",
+						"use": "key lookup"
+					}
+				]
 			},
 			"assignPauseTurns": {
 				"paths": []
@@ -93745,7 +94107,7 @@
 					}
 				]
 			},
-			"assignPromote": {
+			"assignPromoteAfter": {
 				"paths": [
 					{
 						"derived": false,
@@ -93766,6 +94128,23 @@
 					},
 					{
 						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "AssignServed",
+						"use": "equality lookup"
+					}
+				]
+			},
+			"assignPromoteFirst": {
+				"paths": [
+					{
+						"derived": false,
 						"fixed": 2,
 						"keys": [
 							{
@@ -93774,12 +94153,25 @@
 							},
 							{
 								"dir": "asc",
-								"field": "deployment"
+								"field": "at"
 							}
 						],
 						"method": "btree",
 						"relation": "AssignServed",
 						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "AssignServed",
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -94413,7 +94805,25 @@
 				]
 			},
 			"assignResume": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "AssignResumed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"assignRetire": {
 				"paths": [
@@ -97068,7 +97478,25 @@
 				]
 			},
 			"chainPause": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "ChainPaused",
+						"use": "key lookup"
+					}
+				]
 			},
 			"chainPauseTurns": {
 				"paths": []
@@ -97115,7 +97543,7 @@
 					}
 				]
 			},
-			"chainPromote": {
+			"chainPromoteAfter": {
 				"paths": [
 					{
 						"derived": false,
@@ -97136,6 +97564,23 @@
 					},
 					{
 						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "ChainServed",
+						"use": "equality lookup"
+					}
+				]
+			},
+			"chainPromoteFirst": {
+				"paths": [
+					{
+						"derived": false,
 						"fixed": 2,
 						"keys": [
 							{
@@ -97144,12 +97589,25 @@
 							},
 							{
 								"dir": "asc",
-								"field": "deployment"
+								"field": "at"
 							}
 						],
 						"method": "btree",
 						"relation": "ChainServed",
 						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "ChainServed",
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -97497,7 +97955,25 @@
 				]
 			},
 			"chainResume": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "ChainResumed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"chainRetire": {
 				"paths": [
@@ -99322,7 +99798,25 @@
 				"paths": []
 			},
 			"clockPause": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "ClockPaused",
+						"use": "key lookup"
+					}
+				]
 			},
 			"clockPauseTurns": {
 				"paths": []
@@ -99369,7 +99863,7 @@
 					}
 				]
 			},
-			"clockPromote": {
+			"clockPromoteAfter": {
 				"paths": [
 					{
 						"derived": false,
@@ -99390,6 +99884,23 @@
 					},
 					{
 						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "ClockServed",
+						"use": "equality lookup"
+					}
+				]
+			},
+			"clockPromoteFirst": {
+				"paths": [
+					{
+						"derived": false,
 						"fixed": 2,
 						"keys": [
 							{
@@ -99398,12 +99909,25 @@
 							},
 							{
 								"dir": "asc",
-								"field": "deployment"
+								"field": "at"
 							}
 						],
 						"method": "btree",
 						"relation": "ClockServed",
 						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "ClockServed",
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -99845,7 +100369,25 @@
 				]
 			},
 			"clockResume": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "ClockResumed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"clockRetire": {
 				"paths": [
@@ -101872,7 +102414,29 @@
 				]
 			},
 			"fanHoldExclusive": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 3,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "kind"
+							},
+							{
+								"dir": "asc",
+								"field": "key"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "FanExclusive",
+						"use": "key lookup"
+					}
+				]
 			},
 			"fanHolds": {
 				"paths": [
@@ -102320,7 +102884,25 @@
 				]
 			},
 			"fanPause": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "FanPaused",
+						"use": "key lookup"
+					}
+				]
 			},
 			"fanPauseTurns": {
 				"paths": []
@@ -102367,7 +102949,7 @@
 					}
 				]
 			},
-			"fanPromote": {
+			"fanPromoteAfter": {
 				"paths": [
 					{
 						"derived": false,
@@ -102388,6 +102970,23 @@
 					},
 					{
 						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "FanServed",
+						"use": "equality lookup"
+					}
+				]
+			},
+			"fanPromoteFirst": {
+				"paths": [
+					{
+						"derived": false,
 						"fixed": 2,
 						"keys": [
 							{
@@ -102396,12 +102995,25 @@
 							},
 							{
 								"dir": "asc",
-								"field": "deployment"
+								"field": "at"
 							}
 						],
 						"method": "btree",
 						"relation": "FanServed",
 						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "FanServed",
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -102718,7 +103330,29 @@
 				]
 			},
 			"fanReleaseExclusive": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 3,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "kind"
+							},
+							{
+								"dir": "asc",
+								"field": "key"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "FanReleased",
+						"use": "key lookup"
+					}
+				]
 			},
 			"fanReleasedOf": {
 				"paths": [
@@ -102993,7 +103627,25 @@
 				]
 			},
 			"fanResume": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "FanResumed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"fanRetire": {
 				"paths": [
@@ -105677,7 +106329,25 @@
 				]
 			},
 			"retryPause": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "RetryPaused",
+						"use": "key lookup"
+					}
+				]
 			},
 			"retryPauseTurns": {
 				"paths": []
@@ -105724,7 +106394,7 @@
 					}
 				]
 			},
-			"retryPromote": {
+			"retryPromoteAfter": {
 				"paths": [
 					{
 						"derived": false,
@@ -105745,6 +106415,23 @@
 					},
 					{
 						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "RetryServed",
+						"use": "equality lookup"
+					}
+				]
+			},
+			"retryPromoteFirst": {
+				"paths": [
+					{
+						"derived": false,
 						"fixed": 2,
 						"keys": [
 							{
@@ -105753,12 +106440,25 @@
 							},
 							{
 								"dir": "asc",
-								"field": "deployment"
+								"field": "at"
 							}
 						],
 						"method": "btree",
 						"relation": "RetryServed",
 						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "RetryServed",
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -106357,7 +107057,25 @@
 				]
 			},
 			"retryResume": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "RetryResumed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"retryRetire": {
 				"paths": [
@@ -108984,7 +109702,25 @@
 				]
 			},
 			"reviewPause": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "ReviewPaused",
+						"use": "key lookup"
+					}
+				]
 			},
 			"reviewPauseTurns": {
 				"paths": []
@@ -109031,7 +109767,7 @@
 					}
 				]
 			},
-			"reviewPromote": {
+			"reviewPromoteAfter": {
 				"paths": [
 					{
 						"derived": false,
@@ -109052,6 +109788,23 @@
 					},
 					{
 						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "ReviewServed",
+						"use": "equality lookup"
+					}
+				]
+			},
+			"reviewPromoteFirst": {
+				"paths": [
+					{
+						"derived": false,
 						"fixed": 2,
 						"keys": [
 							{
@@ -109060,12 +109813,25 @@
 							},
 							{
 								"dir": "asc",
-								"field": "deployment"
+								"field": "at"
 							}
 						],
 						"method": "btree",
 						"relation": "ReviewServed",
 						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "ReviewServed",
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -109548,7 +110314,25 @@
 				]
 			},
 			"reviewResume": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "ReviewResumed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"reviewRetire": {
 				"paths": [
@@ -111732,13 +112516,53 @@
 				]
 			},
 			"syncHoldExclusive": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 3,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "kind"
+							},
+							{
+								"dir": "asc",
+								"field": "key"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "SyncExclusive",
+						"use": "key lookup"
+					}
+				]
 			},
 			"syncNow": {
 				"paths": []
 			},
 			"syncPause": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "SyncPaused",
+						"use": "key lookup"
+					}
+				]
 			},
 			"syncPauseTurns": {
 				"paths": []
@@ -111785,7 +112609,7 @@
 					}
 				]
 			},
-			"syncPromote": {
+			"syncPromoteAfter": {
 				"paths": [
 					{
 						"derived": false,
@@ -111806,6 +112630,23 @@
 					},
 					{
 						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "SyncServed",
+						"use": "equality lookup"
+					}
+				]
+			},
+			"syncPromoteFirst": {
+				"paths": [
+					{
+						"derived": false,
 						"fixed": 2,
 						"keys": [
 							{
@@ -111814,12 +112655,25 @@
 							},
 							{
 								"dir": "asc",
-								"field": "deployment"
+								"field": "at"
 							}
 						],
 						"method": "btree",
 						"relation": "SyncServed",
 						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "SyncServed",
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -112073,7 +112927,29 @@
 				]
 			},
 			"syncReleaseExclusive": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 3,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "kind"
+							},
+							{
+								"dir": "asc",
+								"field": "key"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "SyncReleased",
+						"use": "key lookup"
+					}
+				]
 			},
 			"syncReleasedOf": {
 				"paths": [
@@ -112382,7 +113258,25 @@
 				]
 			},
 			"syncResume": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "SyncResumed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"syncRetire": {
 				"paths": [
@@ -114127,7 +115021,25 @@
 				"paths": []
 			},
 			"writebackPause": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "WritebackPaused",
+						"use": "key lookup"
+					}
+				]
 			},
 			"writebackPauseTurns": {
 				"paths": []
@@ -114174,7 +115086,7 @@
 					}
 				]
 			},
-			"writebackPromote": {
+			"writebackPromoteAfter": {
 				"paths": [
 					{
 						"derived": false,
@@ -114195,6 +115107,23 @@
 					},
 					{
 						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "WritebackServed",
+						"use": "equality lookup"
+					}
+				]
+			},
+			"writebackPromoteFirst": {
+				"paths": [
+					{
+						"derived": false,
 						"fixed": 2,
 						"keys": [
 							{
@@ -114203,12 +115132,25 @@
 							},
 							{
 								"dir": "asc",
-								"field": "deployment"
+								"field": "at"
 							}
 						],
 						"method": "btree",
 						"relation": "WritebackServed",
 						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 1,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							}
+						],
+						"method": "btree",
+						"relation": "WritebackServed",
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -114514,7 +115456,25 @@
 				]
 			},
 			"writebackResume": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "target"
+							},
+							{
+								"dir": "asc",
+								"field": "turn"
+							}
+						],
+						"method": "btree",
+						"relation": "WritebackResumed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"writebackRetire": {
 				"paths": [

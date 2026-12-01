@@ -252,7 +252,7 @@ export const ReviewResumed = g.relation(
 export const ReviewServed = g.relation(
 	"ReviewServed",
 	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "deployment"]
+	["environment", "at"]
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -557,11 +557,7 @@ export const reviewCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(ReviewResumed, "target", "turn"), g.on(ReviewPaused, "target", "turn")),
-		g.contained(
-			g.on(ReviewPaused, "target", g.pred("turn")),
-			g.on(ReviewResumed, "target", "turn")
-		),
-		g.key(g.on(ReviewServed, "environment", "at"))
+		g.contained(g.on(ReviewPaused, "target", g.pred("turn")), g.on(ReviewResumed, "target", "turn"))
 	]
 )
 

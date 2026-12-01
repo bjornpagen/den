@@ -1097,23 +1097,34 @@ export const assignLedger = (h: AssignHandles) => {
 				),
 				(rows) =>
 					Effect.flatMap(only(rows), (row) =>
-						Effect.map(readingOf(row.now), (now) => ({
-							now,
-							serving: Option.map(Arr.head(row.serving), (served) => served.deployment)
-						}))
+						Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
 					)
 			),
-		promote: (host) =>
+		promote: (host, over) =>
 			Effect.asVoid(
-				settled(
-					h.coordinator.assignPromote.once({
-						params: {
-							environment: mintEnvironment(host.environment),
-							deployment: mintDeployment(host.deployment)
-						},
-						facts: {}
-					})
-				)
+				Option.match(over, {
+					onNone: () =>
+						settled(
+							h.coordinator.assignPromoteFirst.once({
+								params: {
+									environment: mintEnvironment(host.environment),
+									deployment: mintDeployment(host.deployment)
+								},
+								facts: {}
+							})
+						),
+					onSome: (after) =>
+						settled(
+							h.coordinator.assignPromoteAfter.once({
+								params: {
+									environment: mintEnvironment(host.environment),
+									deployment: mintDeployment(host.deployment),
+									after
+								},
+								facts: {}
+							})
+						)
+				})
 			),
 		authenticated: Effect.asVoid(
 			settled(h.commits.assignAuthenticated.once({ params: {}, facts: {} }))

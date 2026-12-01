@@ -131,7 +131,7 @@ const clockRunningRead = g.query(ClockDen).rule((r) => {
 		.find({ scope })
 })
 
-const clockLatestServed = g.query(ClockDen).rule((r) => {
+const clockLatestServed = g.query(clockCoordination).rule((r) => {
 	const { environment, at } = g.v(ClockServed, "served")
 	return r
 		.match(ClockServed, { environment, at })
@@ -158,7 +158,7 @@ export const clockDenPrograms = Object.freeze({
 						{ environment, at }
 					)
 					.match(ClockServed, { environment, at, deployment })
-					.find({ deployment })
+					.find({ deployment, at })
 			})
 		}),
 		{ "now.denNow": "millis" },
@@ -676,16 +676,45 @@ export const clockDenPrograms = Object.freeze({
 export const clockDenWorkload = g.workload(ClockDen, clockDenPrograms)
 
 export const clockCoordinatorPrograms = Object.freeze({
-	clockPromote: g.clocked(
+	clockPromoteFirst: g.clocked(
 		g.ChangeSet.empty(clockCoordination).insert(
 			ClockServed,
 			g.query(clockCoordination).rule((r) =>
-				r.find({
-					environment: r.param("environment", ClockServed.fields.environment),
-					at: r.param("denNow", ClockServed.fields.at),
-					deployment: r.param("deployment", ClockServed.fields.deployment)
-				})
+				r
+					.where(
+						r.not(ClockServed, {
+							environment: r.param("environment", ClockServed.fields.environment)
+						})
+					)
+					.find({
+						environment: r.param("environment", ClockServed.fields.environment),
+						at: r.param("denNow", ClockServed.fields.at),
+						deployment: r.param("deployment", ClockServed.fields.deployment)
+					})
 			)
+		),
+		{ denNow: "millis" },
+		{ denNow: denInstantKey }
+	),
+	clockPromoteAfter: g.clocked(
+		g.ChangeSet.empty(clockCoordination).insert(
+			ClockServed,
+			g.query(clockCoordination).rule((r) => {
+				const { environment, at: latest } = g.v(ClockServed, "served")
+				return r
+					.match(
+						clockLatestServed.bind({
+							environment: r.param("environment", ClockServed.fields.environment)
+						}),
+						{ environment, at: latest }
+					)
+					.where(r.eq(latest, r.param("after", ClockServed.fields.at)))
+					.find({
+						environment,
+						at: r.param("denNow", ClockServed.fields.at),
+						deployment: r.param("deployment", ClockServed.fields.deployment)
+					})
+			})
 		),
 		{ denNow: "millis" },
 		{ denNow: denInstantKey }

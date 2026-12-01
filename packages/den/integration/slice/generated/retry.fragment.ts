@@ -184,7 +184,7 @@ export const RetryResumed = g.relation(
 export const RetryServed = g.relation(
 	"RetryServed",
 	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "deployment"]
+	["environment", "at"]
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -451,8 +451,7 @@ export const retryCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(RetryResumed, "target", "turn"), g.on(RetryPaused, "target", "turn")),
-		g.contained(g.on(RetryPaused, "target", g.pred("turn")), g.on(RetryResumed, "target", "turn")),
-		g.key(g.on(RetryServed, "environment", "at"))
+		g.contained(g.on(RetryPaused, "target", g.pred("turn")), g.on(RetryResumed, "target", "turn"))
 	]
 )
 

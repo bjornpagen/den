@@ -242,7 +242,7 @@ export const FanResumed = g.relation(
 export const FanServed = g.relation(
 	"FanServed",
 	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "deployment"]
+	["environment", "at"]
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -546,8 +546,7 @@ export const fanCoordination = g.fragment(
 			g.on(FanReleased, "kind", "key", "turn")
 		),
 		g.contained(g.on(FanResumed, "target", "turn"), g.on(FanPaused, "target", "turn")),
-		g.contained(g.on(FanPaused, "target", g.pred("turn")), g.on(FanResumed, "target", "turn")),
-		g.key(g.on(FanServed, "environment", "at"))
+		g.contained(g.on(FanPaused, "target", g.pred("turn")), g.on(FanResumed, "target", "turn"))
 	]
 )
 

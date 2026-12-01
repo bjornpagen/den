@@ -4144,8 +4144,6 @@ COMMENT ON CONSTRAINT "__assign_scope_key_scope_6ayivwnr6w" ON "slice_den"."assi
 
 COMMENT ON CONSTRAINT "__assign_served_pk_gahaxyiegw" ON "slice_den"."assign_served" IS 'primary key of AssignServed';
 
-COMMENT ON CONSTRAINT "__assign_served_key_environment_at_br2oglxiei" ON "slice_den"."assign_served" IS 'key AssignServed(environment, at)';
-
 COMMENT ON CONSTRAINT "__assign_skipped_pk_5qhgbueof7" ON "slice_den"."assign_skipped" IS 'primary key of AssignSkipped';
 
 COMMENT ON CONSTRAINT "__assign_start_step_pk_jjcfkvptmp" ON "slice_den"."assign_start_step" IS 'primary key of AssignStartStep';
@@ -4200,8 +4198,6 @@ COMMENT ON CONSTRAINT "__chain_scope_key_scope_w373uqpwyq" ON "slice_den"."chain
 
 COMMENT ON CONSTRAINT "__chain_served_pk_wzbdafznld" ON "slice_den"."chain_served" IS 'primary key of ChainServed';
 
-COMMENT ON CONSTRAINT "__chain_served_key_environment_at_4w4zebp5cc" ON "slice_den"."chain_served" IS 'key ChainServed(environment, at)';
-
 COMMENT ON CONSTRAINT "__chain_skipped_pk_cjdtdttlyx" ON "slice_den"."chain_skipped" IS 'primary key of ChainSkipped';
 
 COMMENT ON CONSTRAINT "__chain_start_step_pk_dgda7shxb4" ON "slice_den"."chain_start_step" IS 'primary key of ChainStartStep';
@@ -4253,8 +4249,6 @@ COMMENT ON CONSTRAINT "__clock_scope_pk_dux445xz6c" ON "slice_den"."clock_scope"
 COMMENT ON CONSTRAINT "__clock_scope_key_scope_ikor7cy7lf" ON "slice_den"."clock_scope" IS 'key ClockScope(scope)';
 
 COMMENT ON CONSTRAINT "__clock_served_pk_t5lm3cvd5b" ON "slice_den"."clock_served" IS 'primary key of ClockServed';
-
-COMMENT ON CONSTRAINT "__clock_served_key_environment_at_hauem2zi7l" ON "slice_den"."clock_served" IS 'key ClockServed(environment, at)';
 
 COMMENT ON CONSTRAINT "__clock_skipped_pk_2whj2jo6zo" ON "slice_den"."clock_skipped" IS 'primary key of ClockSkipped';
 
@@ -4318,8 +4312,6 @@ COMMENT ON CONSTRAINT "__fan_scope_key_scope_ehh72plhww" ON "slice_den"."fan_sco
 
 COMMENT ON CONSTRAINT "__fan_served_pk_hcfoxxhdsr" ON "slice_den"."fan_served" IS 'primary key of FanServed';
 
-COMMENT ON CONSTRAINT "__fan_served_key_environment_at_vujtfmazkz" ON "slice_den"."fan_served" IS 'key FanServed(environment, at)';
-
 COMMENT ON CONSTRAINT "__fan_skipped_pk_22erbmfzer" ON "slice_den"."fan_skipped" IS 'primary key of FanSkipped';
 
 COMMENT ON CONSTRAINT "__fan_start_scope_pk_nnms2gjwyi" ON "slice_den"."fan_start_scope" IS 'primary key of FanStartScope';
@@ -4378,8 +4370,6 @@ COMMENT ON CONSTRAINT "__retry_scope_key_scope_cxzylhyf64" ON "slice_den"."retry
 
 COMMENT ON CONSTRAINT "__retry_served_pk_wgxtug7z34" ON "slice_den"."retry_served" IS 'primary key of RetryServed';
 
-COMMENT ON CONSTRAINT "__retry_served_key_environment_at_zs4j33ki7m" ON "slice_den"."retry_served" IS 'key RetryServed(environment, at)';
-
 COMMENT ON CONSTRAINT "__retry_skipped_pk_au5z33ql7a" ON "slice_den"."retry_skipped" IS 'primary key of RetrySkipped';
 
 COMMENT ON CONSTRAINT "__retry_start_step_pk_mp77csmi26" ON "slice_den"."retry_start_step" IS 'primary key of RetryStartStep';
@@ -4435,8 +4425,6 @@ COMMENT ON CONSTRAINT "__review_scope_pk_grsivyyp7b" ON "slice_den"."review_scop
 COMMENT ON CONSTRAINT "__review_scope_key_scope_zikoayu732" ON "slice_den"."review_scope" IS 'key ReviewScope(scope)';
 
 COMMENT ON CONSTRAINT "__review_served_pk_bkbrtbk3k7" ON "slice_den"."review_served" IS 'primary key of ReviewServed';
-
-COMMENT ON CONSTRAINT "__review_served_key_environment_at_j2urakxp5h" ON "slice_den"."review_served" IS 'key ReviewServed(environment, at)';
 
 COMMENT ON CONSTRAINT "__review_skipped_pk_ymsn25w74u" ON "slice_den"."review_skipped" IS 'primary key of ReviewSkipped';
 
@@ -4502,8 +4490,6 @@ COMMENT ON CONSTRAINT "__sync_scope_key_scope_wd7ijpypy3" ON "slice_den"."sync_s
 
 COMMENT ON CONSTRAINT "__sync_served_pk_ed5gkrpyzv" ON "slice_den"."sync_served" IS 'primary key of SyncServed';
 
-COMMENT ON CONSTRAINT "__sync_served_key_environment_at_3kbjxk2orn" ON "slice_den"."sync_served" IS 'key SyncServed(environment, at)';
-
 COMMENT ON CONSTRAINT "__sync_skipped_pk_yutjqacvws" ON "slice_den"."sync_skipped" IS 'primary key of SyncSkipped';
 
 COMMENT ON CONSTRAINT "__sync_start_step_pk_4dv7h6kuu3" ON "slice_den"."sync_start_step" IS 'primary key of SyncStartStep';
@@ -4555,8 +4541,6 @@ COMMENT ON CONSTRAINT "__writeback_scope_pk_aywjorzcsy" ON "slice_den"."writebac
 COMMENT ON CONSTRAINT "__writeback_scope_key_scope_lessf5blgh" ON "slice_den"."writeback_scope" IS 'key WritebackScope(scope)';
 
 COMMENT ON CONSTRAINT "__writeback_served_pk_pw2fwekjjm" ON "slice_den"."writeback_served" IS 'primary key of WritebackServed';
-
-COMMENT ON CONSTRAINT "__writeback_served_key_environment_at_scdyousa7k" ON "slice_den"."writeback_served" IS 'key WritebackServed(environment, at)';
 
 COMMENT ON CONSTRAINT "__writeback_skipped_pk_3pijvusl26" ON "slice_den"."writeback_skipped" IS 'primary key of WritebackSkipped';
 

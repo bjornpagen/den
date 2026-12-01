@@ -214,7 +214,7 @@ export const ChainResumed = g.relation(
 export const ChainServed = g.relation(
 	"ChainServed",
 	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "deployment"]
+	["environment", "at"]
 )
 
 /** The records of the rows step Page's read `weights` found, grizzle's of its query: each column the query's own field, each attachment a relation under its owner, its name grizzle's, keyed by a row's digest alone, so every root that found a row shares it. */
@@ -477,8 +477,7 @@ export const chainCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(ChainResumed, "target", "turn"), g.on(ChainPaused, "target", "turn")),
-		g.contained(g.on(ChainPaused, "target", g.pred("turn")), g.on(ChainResumed, "target", "turn")),
-		g.key(g.on(ChainServed, "environment", "at"))
+		g.contained(g.on(ChainPaused, "target", g.pred("turn")), g.on(ChainResumed, "target", "turn"))
 	]
 )
 

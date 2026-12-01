@@ -354,10 +354,13 @@ export interface Coordination {
 	readonly resume: (target: string) => Effect.Effect<void, Settled | UnknownPauseTarget>
 }
 
-/** A turn's first reading: the database's instant, and the deployment its environment serves, none before any. */
+/**
+ * A turn's first reading: the database's instant, and the deployment its environment serves with the instant of the
+ * promotion that made it the one, none before any.
+ */
 export interface Reading {
 	readonly now: Instant
-	readonly serving: Option.Option<string>
+	readonly serving: Option.Option<{ readonly deployment: string; readonly at: Instant }>
 }
 
 /**
@@ -385,14 +388,18 @@ export interface Ledger<R, F extends string> {
 	readonly reading: (environment: EnvironmentName) => Effect.Effect<Reading, Settled>
 	/**
 	 * The promotion of `host`'s deployment to serve its environment, from the call's reading of the database's clock: the
-	 * deploy step's, which replaces the deployment the environment served before. A deployment is promoted once: a
-	 * promotion of one the environment holds already, served or replaced, is refused on its key (`<P>Served`'s) and writes
-	 * nothing.
+	 * deploy step's, which replaces the deployment the environment served before. `over` is the latest promotion the
+	 * caller read, by its instant, none for an environment it read none of: the promotion writes only where that one is
+	 * still the environment's latest, in its one statement, and otherwise writes nothing, since another promotion came
+	 * after what the caller decided on.
 	 */
-	readonly promote: (host: {
-		readonly environment: EnvironmentName
-		readonly deployment: DeploymentId
-	}) => Effect.Effect<void, Settled>
+	readonly promote: (
+		host: {
+			readonly environment: EnvironmentName
+			readonly deployment: DeploymentId
+		},
+		over: Option.Option<Instant>
+	) => Effect.Effect<void, Settled>
 	readonly stepOf: (at: StepKey) => Effect.Effect<Option.Option<Located<R>>, Settled>
 	readonly resultOf: (at: StepKey) => Effect.Effect<Option.Option<Outcome>, Settled>
 	readonly heldOf: (at: StepKey) => Effect.Effect<Option.Option<bigint>, Settled>

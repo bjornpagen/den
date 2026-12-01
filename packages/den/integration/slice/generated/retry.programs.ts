@@ -133,7 +133,7 @@ const retryRunningRead = g.query(RetryDen).rule((r) => {
 		.find({ scope })
 })
 
-const retryLatestServed = g.query(RetryDen).rule((r) => {
+const retryLatestServed = g.query(retryCoordination).rule((r) => {
 	const { environment, at } = g.v(RetryServed, "served")
 	return r
 		.match(RetryServed, { environment, at })
@@ -160,7 +160,7 @@ export const retryDenPrograms = Object.freeze({
 						{ environment, at }
 					)
 					.match(RetryServed, { environment, at, deployment })
-					.find({ deployment })
+					.find({ deployment, at })
 			})
 		}),
 		{ "now.denNow": "millis" },
@@ -912,16 +912,45 @@ export const retryDenPrograms = Object.freeze({
 export const retryDenWorkload = g.workload(RetryDen, retryDenPrograms)
 
 export const retryCoordinatorPrograms = Object.freeze({
-	retryPromote: g.clocked(
+	retryPromoteFirst: g.clocked(
 		g.ChangeSet.empty(retryCoordination).insert(
 			RetryServed,
 			g.query(retryCoordination).rule((r) =>
-				r.find({
-					environment: r.param("environment", RetryServed.fields.environment),
-					at: r.param("denNow", RetryServed.fields.at),
-					deployment: r.param("deployment", RetryServed.fields.deployment)
-				})
+				r
+					.where(
+						r.not(RetryServed, {
+							environment: r.param("environment", RetryServed.fields.environment)
+						})
+					)
+					.find({
+						environment: r.param("environment", RetryServed.fields.environment),
+						at: r.param("denNow", RetryServed.fields.at),
+						deployment: r.param("deployment", RetryServed.fields.deployment)
+					})
 			)
+		),
+		{ denNow: "millis" },
+		{ denNow: denInstantKey }
+	),
+	retryPromoteAfter: g.clocked(
+		g.ChangeSet.empty(retryCoordination).insert(
+			RetryServed,
+			g.query(retryCoordination).rule((r) => {
+				const { environment, at: latest } = g.v(RetryServed, "served")
+				return r
+					.match(
+						retryLatestServed.bind({
+							environment: r.param("environment", RetryServed.fields.environment)
+						}),
+						{ environment, at: latest }
+					)
+					.where(r.eq(latest, r.param("after", RetryServed.fields.at)))
+					.find({
+						environment,
+						at: r.param("denNow", RetryServed.fields.at),
+						deployment: r.param("deployment", RetryServed.fields.deployment)
+					})
+			})
 		),
 		{ denNow: "millis" },
 		{ denNow: denInstantKey }

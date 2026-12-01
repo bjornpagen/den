@@ -116,7 +116,7 @@ const writebackRunningRead = g.query(WritebackDen).rule((r) => {
 		.find({ scope })
 })
 
-const writebackLatestServed = g.query(WritebackDen).rule((r) => {
+const writebackLatestServed = g.query(writebackCoordination).rule((r) => {
 	const { environment, at } = g.v(WritebackServed, "served")
 	return r
 		.match(WritebackServed, { environment, at })
@@ -143,7 +143,7 @@ export const writebackDenPrograms = Object.freeze({
 						{ environment, at }
 					)
 					.match(WritebackServed, { environment, at, deployment })
-					.find({ deployment })
+					.find({ deployment, at })
 			})
 		}),
 		{ "now.denNow": "millis" },
@@ -529,16 +529,45 @@ export const writebackDenPrograms = Object.freeze({
 export const writebackDenWorkload = g.workload(WritebackDen, writebackDenPrograms)
 
 export const writebackCoordinatorPrograms = Object.freeze({
-	writebackPromote: g.clocked(
+	writebackPromoteFirst: g.clocked(
 		g.ChangeSet.empty(writebackCoordination).insert(
 			WritebackServed,
 			g.query(writebackCoordination).rule((r) =>
-				r.find({
-					environment: r.param("environment", WritebackServed.fields.environment),
-					at: r.param("denNow", WritebackServed.fields.at),
-					deployment: r.param("deployment", WritebackServed.fields.deployment)
-				})
+				r
+					.where(
+						r.not(WritebackServed, {
+							environment: r.param("environment", WritebackServed.fields.environment)
+						})
+					)
+					.find({
+						environment: r.param("environment", WritebackServed.fields.environment),
+						at: r.param("denNow", WritebackServed.fields.at),
+						deployment: r.param("deployment", WritebackServed.fields.deployment)
+					})
 			)
+		),
+		{ denNow: "millis" },
+		{ denNow: denInstantKey }
+	),
+	writebackPromoteAfter: g.clocked(
+		g.ChangeSet.empty(writebackCoordination).insert(
+			WritebackServed,
+			g.query(writebackCoordination).rule((r) => {
+				const { environment, at: latest } = g.v(WritebackServed, "served")
+				return r
+					.match(
+						writebackLatestServed.bind({
+							environment: r.param("environment", WritebackServed.fields.environment)
+						}),
+						{ environment, at: latest }
+					)
+					.where(r.eq(latest, r.param("after", WritebackServed.fields.at)))
+					.find({
+						environment,
+						at: r.param("denNow", WritebackServed.fields.at),
+						deployment: r.param("deployment", WritebackServed.fields.deployment)
+					})
+			})
 		),
 		{ denNow: "millis" },
 		{ denNow: denInstantKey }

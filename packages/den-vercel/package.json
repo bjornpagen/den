@@ -10,6 +10,7 @@
 		"#*": "./src/*"
 	},
 	"exports": {
+		"./alias": "./src/alias.ts",
 		"./census": "./src/census.ts",
 		"./config": "./src/config.ts",
 		"./consumer": "./src/consumer.ts",

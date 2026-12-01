@@ -1101,23 +1101,34 @@ export const retryLedger = (h: RetryHandles) => {
 				),
 				(rows) =>
 					Effect.flatMap(only(rows), (row) =>
-						Effect.map(readingOf(row.now), (now) => ({
-							now,
-							serving: Option.map(Arr.head(row.serving), (served) => served.deployment)
-						}))
+						Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
 					)
 			),
-		promote: (host) =>
+		promote: (host, over) =>
 			Effect.asVoid(
-				settled(
-					h.coordinator.retryPromote.once({
-						params: {
-							environment: mintEnvironment(host.environment),
-							deployment: mintDeployment(host.deployment)
-						},
-						facts: {}
-					})
-				)
+				Option.match(over, {
+					onNone: () =>
+						settled(
+							h.coordinator.retryPromoteFirst.once({
+								params: {
+									environment: mintEnvironment(host.environment),
+									deployment: mintDeployment(host.deployment)
+								},
+								facts: {}
+							})
+						),
+					onSome: (after) =>
+						settled(
+							h.coordinator.retryPromoteAfter.once({
+								params: {
+									environment: mintEnvironment(host.environment),
+									deployment: mintDeployment(host.deployment),
+									after
+								},
+								facts: {}
+							})
+						)
+				})
 			),
 		authenticated: Effect.asVoid(
 			settled(h.commits.retryAuthenticated.once({ params: {}, facts: {} }))
