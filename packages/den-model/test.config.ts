@@ -50,7 +50,7 @@ const importBudgetMillis = 1_635
  * the runner's own, since the model needs no database; and the library's operators alone for mutation.
  */
 export default defineRunner({
-	budget: { kind: "cpu", run: runBudgetMillis, import: importBudgetMillis },
+	budget: { run: runBudgetMillis, import: importBudgetMillis },
 	include: ["src/**/*.test.ts"],
 	smallStack: [],
 	conditions: [],

@@ -71247,7 +71247,7 @@
 	},
 	"schema": "slice",
 	"schemaName": "Slice",
-	"seal": "3af76b931d135bff7ff4aaaf483840334c9312693e4cefa0d0594afba77301d4",
+	"seal": "e7bfb14858e07a8be7680837e0c935182ac9527c27978e295cd5aaa61eaa029c",
 	"theory": {
 		"laws": {
 			"__assign_admitted_in_assign_scope_k674zmpvkp": {

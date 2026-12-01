@@ -65,7 +65,7 @@ const importBudgetMillis = 9_379
  * pg.config.ts's spec where it is not, and the members stop once the run ends, however it ends.
  */
 export default defineRunner({
-	budget: { kind: "cpu", run: runBudgetMillis, import: importBudgetMillis },
+	budget: { run: runBudgetMillis, import: importBudgetMillis },
 	include: ["integration/**/*.test.ts"],
 	smallStack: [],
 	conditions: [],

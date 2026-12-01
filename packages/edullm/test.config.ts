@@ -50,7 +50,7 @@ const importBudgetMillis = 1_675
  * network, so the runner provides them no service of the repository's.
  */
 export default defineRunner({
-	budget: { kind: "cpu", run: runBudgetMillis, import: importBudgetMillis },
+	budget: { run: runBudgetMillis, import: importBudgetMillis },
 	include: ["test/**/*.test.ts"],
 	smallStack: [],
 	conditions: [],
