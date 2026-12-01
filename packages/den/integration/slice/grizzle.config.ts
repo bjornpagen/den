@@ -2,21 +2,17 @@ import net from "node:net"
 import * as g from "@bjornpagen/grizzle"
 import { Config, Effect } from "effect"
 import pgDriver from "pg"
-import { App } from "#integration/slice/app.ts"
-import { Composing } from "#integration/slice/composing.ts"
-import { AppLogin, Worker } from "#integration/slice/logins.ts"
 
 /**
  * The slice's configuration. `grizzle generate` and `grizzle check` never call its connection; `grizzle migrate` and
  * `grizzle uninstall`, which a suite runs for its own database, call it with the suite's database, role prefix,
  * cluster CA and owner password in the process's environment (support/slice.ts). Every installation of it is a suite's,
  * under its template's role prefix, `t` and the last twelve hex digits of its build's key (support/slice.ts
- * templatePrefixOf), so the longest prefix is 13 bytes (rolePrefixBytes). Its logins are den's worker, the app's, and
- * the app's composing login (composing.ts), whose role composes derived requests into writes of its own.
+ * templatePrefixOf), so the longest prefix is 13 bytes (rolePrefixBytes). Its installations (installations.ts) are
+ * imported only by the commands that compile them.
  */
 export default g.defineConfig({
-	schemas: [App],
-	logins: [Worker, AppLogin, Composing],
+	installations: () => import("#integration/slice/installations.ts"),
 	migrations: "migrations",
 	rolePrefixBytes: 13,
 	connection: () => ({

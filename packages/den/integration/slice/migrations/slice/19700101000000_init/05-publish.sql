@@ -2,7 +2,7 @@ CREATE PUBLICATION "__live_wzkq6p2yii"
   FOR TABLE "slice_den"."assign_admitted" ("root", "scope"), "slice_den"."__assign_assignment_input_jkityquzjz" ("root", "scope"), "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" ("root", "scope", "ordinal"), "slice_den"."__assign_assignment_input_mode_nearest_rphbo3zi77" ("root", "scope"), "slice_den"."__assign_assignment_input_mode_within_ct54emb5dy" ("root", "scope"), "slice_den"."__assign_assignment_input_near_6teditkssg" ("root", "scope", "ordinal"), "slice_den"."assign_claim" ("root", "step", "attempt"), "slice_den"."__assign_decide_input_x2ivfl6dr6" ("root", "step"), "slice_den"."__assign_decide_input_exclude_hsjt7zirht" ("root", "step", "ordinal"), "slice_den"."__assign_decide_input_mode_nearest_cl7wnjtnl6" ("root", "step"), "slice_den"."__assign_decide_input_mode_within_wyrtyk7xxz" ("root", "step"), "slice_den"."__assign_decide_output_lzpgzlkjyw" ("root", "step"), "slice_den"."__assign_decide_output_stage_rest_zhvgamofet" ("root", "step"), "slice_den"."__assign_decide_output_stage_serve_t5rc4e7rkh" ("root", "step"), "slice_den"."__assign_decide_output_weighed_3owmsgm56c" ("root", "step", "ordinal"), "slice_den"."__assign_decide_read_nearest_rpgjzn2izt" ("root", "step", "ordinal"), "slice_den"."__assign_decide_read_nearest_rgphb72gov" ("digest"), "slice_den"."__assign_decide_read_seen_imbphpples" ("root", "step", "ordinal"), "slice_den"."__assign_decide_read_seen_74cjs74p4e" ("digest"), "slice_den"."__assign_embed_input_plsl5oyfme" ("root", "step"), "slice_den"."__assign_embed_input_exclude_jck2tra3om" ("root", "step", "ordinal"), "slice_den"."__assign_embed_input_mode_nearest_arzebnvbjm" ("root", "step"), "slice_den"."__assign_embed_input_mode_within_ngfsonab43" ("root", "step"), "slice_den"."__assign_embed_input_near_jmllazcmpe" ("root", "step", "ordinal"), "slice_den"."assign_fenced" ("root", "step", "attempt"), "slice_den"."assign_finish" ("root", "scope"), "slice_den"."assign_held" ("root", "step"), "slice_den"."assign_paused" ("target", "turn"), "slice_den"."assign_result" ("root", "step"), "slice_den"."assign_resumed" ("target", "turn"), "slice_den"."assign_retry" ("root", "step", "attempt"), "slice_den"."assign_root" ("root"), "slice_den"."assign_scope" ("root", "scope"), "slice_den"."assign_skipped" ("root", "scope"), "slice_den"."assign_step" ("root", "step"), "slice"."assigned" ("learner"), "slice_den"."audit" ("step"), "slice"."built" ("build"), "slice_den"."chain_admitted" ("root", "scope"), "slice_den"."__chain_chain_run_input_bmdsmqbrk2" ("root", "scope"), "slice_den"."chain_claim" ("root", "step", "attempt"), "slice_den"."chain_fenced" ("root", "step", "attempt"), "slice_den"."chain_finish" ("root", "scope"), "slice_den"."chain_held" ("root", "step"), "slice_den"."__chain_next_hix6yqf25z" ("root", "from", "ordinal"), "slice_den"."__chain_ordered_input_tlj4ihbubo" ("root", "scope"), "slice_den"."__chain_page_input_kbmuk2fo2o" ("root", "step"), "slice_den"."__chain_page_input_after_lml64urvyw" ("root", "step"), "slice_den"."__chain_page_output_ar56neu7kw" ("root", "step"), "slice_den"."__chain_page_output_next_ettneiluga" ("root", "step"), "slice_den"."__chain_page_read_earlier_z5dqatdfnb" ("digest"), "slice_den"."__chain_page_read_tree_mt76djloc5" ("root", "step", "ordinal"), "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" ("digest", "at"), "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at"), "slice_den"."__chain_page_read_tree_nd6esoa3d3" ("digest"), "slice_den"."__chain_page_read_weights_fcely5x3ye" ("root", "step", "ordinal"), "slice_den"."__chain_page_read_weights_as4vhffas4" ("digest"), "slice_den"."chain_paused" ("target", "turn"), "slice_den"."chain_requested_with" ("root"), "slice_den"."chain_result" ("root", "step"), "slice_den"."chain_resumed" ("target", "turn"), "slice_den"."chain_retry" ("root", "step", "attempt"), "slice_den"."chain_root" ("root"), "slice_den"."chain_scope" ("root", "scope"), "slice_den"."chain_skipped" ("root", "scope"), "slice_den"."chain_start_step" ("root", "scope", "ordinal"), "slice_den"."chain_step" ("root", "step"), "slice"."chimed" ("hour", "bell"), "slice_den"."clock_admitted" ("root", "scope"), "slice_den"."__clock_chime_input_nc7szz5fdz" ("root", "step"), "slice_den"."clock_claim" ("root", "step", "attempt"), "slice_den"."__clock_close_input_h75u27cqtv" ("root", "step"), "slice_den"."clock_fenced" ("root", "step", "attempt"), "slice_den"."clock_finish" ("root", "scope"), "slice_den"."clock_held" ("root", "step"), "slice_den"."__clock_hourly_input_nq4knj5mda" ("root", "scope"), "slice_den"."clock_paused" ("target", "turn"), "slice_den"."clock_result" ("root", "step"), "slice_den"."clock_resumed" ("target", "turn"), "slice_den"."clock_retry" ("root", "step", "attempt"), "slice_den"."clock_root" ("root"), "slice_den"."clock_scope" ("root", "scope"), "slice_den"."__clock_sitting_input_rjgg4hnzuz" ("root", "scope"), "slice_den"."clock_skipped" ("root", "scope"), "slice_den"."clock_step" ("root", "step"), "slice"."concluded" ("learner"), "slice"."copied" ("relation", "run"), "slice"."cursor" ("feed", "position"), "slice"."delivered" ("attempt"), "slice_den"."fan_admitted" ("root", "scope"), "slice_den"."__fan_batch_finish_output_w3ybhcpn32" ("root", "step"), "slice_den"."__fan_batch_input_g7ltcwxihg" ("root", "scope"), "slice_den"."fan_claim" ("root", "step", "attempt"), "slice_den"."__fan_dust_input_nl5ryyxwda" ("root", "step"), "slice_den"."fan_ended" ("root", "step", "attempt"), "slice_den"."fan_exclusive" ("kind", "key", "turn"), "slice_den"."fan_exclusive_key" ("root", "scope"), "slice_den"."__fan_fan_run_input_lbk743wucv" ("root", "scope"), "slice_den"."fan_fenced" ("root", "step", "attempt"), "slice_den"."fan_finish" ("root", "scope"), "slice_den"."fan_held" ("root", "step"), "slice_den"."fan_hold" ("resource", "root", "step", "attempt"), "slice_den"."__fan_mop_input_dygkjxsbxg" ("root", "step"), "slice_den"."fan_paused" ("target", "turn"), "slice_den"."fan_released" ("kind", "key", "turn"), "slice_den"."fan_result" ("root", "step"), "slice_den"."fan_resumed" ("target", "turn"), "slice_den"."fan_retry" ("root", "step", "attempt"), "slice_den"."fan_root" ("root"), "slice_den"."fan_scope" ("root", "scope"), "slice_den"."fan_skipped" ("root", "scope"), "slice_den"."__fan_square_input_nrma7ymfpq" ("root", "step"), "slice_den"."__fan_square_output_gjyqmfzpg4" ("root", "step"), "slice_den"."fan_start_scope" ("root", "scope", "ordinal"), "slice_den"."fan_start_step" ("root", "scope", "ordinal"), "slice_den"."fan_step" ("root", "step"), "slice_den"."__fan_sweep_input_zh2fwcaxpj" ("root", "scope"), "slice_den"."__fan_wanted_input_chczog66p4" ("root", "scope"), "slice_den"."__fan_wanted_key_zqopchzdok" ("root"), "slice_den"."fan_within" ("root", "scope"), "slice"."heard" ("key"), "slice"."item" ("feed", "seq", "n"), "slice"."order" ("order"), "slice"."passage", "slice_den"."retry_admitted" ("root", "scope"), "slice_den"."__retry_brittle_input_zxa27dfpcf" ("root", "step"), "slice_den"."__retry_brittle_output_bvdj5xglgr" ("root", "step"), "slice_den"."retry_claim" ("root", "step", "attempt"), "slice_den"."retry_exhausted" ("root", "step"), "slice_den"."retry_fenced" ("root", "step", "attempt"), "slice_den"."retry_finish" ("root", "scope"), "slice_den"."retry_held" ("root", "step"), "slice_den"."__retry_ladders_input_kwlnpvmkji" ("root", "scope"), "slice_den"."__retry_patient_input_jgz2ypwo6h" ("root", "step"), "slice_den"."__retry_patient_output_4efhqtb55s" ("root", "step"), "slice_den"."retry_paused" ("target", "turn"), "slice_den"."__retry_polite_input_i6nfplmbrq" ("root", "step"), "slice_den"."__retry_polite_output_5gkkilaesu" ("root", "step"), "slice_den"."retry_result" ("root", "step"), "slice_den"."retry_resumed" ("target", "turn"), "slice_den"."retry_retry" ("root", "step", "attempt"), "slice_den"."retry_root" ("root"), "slice_den"."retry_scope" ("root", "scope"), "slice_den"."retry_skipped" ("root", "scope"), "slice_den"."__retry_steadfast_input_ktw6jkjsgs" ("root", "step"), "slice_den"."__retry_steadfast_output_mluqjs7euo" ("root", "step"), "slice_den"."retry_step" ("root", "step"), "slice_den"."__retry_throttled_input_khzxxl3wcp" ("root", "scope"), "slice_den"."__retry_unhurried_input_2o2io4czfn" ("root", "scope"), "slice_den"."review_admitted" ("root", "scope"), "slice_den"."__review_analyze_input_ihh24uynlq" ("root", "step"), "slice_den"."__review_analyze_output_q7frt4d7gx" ("root", "step"), "slice_den"."review_claim" ("root", "step", "attempt"), "slice_den"."review_ended" ("root", "step", "attempt"), "slice_den"."review_fenced" ("root", "step", "attempt"), "slice_den"."review_finish" ("root", "scope"), "slice_den"."__review_gather_input_ctew4fh6k4" ("root", "step"), "slice_den"."__review_gather_input_sizes_bcltwv6ebr" ("root", "step", "ordinal"), "slice_den"."review_held" ("root", "step"), "slice_den"."review_hold" ("resource", "root", "step", "attempt"), "slice_den"."review_paused" ("target", "turn"), "slice_den"."__review_questions_finish_output_fzoucv66df" ("root", "step"), "slice_den"."__review_questions_input_mdxrdossfi" ("root", "scope"), "slice_den"."review_result" ("root", "step"), "slice_den"."review_resumed" ("target", "turn"), "slice_den"."review_retry" ("root", "step", "attempt"), "slice_den"."__review_review_run_input_jzp47telwo" ("root", "scope"), "slice_den"."__review_review_run_input_sizes_cuh2lwogrl" ("root", "scope", "ordinal"), "slice_den"."review_root" ("root"), "slice_den"."__review_save_input_co47sfi2mr" ("root", "step"), "slice_den"."__review_save_output_lyuy6h4srf" ("root", "step"), "slice_den"."review_scope" ("root", "scope"), "slice_den"."review_skipped" ("root", "scope"), "slice_den"."review_step" ("root", "step"), "slice_den"."review_within" ("root", "scope"), "slice"."reviewed" ("review", "group"), "slice"."seen" ("learner", "passage"), "slice"."settled" ("batch"), "slice"."summary" ("review"), "slice_den"."sync_admitted" ("root", "scope"), "slice_den"."__sync_build_input_2ax6pwgsaz" ("root", "step"), "slice_den"."sync_claim" ("root", "step", "attempt"), "slice_den"."__sync_copy_input_wrlz7dd6wx" ("root", "step"), "slice_den"."sync_exclusive" ("kind", "key", "turn"), "slice_den"."sync_exclusive_key" ("root", "scope"), "slice_den"."sync_fenced" ("root", "step", "attempt"), "slice_den"."sync_finish" ("root", "scope"), "slice_den"."__sync_gold_input_3odt2l5j2i" ("root", "scope"), "slice_den"."sync_held" ("root", "step"), "slice_den"."sync_paused" ("target", "turn"), "slice_den"."sync_released" ("kind", "key", "turn"), "slice_den"."sync_result" ("root", "step"), "slice_den"."sync_resumed" ("target", "turn"), "slice_den"."sync_retry" ("root", "step", "attempt"), "slice_den"."sync_root" ("root"), "slice_den"."sync_scope" ("root", "scope"), "slice_den"."sync_skipped" ("root", "scope"), "slice_den"."sync_step" ("root", "step"), "slice_den"."__sync_sync_run_input_qo4lf3kyiy" ("root", "scope"), "slice"."tally" ("batch"), "slice"."weight" ("feed", "factor"), "slice_den"."writeback_admitted" ("root", "scope"), "slice_den"."writeback_claim" ("root", "step", "attempt"), "slice_den"."__writeback_deliver_input_ka7ox24nbt" ("root", "step"), "slice_den"."writeback_fenced" ("root", "step", "attempt"), "slice_den"."writeback_finish" ("root", "scope"), "slice_den"."writeback_held" ("root", "step"), "slice_den"."writeback_paused" ("target", "turn"), "slice_den"."writeback_result" ("root", "step"), "slice_den"."writeback_resumed" ("target", "turn"), "slice_den"."writeback_retry" ("root", "step", "attempt"), "slice_den"."writeback_root" ("root"), "slice_den"."writeback_scope" ("root", "scope"), "slice_den"."writeback_skipped" ("root", "scope"), "slice_den"."writeback_step" ("root", "step"), "slice_den"."__writeback_writeback_input_zalrrn5ggs" ("root", "scope"), "slice"."__ledger"
   WITH (publish_generated_columns = stored);
 
-SELECT "r1"."c1"::"slice"."__domain_gfw43vigph" AS "value"
+SELECT "r1"."c1"::"slice"."__domain_azhscbpabj" AS "value"
 FROM (VALUES (2::bigint) OFFSET 0) AS "r1"("c1");
 
 CREATE ROLE :"slice_seats__app" LOGIN NOINHERIT;
@@ -1299,11 +1299,11 @@ FROM "slice_den"."__writeback_writeback_input_zalrrn5ggs" AS "v305";
 
 CREATE VIEW "slice_seats__fan_den"."fan_live" ("attempt", "resource", "resource_name", "root", "seat", "step", "until") WITH (security_barrier) AS
 SELECT "v1n1"."c64", "v1n1"."c65", ("slice"."__fan_resource_names_tugc7yp6xo"())["v1n1"."c65" + 1]::"pg_catalog"."text", "v1n1"."c66", "v1n1"."c67", "v1n1"."c68", "v1n1"."c69"
-FROM (SELECT "v1n2"."attempt"::"slice"."__domain_gfw43vigph", "v1n2"."resource"::"slice_den"."fan_resource", "v1n2"."root", "v1n2"."seat"::"slice"."__domain_gfw43vigph", "v1n2"."step", "v1n3"."c9"::"slice"."__domain_mxhao3k6ss" FROM "slice_den"."fan_hold" AS "v1n2" CROSS JOIN LATERAL (SELECT "v1n4"."attempt", "v1n4"."root", "v1n4"."step", "v1n4"."until" FROM "slice_den"."fan_claim" AS "v1n4" WHERE "v1n2"."attempt" = "v1n4"."attempt" AND "v1n2"."root" = "v1n4"."root" AND "v1n2"."step" = "v1n4"."step" OFFSET 0) AS "v1n3"("c6", "c7", "c8", "c9") WHERE NOT EXISTS (SELECT 1 FROM (SELECT "v1n6"."attempt", "v1n6"."root", "v1n6"."step" FROM "slice_den"."fan_ended" AS "v1n6" WHERE "v1n6"."attempt" = "v1n2"."attempt" AND "v1n6"."root" = "v1n2"."root" AND "v1n6"."step" = "v1n2"."step" OFFSET 0) AS "v1n5"("c28", "c29", "c30")) AND NOT EXISTS (SELECT 1 FROM (SELECT "v1n8"."attempt", "v1n8"."root", "v1n8"."step" FROM "slice_den"."fan_held" AS "v1n8" WHERE "v1n8"."attempt" = "v1n2"."attempt" AND "v1n8"."root" = "v1n2"."root" AND "v1n8"."step" = "v1n2"."step" OFFSET 0) AS "v1n7"("c43", "c44", "c45")) OFFSET 0::bigint) AS "v1n1"("c64", "c65", "c66", "c67", "c68", "c69");
+FROM (SELECT "v1n2"."attempt"::"slice"."__domain_azhscbpabj", "v1n2"."resource"::"slice_den"."fan_resource", "v1n2"."root", "v1n2"."seat"::"slice"."__domain_azhscbpabj", "v1n2"."step", "v1n3"."c9"::"slice"."__domain_gb3yxhowih" FROM "slice_den"."fan_hold" AS "v1n2" CROSS JOIN LATERAL (SELECT "v1n4"."attempt", "v1n4"."root", "v1n4"."step", "v1n4"."until" FROM "slice_den"."fan_claim" AS "v1n4" WHERE "v1n2"."attempt" = "v1n4"."attempt" AND "v1n2"."root" = "v1n4"."root" AND "v1n2"."step" = "v1n4"."step" OFFSET 0) AS "v1n3"("c6", "c7", "c8", "c9") WHERE NOT EXISTS (SELECT 1 FROM (SELECT "v1n6"."attempt", "v1n6"."root", "v1n6"."step" FROM "slice_den"."fan_ended" AS "v1n6" WHERE "v1n6"."attempt" = "v1n2"."attempt" AND "v1n6"."root" = "v1n2"."root" AND "v1n6"."step" = "v1n2"."step" OFFSET 0) AS "v1n5"("c28", "c29", "c30")) AND NOT EXISTS (SELECT 1 FROM (SELECT "v1n8"."attempt", "v1n8"."root", "v1n8"."step" FROM "slice_den"."fan_held" AS "v1n8" WHERE "v1n8"."attempt" = "v1n2"."attempt" AND "v1n8"."root" = "v1n2"."root" AND "v1n8"."step" = "v1n2"."step" OFFSET 0) AS "v1n7"("c43", "c44", "c45")) OFFSET 0::bigint) AS "v1n1"("c64", "c65", "c66", "c67", "c68", "c69");
 
 CREATE VIEW "slice_seats__review_den"."review_live" ("attempt", "resource", "resource_name", "root", "seat", "step", "until") WITH (security_barrier) AS
 SELECT "v1n1"."c64", "v1n1"."c65", ("slice"."__review_resource_names_ixi3gnpcnp"())["v1n1"."c65" + 1]::"pg_catalog"."text", "v1n1"."c66", "v1n1"."c67", "v1n1"."c68", "v1n1"."c69"
-FROM (SELECT "v1n2"."attempt"::"slice"."__domain_gfw43vigph", "v1n2"."resource"::"slice_den"."review_resource", "v1n2"."root", "v1n2"."seat"::"slice"."__domain_gfw43vigph", "v1n2"."step", "v1n3"."c9"::"slice"."__domain_mxhao3k6ss" FROM "slice_den"."review_hold" AS "v1n2" CROSS JOIN LATERAL (SELECT "v1n4"."attempt", "v1n4"."root", "v1n4"."step", "v1n4"."until" FROM "slice_den"."review_claim" AS "v1n4" WHERE "v1n2"."attempt" = "v1n4"."attempt" AND "v1n2"."root" = "v1n4"."root" AND "v1n2"."step" = "v1n4"."step" OFFSET 0) AS "v1n3"("c6", "c7", "c8", "c9") WHERE NOT EXISTS (SELECT 1 FROM (SELECT "v1n6"."attempt", "v1n6"."root", "v1n6"."step" FROM "slice_den"."review_ended" AS "v1n6" WHERE "v1n6"."attempt" = "v1n2"."attempt" AND "v1n6"."root" = "v1n2"."root" AND "v1n6"."step" = "v1n2"."step" OFFSET 0) AS "v1n5"("c28", "c29", "c30")) AND NOT EXISTS (SELECT 1 FROM (SELECT "v1n8"."attempt", "v1n8"."root", "v1n8"."step" FROM "slice_den"."review_held" AS "v1n8" WHERE "v1n8"."attempt" = "v1n2"."attempt" AND "v1n8"."root" = "v1n2"."root" AND "v1n8"."step" = "v1n2"."step" OFFSET 0) AS "v1n7"("c43", "c44", "c45")) OFFSET 0::bigint) AS "v1n1"("c64", "c65", "c66", "c67", "c68", "c69");
+FROM (SELECT "v1n2"."attempt"::"slice"."__domain_azhscbpabj", "v1n2"."resource"::"slice_den"."review_resource", "v1n2"."root", "v1n2"."seat"::"slice"."__domain_azhscbpabj", "v1n2"."step", "v1n3"."c9"::"slice"."__domain_gb3yxhowih" FROM "slice_den"."review_hold" AS "v1n2" CROSS JOIN LATERAL (SELECT "v1n4"."attempt", "v1n4"."root", "v1n4"."step", "v1n4"."until" FROM "slice_den"."review_claim" AS "v1n4" WHERE "v1n2"."attempt" = "v1n4"."attempt" AND "v1n2"."root" = "v1n4"."root" AND "v1n2"."step" = "v1n4"."step" OFFSET 0) AS "v1n3"("c6", "c7", "c8", "c9") WHERE NOT EXISTS (SELECT 1 FROM (SELECT "v1n6"."attempt", "v1n6"."root", "v1n6"."step" FROM "slice_den"."review_ended" AS "v1n6" WHERE "v1n6"."attempt" = "v1n2"."attempt" AND "v1n6"."root" = "v1n2"."root" AND "v1n6"."step" = "v1n2"."step" OFFSET 0) AS "v1n5"("c28", "c29", "c30")) AND NOT EXISTS (SELECT 1 FROM (SELECT "v1n8"."attempt", "v1n8"."root", "v1n8"."step" FROM "slice_den"."review_held" AS "v1n8" WHERE "v1n8"."attempt" = "v1n2"."attempt" AND "v1n8"."root" = "v1n2"."root" AND "v1n8"."step" = "v1n2"."step" OFFSET 0) AS "v1n7"("c43", "c44", "c45")) OFFSET 0::bigint) AS "v1n1"("c64", "c65", "c66", "c67", "c68", "c69");
 
 GRANT :"slice_seats__assign_coordinator" TO :"slice_seats__worker" WITH INHERIT FALSE, SET TRUE;
 
@@ -1381,7 +1381,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__assign_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"() TO :"slice_seats__assign_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"() TO :"slice_seats__assign_coordinator";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice_den" TO :"slice_seats__assign_den";
@@ -1469,7 +1469,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__assign_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"() TO :"slice_seats__assign_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"() TO :"slice_seats__assign_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_assign_claim_attempt_wafvnidpqp"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__assign_den";
 
@@ -1563,7 +1563,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__assign_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"() TO :"slice_seats__assign_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"() TO :"slice_seats__assign_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_assign_claim_attempt_wafvnidpqp"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__assign_retirer";
 
@@ -1580,7 +1580,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__auditor";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__sync_outcome_live_7gndrvrenw"() TO :"slice_seats__auditor";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__sync_outcome_live_7gndrvrenw"() TO :"slice_seats__auditor";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice_den" TO :"slice_seats__chain_coordinator";
@@ -1597,7 +1597,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__chain_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"() TO :"slice_seats__chain_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"() TO :"slice_seats__chain_coordinator";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice_den" TO :"slice_seats__chain_den";
@@ -1672,7 +1672,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__chain_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__feed_live_pfwkvulieq"() TO :"slice_seats__chain_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__feed_live_pfwkvulieq"() TO :"slice_seats__chain_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_chain_claim_attempt_fn4w5elo4b"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__chain_den";
 
@@ -1741,7 +1741,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__chain_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__feed_live_pfwkvulieq"() TO :"slice_seats__chain_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__feed_live_pfwkvulieq"() TO :"slice_seats__chain_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_chain_claim_attempt_fn4w5elo4b"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__chain_retirer";
 
@@ -1762,7 +1762,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__clock_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__clock_pausable_names_phjbr2fipl"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"() TO :"slice_seats__clock_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__clock_pausable_names_phjbr2fipl"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"() TO :"slice_seats__clock_coordinator";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice", "__slice_den" TO :"slice_seats__clock_den";
@@ -1826,7 +1826,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__clock_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__clock_kind_names_7yqk67pwg5"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_phjbr2fipl"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_3kro23qfv4"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"(), "slice"."__feed_live_pfwkvulieq"() TO :"slice_seats__clock_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__clock_kind_names_7yqk67pwg5"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_phjbr2fipl"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_3kro23qfv4"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"(), "slice"."__feed_live_pfwkvulieq"() TO :"slice_seats__clock_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_clock_claim_attempt_ofrgvxuwnp"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__clock_den";
 
@@ -1887,7 +1887,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__clock_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__clock_kind_names_7yqk67pwg5"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_3kro23qfv4"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"() TO :"slice_seats__clock_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__clock_kind_names_7yqk67pwg5"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_3kro23qfv4"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"() TO :"slice_seats__clock_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_clock_claim_attempt_ofrgvxuwnp"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__clock_retirer";
 
@@ -1927,7 +1927,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__composer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__clock_kind_names_7yqk67pwg5"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_phjbr2fipl"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_3kro23qfv4"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__composer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__clock_kind_names_7yqk67pwg5"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_phjbr2fipl"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_3kro23qfv4"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__composer";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice" TO :"slice_seats__composing";
@@ -1950,7 +1950,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__editor";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text") TO :"slice_seats__editor";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text") TO :"slice_seats__editor";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice_den" TO :"slice_seats__fan_coordinator";
@@ -1971,7 +1971,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__fan_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"() TO :"slice_seats__fan_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"() TO :"slice_seats__fan_coordinator";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice_den", "slice_seats__fan_den" TO :"slice_seats__fan_den";
@@ -2050,7 +2050,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__fan_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"() TO :"slice_seats__fan_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"() TO :"slice_seats__fan_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_fan_claim_attempt_chhiwa5h36"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__fan_den";
 
@@ -2131,7 +2131,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__fan_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"() TO :"slice_seats__fan_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"() TO :"slice_seats__fan_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_fan_claim_attempt_chhiwa5h36"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__fan_retirer";
 
@@ -2425,7 +2425,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__loader";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__clock_kind_names_7yqk67pwg5"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_phjbr2fipl"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_3kro23qfv4"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__loader";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__clock_kind_names_7yqk67pwg5"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_phjbr2fipl"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_3kro23qfv4"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__loader";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice_den" TO :"slice_seats__retry_coordinator";
@@ -2442,7 +2442,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__retry_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"() TO :"slice_seats__retry_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"() TO :"slice_seats__retry_coordinator";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice_den" TO :"slice_seats__retry_den";
@@ -2509,7 +2509,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__retry_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"() TO :"slice_seats__retry_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"() TO :"slice_seats__retry_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_retry_claim_attempt_djs2c6uume"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__retry_den";
 
@@ -2582,7 +2582,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__retry_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"() TO :"slice_seats__retry_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"() TO :"slice_seats__retry_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_retry_claim_attempt_djs2c6uume"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__retry_retirer";
 
@@ -2603,7 +2603,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__review_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"() TO :"slice_seats__review_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"() TO :"slice_seats__review_coordinator";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice", "__slice_den", "slice_seats__review_den" TO :"slice_seats__review_den";
@@ -2674,7 +2674,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__review_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"() TO :"slice_seats__review_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"() TO :"slice_seats__review_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_review_claim_attempt_xxo4vl3amg"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__review_den";
 
@@ -2753,7 +2753,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__review_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"() TO :"slice_seats__review_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"() TO :"slice_seats__review_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_review_claim_attempt_xxo4vl3amg"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__review_retirer";
 
@@ -2778,7 +2778,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__sync_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"() TO :"slice_seats__sync_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"() TO :"slice_seats__sync_coordinator";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice_den" TO :"slice_seats__sync_den";
@@ -2839,7 +2839,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__sync_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"() TO :"slice_seats__sync_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"() TO :"slice_seats__sync_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_sync_claim_attempt_26b5li3j4v"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__sync_den";
 
@@ -2902,7 +2902,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__sync_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"() TO :"slice_seats__sync_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"() TO :"slice_seats__sync_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_sync_claim_attempt_26b5li3j4v"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__sync_retirer";
 
@@ -2928,7 +2928,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__writeback_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__writeback_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__writeback_coordinator";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice_den" TO :"slice_seats__writeback_den";
@@ -2981,7 +2981,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__writeback_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__writeback_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__writeback_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_writeback_claim_attempt_iasyjokmx7"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__writeback_den";
 
@@ -3034,7 +3034,7 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__writeback_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__writeback_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__writeback_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_writeback_claim_attempt_iasyjokmx7"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__writeback_retirer";
 
@@ -3114,7 +3114,7 @@ REVOKE ALL ON SCHEMA "slice", "slice_den", "slice_seats", "__slice_den", "__slic
 
 REVOKE ALL ON TABLE "slice_den"."assign_admitted", "slice_den"."__assign_asked_ydsj2i3eaz", "slice_den"."__assign_assignment_finish_output_tgx2l6dcwa", "slice_den"."__assign_assignment_input_jkityquzjz", "slice_den"."__assign_assignment_input_exclude_wqrktw62ew", "slice_den"."__assign_assignment_input_mode_nearest_rphbo3zi77", "slice_den"."__assign_assignment_input_mode_within_ct54emb5dy", "slice_den"."__assign_assignment_input_near_6teditkssg", "slice_den"."assign_claim", "slice_den"."__assign_decide_input_x2ivfl6dr6", "slice_den"."__assign_decide_input_exclude_hsjt7zirht", "slice_den"."__assign_decide_input_mode_nearest_cl7wnjtnl6", "slice_den"."__assign_decide_input_mode_within_wyrtyk7xxz", "slice_den"."__assign_decide_output_lzpgzlkjyw", "slice_den"."__assign_decide_output_stage_rest_zhvgamofet", "slice_den"."__assign_decide_output_stage_serve_t5rc4e7rkh", "slice_den"."__assign_decide_output_weighed_3owmsgm56c", "slice_den"."__assign_decide_read_nearest_rpgjzn2izt", "slice_den"."__assign_decide_read_nearest_rgphb72gov", "slice_den"."__assign_decide_read_seen_imbphpples", "slice_den"."__assign_decide_read_seen_74cjs74p4e", "slice_den"."assign_done", "slice_den"."__assign_embed_input_plsl5oyfme", "slice_den"."__assign_embed_input_exclude_jck2tra3om", "slice_den"."__assign_embed_input_mode_nearest_arzebnvbjm", "slice_den"."__assign_embed_input_mode_within_ngfsonab43", "slice_den"."__assign_embed_input_near_jmllazcmpe", "slice_den"."__assign_embed_output_outjkqxuwn", "slice_den"."assign_ended", "slice_den"."assign_exhausted", "slice_den"."assign_failed", "slice_den"."assign_fenced", "slice_den"."assign_finish", "slice_den"."assign_held", "slice_den"."assign_paused", "slice_den"."assign_refusal", "slice_den"."assign_requested_with", "slice_den"."assign_result", "slice_den"."assign_resumed", "slice_den"."assign_retry", "slice_den"."assign_root", "slice_den"."assign_scope", "slice_den"."assign_served", "slice_den"."assign_skipped", "slice_den"."assign_start_step", "slice_den"."assign_step", "slice"."assigned", "slice_den"."audit", "slice"."built", "slice_den"."chain_admitted", "slice_den"."__chain_chain_run_finish_output_c5x6npov3q", "slice_den"."__chain_chain_run_input_bmdsmqbrk2", "slice_den"."chain_claim", "slice_den"."chain_done", "slice_den"."chain_ended", "slice_den"."chain_exhausted", "slice_den"."chain_failed", "slice_den"."chain_fenced", "slice_den"."chain_finish", "slice_den"."chain_held", "slice_den"."__chain_next_hix6yqf25z", "slice_den"."__chain_ordered_finish_output_v4b6b7jaop", "slice_den"."__chain_ordered_input_tlj4ihbubo", "slice_den"."__chain_page_input_kbmuk2fo2o", "slice_den"."__chain_page_input_after_lml64urvyw", "slice_den"."__chain_page_output_ar56neu7kw", "slice_den"."__chain_page_output_next_ettneiluga", "slice_den"."__chain_page_read_earlier_33grnly7mg", "slice_den"."__chain_page_read_earlier_z5dqatdfnb", "slice_den"."__chain_page_read_tree_mt76djloc5", "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m", "slice_den"."__chain_page_read_tree_items_57d6r2rrdd", "slice_den"."__chain_page_read_tree_nd6esoa3d3", "slice_den"."__chain_page_read_weights_fcely5x3ye", "slice_den"."__chain_page_read_weights_as4vhffas4", "slice_den"."chain_paused", "slice_den"."chain_refusal", "slice_den"."chain_requested_with", "slice_den"."chain_result", "slice_den"."chain_resumed", "slice_den"."chain_retry", "slice_den"."chain_root", "slice_den"."chain_scope", "slice_den"."chain_served", "slice_den"."chain_skipped", "slice_den"."chain_start_step", "slice_den"."chain_step", "slice"."chimed", "slice_den"."clock_admitted", "slice_den"."__clock_chime_input_nc7szz5fdz", "slice_den"."__clock_chime_output_yk3jszl3nz", "slice_den"."clock_claim", "slice_den"."__clock_close_input_h75u27cqtv", "slice_den"."__clock_close_output_eburj7fb27", "slice_den"."clock_done", "slice_den"."clock_ended", "slice_den"."clock_exhausted", "slice_den"."clock_failed", "slice_den"."clock_fenced", "slice_den"."clock_finish", "slice_den"."clock_held", "slice_den"."__clock_hourly_finish_output_4z7ppwlpey", "slice_den"."__clock_hourly_input_nq4knj5mda", "slice_den"."__clock_hourly_key_ntq5bjzb5f", "slice_den"."clock_paused", "slice_den"."clock_refusal", "slice_den"."clock_requested_with", "slice_den"."clock_result", "slice_den"."clock_resumed", "slice_den"."clock_retry", "slice_den"."clock_root", "slice_den"."clock_scope", "slice_den"."clock_served", "slice_den"."__clock_sitting_finish_output_fwh455o2k3", "slice_den"."__clock_sitting_input_rjgg4hnzuz", "slice_den"."clock_skipped", "slice_den"."clock_start_step", "slice_den"."clock_step", "slice"."concluded", "slice"."copied", "slice"."cursor", "slice"."delivered", "slice_den"."fan_admitted", "slice_den"."__fan_batch_finish_output_w3ybhcpn32", "slice_den"."__fan_batch_input_g7ltcwxihg", "slice_den"."fan_claim", "slice_den"."fan_done", "slice_den"."__fan_dust_input_nl5ryyxwda", "slice_den"."__fan_dust_output_g3a5zvfwyn", "slice_den"."fan_ended", "slice_den"."fan_exclusive", "slice_den"."fan_exclusive_key", "slice_den"."fan_exhausted", "slice_den"."fan_failed", "slice_den"."__fan_fan_run_finish_output_tihwjhg4ga", "slice_den"."__fan_fan_run_input_lbk743wucv", "slice_den"."fan_fenced", "slice_den"."fan_finish", "slice_den"."fan_held", "slice_den"."fan_hold", "slice_den"."__fan_mop_input_dygkjxsbxg", "slice_den"."__fan_mop_output_tpbr6xzihr", "slice_den"."fan_paused", "slice_den"."fan_refusal", "slice_den"."fan_released", "slice_den"."fan_requested_with", "slice_den"."fan_result", "slice_den"."fan_resumed", "slice_den"."fan_retry", "slice_den"."fan_root", "slice_den"."fan_scope", "slice_den"."fan_served", "slice_den"."fan_skipped", "slice_den"."__fan_square_input_nrma7ymfpq", "slice_den"."__fan_square_output_gjyqmfzpg4", "slice_den"."fan_start_scope", "slice_den"."fan_start_step", "slice_den"."fan_step", "slice_den"."__fan_sweep_finish_output_x6kmrogoe4", "slice_den"."__fan_sweep_input_zh2fwcaxpj", "slice_den"."__fan_wanted_finish_output_fbbbpc7sk2", "slice_den"."__fan_wanted_input_chczog66p4", "slice_den"."__fan_wanted_key_zqopchzdok", "slice_den"."fan_within", "slice"."heard", "slice"."item", "slice"."order", "slice"."passage", "slice_den"."retry_admitted", "slice_den"."__retry_brittle_input_zxa27dfpcf", "slice_den"."__retry_brittle_output_bvdj5xglgr", "slice_den"."retry_claim", "slice_den"."retry_done", "slice_den"."retry_ended", "slice_den"."retry_exhausted", "slice_den"."retry_failed", "slice_den"."retry_fenced", "slice_den"."retry_finish", "slice_den"."retry_held", "slice_den"."__retry_ladders_finish_output_lamvpr56cy", "slice_den"."__retry_ladders_input_kwlnpvmkji", "slice_den"."__retry_patient_input_jgz2ypwo6h", "slice_den"."__retry_patient_output_4efhqtb55s", "slice_den"."retry_paused", "slice_den"."__retry_polite_input_i6nfplmbrq", "slice_den"."__retry_polite_output_5gkkilaesu", "slice_den"."retry_refusal", "slice_den"."retry_requested_with", "slice_den"."retry_result", "slice_den"."retry_resumed", "slice_den"."retry_retry", "slice_den"."retry_root", "slice_den"."retry_scope", "slice_den"."retry_served", "slice_den"."retry_skipped", "slice_den"."retry_start_step", "slice_den"."__retry_steadfast_input_ktw6jkjsgs", "slice_den"."__retry_steadfast_output_mluqjs7euo", "slice_den"."retry_step", "slice_den"."__retry_throttled_finish_output_km4aldifvp", "slice_den"."__retry_throttled_input_khzxxl3wcp", "slice_den"."__retry_unhurried_finish_output_tvybo25flf", "slice_den"."__retry_unhurried_input_2o2io4czfn", "slice_den"."review_admitted", "slice_den"."__review_analyze_input_ihh24uynlq", "slice_den"."__review_analyze_output_q7frt4d7gx", "slice_den"."review_claim", "slice_den"."review_done", "slice_den"."review_ended", "slice_den"."review_exhausted", "slice_den"."review_failed", "slice_den"."review_fenced", "slice_den"."review_finish", "slice_den"."__review_gather_input_ctew4fh6k4", "slice_den"."__review_gather_input_sizes_bcltwv6ebr", "slice_den"."__review_gather_output_wu55xueycd", "slice_den"."review_held", "slice_den"."review_hold", "slice_den"."review_paused", "slice_den"."__review_questions_finish_output_fzoucv66df", "slice_den"."__review_questions_input_mdxrdossfi", "slice_den"."review_refusal", "slice_den"."review_requested_with", "slice_den"."review_result", "slice_den"."review_resumed", "slice_den"."review_retry", "slice_den"."__review_review_run_finish_output_t6i22fh3a6", "slice_den"."__review_review_run_input_jzp47telwo", "slice_den"."__review_review_run_input_sizes_cuh2lwogrl", "slice_den"."review_root", "slice_den"."__review_save_input_co47sfi2mr", "slice_den"."__review_save_output_lyuy6h4srf", "slice_den"."__review_saved_5iq7m2fmyr", "slice_den"."review_scope", "slice_den"."review_served", "slice_den"."review_skipped", "slice_den"."__review_split_ggs6ku5tr5", "slice_den"."review_start_scope", "slice_den"."review_start_step", "slice_den"."review_step", "slice_den"."review_within", "slice"."reviewed", "slice"."seen", "slice"."settled", "slice"."summary", "slice_den"."sync_admitted", "slice_den"."__sync_build_input_2ax6pwgsaz", "slice_den"."__sync_build_output_q4gdmteauj", "slice_den"."sync_claim", "slice_den"."__sync_copy_input_wrlz7dd6wx", "slice_den"."__sync_copy_output_bgyc3dxoz3", "slice_den"."sync_done", "slice_den"."sync_ended", "slice_den"."sync_exclusive", "slice_den"."sync_exclusive_key", "slice_den"."sync_exhausted", "slice_den"."sync_failed", "slice_den"."sync_fenced", "slice_den"."sync_finish", "slice_den"."__sync_gold_finish_output_bli5mgqtdu", "slice_den"."__sync_gold_input_3odt2l5j2i", "slice_den"."sync_held", "slice_den"."sync_paused", "slice_den"."sync_refusal", "slice_den"."sync_released", "slice_den"."sync_requested_with", "slice_den"."sync_result", "slice_den"."sync_resumed", "slice_den"."sync_retry", "slice_den"."sync_root", "slice_den"."sync_scope", "slice_den"."sync_served", "slice_den"."sync_skipped", "slice_den"."sync_start_step", "slice_den"."sync_step", "slice_den"."__sync_sync_run_finish_output_h7vi6bsoxq", "slice_den"."__sync_sync_run_input_qo4lf3kyiy", "slice"."tally", "slice"."want", "slice"."weight", "slice_den"."writeback_admitted", "slice_den"."writeback_claim", "slice_den"."__writeback_deliver_input_ka7ox24nbt", "slice_den"."__writeback_deliver_output_qjzukfor3j", "slice_den"."writeback_done", "slice_den"."writeback_ended", "slice_den"."writeback_exhausted", "slice_den"."writeback_failed", "slice_den"."writeback_fenced", "slice_den"."writeback_finish", "slice_den"."writeback_held", "slice_den"."writeback_paused", "slice_den"."writeback_refusal", "slice_den"."writeback_requested_with", "slice_den"."writeback_result", "slice_den"."writeback_resumed", "slice_den"."writeback_retry", "slice_den"."writeback_root", "slice_den"."writeback_scope", "slice_den"."writeback_served", "slice_den"."writeback_skipped", "slice_den"."writeback_start_step", "slice_den"."writeback_step", "slice_den"."__writeback_writeback_finish_output_ckitnszwtc", "slice_den"."__writeback_writeback_input_zalrrn5ggs", "__slice_den"."assign_admitted", "__slice_den"."__assign_asked_5rexkaff4y", "__slice_den"."__assign_assignment_finish_output_vmzznq64gj", "__slice_den"."__assign_assignment_input_lsywk53wce", "__slice_den"."__assign_assignment_input_exclude_s73dwlchwf", "__slice_den"."__assign_assignment_input_mode_nearest_fsoxous4jk", "__slice_den"."__assign_assignment_input_mode_within_p65z522bja", "__slice_den"."__assign_assignment_input_near_pur3ox4six", "__slice_den"."assign_claim", "__slice_den"."__assign_decide_input_mq7tjlhiqm", "__slice_den"."__assign_decide_input_exclude_dekejeu7t3", "__slice_den"."__assign_decide_input_mode_nearest_mrjuvdz7yq", "__slice_den"."__assign_decide_input_mode_within_pn6egu3bcm", "__slice_den"."__assign_decide_output_ei23llh76f", "__slice_den"."__assign_decide_output_stage_rest_z7marmyooe", "__slice_den"."__assign_decide_output_stage_serve_j6zhqrh3tf", "__slice_den"."__assign_decide_output_weighed_jegbamf4xg", "__slice_den"."__assign_decide_read_nearest_4wlfurrjbr", "__slice_den"."__assign_decide_read_nearest_7p37srsy2d", "__slice_den"."__assign_decide_read_seen_464rzyvk6z", "__slice_den"."__assign_decide_read_seen_ihtnxvvg3s", "__slice_den"."assign_done", "__slice_den"."__assign_embed_input_qe7bmwbzgk", "__slice_den"."__assign_embed_input_exclude_htjy3bnieo", "__slice_den"."__assign_embed_input_mode_nearest_l473yulorz", "__slice_den"."__assign_embed_input_mode_within_rogyqvnnve", "__slice_den"."__assign_embed_input_near_rqmgp5hkof", "__slice_den"."__assign_embed_output_wwf3grsclj", "__slice_den"."assign_ended", "__slice_den"."assign_exhausted", "__slice_den"."assign_failed", "__slice_den"."assign_fenced", "__slice_den"."assign_finish", "__slice_den"."assign_held", "__slice_den"."assign_paused", "__slice_den"."assign_refusal", "__slice_den"."assign_requested_with", "__slice_den"."assign_result", "__slice_den"."assign_resumed", "__slice_den"."assign_retry", "__slice_den"."assign_root", "__slice_den"."assign_scope", "__slice_den"."assign_served", "__slice_den"."assign_skipped", "__slice_den"."assign_start_step", "__slice_den"."assign_step", "__slice"."assigned", "__slice_den"."audit", "__slice"."built", "__slice_den"."chain_admitted", "__slice_den"."__chain_chain_run_finish_output_3qht6gjsqg", "__slice_den"."__chain_chain_run_input_n4m5mx3ehn", "__slice_den"."chain_claim", "__slice_den"."chain_done", "__slice_den"."chain_ended", "__slice_den"."chain_exhausted", "__slice_den"."chain_failed", "__slice_den"."chain_fenced", "__slice_den"."chain_finish", "__slice_den"."chain_held", "__slice_den"."__chain_next_gvzpsk3aog", "__slice_den"."__chain_ordered_finish_output_xcg23roq7b", "__slice_den"."__chain_ordered_input_zjofndphkd", "__slice_den"."__chain_page_input_n2wxdimvu4", "__slice_den"."__chain_page_input_after_4jftkrqy47", "__slice_den"."__chain_page_output_ycutffmuhv", "__slice_den"."__chain_page_output_next_y33dlfjyiy", "__slice_den"."__chain_page_read_earlier_taatxm7clo", "__slice_den"."__chain_page_read_earlier_wgak3f3vm6", "__slice_den"."__chain_page_read_tree_aufzv2ynay", "__slice_den"."__chain_page_read_tree_items_first_lwzoraiyj7", "__slice_den"."__chain_page_read_tree_items_pv2o2o45iv", "__slice_den"."__chain_page_read_tree_bx5wgrzj3z", "__slice_den"."__chain_page_read_weights_ksi3s6acwt", "__slice_den"."__chain_page_read_weights_64rnqhgibn", "__slice_den"."chain_paused", "__slice_den"."chain_refusal", "__slice_den"."chain_requested_with", "__slice_den"."chain_result", "__slice_den"."chain_resumed", "__slice_den"."chain_retry", "__slice_den"."chain_root", "__slice_den"."chain_scope", "__slice_den"."chain_served", "__slice_den"."chain_skipped", "__slice_den"."chain_start_step", "__slice_den"."chain_step", "__slice"."chimed", "__slice_den"."clock_admitted", "__slice_den"."__clock_chime_input_3tugabwvwi", "__slice_den"."__clock_chime_output_2q332rujr2", "__slice_den"."clock_claim", "__slice_den"."__clock_close_input_uv2ngtkxa4", "__slice_den"."__clock_close_output_z6e74ccuzv", "__slice_den"."clock_done", "__slice_den"."clock_ended", "__slice_den"."clock_exhausted", "__slice_den"."clock_failed", "__slice_den"."clock_fenced", "__slice_den"."clock_finish", "__slice_den"."clock_held", "__slice_den"."__clock_hourly_finish_output_6vu5kthqnc", "__slice_den"."__clock_hourly_input_dxuojkrov4", "__slice_den"."__clock_hourly_key_pckzljbr76", "__slice_den"."clock_paused", "__slice_den"."clock_refusal", "__slice_den"."clock_requested_with", "__slice_den"."clock_result", "__slice_den"."clock_resumed", "__slice_den"."clock_retry", "__slice_den"."clock_root", "__slice_den"."clock_scope", "__slice_den"."clock_served", "__slice_den"."__clock_sitting_finish_output_eiwzambgu5", "__slice_den"."__clock_sitting_input_zxsc72qv3v", "__slice_den"."clock_skipped", "__slice_den"."clock_start_step", "__slice_den"."clock_step", "__slice"."concluded", "__slice"."copied", "__slice"."cursor", "__slice"."delivered", "__slice_den"."fan_admitted", "__slice_den"."__fan_batch_finish_output_apuis6scdp", "__slice_den"."__fan_batch_input_allg6ywyyj", "__slice_den"."fan_claim", "__slice_den"."fan_done", "__slice_den"."__fan_dust_input_jfqmrbvwme", "__slice_den"."__fan_dust_output_3prgvh5vl6", "__slice_den"."fan_ended", "__slice_den"."fan_exclusive", "__slice_den"."fan_exclusive_key", "__slice_den"."fan_exhausted", "__slice_den"."fan_failed", "__slice_den"."__fan_fan_run_finish_output_qeanoktsa2", "__slice_den"."__fan_fan_run_input_o65lvvtgcm", "__slice_den"."fan_fenced", "__slice_den"."fan_finish", "__slice_den"."fan_held", "__slice_den"."fan_hold", "__slice_den"."__fan_mop_input_g4kp4gv2eh", "__slice_den"."__fan_mop_output_tkiq3rfveq", "__slice_den"."fan_paused", "__slice_den"."fan_refusal", "__slice_den"."fan_released", "__slice_den"."fan_requested_with", "__slice_den"."fan_result", "__slice_den"."fan_resumed", "__slice_den"."fan_retry", "__slice_den"."fan_root", "__slice_den"."fan_scope", "__slice_den"."fan_served", "__slice_den"."fan_skipped", "__slice_den"."__fan_square_input_fsqulmyzya", "__slice_den"."__fan_square_output_odg2wd327a", "__slice_den"."fan_start_scope", "__slice_den"."fan_start_step", "__slice_den"."fan_step", "__slice_den"."__fan_sweep_finish_output_pmvs3dyjdc", "__slice_den"."__fan_sweep_input_zjpy346jix", "__slice_den"."__fan_wanted_finish_output_lpsyic5hpa", "__slice_den"."__fan_wanted_input_yvtwle23oh", "__slice_den"."__fan_wanted_key_ma4fqkasze", "__slice_den"."fan_within", "__slice"."heard", "__slice"."item", "__slice"."order", "__slice"."passage", "__slice_den"."retry_admitted", "__slice_den"."__retry_brittle_input_nude4kqvsy", "__slice_den"."__retry_brittle_output_bsjmrx3bjd", "__slice_den"."retry_claim", "__slice_den"."retry_done", "__slice_den"."retry_ended", "__slice_den"."retry_exhausted", "__slice_den"."retry_failed", "__slice_den"."retry_fenced", "__slice_den"."retry_finish", "__slice_den"."retry_held", "__slice_den"."__retry_ladders_finish_output_izfhhwcjf7", "__slice_den"."__retry_ladders_input_7jhwg2fejv", "__slice_den"."__retry_patient_input_lamo36zgms", "__slice_den"."__retry_patient_output_7l2gwafmdt", "__slice_den"."retry_paused", "__slice_den"."__retry_polite_input_pvo53f6zv3", "__slice_den"."__retry_polite_output_xnmxlnasop", "__slice_den"."retry_refusal", "__slice_den"."retry_requested_with", "__slice_den"."retry_result", "__slice_den"."retry_resumed", "__slice_den"."retry_retry", "__slice_den"."retry_root", "__slice_den"."retry_scope", "__slice_den"."retry_served", "__slice_den"."retry_skipped", "__slice_den"."retry_start_step", "__slice_den"."__retry_steadfast_input_7zu6kymb2m", "__slice_den"."__retry_steadfast_output_2b3thawsw3", "__slice_den"."retry_step", "__slice_den"."__retry_throttled_finish_output_oh6nf7svvh", "__slice_den"."__retry_throttled_input_ohn3datahq", "__slice_den"."__retry_unhurried_finish_output_emakxf3ts2", "__slice_den"."__retry_unhurried_input_m7vmne5cca", "__slice_den"."review_admitted", "__slice_den"."__review_analyze_input_3or5on7gjq", "__slice_den"."__review_analyze_output_rrlfcr6frk", "__slice_den"."review_claim", "__slice_den"."review_done", "__slice_den"."review_ended", "__slice_den"."review_exhausted", "__slice_den"."review_failed", "__slice_den"."review_fenced", "__slice_den"."review_finish", "__slice_den"."__review_gather_input_pckicpaipu", "__slice_den"."__review_gather_input_sizes_avc5skrpcw", "__slice_den"."__review_gather_output_wvatxq36da", "__slice_den"."review_held", "__slice_den"."review_hold", "__slice_den"."review_paused", "__slice_den"."__review_questions_finish_output_m7lqqwz4rj", "__slice_den"."__review_questions_input_qzyahsamtt", "__slice_den"."review_refusal", "__slice_den"."review_requested_with", "__slice_den"."review_result", "__slice_den"."review_resumed", "__slice_den"."review_retry", "__slice_den"."__review_review_run_finish_output_abx4i3b4gi", "__slice_den"."__review_review_run_input_f2n4ohz4dh", "__slice_den"."__review_review_run_input_sizes_ohz5lwk6iy", "__slice_den"."review_root", "__slice_den"."__review_save_input_y7djhj264v", "__slice_den"."__review_save_output_ylyfyellhe", "__slice_den"."__review_saved_kzovhjis3k", "__slice_den"."review_scope", "__slice_den"."review_served", "__slice_den"."review_skipped", "__slice_den"."__review_split_dainnyfuqc", "__slice_den"."review_start_scope", "__slice_den"."review_start_step", "__slice_den"."review_step", "__slice_den"."review_within", "__slice"."reviewed", "__slice"."seen", "__slice"."settled", "__slice"."summary", "__slice_den"."sync_admitted", "__slice_den"."__sync_build_input_a6ls3kzrrv", "__slice_den"."__sync_build_output_t7krmj62gx", "__slice_den"."sync_claim", "__slice_den"."__sync_copy_input_ryjqwf7tlk", "__slice_den"."__sync_copy_output_tlzppzk36t", "__slice_den"."sync_done", "__slice_den"."sync_ended", "__slice_den"."sync_exclusive", "__slice_den"."sync_exclusive_key", "__slice_den"."sync_exhausted", "__slice_den"."sync_failed", "__slice_den"."sync_fenced", "__slice_den"."sync_finish", "__slice_den"."__sync_gold_finish_output_xumzee64lc", "__slice_den"."__sync_gold_input_qnguek3ynf", "__slice_den"."sync_held", "__slice_den"."sync_paused", "__slice_den"."sync_refusal", "__slice_den"."sync_released", "__slice_den"."sync_requested_with", "__slice_den"."sync_result", "__slice_den"."sync_resumed", "__slice_den"."sync_retry", "__slice_den"."sync_root", "__slice_den"."sync_scope", "__slice_den"."sync_served", "__slice_den"."sync_skipped", "__slice_den"."sync_start_step", "__slice_den"."sync_step", "__slice_den"."__sync_sync_run_finish_output_uei45snd7k", "__slice_den"."__sync_sync_run_input_tb7xtbitmc", "__slice"."tally", "__slice"."want", "__slice"."weight", "__slice_den"."writeback_admitted", "__slice_den"."writeback_claim", "__slice_den"."__writeback_deliver_input_lin3i5xcbh", "__slice_den"."__writeback_deliver_output_5jp5hfnsdl", "__slice_den"."writeback_done", "__slice_den"."writeback_ended", "__slice_den"."writeback_exhausted", "__slice_den"."writeback_failed", "__slice_den"."writeback_fenced", "__slice_den"."writeback_finish", "__slice_den"."writeback_held", "__slice_den"."writeback_paused", "__slice_den"."writeback_refusal", "__slice_den"."writeback_requested_with", "__slice_den"."writeback_result", "__slice_den"."writeback_resumed", "__slice_den"."writeback_retry", "__slice_den"."writeback_root", "__slice_den"."writeback_scope", "__slice_den"."writeback_served", "__slice_den"."writeback_skipped", "__slice_den"."writeback_start_step", "__slice_den"."writeback_step", "__slice_den"."__writeback_writeback_finish_output_nlkgrju4r7", "__slice_den"."__writeback_writeback_input_dq6ignhwtw", "slice_seats__fan_den"."fan_live", "slice_seats__review_den"."review_live" FROM PUBLIC;
 
-REVOKE ALL ON DOMAIN "slice"."__sha256", "slice_den"."__assign_assignment_input_mode_qgsuyzj2rf", "slice_den"."__assign_decide_input_mode_uc225m6nfx", "slice_den"."__assign_decide_output_stage_h6m76hjspn", "slice_den"."__assign_embed_input_mode_kmqv2n54cy", "slice_den"."assign_kind", "slice_den"."assign_outcome", "slice_den"."assign_pausable", "slice_den"."assign_retry_why", "slice_den"."assign_root_kind", "slice_den"."__chain_chain_run_input_feed_tu7p4zezp4", "slice_den"."chain_kind", "slice_den"."__chain_ordered_input_feed_mnwz7hkicc", "slice_den"."chain_outcome", "slice_den"."__chain_page_input_feed_3lfpnabckm", "slice_den"."chain_pausable", "slice_den"."chain_retry_why", "slice_den"."chain_root_kind", "slice_den"."clock_kind", "slice_den"."clock_outcome", "slice_den"."clock_pausable", "slice_den"."clock_retry_why", "slice_den"."clock_root_kind", "slice_den"."fan_child_kind", "slice_den"."fan_kind", "slice_den"."fan_outcome", "slice_den"."fan_pausable", "slice_den"."fan_resource", "slice_den"."fan_retry_why", "slice_den"."fan_root_kind", "slice"."feed", "slice_den"."retry_kind", "slice_den"."retry_outcome", "slice_den"."retry_pausable", "slice_den"."retry_retry_why", "slice_den"."retry_root_kind", "slice_den"."review_child_kind", "slice_den"."review_kind", "slice_den"."review_outcome", "slice_den"."review_pausable", "slice_den"."review_resource", "slice_den"."review_retry_why", "slice_den"."review_root_kind", "slice_den"."sync_kind", "slice_den"."sync_outcome", "slice_den"."sync_pausable", "slice_den"."sync_retry_why", "slice_den"."sync_root_kind", "slice_den"."writeback_kind", "slice_den"."writeback_outcome", "slice_den"."writeback_pausable", "slice_den"."writeback_retry_why", "slice_den"."writeback_root_kind", "slice"."__text_t4rwovzmqj", "slice"."__domain_dmf76trth4", "slice"."__domain_mxhao3k6ss", "slice"."__domain_e5fpjchj5r", "slice"."__domain_mxhao3k6ss", "slice"."__domain_mxhao3k6ss", "slice"."__domain_gfw43vigph", "slice"."__domain_p7dj7oebtz", "slice"."__param_nearest_topic_4eruqlfauv", "slice"."__param_seen_learner_exdgowkpja" FROM PUBLIC;
+REVOKE ALL ON DOMAIN "slice"."__sha256", "slice_den"."__assign_assignment_input_mode_qgsuyzj2rf", "slice_den"."__assign_decide_input_mode_uc225m6nfx", "slice_den"."__assign_decide_output_stage_h6m76hjspn", "slice_den"."__assign_embed_input_mode_kmqv2n54cy", "slice_den"."assign_kind", "slice_den"."assign_outcome", "slice_den"."assign_pausable", "slice_den"."assign_retry_why", "slice_den"."assign_root_kind", "slice_den"."__chain_chain_run_input_feed_tu7p4zezp4", "slice_den"."chain_kind", "slice_den"."__chain_ordered_input_feed_mnwz7hkicc", "slice_den"."chain_outcome", "slice_den"."__chain_page_input_feed_3lfpnabckm", "slice_den"."chain_pausable", "slice_den"."chain_retry_why", "slice_den"."chain_root_kind", "slice_den"."clock_kind", "slice_den"."clock_outcome", "slice_den"."clock_pausable", "slice_den"."clock_retry_why", "slice_den"."clock_root_kind", "slice_den"."fan_child_kind", "slice_den"."fan_kind", "slice_den"."fan_outcome", "slice_den"."fan_pausable", "slice_den"."fan_resource", "slice_den"."fan_retry_why", "slice_den"."fan_root_kind", "slice"."feed", "slice_den"."retry_kind", "slice_den"."retry_outcome", "slice_den"."retry_pausable", "slice_den"."retry_retry_why", "slice_den"."retry_root_kind", "slice_den"."review_child_kind", "slice_den"."review_kind", "slice_den"."review_outcome", "slice_den"."review_pausable", "slice_den"."review_resource", "slice_den"."review_retry_why", "slice_den"."review_root_kind", "slice_den"."sync_kind", "slice_den"."sync_outcome", "slice_den"."sync_pausable", "slice_den"."sync_retry_why", "slice_den"."sync_root_kind", "slice_den"."writeback_kind", "slice_den"."writeback_outcome", "slice_den"."writeback_pausable", "slice_den"."writeback_retry_why", "slice_den"."writeback_root_kind", "slice"."__text_t4rwovzmqj", "slice"."__domain_kcvkiq2rj3", "slice"."__domain_gb3yxhowih", "slice"."__domain_y5d2qkqlff", "slice"."__domain_gb3yxhowih", "slice"."__domain_gb3yxhowih", "slice"."__domain_azhscbpabj", "slice"."__domain_5aweaxq4ni", "slice"."__param_nearest_topic_4eruqlfauv", "slice"."__param_seen_learner_exdgowkpja" FROM PUBLIC;
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 ALTER DEFAULT PRIVILEGES IN SCHEMA "slice" REVOKE ALL ON TABLES FROM PUBLIC;
@@ -3140,11 +3140,11 @@ ALTER DEFAULT PRIVILEGES REVOKE ALL ON FUNCTIONS FROM PUBLIC;
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 ALTER DEFAULT PRIVILEGES REVOKE ALL ON TYPES FROM PUBLIC;
 
+COMMENT ON FUNCTION "slice"."__constant_itgooamgwu"() IS 'closed constant 2326bf7f52edd7b5c7523408d445aa1e96f2741e2c7395824b11bbca739cd639';
+
 COMMENT ON FUNCTION "slice"."__constant_eq577tindj"() IS 'closed constant b24eeaa98f423c4c1d92f643c7554c1ce54596cc04a269d8fd1c350f7af5ff40';
 
 COMMENT ON FUNCTION "slice"."__constant_ejkw66w2je"() IS 'closed constant c0425c74dfc7eff7c10920bb9b085c2f0b3353baca0710384369fe1232e405b8';
-
-COMMENT ON FUNCTION "slice"."__closed_row_cq3qq2e2aa"(bigint[], bigint, bigint, bit varying) IS 'library function closedRow (e0d05052ca72a16365ada509200b41a96287f5bf7828be0f6a8a8fea8f8bfa0d)';
 
 COMMENT ON FUNCTION "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text") IS 'library function textDigest (da364432aaff69eb9ff03bb55dd710826331c1394522123ddfb92b1e3d7c5ba7)';
 
@@ -3356,15 +3356,15 @@ COMMENT ON FUNCTION "slice"."__writeback_retry_why_live_6vffrr6k2o"() IS 'live c
 
 COMMENT ON FUNCTION "slice"."__writeback_root_kind_live_ifibfl2f7i"() IS 'live codes of roster WritebackRootKind (d7a5edc3955cc1a7992fa761c9cc9bd7d80a48366065a6306e8b39e1ca3932ab)';
 
-COMMENT ON DOMAIN "slice"."__domain_gfw43vigph" IS 'domain of definition 39922592cedecf769d6df372d6df99e0b82206b0bf6dacd9722d0490f83cc782';
+COMMENT ON DOMAIN "slice"."__domain_azhscbpabj" IS 'domain of definition 39922592cedecf769d6df372d6df99e0b82206b0bf6dacd9722d0490f83cc782';
 
-COMMENT ON DOMAIN "slice"."__domain_dmf76trth4" IS 'domain of definition b7e6a41b905683ae72f05343cf86edd6137b0b8332abda470a8627b1bc472b58';
+COMMENT ON DOMAIN "slice"."__domain_kcvkiq2rj3" IS 'domain of definition b7e6a41b905683ae72f05343cf86edd6137b0b8332abda470a8627b1bc472b58';
 
-COMMENT ON DOMAIN "slice"."__domain_mxhao3k6ss" IS 'domain of definition be4e1f34160619e14c4a8009e96d1ced7b683a1e169a9e4d0e9e10640701b8aa';
+COMMENT ON DOMAIN "slice"."__domain_gb3yxhowih" IS 'domain of definition be4e1f34160619e14c4a8009e96d1ced7b683a1e169a9e4d0e9e10640701b8aa';
 
-COMMENT ON DOMAIN "slice"."__domain_e5fpjchj5r" IS 'domain of definition c6c35aac57a789c3caa4b6344f7458c40632585c23667de7b724659d897647e5';
+COMMENT ON DOMAIN "slice"."__domain_y5d2qkqlff" IS 'domain of definition c6c35aac57a789c3caa4b6344f7458c40632585c23667de7b724659d897647e5';
 
-COMMENT ON DOMAIN "slice"."__domain_p7dj7oebtz" IS 'domain of definition db25dd39e94cd7f1ccb54e669ba299e617489799d273326e340a1a533e0b94bd';
+COMMENT ON DOMAIN "slice"."__domain_5aweaxq4ni" IS 'domain of definition db25dd39e94cd7f1ccb54e669ba299e617489799d273326e340a1a533e0b94bd';
 
 COMMENT ON DOMAIN "slice"."__text_t4rwovzmqj" IS 'text domain of definition 6f5ba169462bdb47db4c56bb5fe21d5091867333e4952f2c20b18e8fa085befc';
 
@@ -3386,9 +3386,19 @@ COMMENT ON DOMAIN "slice_den"."__chain_ordered_input_feed_mnwz7hkicc" IS 'roster
 
 COMMENT ON DOMAIN "slice_den"."__chain_page_input_feed_3lfpnabckm" IS 'roster ChainPageInputFeed';
 
+COMMENT ON TYPE "slice"."__delta_news_assign_admitted_f7n5gxctmf" IS 'delta of news of AssignAdmitted';
+
+COMMENT ON TYPE "slice"."__delta_olds_assign_admitted_s7p4nctvin" IS 'delta of olds of AssignAdmitted';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_asked_ntophsjull" IS 'delta of news of AssignAsked';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_assignment_finish_output_rorqu2iers" IS 'delta of news of AssignAssignmentFinishOutput';
+
 COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_ygnhvqewxu" IS 'delta of news of AssignAssignmentInput';
 
 COMMENT ON TYPE "slice"."__delta_olds_assign_assignment_input_j6bpslocbl" IS 'delta of olds of AssignAssignmentInput';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_exclude_cjupug6mex" IS 'delta of news of AssignAssignmentInputExclude';
 
 COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_mode_nearest_222ouzrr6m" IS 'delta of news of AssignAssignmentInputModeNearest';
 
@@ -3398,9 +3408,17 @@ COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_mode_within_dp7ggu
 
 COMMENT ON TYPE "slice"."__delta_olds_assign_assignment_input_mode_within_vjraiix3dm" IS 'delta of olds of AssignAssignmentInputModeWithin';
 
+COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_near_zf2nzgtnvs" IS 'delta of news of AssignAssignmentInputNear';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_claim_kxsrz43cxw" IS 'delta of news of AssignClaim';
+
+COMMENT ON TYPE "slice"."__delta_olds_assign_claim_d66uk457yj" IS 'delta of olds of AssignClaim';
+
 COMMENT ON TYPE "slice"."__delta_news_assign_decide_input_jfl5ysmwsy" IS 'delta of news of AssignDecideInput';
 
 COMMENT ON TYPE "slice"."__delta_olds_assign_decide_input_bwguu4gncv" IS 'delta of olds of AssignDecideInput';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_input_exclude_5tmlolhggi" IS 'delta of news of AssignDecideInputExclude';
 
 COMMENT ON TYPE "slice"."__delta_news_assign_decide_input_mode_nearest_hbq5ebmzm7" IS 'delta of news of AssignDecideInputModeNearest';
 
@@ -3422,11 +3440,21 @@ COMMENT ON TYPE "slice"."__delta_news_assign_decide_output_stage_serve_srpacrfig
 
 COMMENT ON TYPE "slice"."__delta_olds_assign_decide_output_stage_serve_bak2tw2piy" IS 'delta of olds of AssignDecideOutputStageServe';
 
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_output_weighed_5ah7ccscya" IS 'delta of news of AssignDecideOutputWeighed';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_read_nearest_gkko5cbxf6" IS 'delta of news of AssignDecideReadNearest';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_read_seen_kxbhdhcukm" IS 'delta of news of AssignDecideReadSeen';
+
 COMMENT ON TYPE "slice"."__delta_news_assign_done_4jyjm5vsyi" IS 'delta of news of AssignDone';
+
+COMMENT ON TYPE "slice"."__delta_olds_assign_done_u6w3nrby4e" IS 'delta of olds of AssignDone';
 
 COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_zmdovgoj33" IS 'delta of news of AssignEmbedInput';
 
 COMMENT ON TYPE "slice"."__delta_olds_assign_embed_input_f5ve3ejiir" IS 'delta of olds of AssignEmbedInput';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_exclude_7kd7mhfqlc" IS 'delta of news of AssignEmbedInputExclude';
 
 COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_mode_nearest_cdfjwsvhka" IS 'delta of news of AssignEmbedInputModeNearest';
 
@@ -3436,53 +3464,239 @@ COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_mode_within_t6ykk53tkb"
 
 COMMENT ON TYPE "slice"."__delta_olds_assign_embed_input_mode_within_mj4usjhefl" IS 'delta of olds of AssignEmbedInputModeWithin';
 
+COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_near_usltiml7bi" IS 'delta of news of AssignEmbedInputNear';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_embed_output_bmb353y5lf" IS 'delta of news of AssignEmbedOutput';
+
+COMMENT ON TYPE "slice"."__delta_olds_assign_embed_output_ayfffr5y36" IS 'delta of olds of AssignEmbedOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_ended_q5vcxzyrtp" IS 'delta of news of AssignEnded';
+
+COMMENT ON TYPE "slice"."__delta_olds_assign_ended_4fzzgwz366" IS 'delta of olds of AssignEnded';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_exhausted_wgkwzddy3l" IS 'delta of news of AssignExhausted';
+
 COMMENT ON TYPE "slice"."__delta_news_assign_failed_syt7inbxn7" IS 'delta of news of AssignFailed';
+
+COMMENT ON TYPE "slice"."__delta_olds_assign_failed_nwbugkhp43" IS 'delta of olds of AssignFailed';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_fenced_bjwonnru74" IS 'delta of news of AssignFenced';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_finish_2jtmbnrgyu" IS 'delta of news of AssignFinish';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_held_2i5ti6ux3f" IS 'delta of news of AssignHeld';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_refusal_zw74v6etsm" IS 'delta of news of AssignRefusal';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_result_7ispl3zkui" IS 'delta of news of AssignResult';
 
 COMMENT ON TYPE "slice"."__delta_olds_assign_result_xxr4tvfqbc" IS 'delta of olds of AssignResult';
 
+COMMENT ON TYPE "slice"."__delta_news_assign_retry_a3s5j2h4xf" IS 'delta of news of AssignRetry';
+
 COMMENT ON TYPE "slice"."__delta_news_assign_root_n3e573yuho" IS 'delta of news of AssignRoot';
+
+COMMENT ON TYPE "slice"."__delta_olds_assign_scope_lwangvjhno" IS 'delta of olds of AssignScope';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_skipped_36eaxs5xee" IS 'delta of news of AssignSkipped';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_start_step_hvvolttexl" IS 'delta of news of AssignStartStep';
+
+COMMENT ON TYPE "slice"."__delta_news_assign_step_blvc2cz4wt" IS 'delta of news of AssignStep';
 
 COMMENT ON TYPE "slice"."__delta_olds_assign_step_dw2t2wqhtv" IS 'delta of olds of AssignStep';
 
+COMMENT ON TYPE "slice"."__delta_news_audit_ssqmk45qin" IS 'delta of news of Audit';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_admitted_tvj3ml2nyg" IS 'delta of news of ChainAdmitted';
+
+COMMENT ON TYPE "slice"."__delta_olds_chain_admitted_qpafk2u7m5" IS 'delta of olds of ChainAdmitted';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_chain_run_finish_output_oeosxyvrqb" IS 'delta of news of ChainChainRunFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_chain_run_input_u4p2343dz7" IS 'delta of news of ChainChainRunInput';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_claim_kfumnjqufd" IS 'delta of news of ChainClaim';
+
+COMMENT ON TYPE "slice"."__delta_olds_chain_claim_cdrbtomb2o" IS 'delta of olds of ChainClaim';
+
 COMMENT ON TYPE "slice"."__delta_news_chain_done_h2rwbjw5s6" IS 'delta of news of ChainDone';
+
+COMMENT ON TYPE "slice"."__delta_olds_chain_done_tnpm2mtelu" IS 'delta of olds of ChainDone';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_ended_yknbmtitk6" IS 'delta of news of ChainEnded';
+
+COMMENT ON TYPE "slice"."__delta_olds_chain_ended_q4ebew37hh" IS 'delta of olds of ChainEnded';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_exhausted_sf64i7j53k" IS 'delta of news of ChainExhausted';
 
 COMMENT ON TYPE "slice"."__delta_news_chain_failed_qd3opuak3m" IS 'delta of news of ChainFailed';
 
+COMMENT ON TYPE "slice"."__delta_olds_chain_failed_ot3zi2fqhk" IS 'delta of olds of ChainFailed';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_fenced_2al55bv3or" IS 'delta of news of ChainFenced';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_finish_4rzxevmrwr" IS 'delta of news of ChainFinish';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_held_bkgst256m2" IS 'delta of news of ChainHeld';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_next_evrg5lomr3" IS 'delta of news of ChainNext';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_ordered_finish_output_kx6sklvoio" IS 'delta of news of ChainOrderedFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_ordered_input_5d67vi3oc5" IS 'delta of news of ChainOrderedInput';
+
 COMMENT ON TYPE "slice"."__delta_news_chain_page_input_asn3qao3vx" IS 'delta of news of ChainPageInput';
+
+COMMENT ON TYPE "slice"."__delta_olds_chain_page_input_ee43nbljzz" IS 'delta of olds of ChainPageInput';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_page_input_after_pkat2zzsdp" IS 'delta of news of ChainPageInputAfter';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_page_output_npknkddggw" IS 'delta of news of ChainPageOutput';
+
+COMMENT ON TYPE "slice"."__delta_olds_chain_page_output_25oij2m2js" IS 'delta of olds of ChainPageOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_page_output_next_qhby5skeh6" IS 'delta of news of ChainPageOutputNext';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_page_read_earlier_kvo3lxtyvo" IS 'delta of news of ChainPageReadEarlier';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_page_read_tree_rog7avsyka" IS 'delta of news of ChainPageReadTree';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_page_read_weights_u365mhzrmz" IS 'delta of news of ChainPageReadWeights';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_refusal_xiwarrxgno" IS 'delta of news of ChainRefusal';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_result_g65yjwycz5" IS 'delta of news of ChainResult';
 
 COMMENT ON TYPE "slice"."__delta_olds_chain_result_hsvvk6io2f" IS 'delta of olds of ChainResult';
 
+COMMENT ON TYPE "slice"."__delta_news_chain_retry_6djzdyrhlr" IS 'delta of news of ChainRetry';
+
 COMMENT ON TYPE "slice"."__delta_news_chain_root_qgd7zuqnft" IS 'delta of news of ChainRoot';
+
+COMMENT ON TYPE "slice"."__delta_olds_chain_scope_pybaok37kx" IS 'delta of olds of ChainScope';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_skipped_5ec2voyuc3" IS 'delta of news of ChainSkipped';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_start_step_atkhgl77mv" IS 'delta of news of ChainStartStep';
+
+COMMENT ON TYPE "slice"."__delta_news_chain_step_36gpl3wris" IS 'delta of news of ChainStep';
 
 COMMENT ON TYPE "slice"."__delta_olds_chain_step_dv23izheod" IS 'delta of olds of ChainStep';
 
+COMMENT ON TYPE "slice"."__delta_news_clock_admitted_cic3bbhfof" IS 'delta of news of ClockAdmitted';
+
+COMMENT ON TYPE "slice"."__delta_olds_clock_admitted_nmpqy3qigo" IS 'delta of olds of ClockAdmitted';
+
 COMMENT ON TYPE "slice"."__delta_news_clock_chime_input_cj2pmaeqnw" IS 'delta of news of ClockChimeInput';
+
+COMMENT ON TYPE "slice"."__delta_olds_clock_chime_input_mum3lkrars" IS 'delta of olds of ClockChimeInput';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_chime_output_fh6k47cki6" IS 'delta of news of ClockChimeOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_claim_ipdtub4uyy" IS 'delta of news of ClockClaim';
+
+COMMENT ON TYPE "slice"."__delta_olds_clock_claim_ntd4s2lakw" IS 'delta of olds of ClockClaim';
 
 COMMENT ON TYPE "slice"."__delta_news_clock_close_input_dxs6jckwgz" IS 'delta of news of ClockCloseInput';
 
+COMMENT ON TYPE "slice"."__delta_olds_clock_close_input_ywixc3ey3e" IS 'delta of olds of ClockCloseInput';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_close_output_jajaksb64j" IS 'delta of news of ClockCloseOutput';
+
 COMMENT ON TYPE "slice"."__delta_news_clock_done_dteey6qagz" IS 'delta of news of ClockDone';
+
+COMMENT ON TYPE "slice"."__delta_olds_clock_done_mifrlmcvou" IS 'delta of olds of ClockDone';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_ended_gu54iyxalw" IS 'delta of news of ClockEnded';
+
+COMMENT ON TYPE "slice"."__delta_olds_clock_ended_3s74yplnjn" IS 'delta of olds of ClockEnded';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_exhausted_mkcr2dowae" IS 'delta of news of ClockExhausted';
 
 COMMENT ON TYPE "slice"."__delta_news_clock_failed_nmp5du74hb" IS 'delta of news of ClockFailed';
 
+COMMENT ON TYPE "slice"."__delta_olds_clock_failed_dkyuuyawx7" IS 'delta of olds of ClockFailed';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_fenced_reipwbtk64" IS 'delta of news of ClockFenced';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_finish_7ptycnntih" IS 'delta of news of ClockFinish';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_held_wm47aiavlj" IS 'delta of news of ClockHeld';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_hourly_finish_output_trt725zn4i" IS 'delta of news of ClockHourlyFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_hourly_input_asfbgwg7az" IS 'delta of news of ClockHourlyInput';
+
 COMMENT ON TYPE "slice"."__delta_news_clock_hourly_key_5ltiorkpp5" IS 'delta of news of ClockHourlyKey';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_refusal_moxiix6zfc" IS 'delta of news of ClockRefusal';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_result_ftpdxywtem" IS 'delta of news of ClockResult';
 
 COMMENT ON TYPE "slice"."__delta_olds_clock_result_rmzu3jtfxn" IS 'delta of olds of ClockResult';
 
+COMMENT ON TYPE "slice"."__delta_news_clock_retry_y6syhh62hs" IS 'delta of news of ClockRetry';
+
 COMMENT ON TYPE "slice"."__delta_news_clock_root_ph4g3ulltv" IS 'delta of news of ClockRoot';
 
+COMMENT ON TYPE "slice"."__delta_olds_clock_scope_xime2syqwo" IS 'delta of olds of ClockScope';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_sitting_finish_output_57thgncm4y" IS 'delta of news of ClockSittingFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_sitting_input_mbxgr4dina" IS 'delta of news of ClockSittingInput';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_skipped_44qndooade" IS 'delta of news of ClockSkipped';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_start_step_osq7ugaujm" IS 'delta of news of ClockStartStep';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_step_wipy6lyxqm" IS 'delta of news of ClockStep';
+
 COMMENT ON TYPE "slice"."__delta_olds_clock_step_tvgthtoae7" IS 'delta of olds of ClockStep';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_admitted_oqjze5trsh" IS 'delta of news of FanAdmitted';
+
+COMMENT ON TYPE "slice"."__delta_olds_fan_admitted_rfjwqhfsjk" IS 'delta of olds of FanAdmitted';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_batch_finish_output_gvh3rmotij" IS 'delta of news of FanBatchFinishOutput';
 
 COMMENT ON TYPE "slice"."__delta_news_fan_batch_input_xjl4ee6vcj" IS 'delta of news of FanBatchInput';
 
 COMMENT ON TYPE "slice"."__delta_news_fan_claim_t5q4supubm" IS 'delta of news of FanClaim';
 
+COMMENT ON TYPE "slice"."__delta_olds_fan_claim_i63l26zylp" IS 'delta of olds of FanClaim';
+
 COMMENT ON TYPE "slice"."__delta_news_fan_done_7ceojovz3x" IS 'delta of news of FanDone';
+
+COMMENT ON TYPE "slice"."__delta_olds_fan_done_kjxylfurdr" IS 'delta of olds of FanDone';
 
 COMMENT ON TYPE "slice"."__delta_news_fan_dust_input_b5utugp46z" IS 'delta of news of FanDustInput';
 
+COMMENT ON TYPE "slice"."__delta_olds_fan_dust_input_cub6t4f5ep" IS 'delta of olds of FanDustInput';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_dust_output_ibpljiwag7" IS 'delta of news of FanDustOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_ended_4yqc7gkrhg" IS 'delta of news of FanEnded';
+
 COMMENT ON TYPE "slice"."__delta_olds_fan_ended_43ljvcgfjg" IS 'delta of olds of FanEnded';
 
+COMMENT ON TYPE "slice"."__delta_news_fan_exclusive_key_wolrdenhad" IS 'delta of news of FanExclusiveKey';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_exhausted_xzqhlpqv43" IS 'delta of news of FanExhausted';
+
 COMMENT ON TYPE "slice"."__delta_news_fan_failed_jx6nkel2hf" IS 'delta of news of FanFailed';
+
+COMMENT ON TYPE "slice"."__delta_olds_fan_failed_5nifgbgtzv" IS 'delta of olds of FanFailed';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_fan_run_finish_output_lwgwaze3hg" IS 'delta of news of FanFanRunFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_fan_run_input_rr2vhrfk7o" IS 'delta of news of FanFanRunInput';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_fenced_e37gj5n3yp" IS 'delta of news of FanFenced';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_finish_zctzh6t5of" IS 'delta of news of FanFinish';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_held_lnoruotpj3" IS 'delta of news of FanHeld';
 
 COMMENT ON TYPE "slice"."__delta_olds_fan_held_o7bjksce5l" IS 'delta of olds of FanHeld';
 
@@ -3490,89 +3704,363 @@ COMMENT ON TYPE "slice"."__delta_news_fan_hold_dkrbgb234w" IS 'delta of news of 
 
 COMMENT ON TYPE "slice"."__delta_news_fan_mop_input_p56rkq2zzm" IS 'delta of news of FanMopInput';
 
+COMMENT ON TYPE "slice"."__delta_olds_fan_mop_input_k7xz6gyqur" IS 'delta of olds of FanMopInput';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_mop_output_7wjfst2n2j" IS 'delta of news of FanMopOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_refusal_n7etwhkhx7" IS 'delta of news of FanRefusal';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_result_zolntgj2gt" IS 'delta of news of FanResult';
+
 COMMENT ON TYPE "slice"."__delta_olds_fan_result_az3luw73vx" IS 'delta of olds of FanResult';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_retry_376qcecmgl" IS 'delta of news of FanRetry';
 
 COMMENT ON TYPE "slice"."__delta_news_fan_root_huyxhfzerb" IS 'delta of news of FanRoot';
 
+COMMENT ON TYPE "slice"."__delta_olds_fan_scope_y6ategky5x" IS 'delta of olds of FanScope';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_skipped_3a6cgddsvu" IS 'delta of news of FanSkipped';
+
 COMMENT ON TYPE "slice"."__delta_news_fan_square_input_hcz3x475s5" IS 'delta of news of FanSquareInput';
+
+COMMENT ON TYPE "slice"."__delta_olds_fan_square_input_wpykpdxgzs" IS 'delta of olds of FanSquareInput';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_square_output_e7uxcxs5z2" IS 'delta of news of FanSquareOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_start_scope_43pko26h5w" IS 'delta of news of FanStartScope';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_start_step_i5jdeaxpqf" IS 'delta of news of FanStartStep';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_step_4gjwku3ynh" IS 'delta of news of FanStep';
 
 COMMENT ON TYPE "slice"."__delta_olds_fan_step_hfsu7elc3c" IS 'delta of olds of FanStep';
 
+COMMENT ON TYPE "slice"."__delta_news_fan_sweep_finish_output_73n27plrdi" IS 'delta of news of FanSweepFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_sweep_input_zzutyplzlw" IS 'delta of news of FanSweepInput';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_wanted_finish_output_ibyrc7yeum" IS 'delta of news of FanWantedFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_wanted_input_5k7kyly57s" IS 'delta of news of FanWantedInput';
+
 COMMENT ON TYPE "slice"."__delta_news_fan_wanted_key_ej5sixx6sb" IS 'delta of news of FanWantedKey';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_within_aqwx6wlvgt" IS 'delta of news of FanWithin';
 
 COMMENT ON TYPE "slice"."__delta_olds_fan_within_3bi3ex3oid" IS 'delta of olds of FanWithin';
 
+COMMENT ON TYPE "slice"."__delta_news_retry_admitted_phbkkidaz6" IS 'delta of news of RetryAdmitted';
+
+COMMENT ON TYPE "slice"."__delta_olds_retry_admitted_ca64so6klr" IS 'delta of olds of RetryAdmitted';
+
 COMMENT ON TYPE "slice"."__delta_news_retry_brittle_input_bu3us45qwc" IS 'delta of news of RetryBrittleInput';
+
+COMMENT ON TYPE "slice"."__delta_olds_retry_brittle_input_bsvx7tuxgk" IS 'delta of olds of RetryBrittleInput';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_brittle_output_7dn5gejlsy" IS 'delta of news of RetryBrittleOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_claim_eifznxljjs" IS 'delta of news of RetryClaim';
+
+COMMENT ON TYPE "slice"."__delta_olds_retry_claim_oh5niul3k5" IS 'delta of olds of RetryClaim';
 
 COMMENT ON TYPE "slice"."__delta_news_retry_done_6p5rgadurk" IS 'delta of news of RetryDone';
 
+COMMENT ON TYPE "slice"."__delta_olds_retry_done_siwtfqzh7e" IS 'delta of olds of RetryDone';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_ended_eq4argubnl" IS 'delta of news of RetryEnded';
+
+COMMENT ON TYPE "slice"."__delta_olds_retry_ended_wweep65amj" IS 'delta of olds of RetryEnded';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_exhausted_xceagov5gu" IS 'delta of news of RetryExhausted';
+
 COMMENT ON TYPE "slice"."__delta_news_retry_failed_fg24jstmmn" IS 'delta of news of RetryFailed';
+
+COMMENT ON TYPE "slice"."__delta_olds_retry_failed_x6mc63koxj" IS 'delta of olds of RetryFailed';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_fenced_loqsifiyt5" IS 'delta of news of RetryFenced';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_finish_wb7hfehpuc" IS 'delta of news of RetryFinish';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_held_sjpqb26x7i" IS 'delta of news of RetryHeld';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_ladders_finish_output_rz53oz6nnl" IS 'delta of news of RetryLaddersFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_ladders_input_ebwgfflhwv" IS 'delta of news of RetryLaddersInput';
 
 COMMENT ON TYPE "slice"."__delta_news_retry_patient_input_qjh5q7yr6r" IS 'delta of news of RetryPatientInput';
 
+COMMENT ON TYPE "slice"."__delta_olds_retry_patient_input_7xs55p6tuu" IS 'delta of olds of RetryPatientInput';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_patient_output_sxtgz36y7j" IS 'delta of news of RetryPatientOutput';
+
 COMMENT ON TYPE "slice"."__delta_news_retry_polite_input_la2wessehu" IS 'delta of news of RetryPoliteInput';
+
+COMMENT ON TYPE "slice"."__delta_olds_retry_polite_input_dq6hbuczhu" IS 'delta of olds of RetryPoliteInput';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_polite_output_lxn52lqk7q" IS 'delta of news of RetryPoliteOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_refusal_mmm72splik" IS 'delta of news of RetryRefusal';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_result_vfugt5yt6p" IS 'delta of news of RetryResult';
 
 COMMENT ON TYPE "slice"."__delta_olds_retry_result_mrab6zb5av" IS 'delta of olds of RetryResult';
 
+COMMENT ON TYPE "slice"."__delta_news_retry_retry_vtqycucbsx" IS 'delta of news of RetryRetry';
+
 COMMENT ON TYPE "slice"."__delta_news_retry_root_imqbne2vnh" IS 'delta of news of RetryRoot';
+
+COMMENT ON TYPE "slice"."__delta_olds_retry_scope_xy5dpk5mae" IS 'delta of olds of RetryScope';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_skipped_24frlayoyy" IS 'delta of news of RetrySkipped';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_start_step_2vlaa6kuwo" IS 'delta of news of RetryStartStep';
 
 COMMENT ON TYPE "slice"."__delta_news_retry_steadfast_input_q5r4gph4gf" IS 'delta of news of RetrySteadfastInput';
 
+COMMENT ON TYPE "slice"."__delta_olds_retry_steadfast_input_ny37im75po" IS 'delta of olds of RetrySteadfastInput';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_steadfast_output_wlvdgrwc2p" IS 'delta of news of RetrySteadfastOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_step_mycxdfp3vl" IS 'delta of news of RetryStep';
+
 COMMENT ON TYPE "slice"."__delta_olds_retry_step_debu2zit5q" IS 'delta of olds of RetryStep';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_throttled_finish_output_5ebofzkol6" IS 'delta of news of RetryThrottledFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_throttled_input_fn7a4zsv4o" IS 'delta of news of RetryThrottledInput';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_unhurried_finish_output_yd4xz4g6xy" IS 'delta of news of RetryUnhurriedFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_retry_unhurried_input_rigmm564al" IS 'delta of news of RetryUnhurriedInput';
+
+COMMENT ON TYPE "slice"."__delta_news_review_admitted_plnzwgovcb" IS 'delta of news of ReviewAdmitted';
+
+COMMENT ON TYPE "slice"."__delta_olds_review_admitted_3zka4qsbop" IS 'delta of olds of ReviewAdmitted';
 
 COMMENT ON TYPE "slice"."__delta_news_review_analyze_input_iosstcyu4k" IS 'delta of news of ReviewAnalyzeInput';
 
+COMMENT ON TYPE "slice"."__delta_olds_review_analyze_input_g3vtm2ujir" IS 'delta of olds of ReviewAnalyzeInput';
+
+COMMENT ON TYPE "slice"."__delta_news_review_analyze_output_pfzrmhz3ct" IS 'delta of news of ReviewAnalyzeOutput';
+
 COMMENT ON TYPE "slice"."__delta_news_review_claim_um2kgybpli" IS 'delta of news of ReviewClaim';
+
+COMMENT ON TYPE "slice"."__delta_olds_review_claim_k3mr6uxfaj" IS 'delta of olds of ReviewClaim';
 
 COMMENT ON TYPE "slice"."__delta_news_review_done_blesqrzd4q" IS 'delta of news of ReviewDone';
 
+COMMENT ON TYPE "slice"."__delta_olds_review_done_d3wae662r6" IS 'delta of olds of ReviewDone';
+
+COMMENT ON TYPE "slice"."__delta_news_review_ended_wba437kgfv" IS 'delta of news of ReviewEnded';
+
 COMMENT ON TYPE "slice"."__delta_olds_review_ended_xkcklzn5p4" IS 'delta of olds of ReviewEnded';
+
+COMMENT ON TYPE "slice"."__delta_news_review_exhausted_knbjo7lvwt" IS 'delta of news of ReviewExhausted';
 
 COMMENT ON TYPE "slice"."__delta_news_review_failed_rxnwx25da4" IS 'delta of news of ReviewFailed';
 
+COMMENT ON TYPE "slice"."__delta_olds_review_failed_b2xxeampkd" IS 'delta of olds of ReviewFailed';
+
+COMMENT ON TYPE "slice"."__delta_news_review_fenced_lhfmc5yycx" IS 'delta of news of ReviewFenced';
+
+COMMENT ON TYPE "slice"."__delta_news_review_finish_72hp7jak4w" IS 'delta of news of ReviewFinish';
+
 COMMENT ON TYPE "slice"."__delta_news_review_gather_input_v7hjuahx5v" IS 'delta of news of ReviewGatherInput';
+
+COMMENT ON TYPE "slice"."__delta_olds_review_gather_input_wudufguhed" IS 'delta of olds of ReviewGatherInput';
+
+COMMENT ON TYPE "slice"."__delta_news_review_gather_input_sizes_gw6aayxcvj" IS 'delta of news of ReviewGatherInputSizes';
+
+COMMENT ON TYPE "slice"."__delta_news_review_gather_output_qxifx7zll2" IS 'delta of news of ReviewGatherOutput';
+
+COMMENT ON TYPE "slice"."__delta_olds_review_gather_output_6hrkpnea4h" IS 'delta of olds of ReviewGatherOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_review_held_6d2is342ao" IS 'delta of news of ReviewHeld';
 
 COMMENT ON TYPE "slice"."__delta_olds_review_held_hyjlqphj5e" IS 'delta of olds of ReviewHeld';
 
 COMMENT ON TYPE "slice"."__delta_news_review_hold_ui5fpfekfn" IS 'delta of news of ReviewHold';
 
+COMMENT ON TYPE "slice"."__delta_news_review_questions_finish_output_d6hsxjexzz" IS 'delta of news of ReviewQuestionsFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_olds_review_questions_finish_output_mrsfyjbrk3" IS 'delta of olds of ReviewQuestionsFinishOutput';
+
 COMMENT ON TYPE "slice"."__delta_news_review_questions_input_k2edcuthcf" IS 'delta of news of ReviewQuestionsInput';
 
+COMMENT ON TYPE "slice"."__delta_olds_review_questions_input_3abkbmfzqn" IS 'delta of olds of ReviewQuestionsInput';
+
+COMMENT ON TYPE "slice"."__delta_news_review_refusal_bzbcbyfqmk" IS 'delta of news of ReviewRefusal';
+
+COMMENT ON TYPE "slice"."__delta_news_review_result_7taxqzmrxs" IS 'delta of news of ReviewResult';
+
 COMMENT ON TYPE "slice"."__delta_olds_review_result_2ph262c37o" IS 'delta of olds of ReviewResult';
+
+COMMENT ON TYPE "slice"."__delta_news_review_retry_kimdf4v6u2" IS 'delta of news of ReviewRetry';
+
+COMMENT ON TYPE "slice"."__delta_news_review_review_run_finish_output_bhbtjrdjzk" IS 'delta of news of ReviewReviewRunFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_review_review_run_input_rprudsbb4m" IS 'delta of news of ReviewReviewRunInput';
+
+COMMENT ON TYPE "slice"."__delta_olds_review_review_run_input_4sdvrslmpa" IS 'delta of olds of ReviewReviewRunInput';
+
+COMMENT ON TYPE "slice"."__delta_news_review_review_run_input_sizes_awwgnqjy26" IS 'delta of news of ReviewReviewRunInputSizes';
 
 COMMENT ON TYPE "slice"."__delta_news_review_root_iwdy5aju6i" IS 'delta of news of ReviewRoot';
 
 COMMENT ON TYPE "slice"."__delta_news_review_save_input_e3m6d7oh7g" IS 'delta of news of ReviewSaveInput';
 
+COMMENT ON TYPE "slice"."__delta_olds_review_save_input_dhvzl76lkl" IS 'delta of olds of ReviewSaveInput';
+
+COMMENT ON TYPE "slice"."__delta_news_review_save_output_uesurm2ycw" IS 'delta of news of ReviewSaveOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_review_saved_twoog3ljgw" IS 'delta of news of ReviewSaved';
+
+COMMENT ON TYPE "slice"."__delta_olds_review_scope_3pgzubitiv" IS 'delta of olds of ReviewScope';
+
+COMMENT ON TYPE "slice"."__delta_news_review_skipped_a4ewwn6iaz" IS 'delta of news of ReviewSkipped';
+
+COMMENT ON TYPE "slice"."__delta_news_review_split_sopioujcor" IS 'delta of news of ReviewSplit';
+
+COMMENT ON TYPE "slice"."__delta_news_review_start_scope_vggm3n7xna" IS 'delta of news of ReviewStartScope';
+
+COMMENT ON TYPE "slice"."__delta_news_review_start_step_sdkvhem2pc" IS 'delta of news of ReviewStartStep';
+
+COMMENT ON TYPE "slice"."__delta_news_review_step_s463qkvvuu" IS 'delta of news of ReviewStep';
+
 COMMENT ON TYPE "slice"."__delta_olds_review_step_lh3csopksr" IS 'delta of olds of ReviewStep';
+
+COMMENT ON TYPE "slice"."__delta_news_review_within_tgucgg424m" IS 'delta of news of ReviewWithin';
 
 COMMENT ON TYPE "slice"."__delta_olds_review_within_btoalxjcwi" IS 'delta of olds of ReviewWithin';
 
+COMMENT ON TYPE "slice"."__delta_news_sync_admitted_g65tyfhpjb" IS 'delta of news of SyncAdmitted';
+
+COMMENT ON TYPE "slice"."__delta_olds_sync_admitted_dmxcq4y32t" IS 'delta of olds of SyncAdmitted';
+
 COMMENT ON TYPE "slice"."__delta_news_sync_build_input_dchfnojkw3" IS 'delta of news of SyncBuildInput';
+
+COMMENT ON TYPE "slice"."__delta_olds_sync_build_input_tnnttqz4zg" IS 'delta of olds of SyncBuildInput';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_build_output_ipcnt5vghb" IS 'delta of news of SyncBuildOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_claim_fxgrkkev5f" IS 'delta of news of SyncClaim';
+
+COMMENT ON TYPE "slice"."__delta_olds_sync_claim_mngtwtyh2v" IS 'delta of olds of SyncClaim';
 
 COMMENT ON TYPE "slice"."__delta_news_sync_copy_input_gb73i54bd2" IS 'delta of news of SyncCopyInput';
 
+COMMENT ON TYPE "slice"."__delta_olds_sync_copy_input_hcefjfhi7p" IS 'delta of olds of SyncCopyInput';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_copy_output_imfipw6eqk" IS 'delta of news of SyncCopyOutput';
+
 COMMENT ON TYPE "slice"."__delta_news_sync_done_bzfotc3ioa" IS 'delta of news of SyncDone';
+
+COMMENT ON TYPE "slice"."__delta_olds_sync_done_z3yuopnv5f" IS 'delta of olds of SyncDone';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_ended_k65tyajmzs" IS 'delta of news of SyncEnded';
+
+COMMENT ON TYPE "slice"."__delta_olds_sync_ended_rghto3vli4" IS 'delta of olds of SyncEnded';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_exclusive_key_zxfsyy5sci" IS 'delta of news of SyncExclusiveKey';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_exhausted_et7f36qois" IS 'delta of news of SyncExhausted';
 
 COMMENT ON TYPE "slice"."__delta_news_sync_failed_ktwjp7vbbg" IS 'delta of news of SyncFailed';
 
+COMMENT ON TYPE "slice"."__delta_olds_sync_failed_tgvpigjujj" IS 'delta of olds of SyncFailed';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_fenced_sso4lf23ui" IS 'delta of news of SyncFenced';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_finish_cyy57ornwi" IS 'delta of news of SyncFinish';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_gold_finish_output_sl7vqqn6z7" IS 'delta of news of SyncGoldFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_gold_input_aooexp73co" IS 'delta of news of SyncGoldInput';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_held_bxb7wczo2t" IS 'delta of news of SyncHeld';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_refusal_qhxuadzllu" IS 'delta of news of SyncRefusal';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_result_zejlhbylie" IS 'delta of news of SyncResult';
+
 COMMENT ON TYPE "slice"."__delta_olds_sync_result_u3qghclc2w" IS 'delta of olds of SyncResult';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_retry_6i7t4so3w2" IS 'delta of news of SyncRetry';
 
 COMMENT ON TYPE "slice"."__delta_news_sync_root_vthg7tzqs2" IS 'delta of news of SyncRoot';
 
+COMMENT ON TYPE "slice"."__delta_olds_sync_scope_tgror7smcr" IS 'delta of olds of SyncScope';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_skipped_46k3xqktwm" IS 'delta of news of SyncSkipped';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_start_step_xg5k5fsvrk" IS 'delta of news of SyncStartStep';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_step_lea267drgz" IS 'delta of news of SyncStep';
+
 COMMENT ON TYPE "slice"."__delta_olds_sync_step_twjvhg26h5" IS 'delta of olds of SyncStep';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_sync_run_finish_output_52xji53mif" IS 'delta of news of SyncSyncRunFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_sync_sync_run_input_kcexe6pkhl" IS 'delta of news of SyncSyncRunInput';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_admitted_x4cdvrp3r5" IS 'delta of news of WritebackAdmitted';
+
+COMMENT ON TYPE "slice"."__delta_olds_writeback_admitted_6oliosdnad" IS 'delta of olds of WritebackAdmitted';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_claim_gudhcj2zk4" IS 'delta of news of WritebackClaim';
+
+COMMENT ON TYPE "slice"."__delta_olds_writeback_claim_isja72ldjh" IS 'delta of olds of WritebackClaim';
 
 COMMENT ON TYPE "slice"."__delta_news_writeback_deliver_input_mu32g7dkd2" IS 'delta of news of WritebackDeliverInput';
 
+COMMENT ON TYPE "slice"."__delta_olds_writeback_deliver_input_t74jbsusqm" IS 'delta of olds of WritebackDeliverInput';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_deliver_output_pdrausng56" IS 'delta of news of WritebackDeliverOutput';
+
 COMMENT ON TYPE "slice"."__delta_news_writeback_done_4uaxjmf775" IS 'delta of news of WritebackDone';
+
+COMMENT ON TYPE "slice"."__delta_olds_writeback_done_nrw5tliwvb" IS 'delta of olds of WritebackDone';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_ended_jpokkduuxc" IS 'delta of news of WritebackEnded';
+
+COMMENT ON TYPE "slice"."__delta_olds_writeback_ended_4l4z5xhc4l" IS 'delta of olds of WritebackEnded';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_exhausted_jly2fdfipi" IS 'delta of news of WritebackExhausted';
 
 COMMENT ON TYPE "slice"."__delta_news_writeback_failed_jw6wzdvqfr" IS 'delta of news of WritebackFailed';
 
+COMMENT ON TYPE "slice"."__delta_olds_writeback_failed_tn7h264mje" IS 'delta of olds of WritebackFailed';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_fenced_33b743tfcq" IS 'delta of news of WritebackFenced';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_finish_lhlomg7veu" IS 'delta of news of WritebackFinish';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_held_j6n5mm7w6v" IS 'delta of news of WritebackHeld';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_refusal_djbon22su4" IS 'delta of news of WritebackRefusal';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_result_erhltoq2we" IS 'delta of news of WritebackResult';
+
 COMMENT ON TYPE "slice"."__delta_olds_writeback_result_xuzqnbgixz" IS 'delta of olds of WritebackResult';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_retry_wh4y4go7td" IS 'delta of news of WritebackRetry';
 
 COMMENT ON TYPE "slice"."__delta_news_writeback_root_eyums3lvxg" IS 'delta of news of WritebackRoot';
 
+COMMENT ON TYPE "slice"."__delta_olds_writeback_scope_zy6d5nsd6k" IS 'delta of olds of WritebackScope';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_skipped_gg56bnruf4" IS 'delta of news of WritebackSkipped';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_start_step_3wd5gg6ebp" IS 'delta of news of WritebackStartStep';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_step_cp4uv7462j" IS 'delta of news of WritebackStep';
+
 COMMENT ON TYPE "slice"."__delta_olds_writeback_step_wqsmfpf45b" IS 'delta of olds of WritebackStep';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_writeback_finish_output_cmcemidwba" IS 'delta of news of WritebackWritebackFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_writeback_writeback_input_gxb2tjig6t" IS 'delta of news of WritebackWritebackInput';
 
 COMMENT ON CONSTRAINT "__assigned_pk_72xowecbf7" ON "slice"."assigned" IS 'primary key of Assigned';
 
@@ -4522,8 +5010,6 @@ COMMENT ON COLUMN "slice_den"."clock_paused"."__pred_turn_qryngij6c4" IS 'pred(t
 
 COMMENT ON COLUMN "slice_den"."fan_claim"."__root_yewsvvtcyz" IS 'root where Logic.ge(attempt, 1n)';
 
-COMMENT ON COLUMN "slice_den"."fan_claim"."__root_krweilnoma" IS 'root where Logic.gt(holds, 0n)';
-
 COMMENT ON COLUMN "slice_den"."fan_claim"."__pred_attempt_oey4tm5xyl" IS 'pred(attempt)';
 
 COMMENT ON COLUMN "slice_den"."fan_claim"."__pred_holds_lq7itfruzz" IS 'pred(holds)';
@@ -4543,8 +5029,6 @@ COMMENT ON COLUMN "slice_den"."retry_claim"."__pred_attempt_oey4tm5xyl" IS 'pred
 COMMENT ON COLUMN "slice_den"."retry_paused"."__pred_turn_qryngij6c4" IS 'pred(turn)';
 
 COMMENT ON COLUMN "slice_den"."review_claim"."__root_yewsvvtcyz" IS 'root where Logic.ge(attempt, 1n)';
-
-COMMENT ON COLUMN "slice_den"."review_claim"."__root_krweilnoma" IS 'root where Logic.gt(holds, 0n)';
 
 COMMENT ON COLUMN "slice_den"."review_claim"."__pred_attempt_oey4tm5xyl" IS 'pred(attempt)';
 
@@ -4640,13 +5124,9 @@ COMMENT ON COLUMN "slice_den"."__sync_sync_run_input_qo4lf3kyiy"."__tag_kind_syn
 
 COMMENT ON COLUMN "slice_den"."__writeback_writeback_input_zalrrn5ggs"."__tag_kind_writeback_7zc6o24iqm" IS 'tag WritebackRoot.kind = Writeback';
 
-COMMENT ON CONSTRAINT "__fan_claim_key_root_step_attempt_raqrzlrtrk" ON "slice_den"."fan_claim" IS 'key FanClaim(root where Logic.gt(holds, 0n), step, attempt)';
-
 COMMENT ON CONSTRAINT "__fan_hold_key_root_step_attempt_at_next_holds_2jq65xeeeq" ON "slice_den"."fan_hold" IS 'key FanHold(root, step, attempt, at, the successor of the family FanClaim.holds)';
 
 COMMENT ON CONSTRAINT "__fan_hold_key_root_step_attempt_pred_at_pr3hqe44bn" ON "slice_den"."fan_hold" IS 'key FanHold(root, step, attempt, pred(at))';
-
-COMMENT ON CONSTRAINT "__review_claim_key_root_step_attempt_aa6aoqmhae" ON "slice_den"."review_claim" IS 'key ReviewClaim(root where Logic.gt(holds, 0n), step, attempt)';
 
 COMMENT ON CONSTRAINT "__review_hold_key_root_step_attempt_at_next_holds_yiw42djdl7" ON "slice_den"."review_hold" IS 'key ReviewHold(root, step, attempt, at, the successor of the family ReviewClaim.holds)';
 
@@ -4658,739 +5138,159 @@ COMMENT ON CONSTRAINT "__chain_page_read_tree_items_key_digest_pred_at_ipnjzk4wn
 
 COMMENT ON CONSTRAINT "__chain_page_read_tree_row_key_digest_e3kzriq3cu" ON "slice_den"."__chain_page_read_tree_nd6esoa3d3" IS 'key ChainPageReadTreeRow(digest where Logic.gt(items, 0n))';
 
-COMMENT ON CONSTRAINT "__assign_admitted_fk_root_scope_unmbbqjvuz" ON "slice_den"."assign_admitted" IS 'foreign key AssignAdmitted(root, scope) to AssignScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__assign_claim_fk_root_step_z35ulxscvt" ON "slice_den"."assign_claim" IS 'foreign key AssignClaim(root, step) to AssignStep(root, step)';
-
 COMMENT ON CONSTRAINT "__assign_claim_fk_root_step_pred_attempt_bt5m6xhi43" ON "slice_den"."assign_claim" IS 'foreign key AssignClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to AssignEnded(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__assign_done_fk_root_step_jnpyqphpod" ON "slice_den"."assign_done" IS 'foreign key AssignDone(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_ended_fk_root_step_fwsr5rmq4p" ON "slice_den"."assign_ended" IS 'foreign key AssignEnded(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_ended_fk_root_step_attempt_he35lvdstl" ON "slice_den"."assign_ended" IS 'foreign key AssignEnded(root, step, attempt) to AssignClaim(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__assign_exhausted_fk_root_step_cspvc4i2pv" ON "slice_den"."assign_exhausted" IS 'foreign key AssignExhausted(root, step) to AssignFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_exhausted_fk_root_step_6alordqsb5" ON "slice_den"."assign_exhausted" IS 'foreign key AssignExhausted(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_failed_fk_root_step_ipzrsjzgti" ON "slice_den"."assign_failed" IS 'foreign key AssignFailed(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_fenced_fk_root_step_dnqe55jtoa" ON "slice_den"."assign_fenced" IS 'foreign key AssignFenced(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_fenced_fk_root_step_attempt_rjjyfxo25t" ON "slice_den"."assign_fenced" IS 'foreign key AssignFenced(root, step, attempt) to AssignEnded(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__assign_finish_fk_root_scope_az2daj5mvb" ON "slice_den"."assign_finish" IS 'foreign key AssignFinish(root, scope) to AssignAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__assign_finish_fk_root_scope_f7uiptxzin" ON "slice_den"."assign_finish" IS 'foreign key AssignFinish(root, scope) to AssignScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__assign_finish_fk_root_step_mkv6pbd4xq" ON "slice_den"."assign_finish" IS 'foreign key AssignFinish(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_held_fk_root_step_6ut2ho42il" ON "slice_den"."assign_held" IS 'foreign key AssignHeld(root, step) to AssignResult(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_held_fk_root_step_4jy2ibkhlr" ON "slice_den"."assign_held" IS 'foreign key AssignHeld(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_held_fk_root_step_attempt_agnrzcmkqy" ON "slice_den"."assign_held" IS 'foreign key AssignHeld(root, step, attempt) to AssignClaim(root, step, attempt)';
 
 COMMENT ON CONSTRAINT "__assign_paused_fk_target_pred_turn_xgirbknudp" ON "slice_den"."assign_paused" IS 'foreign key AssignPaused(target, pred(turn)) to AssignResumed(target, turn)';
 
-COMMENT ON CONSTRAINT "__assign_refusal_fk_root_step_hwduhrbvbd" ON "slice_den"."assign_refusal" IS 'foreign key AssignRefusal(root, step) to AssignFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_refusal_fk_root_step_af3aisimwq" ON "slice_den"."assign_refusal" IS 'foreign key AssignRefusal(root, step) to AssignStep(root, step)';
-
 COMMENT ON CONSTRAINT "__assign_requested_with_fk_root_zx4lvtx6x5" ON "slice_den"."assign_requested_with" IS 'foreign key AssignRequestedWith(root) to AssignRoot(root)';
 
-COMMENT ON CONSTRAINT "__assign_result_fk_root_step_k4wpox452s" ON "slice_den"."assign_result" IS 'foreign key AssignResult(root, step) to AssignStep(root, step)';
-
 COMMENT ON CONSTRAINT "__assign_resumed_fk_target_turn_3xan3ax2be" ON "slice_den"."assign_resumed" IS 'foreign key AssignResumed(target, turn) to AssignPaused(target, turn)';
-
-COMMENT ON CONSTRAINT "__assign_retry_fk_root_step_e2etghhjnd" ON "slice_den"."assign_retry" IS 'foreign key AssignRetry(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_retry_fk_root_step_attempt_374j3xrgm3" ON "slice_den"."assign_retry" IS 'foreign key AssignRetry(root, step, attempt) to AssignEnded(root, step, attempt)';
 
 COMMENT ON CONSTRAINT "__assign_scope_fk_root_j4jocebgtw" ON "slice_den"."assign_scope" IS 'foreign key AssignScope(root) to AssignRoot(root)';
 
 COMMENT ON CONSTRAINT "__assign_skipped_fk_by_2bt5slbwgj" ON "slice_den"."assign_skipped" IS 'foreign key AssignSkipped(by) to AssignRoot(root)';
 
-COMMENT ON CONSTRAINT "__assign_skipped_fk_root_scope_jidurgue3e" ON "slice_den"."assign_skipped" IS 'foreign key AssignSkipped(root, scope) to AssignScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__assign_skipped_fk_scope_x4sryze463" ON "slice_den"."assign_skipped" IS 'foreign key AssignSkipped(scope) to AssignRoot(root)';
-
-COMMENT ON CONSTRAINT "__assign_start_step_fk_root_scope_ixmywec4qv" ON "slice_den"."assign_start_step" IS 'foreign key AssignStartStep(root, scope) to AssignAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__assign_start_step_fk_root_scope_t7vctbm6kw" ON "slice_den"."assign_start_step" IS 'foreign key AssignStartStep(root, scope) to AssignScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__assign_start_step_fk_root_step_q57whinuhh" ON "slice_den"."assign_start_step" IS 'foreign key AssignStartStep(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_step_fk_root_scope_tiqkvqahkt" ON "slice_den"."assign_step" IS 'foreign key AssignStep(root, scope) to AssignAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__assign_step_fk_root_scope_4j4ldav7gl" ON "slice_den"."assign_step" IS 'foreign key AssignStep(root, scope) to AssignScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__audit_fk_step_root_eb7inhsrbm" ON "slice_den"."audit" IS 'foreign key Audit(step, root) to ChainResult(step, root)';
-
-COMMENT ON CONSTRAINT "__chain_admitted_fk_root_scope_pyx6o74r6r" ON "slice_den"."chain_admitted" IS 'foreign key ChainAdmitted(root, scope) to ChainScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__chain_claim_fk_root_step_7edppg4aqs" ON "slice_den"."chain_claim" IS 'foreign key ChainClaim(root, step) to ChainStep(root, step)';
 
 COMMENT ON CONSTRAINT "__chain_claim_fk_root_step_pred_attempt_fmwmco64ak" ON "slice_den"."chain_claim" IS 'foreign key ChainClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to ChainEnded(root, step, attempt)';
 
-COMMENT ON CONSTRAINT "__chain_done_fk_root_step_7d3jwphqat" ON "slice_den"."chain_done" IS 'foreign key ChainDone(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_ended_fk_root_step_f53nmrcf4o" ON "slice_den"."chain_ended" IS 'foreign key ChainEnded(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_ended_fk_root_step_attempt_daxikklndi" ON "slice_den"."chain_ended" IS 'foreign key ChainEnded(root, step, attempt) to ChainClaim(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__chain_exhausted_fk_root_step_4l7lqt7ji4" ON "slice_den"."chain_exhausted" IS 'foreign key ChainExhausted(root, step) to ChainFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_exhausted_fk_root_step_qen7piy3si" ON "slice_den"."chain_exhausted" IS 'foreign key ChainExhausted(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_failed_fk_root_step_wgrsezdykc" ON "slice_den"."chain_failed" IS 'foreign key ChainFailed(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_fenced_fk_root_step_zoq4smze5v" ON "slice_den"."chain_fenced" IS 'foreign key ChainFenced(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_fenced_fk_root_step_attempt_rjs5xdup6v" ON "slice_den"."chain_fenced" IS 'foreign key ChainFenced(root, step, attempt) to ChainEnded(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__chain_finish_fk_root_scope_id3fnylkst" ON "slice_den"."chain_finish" IS 'foreign key ChainFinish(root, scope) to ChainAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__chain_finish_fk_root_scope_cun3ubklxj" ON "slice_den"."chain_finish" IS 'foreign key ChainFinish(root, scope) to ChainScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__chain_finish_fk_root_step_6graxxwr3k" ON "slice_den"."chain_finish" IS 'foreign key ChainFinish(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_held_fk_root_step_qp5rohxglc" ON "slice_den"."chain_held" IS 'foreign key ChainHeld(root, step) to ChainResult(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_held_fk_root_step_pzstggr5uz" ON "slice_den"."chain_held" IS 'foreign key ChainHeld(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_held_fk_root_step_attempt_itfckrv27c" ON "slice_den"."chain_held" IS 'foreign key ChainHeld(root, step, attempt) to ChainClaim(root, step, attempt)';
-
 COMMENT ON CONSTRAINT "__chain_paused_fk_target_pred_turn_mokmv27wuy" ON "slice_den"."chain_paused" IS 'foreign key ChainPaused(target, pred(turn)) to ChainResumed(target, turn)';
-
-COMMENT ON CONSTRAINT "__chain_refusal_fk_root_step_ykkkqcajv4" ON "slice_den"."chain_refusal" IS 'foreign key ChainRefusal(root, step) to ChainFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_refusal_fk_root_step_nfh5xnnucb" ON "slice_den"."chain_refusal" IS 'foreign key ChainRefusal(root, step) to ChainStep(root, step)';
 
 COMMENT ON CONSTRAINT "__chain_requested_with_fk_root_kaou5g6ytt" ON "slice_den"."chain_requested_with" IS 'foreign key ChainRequestedWith(root) to ChainRoot(root)';
 
-COMMENT ON CONSTRAINT "__chain_result_fk_root_step_ocbnaznecu" ON "slice_den"."chain_result" IS 'foreign key ChainResult(root, step) to ChainStep(root, step)';
-
 COMMENT ON CONSTRAINT "__chain_resumed_fk_target_turn_qdtxs3euay" ON "slice_den"."chain_resumed" IS 'foreign key ChainResumed(target, turn) to ChainPaused(target, turn)';
-
-COMMENT ON CONSTRAINT "__chain_retry_fk_root_step_ovrtf36jcq" ON "slice_den"."chain_retry" IS 'foreign key ChainRetry(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_retry_fk_root_step_attempt_t2kbhcxstx" ON "slice_den"."chain_retry" IS 'foreign key ChainRetry(root, step, attempt) to ChainEnded(root, step, attempt)';
 
 COMMENT ON CONSTRAINT "__chain_scope_fk_root_3oxsnvnyqm" ON "slice_den"."chain_scope" IS 'foreign key ChainScope(root) to ChainRoot(root)';
 
 COMMENT ON CONSTRAINT "__chain_skipped_fk_by_s5hrvg2lf3" ON "slice_den"."chain_skipped" IS 'foreign key ChainSkipped(by) to ChainRoot(root)';
 
-COMMENT ON CONSTRAINT "__chain_skipped_fk_root_scope_ghpfmtf7sw" ON "slice_den"."chain_skipped" IS 'foreign key ChainSkipped(root, scope) to ChainScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__chain_skipped_fk_scope_2p7bml3674" ON "slice_den"."chain_skipped" IS 'foreign key ChainSkipped(scope) to ChainRoot(root)';
-
-COMMENT ON CONSTRAINT "__chain_start_step_fk_root_scope_lvxzyapkkz" ON "slice_den"."chain_start_step" IS 'foreign key ChainStartStep(root, scope) to ChainAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__chain_start_step_fk_root_scope_csyj2bv7zv" ON "slice_den"."chain_start_step" IS 'foreign key ChainStartStep(root, scope) to ChainScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__chain_start_step_fk_root_step_3v26ol7z45" ON "slice_den"."chain_start_step" IS 'foreign key ChainStartStep(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_step_fk_root_scope_yfe4j5xzze" ON "slice_den"."chain_step" IS 'foreign key ChainStep(root, scope) to ChainAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__chain_step_fk_root_scope_2dsmwvsjfx" ON "slice_den"."chain_step" IS 'foreign key ChainStep(root, scope) to ChainScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__clock_admitted_fk_root_scope_qiiqqqcffn" ON "slice_den"."clock_admitted" IS 'foreign key ClockAdmitted(root, scope) to ClockScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__clock_claim_fk_root_step_hnkgjikniq" ON "slice_den"."clock_claim" IS 'foreign key ClockClaim(root, step) to ClockStep(root, step)';
 
 COMMENT ON CONSTRAINT "__clock_claim_fk_root_step_pred_attempt_s6bkkwaqnz" ON "slice_den"."clock_claim" IS 'foreign key ClockClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to ClockEnded(root, step, attempt)';
 
-COMMENT ON CONSTRAINT "__clock_done_fk_root_step_yq4qhavboe" ON "slice_den"."clock_done" IS 'foreign key ClockDone(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_ended_fk_root_step_gx5kdzotda" ON "slice_den"."clock_ended" IS 'foreign key ClockEnded(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_ended_fk_root_step_attempt_drvkyvybmh" ON "slice_den"."clock_ended" IS 'foreign key ClockEnded(root, step, attempt) to ClockClaim(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__clock_exhausted_fk_root_step_ifbdfsiptr" ON "slice_den"."clock_exhausted" IS 'foreign key ClockExhausted(root, step) to ClockFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_exhausted_fk_root_step_gaqpfdbyl3" ON "slice_den"."clock_exhausted" IS 'foreign key ClockExhausted(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_failed_fk_root_step_g4aoka6lo5" ON "slice_den"."clock_failed" IS 'foreign key ClockFailed(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_fenced_fk_root_step_cr4zsb2h6l" ON "slice_den"."clock_fenced" IS 'foreign key ClockFenced(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_fenced_fk_root_step_attempt_kyyyl7ahsl" ON "slice_den"."clock_fenced" IS 'foreign key ClockFenced(root, step, attempt) to ClockEnded(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__clock_finish_fk_root_scope_tzo2gy4k4n" ON "slice_den"."clock_finish" IS 'foreign key ClockFinish(root, scope) to ClockAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__clock_finish_fk_root_scope_6z7ojozft7" ON "slice_den"."clock_finish" IS 'foreign key ClockFinish(root, scope) to ClockScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__clock_finish_fk_root_step_3vz6t66zne" ON "slice_den"."clock_finish" IS 'foreign key ClockFinish(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_held_fk_root_step_cumpf2bq5c" ON "slice_den"."clock_held" IS 'foreign key ClockHeld(root, step) to ClockResult(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_held_fk_root_step_4lmqwyfsx6" ON "slice_den"."clock_held" IS 'foreign key ClockHeld(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_held_fk_root_step_attempt_ob3nh2i5w6" ON "slice_den"."clock_held" IS 'foreign key ClockHeld(root, step, attempt) to ClockClaim(root, step, attempt)';
-
 COMMENT ON CONSTRAINT "__clock_paused_fk_target_pred_turn_7tgjovpr6x" ON "slice_den"."clock_paused" IS 'foreign key ClockPaused(target, pred(turn)) to ClockResumed(target, turn)';
-
-COMMENT ON CONSTRAINT "__clock_refusal_fk_root_step_fgakzza4gr" ON "slice_den"."clock_refusal" IS 'foreign key ClockRefusal(root, step) to ClockFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_refusal_fk_root_step_aurtl3zqby" ON "slice_den"."clock_refusal" IS 'foreign key ClockRefusal(root, step) to ClockStep(root, step)';
 
 COMMENT ON CONSTRAINT "__clock_requested_with_fk_root_pyuj4tglmv" ON "slice_den"."clock_requested_with" IS 'foreign key ClockRequestedWith(root) to ClockRoot(root)';
 
-COMMENT ON CONSTRAINT "__clock_result_fk_root_step_uh7cpzsyxr" ON "slice_den"."clock_result" IS 'foreign key ClockResult(root, step) to ClockStep(root, step)';
-
 COMMENT ON CONSTRAINT "__clock_resumed_fk_target_turn_45dwn4cwo5" ON "slice_den"."clock_resumed" IS 'foreign key ClockResumed(target, turn) to ClockPaused(target, turn)';
-
-COMMENT ON CONSTRAINT "__clock_retry_fk_root_step_l5mlehgaai" ON "slice_den"."clock_retry" IS 'foreign key ClockRetry(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_retry_fk_root_step_attempt_vut5icvrra" ON "slice_den"."clock_retry" IS 'foreign key ClockRetry(root, step, attempt) to ClockEnded(root, step, attempt)';
 
 COMMENT ON CONSTRAINT "__clock_scope_fk_root_xasutriv42" ON "slice_den"."clock_scope" IS 'foreign key ClockScope(root) to ClockRoot(root)';
 
 COMMENT ON CONSTRAINT "__clock_skipped_fk_by_nuxpfr6rlt" ON "slice_den"."clock_skipped" IS 'foreign key ClockSkipped(by) to ClockRoot(root)';
 
-COMMENT ON CONSTRAINT "__clock_skipped_fk_root_scope_umaapw5huy" ON "slice_den"."clock_skipped" IS 'foreign key ClockSkipped(root, scope) to ClockScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__clock_skipped_fk_scope_oi3a3bn4yj" ON "slice_den"."clock_skipped" IS 'foreign key ClockSkipped(scope) to ClockRoot(root)';
-
-COMMENT ON CONSTRAINT "__clock_start_step_fk_root_scope_m4fy3w5rcl" ON "slice_den"."clock_start_step" IS 'foreign key ClockStartStep(root, scope) to ClockAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__clock_start_step_fk_root_scope_nbmml3ni7y" ON "slice_den"."clock_start_step" IS 'foreign key ClockStartStep(root, scope) to ClockScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__clock_start_step_fk_root_step_ysvl2b4s4g" ON "slice_den"."clock_start_step" IS 'foreign key ClockStartStep(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_step_fk_root_scope_77guzwc2dq" ON "slice_den"."clock_step" IS 'foreign key ClockStep(root, scope) to ClockAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__clock_step_fk_root_scope_k3rk7n4jq2" ON "slice_den"."clock_step" IS 'foreign key ClockStep(root, scope) to ClockScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_admitted_fk_root_scope_paiega74y2" ON "slice_den"."fan_admitted" IS 'foreign key FanAdmitted(root, scope) to FanScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_claim_fk_root_step_2xkxna4wne" ON "slice_den"."fan_claim" IS 'foreign key FanClaim(root, step) to FanStep(root, step)';
 
 COMMENT ON CONSTRAINT "__fan_claim_fk_root_step_attempt_pred_holds_pred_7lusubqoow" ON "slice_den"."fan_claim" IS 'foreign key FanClaim(root, step, attempt, pred(holds), pred(holds)) to FanHold(root, step, attempt, at, the successor of the family FanClaim.holds)';
 
 COMMENT ON CONSTRAINT "__fan_claim_fk_root_step_pred_attempt_thlj3gkwmg" ON "slice_den"."fan_claim" IS 'foreign key FanClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to FanEnded(root, step, attempt)';
 
-COMMENT ON CONSTRAINT "__fan_done_fk_root_step_snckhrcktc" ON "slice_den"."fan_done" IS 'foreign key FanDone(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_ended_fk_root_step_g7lfuycwwy" ON "slice_den"."fan_ended" IS 'foreign key FanEnded(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_ended_fk_root_step_attempt_sludbzdnea" ON "slice_den"."fan_ended" IS 'foreign key FanEnded(root, step, attempt) to FanClaim(root, step, attempt)';
-
 COMMENT ON CONSTRAINT "__fan_exclusive_fk_kind_key_pred_turn_dyvewabv75" ON "slice_den"."fan_exclusive" IS 'foreign key FanExclusive(kind, key, pred(turn)) to FanReleased(kind, key, turn)';
-
-COMMENT ON CONSTRAINT "__fan_exclusive_key_fk_root_scope_w4wlpmkbb6" ON "slice_den"."fan_exclusive_key" IS 'foreign key FanExclusiveKey(root, scope) to FanScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_exhausted_fk_root_step_lfol3zhscm" ON "slice_den"."fan_exhausted" IS 'foreign key FanExhausted(root, step) to FanFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_exhausted_fk_root_step_txucm4khfj" ON "slice_den"."fan_exhausted" IS 'foreign key FanExhausted(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_failed_fk_root_step_e3uoiynnze" ON "slice_den"."fan_failed" IS 'foreign key FanFailed(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_fenced_fk_root_step_xby6ndghkk" ON "slice_den"."fan_fenced" IS 'foreign key FanFenced(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_fenced_fk_root_step_attempt_kxzdzh7oiz" ON "slice_den"."fan_fenced" IS 'foreign key FanFenced(root, step, attempt) to FanEnded(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__fan_finish_fk_root_scope_3z53mfbjar" ON "slice_den"."fan_finish" IS 'foreign key FanFinish(root, scope) to FanAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_finish_fk_root_scope_4wzngp66gg" ON "slice_den"."fan_finish" IS 'foreign key FanFinish(root, scope) to FanScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_finish_fk_root_step_hd27i2yklh" ON "slice_den"."fan_finish" IS 'foreign key FanFinish(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_held_fk_root_step_4pr6zebh4l" ON "slice_den"."fan_held" IS 'foreign key FanHeld(root, step) to FanResult(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_held_fk_root_step_673ozjicob" ON "slice_den"."fan_held" IS 'foreign key FanHeld(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_held_fk_root_step_attempt_bflumufwqp" ON "slice_den"."fan_held" IS 'foreign key FanHeld(root, step, attempt) to FanClaim(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__fan_hold_fk_root_step_attempt_mdkvryltnc" ON "slice_den"."fan_hold" IS 'foreign key FanHold(root, step, attempt) to FanClaim(root where Logic.gt(holds, 0n), step, attempt)';
 
 COMMENT ON CONSTRAINT "__fan_hold_fk_root_step_attempt_pred_at_at_h5rmevrkns" ON "slice_den"."fan_hold" IS 'foreign key FanHold(root, step, attempt, pred(at), at) to FanHold(root, step, attempt, at, the successor of the family FanClaim.holds)';
 
 COMMENT ON CONSTRAINT "__fan_paused_fk_target_pred_turn_flvtnhgqoq" ON "slice_den"."fan_paused" IS 'foreign key FanPaused(target, pred(turn)) to FanResumed(target, turn)';
 
-COMMENT ON CONSTRAINT "__fan_refusal_fk_root_step_qseur2r4dj" ON "slice_den"."fan_refusal" IS 'foreign key FanRefusal(root, step) to FanFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_refusal_fk_root_step_4l2iz5yiww" ON "slice_den"."fan_refusal" IS 'foreign key FanRefusal(root, step) to FanStep(root, step)';
-
 COMMENT ON CONSTRAINT "__fan_released_fk_kind_key_turn_3w24p2wqa2" ON "slice_den"."fan_released" IS 'foreign key FanReleased(kind, key, turn) to FanExclusive(kind, key, turn)';
 
 COMMENT ON CONSTRAINT "__fan_requested_with_fk_root_4p6mpdfivp" ON "slice_den"."fan_requested_with" IS 'foreign key FanRequestedWith(root) to FanRoot(root)';
 
-COMMENT ON CONSTRAINT "__fan_result_fk_root_step_mm2j7nmocm" ON "slice_den"."fan_result" IS 'foreign key FanResult(root, step) to FanStep(root, step)';
-
 COMMENT ON CONSTRAINT "__fan_resumed_fk_target_turn_c5d76zka2w" ON "slice_den"."fan_resumed" IS 'foreign key FanResumed(target, turn) to FanPaused(target, turn)';
-
-COMMENT ON CONSTRAINT "__fan_retry_fk_root_step_dji2iap5lk" ON "slice_den"."fan_retry" IS 'foreign key FanRetry(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_retry_fk_root_step_attempt_qtwk5f4wb3" ON "slice_den"."fan_retry" IS 'foreign key FanRetry(root, step, attempt) to FanEnded(root, step, attempt)';
 
 COMMENT ON CONSTRAINT "__fan_scope_fk_root_peo7vjux2b" ON "slice_den"."fan_scope" IS 'foreign key FanScope(root) to FanRoot(root)';
 
 COMMENT ON CONSTRAINT "__fan_skipped_fk_by_ptbn5ftpw3" ON "slice_den"."fan_skipped" IS 'foreign key FanSkipped(by) to FanRoot(root)';
 
-COMMENT ON CONSTRAINT "__fan_skipped_fk_root_scope_zoezs3f2j3" ON "slice_den"."fan_skipped" IS 'foreign key FanSkipped(root, scope) to FanScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__fan_skipped_fk_scope_5rsfnka2al" ON "slice_den"."fan_skipped" IS 'foreign key FanSkipped(scope) to FanRoot(root)';
-
-COMMENT ON CONSTRAINT "__fan_start_scope_fk_root_child_p2ruy7qsg2" ON "slice_den"."fan_start_scope" IS 'foreign key FanStartScope(root, child) to FanScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_start_scope_fk_root_scope_q3eun6lixq" ON "slice_den"."fan_start_scope" IS 'foreign key FanStartScope(root, scope) to FanAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_start_scope_fk_root_scope_ayer7ncuhn" ON "slice_den"."fan_start_scope" IS 'foreign key FanStartScope(root, scope) to FanScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_start_step_fk_root_scope_ocnak7go4o" ON "slice_den"."fan_start_step" IS 'foreign key FanStartStep(root, scope) to FanAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_start_step_fk_root_scope_yfg5db7u23" ON "slice_den"."fan_start_step" IS 'foreign key FanStartStep(root, scope) to FanScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_start_step_fk_root_step_ml4otyqd5u" ON "slice_den"."fan_start_step" IS 'foreign key FanStartStep(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_step_fk_root_scope_mnnzqu5muv" ON "slice_den"."fan_step" IS 'foreign key FanStep(root, scope) to FanAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_step_fk_root_scope_7hmxdgnve3" ON "slice_den"."fan_step" IS 'foreign key FanStep(root, scope) to FanScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_within_fk_root_parent_7jmxi4kbha" ON "slice_den"."fan_within" IS 'foreign key FanWithin(root, parent) to FanScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_within_fk_root_scope_s4ljjlq6zp" ON "slice_den"."fan_within" IS 'foreign key FanWithin(root, scope) to FanScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__retry_admitted_fk_root_scope_4whpx2yoko" ON "slice_den"."retry_admitted" IS 'foreign key RetryAdmitted(root, scope) to RetryScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__retry_claim_fk_root_step_y3nttmzxe7" ON "slice_den"."retry_claim" IS 'foreign key RetryClaim(root, step) to RetryStep(root, step)';
 
 COMMENT ON CONSTRAINT "__retry_claim_fk_root_step_pred_attempt_ygcziesx4q" ON "slice_den"."retry_claim" IS 'foreign key RetryClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to RetryEnded(root, step, attempt)';
 
-COMMENT ON CONSTRAINT "__retry_done_fk_root_step_d6c7pi2dpp" ON "slice_den"."retry_done" IS 'foreign key RetryDone(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_ended_fk_root_step_tet57bx36t" ON "slice_den"."retry_ended" IS 'foreign key RetryEnded(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_ended_fk_root_step_attempt_zmythu6lea" ON "slice_den"."retry_ended" IS 'foreign key RetryEnded(root, step, attempt) to RetryClaim(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__retry_exhausted_fk_root_step_ysmlpu2xyq" ON "slice_den"."retry_exhausted" IS 'foreign key RetryExhausted(root, step) to RetryFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_exhausted_fk_root_step_37kf6fgbfy" ON "slice_den"."retry_exhausted" IS 'foreign key RetryExhausted(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_failed_fk_root_step_uguij74dd4" ON "slice_den"."retry_failed" IS 'foreign key RetryFailed(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_fenced_fk_root_step_ippcs3eeog" ON "slice_den"."retry_fenced" IS 'foreign key RetryFenced(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_fenced_fk_root_step_attempt_yjqggn34wn" ON "slice_den"."retry_fenced" IS 'foreign key RetryFenced(root, step, attempt) to RetryEnded(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__retry_finish_fk_root_scope_zjjmku4ngd" ON "slice_den"."retry_finish" IS 'foreign key RetryFinish(root, scope) to RetryAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__retry_finish_fk_root_scope_ybtoj7rtci" ON "slice_den"."retry_finish" IS 'foreign key RetryFinish(root, scope) to RetryScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__retry_finish_fk_root_step_uxc6mv3jae" ON "slice_den"."retry_finish" IS 'foreign key RetryFinish(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_held_fk_root_step_n2vjs67jaj" ON "slice_den"."retry_held" IS 'foreign key RetryHeld(root, step) to RetryResult(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_held_fk_root_step_etlrrjjeex" ON "slice_den"."retry_held" IS 'foreign key RetryHeld(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_held_fk_root_step_attempt_hfwaf4utod" ON "slice_den"."retry_held" IS 'foreign key RetryHeld(root, step, attempt) to RetryClaim(root, step, attempt)';
-
 COMMENT ON CONSTRAINT "__retry_paused_fk_target_pred_turn_i33p2skdd4" ON "slice_den"."retry_paused" IS 'foreign key RetryPaused(target, pred(turn)) to RetryResumed(target, turn)';
-
-COMMENT ON CONSTRAINT "__retry_refusal_fk_root_step_vhxwkfyqu3" ON "slice_den"."retry_refusal" IS 'foreign key RetryRefusal(root, step) to RetryFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_refusal_fk_root_step_cxbne35gly" ON "slice_den"."retry_refusal" IS 'foreign key RetryRefusal(root, step) to RetryStep(root, step)';
 
 COMMENT ON CONSTRAINT "__retry_requested_with_fk_root_xpqnsapd2c" ON "slice_den"."retry_requested_with" IS 'foreign key RetryRequestedWith(root) to RetryRoot(root)';
 
-COMMENT ON CONSTRAINT "__retry_result_fk_root_step_i63yrf2jjz" ON "slice_den"."retry_result" IS 'foreign key RetryResult(root, step) to RetryStep(root, step)';
-
 COMMENT ON CONSTRAINT "__retry_resumed_fk_target_turn_x2e4jllxuy" ON "slice_den"."retry_resumed" IS 'foreign key RetryResumed(target, turn) to RetryPaused(target, turn)';
-
-COMMENT ON CONSTRAINT "__retry_retry_fk_root_step_f6jn5krklx" ON "slice_den"."retry_retry" IS 'foreign key RetryRetry(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_retry_fk_root_step_attempt_khdzeotgev" ON "slice_den"."retry_retry" IS 'foreign key RetryRetry(root, step, attempt) to RetryEnded(root, step, attempt)';
 
 COMMENT ON CONSTRAINT "__retry_scope_fk_root_p6ulzqc36r" ON "slice_den"."retry_scope" IS 'foreign key RetryScope(root) to RetryRoot(root)';
 
 COMMENT ON CONSTRAINT "__retry_skipped_fk_by_jf24rn5sep" ON "slice_den"."retry_skipped" IS 'foreign key RetrySkipped(by) to RetryRoot(root)';
 
-COMMENT ON CONSTRAINT "__retry_skipped_fk_root_scope_as5s7uohkr" ON "slice_den"."retry_skipped" IS 'foreign key RetrySkipped(root, scope) to RetryScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__retry_skipped_fk_scope_my57tu4oty" ON "slice_den"."retry_skipped" IS 'foreign key RetrySkipped(scope) to RetryRoot(root)';
-
-COMMENT ON CONSTRAINT "__retry_start_step_fk_root_scope_phyy3twhmr" ON "slice_den"."retry_start_step" IS 'foreign key RetryStartStep(root, scope) to RetryAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__retry_start_step_fk_root_scope_e3jd5sddhk" ON "slice_den"."retry_start_step" IS 'foreign key RetryStartStep(root, scope) to RetryScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__retry_start_step_fk_root_step_tjvsrtkfqg" ON "slice_den"."retry_start_step" IS 'foreign key RetryStartStep(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_step_fk_root_scope_xe4735gsrg" ON "slice_den"."retry_step" IS 'foreign key RetryStep(root, scope) to RetryAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__retry_step_fk_root_scope_ubjxxgucjq" ON "slice_den"."retry_step" IS 'foreign key RetryStep(root, scope) to RetryScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_admitted_fk_root_scope_wpazxz5qvc" ON "slice_den"."review_admitted" IS 'foreign key ReviewAdmitted(root, scope) to ReviewScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_claim_fk_root_step_7f6aefekwa" ON "slice_den"."review_claim" IS 'foreign key ReviewClaim(root, step) to ReviewStep(root, step)';
 
 COMMENT ON CONSTRAINT "__review_claim_fk_root_step_attempt_pred_holds_pred_m435qghyae" ON "slice_den"."review_claim" IS 'foreign key ReviewClaim(root, step, attempt, pred(holds), pred(holds)) to ReviewHold(root, step, attempt, at, the successor of the family ReviewClaim.holds)';
 
 COMMENT ON CONSTRAINT "__review_claim_fk_root_step_pred_attempt_77xjl3onsd" ON "slice_den"."review_claim" IS 'foreign key ReviewClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to ReviewEnded(root, step, attempt)';
 
-COMMENT ON CONSTRAINT "__review_done_fk_root_step_glhq6szbww" ON "slice_den"."review_done" IS 'foreign key ReviewDone(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_ended_fk_root_step_7wr4emeec6" ON "slice_den"."review_ended" IS 'foreign key ReviewEnded(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_ended_fk_root_step_attempt_5k7tdgg5nm" ON "slice_den"."review_ended" IS 'foreign key ReviewEnded(root, step, attempt) to ReviewClaim(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__review_exhausted_fk_root_step_7u7yvsyo3u" ON "slice_den"."review_exhausted" IS 'foreign key ReviewExhausted(root, step) to ReviewFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__review_exhausted_fk_root_step_uadodb5yiw" ON "slice_den"."review_exhausted" IS 'foreign key ReviewExhausted(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_failed_fk_root_step_fmegqiyhwt" ON "slice_den"."review_failed" IS 'foreign key ReviewFailed(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_fenced_fk_root_step_kdzvzqe26m" ON "slice_den"."review_fenced" IS 'foreign key ReviewFenced(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_fenced_fk_root_step_attempt_kxthyqyqwb" ON "slice_den"."review_fenced" IS 'foreign key ReviewFenced(root, step, attempt) to ReviewEnded(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__review_finish_fk_root_scope_gmmfvaopci" ON "slice_den"."review_finish" IS 'foreign key ReviewFinish(root, scope) to ReviewAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_finish_fk_root_scope_av5o3ybt2d" ON "slice_den"."review_finish" IS 'foreign key ReviewFinish(root, scope) to ReviewScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_finish_fk_root_step_ev6ctqell2" ON "slice_den"."review_finish" IS 'foreign key ReviewFinish(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_held_fk_root_step_377oxpprpb" ON "slice_den"."review_held" IS 'foreign key ReviewHeld(root, step) to ReviewResult(root, step)';
-
-COMMENT ON CONSTRAINT "__review_held_fk_root_step_6ucwevd65f" ON "slice_den"."review_held" IS 'foreign key ReviewHeld(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_held_fk_root_step_attempt_43pd26ucr5" ON "slice_den"."review_held" IS 'foreign key ReviewHeld(root, step, attempt) to ReviewClaim(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__review_hold_fk_root_step_attempt_mbgar6ii27" ON "slice_den"."review_hold" IS 'foreign key ReviewHold(root, step, attempt) to ReviewClaim(root where Logic.gt(holds, 0n), step, attempt)';
-
 COMMENT ON CONSTRAINT "__review_hold_fk_root_step_attempt_pred_at_at_w5cftoczlu" ON "slice_den"."review_hold" IS 'foreign key ReviewHold(root, step, attempt, pred(at), at) to ReviewHold(root, step, attempt, at, the successor of the family ReviewClaim.holds)';
 
 COMMENT ON CONSTRAINT "__review_paused_fk_target_pred_turn_rig5fmgcvc" ON "slice_den"."review_paused" IS 'foreign key ReviewPaused(target, pred(turn)) to ReviewResumed(target, turn)';
 
-COMMENT ON CONSTRAINT "__review_refusal_fk_root_step_i325iogm4w" ON "slice_den"."review_refusal" IS 'foreign key ReviewRefusal(root, step) to ReviewFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__review_refusal_fk_root_step_ksoewu53t4" ON "slice_den"."review_refusal" IS 'foreign key ReviewRefusal(root, step) to ReviewStep(root, step)';
-
 COMMENT ON CONSTRAINT "__review_requested_with_fk_root_qr6x7qjzy6" ON "slice_den"."review_requested_with" IS 'foreign key ReviewRequestedWith(root) to ReviewRoot(root)';
 
-COMMENT ON CONSTRAINT "__review_result_fk_root_step_m7ddrhxqqw" ON "slice_den"."review_result" IS 'foreign key ReviewResult(root, step) to ReviewStep(root, step)';
-
 COMMENT ON CONSTRAINT "__review_resumed_fk_target_turn_nvm252hscc" ON "slice_den"."review_resumed" IS 'foreign key ReviewResumed(target, turn) to ReviewPaused(target, turn)';
-
-COMMENT ON CONSTRAINT "__review_retry_fk_root_step_ifbhbgbjic" ON "slice_den"."review_retry" IS 'foreign key ReviewRetry(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_retry_fk_root_step_attempt_iuo24rnbik" ON "slice_den"."review_retry" IS 'foreign key ReviewRetry(root, step, attempt) to ReviewEnded(root, step, attempt)';
 
 COMMENT ON CONSTRAINT "__review_scope_fk_root_rc4vyqpoku" ON "slice_den"."review_scope" IS 'foreign key ReviewScope(root) to ReviewRoot(root)';
 
 COMMENT ON CONSTRAINT "__review_skipped_fk_by_mzoxrlpp7w" ON "slice_den"."review_skipped" IS 'foreign key ReviewSkipped(by) to ReviewRoot(root)';
 
-COMMENT ON CONSTRAINT "__review_skipped_fk_root_scope_o5jk25ddgb" ON "slice_den"."review_skipped" IS 'foreign key ReviewSkipped(root, scope) to ReviewScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__review_skipped_fk_scope_zgzwa7kzos" ON "slice_den"."review_skipped" IS 'foreign key ReviewSkipped(scope) to ReviewRoot(root)';
-
-COMMENT ON CONSTRAINT "__review_start_scope_fk_root_child_u342utzlud" ON "slice_den"."review_start_scope" IS 'foreign key ReviewStartScope(root, child) to ReviewScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_start_scope_fk_root_scope_ax6i5m4tah" ON "slice_den"."review_start_scope" IS 'foreign key ReviewStartScope(root, scope) to ReviewAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_start_scope_fk_root_scope_ewcgg4gkqi" ON "slice_den"."review_start_scope" IS 'foreign key ReviewStartScope(root, scope) to ReviewScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_start_step_fk_root_scope_elajx6ojmn" ON "slice_den"."review_start_step" IS 'foreign key ReviewStartStep(root, scope) to ReviewAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_start_step_fk_root_scope_hm4o5wnnq3" ON "slice_den"."review_start_step" IS 'foreign key ReviewStartStep(root, scope) to ReviewScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_start_step_fk_root_step_hydxoqk6ko" ON "slice_den"."review_start_step" IS 'foreign key ReviewStartStep(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_step_fk_root_scope_a6ifj3up6d" ON "slice_den"."review_step" IS 'foreign key ReviewStep(root, scope) to ReviewAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_step_fk_root_scope_4m7aoxywg2" ON "slice_den"."review_step" IS 'foreign key ReviewStep(root, scope) to ReviewScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_within_fk_root_parent_xrlmd76tph" ON "slice_den"."review_within" IS 'foreign key ReviewWithin(root, parent) to ReviewScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_within_fk_root_scope_2kmwa6l6ye" ON "slice_den"."review_within" IS 'foreign key ReviewWithin(root, scope) to ReviewScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__sync_admitted_fk_root_scope_qm32lzefa4" ON "slice_den"."sync_admitted" IS 'foreign key SyncAdmitted(root, scope) to SyncScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__sync_claim_fk_root_step_quvtx5ttao" ON "slice_den"."sync_claim" IS 'foreign key SyncClaim(root, step) to SyncStep(root, step)';
 
 COMMENT ON CONSTRAINT "__sync_claim_fk_root_step_pred_attempt_bol6pjm3eo" ON "slice_den"."sync_claim" IS 'foreign key SyncClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to SyncEnded(root, step, attempt)';
 
-COMMENT ON CONSTRAINT "__sync_done_fk_root_step_ftvlmvrpba" ON "slice_den"."sync_done" IS 'foreign key SyncDone(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_ended_fk_root_step_i2lhyuwibk" ON "slice_den"."sync_ended" IS 'foreign key SyncEnded(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_ended_fk_root_step_attempt_n3qg5glb33" ON "slice_den"."sync_ended" IS 'foreign key SyncEnded(root, step, attempt) to SyncClaim(root, step, attempt)';
-
 COMMENT ON CONSTRAINT "__sync_exclusive_fk_kind_key_pred_turn_opo5gkimc4" ON "slice_den"."sync_exclusive" IS 'foreign key SyncExclusive(kind, key, pred(turn)) to SyncReleased(kind, key, turn)';
 
-COMMENT ON CONSTRAINT "__sync_exclusive_key_fk_root_scope_ru5tdbmjnc" ON "slice_den"."sync_exclusive_key" IS 'foreign key SyncExclusiveKey(root, scope) to SyncScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__sync_exhausted_fk_root_step_22ldo45blt" ON "slice_den"."sync_exhausted" IS 'foreign key SyncExhausted(root, step) to SyncFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_exhausted_fk_root_step_kmkjf7jent" ON "slice_den"."sync_exhausted" IS 'foreign key SyncExhausted(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_failed_fk_root_step_myvzlf5ffc" ON "slice_den"."sync_failed" IS 'foreign key SyncFailed(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_fenced_fk_root_step_rx2gydw664" ON "slice_den"."sync_fenced" IS 'foreign key SyncFenced(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_fenced_fk_root_step_attempt_hkkt227xm7" ON "slice_den"."sync_fenced" IS 'foreign key SyncFenced(root, step, attempt) to SyncEnded(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__sync_finish_fk_root_scope_n57v7sorjw" ON "slice_den"."sync_finish" IS 'foreign key SyncFinish(root, scope) to SyncAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__sync_finish_fk_root_scope_nkwaqqjkro" ON "slice_den"."sync_finish" IS 'foreign key SyncFinish(root, scope) to SyncScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__sync_finish_fk_root_step_gtaz64zwer" ON "slice_den"."sync_finish" IS 'foreign key SyncFinish(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_held_fk_root_step_ehzwf7un2t" ON "slice_den"."sync_held" IS 'foreign key SyncHeld(root, step) to SyncResult(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_held_fk_root_step_vuwropgke7" ON "slice_den"."sync_held" IS 'foreign key SyncHeld(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_held_fk_root_step_attempt_mcpqusift2" ON "slice_den"."sync_held" IS 'foreign key SyncHeld(root, step, attempt) to SyncClaim(root, step, attempt)';
-
 COMMENT ON CONSTRAINT "__sync_paused_fk_target_pred_turn_ovy6ezc3ey" ON "slice_den"."sync_paused" IS 'foreign key SyncPaused(target, pred(turn)) to SyncResumed(target, turn)';
-
-COMMENT ON CONSTRAINT "__sync_refusal_fk_root_step_yvga4jg2h6" ON "slice_den"."sync_refusal" IS 'foreign key SyncRefusal(root, step) to SyncFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_refusal_fk_root_step_65sxus7ykl" ON "slice_den"."sync_refusal" IS 'foreign key SyncRefusal(root, step) to SyncStep(root, step)';
 
 COMMENT ON CONSTRAINT "__sync_released_fk_kind_key_turn_e54e5at4ya" ON "slice_den"."sync_released" IS 'foreign key SyncReleased(kind, key, turn) to SyncExclusive(kind, key, turn)';
 
 COMMENT ON CONSTRAINT "__sync_requested_with_fk_root_bihshryreo" ON "slice_den"."sync_requested_with" IS 'foreign key SyncRequestedWith(root) to SyncRoot(root)';
 
-COMMENT ON CONSTRAINT "__sync_result_fk_root_step_dkzpapizq3" ON "slice_den"."sync_result" IS 'foreign key SyncResult(root, step) to SyncStep(root, step)';
-
 COMMENT ON CONSTRAINT "__sync_resumed_fk_target_turn_x3nw56h4tx" ON "slice_den"."sync_resumed" IS 'foreign key SyncResumed(target, turn) to SyncPaused(target, turn)';
-
-COMMENT ON CONSTRAINT "__sync_retry_fk_root_step_mugwrgmigc" ON "slice_den"."sync_retry" IS 'foreign key SyncRetry(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_retry_fk_root_step_attempt_cg4q7avist" ON "slice_den"."sync_retry" IS 'foreign key SyncRetry(root, step, attempt) to SyncEnded(root, step, attempt)';
 
 COMMENT ON CONSTRAINT "__sync_scope_fk_root_wx7v6qyztc" ON "slice_den"."sync_scope" IS 'foreign key SyncScope(root) to SyncRoot(root)';
 
 COMMENT ON CONSTRAINT "__sync_skipped_fk_by_wk5g3hkdey" ON "slice_den"."sync_skipped" IS 'foreign key SyncSkipped(by) to SyncRoot(root)';
 
-COMMENT ON CONSTRAINT "__sync_skipped_fk_root_scope_dct5o42l56" ON "slice_den"."sync_skipped" IS 'foreign key SyncSkipped(root, scope) to SyncScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__sync_skipped_fk_scope_hufe6pzhes" ON "slice_den"."sync_skipped" IS 'foreign key SyncSkipped(scope) to SyncRoot(root)';
-
-COMMENT ON CONSTRAINT "__sync_start_step_fk_root_scope_e4yzl2gkau" ON "slice_den"."sync_start_step" IS 'foreign key SyncStartStep(root, scope) to SyncAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__sync_start_step_fk_root_scope_nacgozh2kl" ON "slice_den"."sync_start_step" IS 'foreign key SyncStartStep(root, scope) to SyncScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__sync_start_step_fk_root_step_btl5tfw67n" ON "slice_den"."sync_start_step" IS 'foreign key SyncStartStep(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_step_fk_root_scope_uniymuuxtn" ON "slice_den"."sync_step" IS 'foreign key SyncStep(root, scope) to SyncAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__sync_step_fk_root_scope_enzxhjw2gj" ON "slice_den"."sync_step" IS 'foreign key SyncStep(root, scope) to SyncScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__writeback_admitted_fk_root_scope_qqqzahnyf2" ON "slice_den"."writeback_admitted" IS 'foreign key WritebackAdmitted(root, scope) to WritebackScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__writeback_claim_fk_root_step_zg75zksbji" ON "slice_den"."writeback_claim" IS 'foreign key WritebackClaim(root, step) to WritebackStep(root, step)';
 
 COMMENT ON CONSTRAINT "__writeback_claim_fk_root_step_pred_attempt_4zvl2uw25a" ON "slice_den"."writeback_claim" IS 'foreign key WritebackClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to WritebackEnded(root, step, attempt)';
 
-COMMENT ON CONSTRAINT "__writeback_done_fk_root_step_bzwxzhndka" ON "slice_den"."writeback_done" IS 'foreign key WritebackDone(root, step) to WritebackStep(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_ended_fk_root_step_am67uqomrg" ON "slice_den"."writeback_ended" IS 'foreign key WritebackEnded(root, step) to WritebackStep(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_ended_fk_root_step_attempt_qh4jnsspop" ON "slice_den"."writeback_ended" IS 'foreign key WritebackEnded(root, step, attempt) to WritebackClaim(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__writeback_exhausted_fk_root_step_gfmcwvfpwb" ON "slice_den"."writeback_exhausted" IS 'foreign key WritebackExhausted(root, step) to WritebackFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_exhausted_fk_root_step_xwgnlixkqu" ON "slice_den"."writeback_exhausted" IS 'foreign key WritebackExhausted(root, step) to WritebackStep(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_failed_fk_root_step_ep5ube2q2t" ON "slice_den"."writeback_failed" IS 'foreign key WritebackFailed(root, step) to WritebackStep(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_fenced_fk_root_step_jryffdx4b3" ON "slice_den"."writeback_fenced" IS 'foreign key WritebackFenced(root, step) to WritebackStep(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_fenced_fk_root_step_attempt_scgwb3deqz" ON "slice_den"."writeback_fenced" IS 'foreign key WritebackFenced(root, step, attempt) to WritebackEnded(root, step, attempt)';
-
-COMMENT ON CONSTRAINT "__writeback_finish_fk_root_scope_wktu6oamh6" ON "slice_den"."writeback_finish" IS 'foreign key WritebackFinish(root, scope) to WritebackAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__writeback_finish_fk_root_scope_2ufa2arlo5" ON "slice_den"."writeback_finish" IS 'foreign key WritebackFinish(root, scope) to WritebackScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__writeback_finish_fk_root_step_x7bocjavzm" ON "slice_den"."writeback_finish" IS 'foreign key WritebackFinish(root, step) to WritebackStep(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_held_fk_root_step_5jfudzwxhs" ON "slice_den"."writeback_held" IS 'foreign key WritebackHeld(root, step) to WritebackResult(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_held_fk_root_step_ujyn46mfgy" ON "slice_den"."writeback_held" IS 'foreign key WritebackHeld(root, step) to WritebackStep(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_held_fk_root_step_attempt_7rv7r23ugx" ON "slice_den"."writeback_held" IS 'foreign key WritebackHeld(root, step, attempt) to WritebackClaim(root, step, attempt)';
-
 COMMENT ON CONSTRAINT "__writeback_paused_fk_target_pred_turn_rvsgo6wgpe" ON "slice_den"."writeback_paused" IS 'foreign key WritebackPaused(target, pred(turn)) to WritebackResumed(target, turn)';
-
-COMMENT ON CONSTRAINT "__writeback_refusal_fk_root_step_xpfkdcxaxw" ON "slice_den"."writeback_refusal" IS 'foreign key WritebackRefusal(root, step) to WritebackFailed(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_refusal_fk_root_step_sjojme5rf4" ON "slice_den"."writeback_refusal" IS 'foreign key WritebackRefusal(root, step) to WritebackStep(root, step)';
 
 COMMENT ON CONSTRAINT "__writeback_requested_with_fk_root_72fgh2eqe3" ON "slice_den"."writeback_requested_with" IS 'foreign key WritebackRequestedWith(root) to WritebackRoot(root)';
 
-COMMENT ON CONSTRAINT "__writeback_result_fk_root_step_hpxhblq2jh" ON "slice_den"."writeback_result" IS 'foreign key WritebackResult(root, step) to WritebackStep(root, step)';
-
 COMMENT ON CONSTRAINT "__writeback_resumed_fk_target_turn_vfx6l6vk75" ON "slice_den"."writeback_resumed" IS 'foreign key WritebackResumed(target, turn) to WritebackPaused(target, turn)';
-
-COMMENT ON CONSTRAINT "__writeback_retry_fk_root_step_mqrj7w6oik" ON "slice_den"."writeback_retry" IS 'foreign key WritebackRetry(root, step) to WritebackStep(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_retry_fk_root_step_attempt_w6r4myovu5" ON "slice_den"."writeback_retry" IS 'foreign key WritebackRetry(root, step, attempt) to WritebackEnded(root, step, attempt)';
 
 COMMENT ON CONSTRAINT "__writeback_scope_fk_root_ewz6khigbz" ON "slice_den"."writeback_scope" IS 'foreign key WritebackScope(root) to WritebackRoot(root)';
 
 COMMENT ON CONSTRAINT "__writeback_skipped_fk_by_3dxz35zl4d" ON "slice_den"."writeback_skipped" IS 'foreign key WritebackSkipped(by) to WritebackRoot(root)';
 
-COMMENT ON CONSTRAINT "__writeback_skipped_fk_root_scope_oiafhni4pk" ON "slice_den"."writeback_skipped" IS 'foreign key WritebackSkipped(root, scope) to WritebackScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__writeback_skipped_fk_scope_4nuhyyemgw" ON "slice_den"."writeback_skipped" IS 'foreign key WritebackSkipped(scope) to WritebackRoot(root)';
-
-COMMENT ON CONSTRAINT "__writeback_start_step_fk_root_scope_rlujmxpldi" ON "slice_den"."writeback_start_step" IS 'foreign key WritebackStartStep(root, scope) to WritebackAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__writeback_start_step_fk_root_scope_hro4duvhvg" ON "slice_den"."writeback_start_step" IS 'foreign key WritebackStartStep(root, scope) to WritebackScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__writeback_start_step_fk_root_step_6rk46kjksz" ON "slice_den"."writeback_start_step" IS 'foreign key WritebackStartStep(root, step) to WritebackStep(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_step_fk_root_scope_4chp4gjey5" ON "slice_den"."writeback_step" IS 'foreign key WritebackStep(root, scope) to WritebackAdmitted(root, scope)';
-
-COMMENT ON CONSTRAINT "__writeback_step_fk_root_scope_2ldlcdao3z" ON "slice_den"."writeback_step" IS 'foreign key WritebackStep(root, scope) to WritebackScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__assign_asked_fk_root_from_egcl4ohqo5" ON "slice_den"."__assign_asked_ydsj2i3eaz" IS 'foreign key AssignAsked(root, from) to AssignEmbedOutput(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_asked_fk_root_from_6wrf2w24uc" ON "slice_den"."__assign_asked_ydsj2i3eaz" IS 'foreign key AssignAsked(root, from) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_asked_fk_root_to_nau6tqpt7j" ON "slice_den"."__assign_asked_ydsj2i3eaz" IS 'foreign key AssignAsked(root, to) to AssignDecideInput(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_assignment_finish_output_fk_root_step_xd4lcqxnwu" ON "slice_den"."__assign_assignment_finish_output_tgx2l6dcwa" IS 'foreign key AssignAssignmentFinishOutput(root, step) to AssignDone(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_assignment_finish_output_fk_root_step_gzyabr2afl" ON "slice_den"."__assign_assignment_finish_output_tgx2l6dcwa" IS 'foreign key AssignAssignmentFinishOutput(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_assignment_input_fk_root_scope_lcgcyjnkog" ON "slice_den"."__assign_assignment_input_jkityquzjz" IS 'foreign key AssignAssignmentInput(root, scope) to AssignScope(root, scope)';
 
 COMMENT ON CONSTRAINT "__assign_assignment_input_fk_scope_tag_kind_646lzaw56q" ON "slice_den"."__assign_assignment_input_jkityquzjz" IS 'foreign key AssignAssignmentInput(scope, tag AssignRoot.kind = Assignment) to AssignRoot(root, kind)';
 
-COMMENT ON CONSTRAINT "__assign_assignment_input_exclude_fk_root_scope_qsm54cc645" ON "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" IS 'foreign key AssignAssignmentInputExclude(root, scope) to AssignAssignmentInput(root, scope)';
-
-COMMENT ON CONSTRAINT "__assign_assignment_input_exclude_fk_root_scope_irhbpzgmtx" ON "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" IS 'foreign key AssignAssignmentInputExclude(root, scope) to AssignScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__assign_assignment_input_exclude_fk_root_scope_pred_xyfmadmy2x" ON "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" IS 'foreign key AssignAssignmentInputExclude(root where Logic.ge(ordinal, 1n), scope, pred(ordinal)) to AssignAssignmentInputExclude(root, scope, ordinal)';
-
-COMMENT ON CONSTRAINT "__assign_assignment_input_mode_nearest_fk_root_scope_6i4bqzwxmy" ON "slice_den"."__assign_assignment_input_mode_nearest_rphbo3zi77" IS 'foreign key AssignAssignmentInputModeNearest(root, scope) to AssignScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__assign_assignment_input_mode_within_fk_root_scope_ubokbtb6tu" ON "slice_den"."__assign_assignment_input_mode_within_ct54emb5dy" IS 'foreign key AssignAssignmentInputModeWithin(root, scope) to AssignScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__assign_assignment_input_near_fk_root_scope_zlksrjaoob" ON "slice_den"."__assign_assignment_input_near_6teditkssg" IS 'foreign key AssignAssignmentInputNear(root, scope) to AssignAssignmentInput(root, scope)';
-
-COMMENT ON CONSTRAINT "__assign_assignment_input_near_fk_root_scope_gyktnyg3n7" ON "slice_den"."__assign_assignment_input_near_6teditkssg" IS 'foreign key AssignAssignmentInputNear(root, scope) to AssignScope(root, scope)';
 
 COMMENT ON CONSTRAINT "__assign_assignment_input_near_fk_root_scope_pred_irjyvyphrh" ON "slice_den"."__assign_assignment_input_near_6teditkssg" IS 'foreign key AssignAssignmentInputNear(root where Logic.ge(ordinal, 1n), scope, pred(ordinal)) to AssignAssignmentInputNear(root, scope, ordinal)';
 
-COMMENT ON CONSTRAINT "__assign_decide_input_fk_root_step_igdcrjssd3" ON "slice_den"."__assign_decide_input_x2ivfl6dr6" IS 'foreign key AssignDecideInput(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_decide_input_exclude_fk_root_step_62s7y3zxzv" ON "slice_den"."__assign_decide_input_exclude_hsjt7zirht" IS 'foreign key AssignDecideInputExclude(root, step) to AssignDecideInput(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_decide_input_exclude_fk_root_step_iddq5dh4ap" ON "slice_den"."__assign_decide_input_exclude_hsjt7zirht" IS 'foreign key AssignDecideInputExclude(root, step) to AssignStep(root, step)';
-
 COMMENT ON CONSTRAINT "__assign_decide_input_exclude_fk_root_step_pred_vc4il3cgp6" ON "slice_den"."__assign_decide_input_exclude_hsjt7zirht" IS 'foreign key AssignDecideInputExclude(root where Logic.ge(ordinal, 1n), step, pred(ordinal)) to AssignDecideInputExclude(root, step, ordinal)';
-
-COMMENT ON CONSTRAINT "__assign_decide_input_mode_nearest_fk_root_step_5peaxfkhff" ON "slice_den"."__assign_decide_input_mode_nearest_cl7wnjtnl6" IS 'foreign key AssignDecideInputModeNearest(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_decide_input_mode_within_fk_root_step_2rdpk7bkmk" ON "slice_den"."__assign_decide_input_mode_within_wyrtyk7xxz" IS 'foreign key AssignDecideInputModeWithin(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_decide_output_fk_root_step_pwsuruf3ul" ON "slice_den"."__assign_decide_output_lzpgzlkjyw" IS 'foreign key AssignDecideOutput(root, step) to AssignDecideInput(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_decide_output_fk_root_step_reczzzxtv7" ON "slice_den"."__assign_decide_output_lzpgzlkjyw" IS 'foreign key AssignDecideOutput(root, step) to AssignDone(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_decide_output_fk_root_step_jjxfv3qn3e" ON "slice_den"."__assign_decide_output_lzpgzlkjyw" IS 'foreign key AssignDecideOutput(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_decide_output_stage_rest_fk_root_step_n5oh4qicf6" ON "slice_den"."__assign_decide_output_stage_rest_zhvgamofet" IS 'foreign key AssignDecideOutputStageRest(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_decide_output_stage_serve_fk_root_step_oonulae66c" ON "slice_den"."__assign_decide_output_stage_serve_t5rc4e7rkh" IS 'foreign key AssignDecideOutputStageServe(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_decide_output_weighed_fk_root_step_vvsbzwtvof" ON "slice_den"."__assign_decide_output_weighed_3owmsgm56c" IS 'foreign key AssignDecideOutputWeighed(root, step) to AssignDecideOutput(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_decide_output_weighed_fk_root_step_p7abhgwln3" ON "slice_den"."__assign_decide_output_weighed_3owmsgm56c" IS 'foreign key AssignDecideOutputWeighed(root, step) to AssignStep(root, step)';
 
 COMMENT ON CONSTRAINT "__assign_decide_output_weighed_fk_root_step_pred_ii5u7bfryh" ON "slice_den"."__assign_decide_output_weighed_3owmsgm56c" IS 'foreign key AssignDecideOutputWeighed(root where Logic.ge(ordinal, 1n), step, pred(ordinal)) to AssignDecideOutputWeighed(root, step, ordinal)';
 
 COMMENT ON CONSTRAINT "__assign_decide_read_nearest_fk_digest_bpdnxpzp5m" ON "slice_den"."__assign_decide_read_nearest_rpgjzn2izt" IS 'foreign key AssignDecideReadNearest(digest) to AssignDecideReadNearestRow(digest)';
 
-COMMENT ON CONSTRAINT "__assign_decide_read_nearest_fk_root_step_anuw7c2rf4" ON "slice_den"."__assign_decide_read_nearest_rpgjzn2izt" IS 'foreign key AssignDecideReadNearest(root, step) to AssignResult(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_decide_read_nearest_fk_root_step_o6ms3vld7t" ON "slice_den"."__assign_decide_read_nearest_rpgjzn2izt" IS 'foreign key AssignDecideReadNearest(root, step) to AssignStep(root, step)';
-
 COMMENT ON CONSTRAINT "__assign_decide_read_seen_fk_digest_zjwk3f7pfz" ON "slice_den"."__assign_decide_read_seen_imbphpples" IS 'foreign key AssignDecideReadSeen(digest) to AssignDecideReadSeenRow(digest)';
-
-COMMENT ON CONSTRAINT "__assign_decide_read_seen_fk_root_step_agvsf5drbl" ON "slice_den"."__assign_decide_read_seen_imbphpples" IS 'foreign key AssignDecideReadSeen(root, step) to AssignResult(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_decide_read_seen_fk_root_step_mv4uqnfszq" ON "slice_den"."__assign_decide_read_seen_imbphpples" IS 'foreign key AssignDecideReadSeen(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_embed_input_fk_root_step_rnzanixu6r" ON "slice_den"."__assign_embed_input_plsl5oyfme" IS 'foreign key AssignEmbedInput(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_embed_input_exclude_fk_root_step_5kxjdsp4if" ON "slice_den"."__assign_embed_input_exclude_jck2tra3om" IS 'foreign key AssignEmbedInputExclude(root, step) to AssignEmbedInput(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_embed_input_exclude_fk_root_step_ky3b4wudl7" ON "slice_den"."__assign_embed_input_exclude_jck2tra3om" IS 'foreign key AssignEmbedInputExclude(root, step) to AssignStep(root, step)';
 
 COMMENT ON CONSTRAINT "__assign_embed_input_exclude_fk_root_step_pred_pcwizkmay4" ON "slice_den"."__assign_embed_input_exclude_jck2tra3om" IS 'foreign key AssignEmbedInputExclude(root where Logic.ge(ordinal, 1n), step, pred(ordinal)) to AssignEmbedInputExclude(root, step, ordinal)';
 
-COMMENT ON CONSTRAINT "__assign_embed_input_mode_nearest_fk_root_step_r4t3h6xgge" ON "slice_den"."__assign_embed_input_mode_nearest_arzebnvbjm" IS 'foreign key AssignEmbedInputModeNearest(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_embed_input_mode_within_fk_root_step_br4jvr5oin" ON "slice_den"."__assign_embed_input_mode_within_ngfsonab43" IS 'foreign key AssignEmbedInputModeWithin(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_embed_input_near_fk_root_step_ejkwdhq7b6" ON "slice_den"."__assign_embed_input_near_jmllazcmpe" IS 'foreign key AssignEmbedInputNear(root, step) to AssignEmbedInput(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_embed_input_near_fk_root_step_zqfv3upodb" ON "slice_den"."__assign_embed_input_near_jmllazcmpe" IS 'foreign key AssignEmbedInputNear(root, step) to AssignStep(root, step)';
-
 COMMENT ON CONSTRAINT "__assign_embed_input_near_fk_root_step_pred_ordinal_tmq3bjkufn" ON "slice_den"."__assign_embed_input_near_jmllazcmpe" IS 'foreign key AssignEmbedInputNear(root where Logic.ge(ordinal, 1n), step, pred(ordinal)) to AssignEmbedInputNear(root, step, ordinal)';
-
-COMMENT ON CONSTRAINT "__assign_embed_output_fk_root_step_t2s5kgspwa" ON "slice_den"."__assign_embed_output_outjkqxuwn" IS 'foreign key AssignEmbedOutput(root, step) to AssignDone(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_embed_output_fk_root_step_me4olxkaae" ON "slice_den"."__assign_embed_output_outjkqxuwn" IS 'foreign key AssignEmbedOutput(root, step) to AssignEmbedInput(root, step)';
-
-COMMENT ON CONSTRAINT "__assign_embed_output_fk_root_step_l7rws2phs3" ON "slice_den"."__assign_embed_output_outjkqxuwn" IS 'foreign key AssignEmbedOutput(root, step) to AssignStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_chain_run_finish_output_fk_root_step_wxcmcz2uwn" ON "slice_den"."__chain_chain_run_finish_output_c5x6npov3q" IS 'foreign key ChainChainRunFinishOutput(root, step) to ChainDone(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_chain_run_finish_output_fk_root_step_dqanxvykwn" ON "slice_den"."__chain_chain_run_finish_output_c5x6npov3q" IS 'foreign key ChainChainRunFinishOutput(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_chain_run_input_fk_root_scope_azcdpxczrt" ON "slice_den"."__chain_chain_run_input_bmdsmqbrk2" IS 'foreign key ChainChainRunInput(root, scope) to ChainScope(root, scope)';
 
 COMMENT ON CONSTRAINT "__chain_chain_run_input_fk_scope_tag_kind_chain_run_5wb4haod5z" ON "slice_den"."__chain_chain_run_input_bmdsmqbrk2" IS 'foreign key ChainChainRunInput(scope, tag ChainRoot.kind = ChainRun) to ChainRoot(root, kind)';
 
-COMMENT ON CONSTRAINT "__chain_next_fk_root_from_kgirayj3r7" ON "slice_den"."__chain_next_hix6yqf25z" IS 'foreign key ChainNext(root, from) to ChainPageOutput(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_next_fk_root_from_cbyt22x2kb" ON "slice_den"."__chain_next_hix6yqf25z" IS 'foreign key ChainNext(root, from) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_next_fk_root_to_sgtpaqtkk5" ON "slice_den"."__chain_next_hix6yqf25z" IS 'foreign key ChainNext(root, to) to ChainPageInput(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_ordered_finish_output_fk_root_step_o7qzrnwjhn" ON "slice_den"."__chain_ordered_finish_output_v4b6b7jaop" IS 'foreign key ChainOrderedFinishOutput(root, step) to ChainDone(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_ordered_finish_output_fk_root_step_bgpcuvizzv" ON "slice_den"."__chain_ordered_finish_output_v4b6b7jaop" IS 'foreign key ChainOrderedFinishOutput(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_ordered_input_fk_root_scope_cvyakq2mmm" ON "slice_den"."__chain_ordered_input_tlj4ihbubo" IS 'foreign key ChainOrderedInput(root, scope) to ChainScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__chain_ordered_input_fk_scope_tag_kind_ordered_3oj5bnc73t" ON "slice_den"."__chain_ordered_input_tlj4ihbubo" IS 'foreign key ChainOrderedInput(scope, tag ChainRoot.kind = Ordered) to ChainRoot(root, kind)';
-
-COMMENT ON CONSTRAINT "__chain_page_input_fk_root_step_4ppejtqytz" ON "slice_den"."__chain_page_input_kbmuk2fo2o" IS 'foreign key ChainPageInput(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_page_input_after_fk_root_step_j23hgcqubg" ON "slice_den"."__chain_page_input_after_lml64urvyw" IS 'foreign key ChainPageInputAfter(root, step) to ChainPageInput(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_page_input_after_fk_root_step_argee2kcrw" ON "slice_den"."__chain_page_input_after_lml64urvyw" IS 'foreign key ChainPageInputAfter(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_page_output_fk_root_step_vpxoed5wiw" ON "slice_den"."__chain_page_output_ar56neu7kw" IS 'foreign key ChainPageOutput(root, step) to ChainDone(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_page_output_fk_root_step_crz5lf7jcp" ON "slice_den"."__chain_page_output_ar56neu7kw" IS 'foreign key ChainPageOutput(root, step) to ChainPageInput(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_page_output_fk_root_step_x4sxvbjuqf" ON "slice_den"."__chain_page_output_ar56neu7kw" IS 'foreign key ChainPageOutput(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_page_output_next_fk_root_step_zoq5plixab" ON "slice_den"."__chain_page_output_next_ettneiluga" IS 'foreign key ChainPageOutputNext(root, step) to ChainPageOutput(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_page_output_next_fk_root_step_yitewnz5it" ON "slice_den"."__chain_page_output_next_ettneiluga" IS 'foreign key ChainPageOutputNext(root, step) to ChainStep(root, step)';
 
 COMMENT ON CONSTRAINT "__chain_page_read_earlier_fk_digest_draxd5jrld" ON "slice_den"."__chain_page_read_earlier_33grnly7mg" IS 'foreign key ChainPageReadEarlier(digest) to ChainPageReadEarlierRow(digest)';
 
-COMMENT ON CONSTRAINT "__chain_page_read_earlier_fk_root_step_wuy63lvcqg" ON "slice_den"."__chain_page_read_earlier_33grnly7mg" IS 'foreign key ChainPageReadEarlier(root, step) to ChainResult(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_page_read_earlier_fk_root_step_7lgmmjpzgv" ON "slice_den"."__chain_page_read_earlier_33grnly7mg" IS 'foreign key ChainPageReadEarlier(root, step) to ChainStep(root, step)';
-
 COMMENT ON CONSTRAINT "__chain_page_read_tree_fk_digest_cz6fzlmtk4" ON "slice_den"."__chain_page_read_tree_mt76djloc5" IS 'foreign key ChainPageReadTree(digest) to ChainPageReadTreeRow(digest)';
-
-COMMENT ON CONSTRAINT "__chain_page_read_tree_fk_root_step_gu4nmv4usa" ON "slice_den"."__chain_page_read_tree_mt76djloc5" IS 'foreign key ChainPageReadTree(root, step) to ChainResult(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_page_read_tree_fk_root_step_5jdwehtqbt" ON "slice_den"."__chain_page_read_tree_mt76djloc5" IS 'foreign key ChainPageReadTree(root, step) to ChainStep(root, step)';
 
 COMMENT ON CONSTRAINT "__chain_page_read_tree_first_fk_digest_at_mxnolu45np" ON "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" IS 'foreign key ChainPageReadTreeFirst(digest, at) to ChainPageReadTreeItems(digest, at)';
 
@@ -5402,259 +5302,31 @@ COMMENT ON CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_pred_ddbs
 
 COMMENT ON CONSTRAINT "__chain_page_read_weights_fk_digest_73zfvhpwus" ON "slice_den"."__chain_page_read_weights_fcely5x3ye" IS 'foreign key ChainPageReadWeights(digest) to ChainPageReadWeightsRow(digest)';
 
-COMMENT ON CONSTRAINT "__chain_page_read_weights_fk_root_step_3bx3bwh3v6" ON "slice_den"."__chain_page_read_weights_fcely5x3ye" IS 'foreign key ChainPageReadWeights(root, step) to ChainResult(root, step)';
-
-COMMENT ON CONSTRAINT "__chain_page_read_weights_fk_root_step_qxk4wctybp" ON "slice_den"."__chain_page_read_weights_fcely5x3ye" IS 'foreign key ChainPageReadWeights(root, step) to ChainStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_chime_input_fk_root_step_b2ryltpz5c" ON "slice_den"."__clock_chime_input_nc7szz5fdz" IS 'foreign key ClockChimeInput(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_chime_output_fk_root_step_qixdzekdul" ON "slice_den"."__clock_chime_output_yk3jszl3nz" IS 'foreign key ClockChimeOutput(root, step) to ClockChimeInput(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_chime_output_fk_root_step_hz7ggh3lus" ON "slice_den"."__clock_chime_output_yk3jszl3nz" IS 'foreign key ClockChimeOutput(root, step) to ClockDone(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_chime_output_fk_root_step_flgj3oymiz" ON "slice_den"."__clock_chime_output_yk3jszl3nz" IS 'foreign key ClockChimeOutput(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_close_input_fk_root_step_sqnp6phfzc" ON "slice_den"."__clock_close_input_h75u27cqtv" IS 'foreign key ClockCloseInput(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_close_output_fk_root_step_f7egr5rego" ON "slice_den"."__clock_close_output_eburj7fb27" IS 'foreign key ClockCloseOutput(root, step) to ClockCloseInput(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_close_output_fk_root_step_waaqexpeeq" ON "slice_den"."__clock_close_output_eburj7fb27" IS 'foreign key ClockCloseOutput(root, step) to ClockDone(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_close_output_fk_root_step_aeii5cry7w" ON "slice_den"."__clock_close_output_eburj7fb27" IS 'foreign key ClockCloseOutput(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_hourly_finish_output_fk_root_step_bouynloxnt" ON "slice_den"."__clock_hourly_finish_output_4z7ppwlpey" IS 'foreign key ClockHourlyFinishOutput(root, step) to ClockDone(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_hourly_finish_output_fk_root_step_jspbxqs2og" ON "slice_den"."__clock_hourly_finish_output_4z7ppwlpey" IS 'foreign key ClockHourlyFinishOutput(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_hourly_input_fk_root_scope_edbqaxjsld" ON "slice_den"."__clock_hourly_input_nq4knj5mda" IS 'foreign key ClockHourlyInput(root, scope) to ClockScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__clock_hourly_input_fk_scope_tag_kind_hourly_yqnjwt5yzr" ON "slice_den"."__clock_hourly_input_nq4knj5mda" IS 'foreign key ClockHourlyInput(scope, tag ClockRoot.kind = Hourly) to ClockRoot(root, kind)';
-
-COMMENT ON CONSTRAINT "__clock_sitting_finish_output_fk_root_step_3nv65ayicb" ON "slice_den"."__clock_sitting_finish_output_fwh455o2k3" IS 'foreign key ClockSittingFinishOutput(root, step) to ClockDone(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_sitting_finish_output_fk_root_step_zqtvbg4t5v" ON "slice_den"."__clock_sitting_finish_output_fwh455o2k3" IS 'foreign key ClockSittingFinishOutput(root, step) to ClockStep(root, step)';
-
-COMMENT ON CONSTRAINT "__clock_sitting_input_fk_root_scope_5hr6svgtkx" ON "slice_den"."__clock_sitting_input_rjgg4hnzuz" IS 'foreign key ClockSittingInput(root, scope) to ClockScope(root, scope)';
 
 COMMENT ON CONSTRAINT "__clock_sitting_input_fk_scope_tag_kind_sitting_v4ep6mjxje" ON "slice_den"."__clock_sitting_input_rjgg4hnzuz" IS 'foreign key ClockSittingInput(scope, tag ClockRoot.kind = Sitting) to ClockRoot(root, kind)';
 
-COMMENT ON CONSTRAINT "__fan_batch_finish_output_fk_root_step_lvbwqkrzya" ON "slice_den"."__fan_batch_finish_output_w3ybhcpn32" IS 'foreign key FanBatchFinishOutput(root, step) to FanDone(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_batch_finish_output_fk_root_step_uvhwobeihn" ON "slice_den"."__fan_batch_finish_output_w3ybhcpn32" IS 'foreign key FanBatchFinishOutput(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_batch_input_fk_root_scope_sqnk42kypy" ON "slice_den"."__fan_batch_input_g7ltcwxihg" IS 'foreign key FanBatchInput(root, scope) to FanScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__fan_dust_input_fk_root_step_zkgggm2l56" ON "slice_den"."__fan_dust_input_nl5ryyxwda" IS 'foreign key FanDustInput(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_dust_output_fk_root_step_22ctuvlqsa" ON "slice_den"."__fan_dust_output_g3a5zvfwyn" IS 'foreign key FanDustOutput(root, step) to FanDone(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_dust_output_fk_root_step_q6syhjm3id" ON "slice_den"."__fan_dust_output_g3a5zvfwyn" IS 'foreign key FanDustOutput(root, step) to FanDustInput(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_dust_output_fk_root_step_3tchtvpkq4" ON "slice_den"."__fan_dust_output_g3a5zvfwyn" IS 'foreign key FanDustOutput(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_fan_run_finish_output_fk_root_step_eikvoft6l2" ON "slice_den"."__fan_fan_run_finish_output_tihwjhg4ga" IS 'foreign key FanFanRunFinishOutput(root, step) to FanDone(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_fan_run_finish_output_fk_root_step_sxqsosyjco" ON "slice_den"."__fan_fan_run_finish_output_tihwjhg4ga" IS 'foreign key FanFanRunFinishOutput(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_fan_run_input_fk_root_scope_zfasx36h3d" ON "slice_den"."__fan_fan_run_input_lbk743wucv" IS 'foreign key FanFanRunInput(root, scope) to FanScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__fan_fan_run_input_fk_scope_tag_kind_fan_run_nkgxbb32ui" ON "slice_den"."__fan_fan_run_input_lbk743wucv" IS 'foreign key FanFanRunInput(scope, tag FanRoot.kind = FanRun) to FanRoot(root, kind)';
-
-COMMENT ON CONSTRAINT "__fan_mop_input_fk_root_step_7coslxahxn" ON "slice_den"."__fan_mop_input_dygkjxsbxg" IS 'foreign key FanMopInput(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_mop_output_fk_root_step_5d3cdcf24y" ON "slice_den"."__fan_mop_output_tpbr6xzihr" IS 'foreign key FanMopOutput(root, step) to FanDone(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_mop_output_fk_root_step_gbh3w7dstn" ON "slice_den"."__fan_mop_output_tpbr6xzihr" IS 'foreign key FanMopOutput(root, step) to FanMopInput(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_mop_output_fk_root_step_djslkqxv6t" ON "slice_den"."__fan_mop_output_tpbr6xzihr" IS 'foreign key FanMopOutput(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_square_input_fk_root_step_czm3ctmjss" ON "slice_den"."__fan_square_input_nrma7ymfpq" IS 'foreign key FanSquareInput(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_square_output_fk_root_step_yvg2qx27p2" ON "slice_den"."__fan_square_output_gjyqmfzpg4" IS 'foreign key FanSquareOutput(root, step) to FanDone(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_square_output_fk_root_step_7xh6wnyepk" ON "slice_den"."__fan_square_output_gjyqmfzpg4" IS 'foreign key FanSquareOutput(root, step) to FanSquareInput(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_square_output_fk_root_step_yfsaf7ue33" ON "slice_den"."__fan_square_output_gjyqmfzpg4" IS 'foreign key FanSquareOutput(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_sweep_finish_output_fk_root_step_fywimi72uj" ON "slice_den"."__fan_sweep_finish_output_x6kmrogoe4" IS 'foreign key FanSweepFinishOutput(root, step) to FanDone(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_sweep_finish_output_fk_root_step_ryftvowe6x" ON "slice_den"."__fan_sweep_finish_output_x6kmrogoe4" IS 'foreign key FanSweepFinishOutput(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_sweep_input_fk_root_scope_qjyveymntd" ON "slice_den"."__fan_sweep_input_zh2fwcaxpj" IS 'foreign key FanSweepInput(root, scope) to FanScope(root, scope)';
 
 COMMENT ON CONSTRAINT "__fan_sweep_input_fk_scope_tag_kind_sweep_m67ubjgrsc" ON "slice_den"."__fan_sweep_input_zh2fwcaxpj" IS 'foreign key FanSweepInput(scope, tag FanRoot.kind = Sweep) to FanRoot(root, kind)';
 
-COMMENT ON CONSTRAINT "__fan_wanted_finish_output_fk_root_step_nowqxllejz" ON "slice_den"."__fan_wanted_finish_output_fbbbpc7sk2" IS 'foreign key FanWantedFinishOutput(root, step) to FanDone(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_wanted_finish_output_fk_root_step_5gnvgmuqtc" ON "slice_den"."__fan_wanted_finish_output_fbbbpc7sk2" IS 'foreign key FanWantedFinishOutput(root, step) to FanStep(root, step)';
-
-COMMENT ON CONSTRAINT "__fan_wanted_input_fk_root_scope_bplbmnj6uf" ON "slice_den"."__fan_wanted_input_chczog66p4" IS 'foreign key FanWantedInput(root, scope) to FanScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__fan_wanted_input_fk_scope_tag_kind_wanted_3573mr5njd" ON "slice_den"."__fan_wanted_input_chczog66p4" IS 'foreign key FanWantedInput(scope, tag FanRoot.kind = Wanted) to FanRoot(root, kind)';
-
-COMMENT ON CONSTRAINT "__retry_brittle_input_fk_root_step_hlztk5pli7" ON "slice_den"."__retry_brittle_input_zxa27dfpcf" IS 'foreign key RetryBrittleInput(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_brittle_output_fk_root_step_jb4luuaii6" ON "slice_den"."__retry_brittle_output_bvdj5xglgr" IS 'foreign key RetryBrittleOutput(root, step) to RetryBrittleInput(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_brittle_output_fk_root_step_u5tr5mvcej" ON "slice_den"."__retry_brittle_output_bvdj5xglgr" IS 'foreign key RetryBrittleOutput(root, step) to RetryDone(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_brittle_output_fk_root_step_4iw5oycmsm" ON "slice_den"."__retry_brittle_output_bvdj5xglgr" IS 'foreign key RetryBrittleOutput(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_ladders_finish_output_fk_root_step_i7hxe26f2a" ON "slice_den"."__retry_ladders_finish_output_lamvpr56cy" IS 'foreign key RetryLaddersFinishOutput(root, step) to RetryDone(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_ladders_finish_output_fk_root_step_ra5qmanxwx" ON "slice_den"."__retry_ladders_finish_output_lamvpr56cy" IS 'foreign key RetryLaddersFinishOutput(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_ladders_input_fk_root_scope_d2fufzxzci" ON "slice_den"."__retry_ladders_input_kwlnpvmkji" IS 'foreign key RetryLaddersInput(root, scope) to RetryScope(root, scope)';
 
 COMMENT ON CONSTRAINT "__retry_ladders_input_fk_scope_tag_kind_ladders_erl4knm7ui" ON "slice_den"."__retry_ladders_input_kwlnpvmkji" IS 'foreign key RetryLaddersInput(scope, tag RetryRoot.kind = Ladders) to RetryRoot(root, kind)';
 
-COMMENT ON CONSTRAINT "__retry_patient_input_fk_root_step_f4hmhtbk3n" ON "slice_den"."__retry_patient_input_jgz2ypwo6h" IS 'foreign key RetryPatientInput(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_patient_output_fk_root_step_fpgjlxisro" ON "slice_den"."__retry_patient_output_4efhqtb55s" IS 'foreign key RetryPatientOutput(root, step) to RetryDone(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_patient_output_fk_root_step_cpuczlpiep" ON "slice_den"."__retry_patient_output_4efhqtb55s" IS 'foreign key RetryPatientOutput(root, step) to RetryPatientInput(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_patient_output_fk_root_step_pohr6muvkc" ON "slice_den"."__retry_patient_output_4efhqtb55s" IS 'foreign key RetryPatientOutput(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_polite_input_fk_root_step_3jp5lj6xax" ON "slice_den"."__retry_polite_input_i6nfplmbrq" IS 'foreign key RetryPoliteInput(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_polite_output_fk_root_step_gafbdn5c5n" ON "slice_den"."__retry_polite_output_5gkkilaesu" IS 'foreign key RetryPoliteOutput(root, step) to RetryDone(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_polite_output_fk_root_step_nu63thii5h" ON "slice_den"."__retry_polite_output_5gkkilaesu" IS 'foreign key RetryPoliteOutput(root, step) to RetryPoliteInput(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_polite_output_fk_root_step_nxdrkj3kkv" ON "slice_den"."__retry_polite_output_5gkkilaesu" IS 'foreign key RetryPoliteOutput(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_steadfast_input_fk_root_step_3q67hyqyq6" ON "slice_den"."__retry_steadfast_input_ktw6jkjsgs" IS 'foreign key RetrySteadfastInput(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_steadfast_output_fk_root_step_4f5g2y22yg" ON "slice_den"."__retry_steadfast_output_mluqjs7euo" IS 'foreign key RetrySteadfastOutput(root, step) to RetryDone(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_steadfast_output_fk_root_step_tr34nnpddn" ON "slice_den"."__retry_steadfast_output_mluqjs7euo" IS 'foreign key RetrySteadfastOutput(root, step) to RetrySteadfastInput(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_steadfast_output_fk_root_step_v5mp7yeltb" ON "slice_den"."__retry_steadfast_output_mluqjs7euo" IS 'foreign key RetrySteadfastOutput(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_throttled_finish_output_fk_root_step_aygvmljkir" ON "slice_den"."__retry_throttled_finish_output_km4aldifvp" IS 'foreign key RetryThrottledFinishOutput(root, step) to RetryDone(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_throttled_finish_output_fk_root_step_ozfnseaqrp" ON "slice_den"."__retry_throttled_finish_output_km4aldifvp" IS 'foreign key RetryThrottledFinishOutput(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_throttled_input_fk_root_scope_yejc25rnmm" ON "slice_den"."__retry_throttled_input_khzxxl3wcp" IS 'foreign key RetryThrottledInput(root, scope) to RetryScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__retry_throttled_input_fk_scope_tag_kind_throttled_trbhgfiswb" ON "slice_den"."__retry_throttled_input_khzxxl3wcp" IS 'foreign key RetryThrottledInput(scope, tag RetryRoot.kind = Throttled) to RetryRoot(root, kind)';
-
-COMMENT ON CONSTRAINT "__retry_unhurried_finish_output_fk_root_step_fzjhrc7zku" ON "slice_den"."__retry_unhurried_finish_output_tvybo25flf" IS 'foreign key RetryUnhurriedFinishOutput(root, step) to RetryDone(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_unhurried_finish_output_fk_root_step_7jes3ip3gy" ON "slice_den"."__retry_unhurried_finish_output_tvybo25flf" IS 'foreign key RetryUnhurriedFinishOutput(root, step) to RetryStep(root, step)';
-
-COMMENT ON CONSTRAINT "__retry_unhurried_input_fk_root_scope_5vujadmlj4" ON "slice_den"."__retry_unhurried_input_2o2io4czfn" IS 'foreign key RetryUnhurriedInput(root, scope) to RetryScope(root, scope)';
 
 COMMENT ON CONSTRAINT "__retry_unhurried_input_fk_scope_tag_kind_unhurried_4hx7yzieur" ON "slice_den"."__retry_unhurried_input_2o2io4czfn" IS 'foreign key RetryUnhurriedInput(scope, tag RetryRoot.kind = Unhurried) to RetryRoot(root, kind)';
 
-COMMENT ON CONSTRAINT "__review_analyze_input_fk_root_step_yub2qzymcs" ON "slice_den"."__review_analyze_input_ihh24uynlq" IS 'foreign key ReviewAnalyzeInput(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_analyze_output_fk_root_step_h2ee2dnes4" ON "slice_den"."__review_analyze_output_q7frt4d7gx" IS 'foreign key ReviewAnalyzeOutput(root, step) to ReviewAnalyzeInput(root, step)';
-
-COMMENT ON CONSTRAINT "__review_analyze_output_fk_root_step_4na2usm64g" ON "slice_den"."__review_analyze_output_q7frt4d7gx" IS 'foreign key ReviewAnalyzeOutput(root, step) to ReviewDone(root, step)';
-
-COMMENT ON CONSTRAINT "__review_analyze_output_fk_root_step_mcuzplqybm" ON "slice_den"."__review_analyze_output_q7frt4d7gx" IS 'foreign key ReviewAnalyzeOutput(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_gather_input_fk_root_step_db5vv26eez" ON "slice_den"."__review_gather_input_ctew4fh6k4" IS 'foreign key ReviewGatherInput(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_gather_input_sizes_fk_root_step_zge42z5dw4" ON "slice_den"."__review_gather_input_sizes_bcltwv6ebr" IS 'foreign key ReviewGatherInputSizes(root, step) to ReviewGatherInput(root, step)';
-
-COMMENT ON CONSTRAINT "__review_gather_input_sizes_fk_root_step_27idztmubk" ON "slice_den"."__review_gather_input_sizes_bcltwv6ebr" IS 'foreign key ReviewGatherInputSizes(root, step) to ReviewStep(root, step)';
-
 COMMENT ON CONSTRAINT "__review_gather_input_sizes_fk_root_step_pred_oebvwidbtm" ON "slice_den"."__review_gather_input_sizes_bcltwv6ebr" IS 'foreign key ReviewGatherInputSizes(root where Logic.ge(ordinal, 1n), step, pred(ordinal)) to ReviewGatherInputSizes(root, step, ordinal)';
-
-COMMENT ON CONSTRAINT "__review_gather_output_fk_root_step_bt3tpfiw36" ON "slice_den"."__review_gather_output_wu55xueycd" IS 'foreign key ReviewGatherOutput(root, step) to ReviewDone(root, step)';
-
-COMMENT ON CONSTRAINT "__review_gather_output_fk_root_step_ypsfoe6pny" ON "slice_den"."__review_gather_output_wu55xueycd" IS 'foreign key ReviewGatherOutput(root, step) to ReviewGatherInput(root, step)';
-
-COMMENT ON CONSTRAINT "__review_gather_output_fk_root_step_ni7dbzmuww" ON "slice_den"."__review_gather_output_wu55xueycd" IS 'foreign key ReviewGatherOutput(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_questions_finish_output_fk_root_step_flxzyo2ooj" ON "slice_den"."__review_questions_finish_output_fzoucv66df" IS 'foreign key ReviewQuestionsFinishOutput(root, step) to ReviewDone(root, step)';
-
-COMMENT ON CONSTRAINT "__review_questions_finish_output_fk_root_step_miwyapestz" ON "slice_den"."__review_questions_finish_output_fzoucv66df" IS 'foreign key ReviewQuestionsFinishOutput(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_questions_input_fk_root_scope_6uvp2sj3t7" ON "slice_den"."__review_questions_input_mdxrdossfi" IS 'foreign key ReviewQuestionsInput(root, scope) to ReviewScope(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_review_run_finish_output_fk_root_step_65iqvssdi2" ON "slice_den"."__review_review_run_finish_output_t6i22fh3a6" IS 'foreign key ReviewReviewRunFinishOutput(root, step) to ReviewDone(root, step)';
-
-COMMENT ON CONSTRAINT "__review_review_run_finish_output_fk_root_step_fl4bfx2c4c" ON "slice_den"."__review_review_run_finish_output_t6i22fh3a6" IS 'foreign key ReviewReviewRunFinishOutput(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_review_run_input_fk_root_scope_jojwgvs76k" ON "slice_den"."__review_review_run_input_jzp47telwo" IS 'foreign key ReviewReviewRunInput(root, scope) to ReviewScope(root, scope)';
 
 COMMENT ON CONSTRAINT "__review_review_run_input_fk_scope_tag_kind_review_mewu5adpnd" ON "slice_den"."__review_review_run_input_jzp47telwo" IS 'foreign key ReviewReviewRunInput(scope, tag ReviewRoot.kind = ReviewRun) to ReviewRoot(root, kind)';
 
-COMMENT ON CONSTRAINT "__review_review_run_input_sizes_fk_root_scope_qoiz22wckm" ON "slice_den"."__review_review_run_input_sizes_cuh2lwogrl" IS 'foreign key ReviewReviewRunInputSizes(root, scope) to ReviewReviewRunInput(root, scope)';
-
-COMMENT ON CONSTRAINT "__review_review_run_input_sizes_fk_root_scope_6pgof5phxe" ON "slice_den"."__review_review_run_input_sizes_cuh2lwogrl" IS 'foreign key ReviewReviewRunInputSizes(root, scope) to ReviewScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__review_review_run_input_sizes_fk_root_scope_pred_72aqqzv6rv" ON "slice_den"."__review_review_run_input_sizes_cuh2lwogrl" IS 'foreign key ReviewReviewRunInputSizes(root where Logic.ge(ordinal, 1n), scope, pred(ordinal)) to ReviewReviewRunInputSizes(root, scope, ordinal)';
-
-COMMENT ON CONSTRAINT "__review_save_input_fk_root_step_jwraq2sbzp" ON "slice_den"."__review_save_input_co47sfi2mr" IS 'foreign key ReviewSaveInput(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_save_output_fk_root_step_datnfhi7up" ON "slice_den"."__review_save_output_lyuy6h4srf" IS 'foreign key ReviewSaveOutput(root, step) to ReviewDone(root, step)';
-
-COMMENT ON CONSTRAINT "__review_save_output_fk_root_step_vv5non4wsq" ON "slice_den"."__review_save_output_lyuy6h4srf" IS 'foreign key ReviewSaveOutput(root, step) to ReviewSaveInput(root, step)';
-
-COMMENT ON CONSTRAINT "__review_save_output_fk_root_step_drcr33c5uz" ON "slice_den"."__review_save_output_lyuy6h4srf" IS 'foreign key ReviewSaveOutput(root, step) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_saved_fk_root_from_htuh7p3c55" ON "slice_den"."__review_saved_5iq7m2fmyr" IS 'foreign key ReviewSaved(root, from) to ReviewQuestionsFinishOutput(root, step)';
-
-COMMENT ON CONSTRAINT "__review_saved_fk_root_from_ku2omex6f7" ON "slice_den"."__review_saved_5iq7m2fmyr" IS 'foreign key ReviewSaved(root, from) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_saved_fk_root_to_o5cxc3jt3f" ON "slice_den"."__review_saved_5iq7m2fmyr" IS 'foreign key ReviewSaved(root, to) to ReviewSaveInput(root, step)';
-
-COMMENT ON CONSTRAINT "__review_split_fk_root_from_i46qo7w3dg" ON "slice_den"."__review_split_ggs6ku5tr5" IS 'foreign key ReviewSplit(root, from) to ReviewGatherOutput(root, step)';
-
-COMMENT ON CONSTRAINT "__review_split_fk_root_from_ubl2q2g6ns" ON "slice_den"."__review_split_ggs6ku5tr5" IS 'foreign key ReviewSplit(root, from) to ReviewStep(root, step)';
-
-COMMENT ON CONSTRAINT "__review_split_fk_root_to_wrpn5vlkn4" ON "slice_den"."__review_split_ggs6ku5tr5" IS 'foreign key ReviewSplit(root, to) to ReviewQuestionsInput(root, scope)';
-
-COMMENT ON CONSTRAINT "__sync_build_input_fk_root_step_y7yc5ng7jk" ON "slice_den"."__sync_build_input_2ax6pwgsaz" IS 'foreign key SyncBuildInput(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_build_output_fk_root_step_bks325utix" ON "slice_den"."__sync_build_output_q4gdmteauj" IS 'foreign key SyncBuildOutput(root, step) to SyncBuildInput(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_build_output_fk_root_step_rgsowc3ndi" ON "slice_den"."__sync_build_output_q4gdmteauj" IS 'foreign key SyncBuildOutput(root, step) to SyncDone(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_build_output_fk_root_step_guomzcrnnh" ON "slice_den"."__sync_build_output_q4gdmteauj" IS 'foreign key SyncBuildOutput(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_copy_input_fk_root_step_5wme7kprty" ON "slice_den"."__sync_copy_input_wrlz7dd6wx" IS 'foreign key SyncCopyInput(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_copy_output_fk_root_step_si7qys3qgo" ON "slice_den"."__sync_copy_output_bgyc3dxoz3" IS 'foreign key SyncCopyOutput(root, step) to SyncCopyInput(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_copy_output_fk_root_step_szcmye7j7w" ON "slice_den"."__sync_copy_output_bgyc3dxoz3" IS 'foreign key SyncCopyOutput(root, step) to SyncDone(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_copy_output_fk_root_step_xm2lbcdbsr" ON "slice_den"."__sync_copy_output_bgyc3dxoz3" IS 'foreign key SyncCopyOutput(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_gold_finish_output_fk_root_step_mamfz2phff" ON "slice_den"."__sync_gold_finish_output_bli5mgqtdu" IS 'foreign key SyncGoldFinishOutput(root, step) to SyncDone(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_gold_finish_output_fk_root_step_4oqis6llqp" ON "slice_den"."__sync_gold_finish_output_bli5mgqtdu" IS 'foreign key SyncGoldFinishOutput(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_gold_input_fk_root_scope_mxp3g3bgni" ON "slice_den"."__sync_gold_input_3odt2l5j2i" IS 'foreign key SyncGoldInput(root, scope) to SyncScope(root, scope)';
 
 COMMENT ON CONSTRAINT "__sync_gold_input_fk_scope_tag_kind_gold_jrvjw7qlef" ON "slice_den"."__sync_gold_input_3odt2l5j2i" IS 'foreign key SyncGoldInput(scope, tag SyncRoot.kind = Gold) to SyncRoot(root, kind)';
 
-COMMENT ON CONSTRAINT "__sync_sync_run_finish_output_fk_root_step_c7wzop2yks" ON "slice_den"."__sync_sync_run_finish_output_h7vi6bsoxq" IS 'foreign key SyncSyncRunFinishOutput(root, step) to SyncDone(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_sync_run_finish_output_fk_root_step_wsebsn5uc2" ON "slice_den"."__sync_sync_run_finish_output_h7vi6bsoxq" IS 'foreign key SyncSyncRunFinishOutput(root, step) to SyncStep(root, step)';
-
-COMMENT ON CONSTRAINT "__sync_sync_run_input_fk_root_scope_ju7hx4q2mn" ON "slice_den"."__sync_sync_run_input_qo4lf3kyiy" IS 'foreign key SyncSyncRunInput(root, scope) to SyncScope(root, scope)';
-
 COMMENT ON CONSTRAINT "__sync_sync_run_input_fk_scope_tag_kind_sync_run_5ldve3xhyp" ON "slice_den"."__sync_sync_run_input_qo4lf3kyiy" IS 'foreign key SyncSyncRunInput(scope, tag SyncRoot.kind = SyncRun) to SyncRoot(root, kind)';
-
-COMMENT ON CONSTRAINT "__writeback_deliver_input_fk_root_step_kv5flpjg57" ON "slice_den"."__writeback_deliver_input_ka7ox24nbt" IS 'foreign key WritebackDeliverInput(root, step) to WritebackStep(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_deliver_output_fk_root_step_oqndhmdkte" ON "slice_den"."__writeback_deliver_output_qjzukfor3j" IS 'foreign key WritebackDeliverOutput(root, step) to WritebackDeliverInput(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_deliver_output_fk_root_step_fcccly2svu" ON "slice_den"."__writeback_deliver_output_qjzukfor3j" IS 'foreign key WritebackDeliverOutput(root, step) to WritebackDone(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_deliver_output_fk_root_step_uwlwbh6tz7" ON "slice_den"."__writeback_deliver_output_qjzukfor3j" IS 'foreign key WritebackDeliverOutput(root, step) to WritebackStep(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_writeback_finish_output_fk_root_step_mv27ofwfme" ON "slice_den"."__writeback_writeback_finish_output_ckitnszwtc" IS 'foreign key WritebackWritebackFinishOutput(root, step) to WritebackDone(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_writeback_finish_output_fk_root_step_holznxpvrn" ON "slice_den"."__writeback_writeback_finish_output_ckitnszwtc" IS 'foreign key WritebackWritebackFinishOutput(root, step) to WritebackStep(root, step)';
-
-COMMENT ON CONSTRAINT "__writeback_writeback_input_fk_root_scope_kx6ojnouad" ON "slice_den"."__writeback_writeback_input_zalrrn5ggs" IS 'foreign key WritebackWritebackInput(root, scope) to WritebackScope(root, scope)';
 
 COMMENT ON CONSTRAINT "__writeback_writeback_input_fk_scope_tag_kind_wy35jinrsh" ON "slice_den"."__writeback_writeback_input_zalrrn5ggs" IS 'foreign key WritebackWritebackInput(scope, tag WritebackRoot.kind = Writeback) to WritebackRoot(root, kind)';
 
@@ -5890,6 +5562,2298 @@ COMMENT ON INDEX "slice_den"."__writeback_step_ix_root_scope_oebhktgfcr" IS 'btr
 
 COMMENT ON INDEX "slice_den"."__writeback_writeback_input_ix_scope_72jqfcjowv" IS 'btree index WritebackWritebackInput(scope)';
 
+COMMENT ON FUNCTION "slice"."__probe_assign_admitted_in_assign_scope_ynf5qqg5ci"("slice"."__delta_news_assign_admitted_f7n5gxctmf"[]) IS 'the row probe of rule AssignAdmitted(root, scope) in AssignScope(root, scope) over the rows a write adds to AssignAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_admitted_in_assign_scope_x25tf426v3"("slice"."__delta_olds_assign_scope_lwangvjhno"[]) IS 'the row probe of rule AssignAdmitted(root, scope) in AssignScope(root, scope) over the rows a write removes from AssignScope';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_asked_in_assign_embed_output_dwaisouzca"("slice"."__delta_news_assign_asked_ntophsjull"[]) IS 'the row probe of rule AssignAsked(root, from) in AssignEmbedOutput(root, step) over the rows a write adds to AssignAsked';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_asked_in_assign_embed_output_os66vnuwjo"("slice"."__delta_olds_assign_embed_output_ayfffr5y36"[]) IS 'the row probe of rule AssignAsked(root, from) in AssignEmbedOutput(root, step) over the rows a write removes from AssignEmbedOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_asked_in_assign_step_fblxd5x43g"("slice"."__delta_news_assign_asked_ntophsjull"[]) IS 'the row probe of rule AssignAsked(root, from) in AssignStep(root, step) over the rows a write adds to AssignAsked';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_asked_in_assign_step_acy72qogbn"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignAsked(root, from) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_asked_in_assign_decide_input_5pwebd74ri"("slice"."__delta_news_assign_asked_ntophsjull"[]) IS 'the row probe of rule AssignAsked(root, to) in AssignDecideInput(root, step) over the rows a write adds to AssignAsked';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_asked_w4s3ikd2zx"() IS 'row probe of AssignAsked';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_asked_in_assign_decide_input_zatlkw2rfg"("slice"."__delta_olds_assign_decide_input_bwguu4gncv"[]) IS 'the row probe of rule AssignAsked(root, to) in AssignDecideInput(root, step) over the rows a write removes from AssignDecideInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_finish_output_in_assign_l5tudqomsn"("slice"."__delta_news_assign_assignment_finish_output_rorqu2iers"[]) IS 'the row probe of rule AssignAssignmentFinishOutput(root, step) in AssignDone(root, step) over the rows a write adds to AssignAssignmentFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_finish_output_in_assign_pcshpgjgq3"("slice"."__delta_olds_assign_done_u6w3nrby4e"[]) IS 'the row probe of rule AssignAssignmentFinishOutput(root, step) in AssignDone(root, step) over the rows a write removes from AssignDone';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_finish_output_in_assign_7o724kqp5k"("slice"."__delta_news_assign_assignment_finish_output_rorqu2iers"[]) IS 'the row probe of rule AssignAssignmentFinishOutput(root, step) in AssignStep(root, step) over the rows a write adds to AssignAssignmentFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_finish_output_lk4jltx5gp"() IS 'row probe of AssignAssignmentFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_finish_output_in_assign_wnlhl7f54r"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignAssignmentFinishOutput(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_in_assign_scope_qqchp4n2xu"("slice"."__delta_news_assign_assignment_input_ygnhvqewxu"[]) IS 'the row probe of rule AssignAssignmentInput(root, scope) in AssignScope(root, scope) over the rows a write adds to AssignAssignmentInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_in_assign_scope_z5ktd6uktq"("slice"."__delta_olds_assign_scope_lwangvjhno"[]) IS 'the row probe of rule AssignAssignmentInput(root, scope) in AssignScope(root, scope) over the rows a write removes from AssignScope';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_in_assign_o7xqvwkh2p"("slice"."__delta_news_assign_assignment_input_ygnhvqewxu"[]) IS 'the row probe of rule AssignAssignmentInput(root, scope) where Logic.eq(mode, "Nearest") in AssignAssignmentInputModeNearest(root, scope) over the rows a write adds to AssignAssignmentInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_in_assign_oksria3fif"("slice"."__delta_olds_assign_assignment_input_mode_nearest_mpkwruylrr"[]) IS 'the row probe of rule AssignAssignmentInput(root, scope) where Logic.eq(mode, "Nearest") in AssignAssignmentInputModeNearest(root, scope) over the rows a write removes from AssignAssignmentInputModeNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_in_assign_qyut3e7224"("slice"."__delta_news_assign_assignment_input_ygnhvqewxu"[]) IS 'the row probe of rule AssignAssignmentInput(root, scope) where Logic.eq(mode, "Within") in AssignAssignmentInputModeWithin(root, scope) over the rows a write adds to AssignAssignmentInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_in_assign_wdu2ih5fnl"("slice"."__delta_olds_assign_assignment_input_mode_within_vjraiix3dm"[]) IS 'the row probe of rule AssignAssignmentInput(root, scope) where Logic.eq(mode, "Within") in AssignAssignmentInputModeWithin(root, scope) over the rows a write removes from AssignAssignmentInputModeWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_exclude_in_assign_oyophmt3jt"("slice"."__delta_olds_assign_assignment_input_j6bpslocbl"[]) IS 'the row probe of rule AssignAssignmentInputExclude(root, scope) in AssignAssignmentInput(root, scope) over the rows a write removes from AssignAssignmentInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_exclude_in_assign_cvg64clq5y"("slice"."__delta_news_assign_assignment_input_exclude_cjupug6mex"[]) IS 'the row probe of rule AssignAssignmentInputExclude(root, scope) in AssignAssignmentInput(root, scope) over the rows a write adds to AssignAssignmentInputExclude';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_exclude_in_assign_dptbeny3br"("slice"."__delta_news_assign_assignment_input_exclude_cjupug6mex"[]) IS 'the row probe of rule AssignAssignmentInputExclude(root, scope) in AssignScope(root, scope) over the rows a write adds to AssignAssignmentInputExclude';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_exclude_h2df4jrthf"() IS 'row probe of AssignAssignmentInputExclude';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_exclude_in_assign_7fntblvpf7"("slice"."__delta_olds_assign_scope_lwangvjhno"[]) IS 'the row probe of rule AssignAssignmentInputExclude(root, scope) in AssignScope(root, scope) over the rows a write removes from AssignScope';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_nearest_in_rhjrr6x5dl"("slice"."__delta_olds_assign_assignment_input_j6bpslocbl"[]) IS 'the row probe of rule AssignAssignmentInputModeNearest(root, scope) in AssignAssignmentInput(root, scope) where Logic.eq(mode, "Nearest") over the rows a write removes from AssignAssignmentInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_nearest_in_lxxupvda23"("slice"."__delta_news_assign_assignment_input_mode_nearest_222ouzrr6m"[]) IS 'the row probe of rule AssignAssignmentInputModeNearest(root, scope) in AssignAssignmentInput(root, scope) where Logic.eq(mode, "Nearest") over the rows a write adds to AssignAssignmentInputModeNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_nearest_in_oizgavsmvj"("slice"."__delta_news_assign_assignment_input_mode_nearest_222ouzrr6m"[]) IS 'the row probe of rule AssignAssignmentInputModeNearest(root, scope) in AssignScope(root, scope) over the rows a write adds to AssignAssignmentInputModeNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_nearest_uyqc5ke5pl"() IS 'row probe of AssignAssignmentInputModeNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_nearest_in_7sjaeayye2"("slice"."__delta_olds_assign_scope_lwangvjhno"[]) IS 'the row probe of rule AssignAssignmentInputModeNearest(root, scope) in AssignScope(root, scope) over the rows a write removes from AssignScope';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_within_in_ofbmddhk62"("slice"."__delta_olds_assign_assignment_input_j6bpslocbl"[]) IS 'the row probe of rule AssignAssignmentInputModeWithin(root, scope) in AssignAssignmentInput(root, scope) where Logic.eq(mode, "Within") over the rows a write removes from AssignAssignmentInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_within_in_hxdkagbnxi"("slice"."__delta_news_assign_assignment_input_mode_within_dp7gguljme"[]) IS 'the row probe of rule AssignAssignmentInputModeWithin(root, scope) in AssignAssignmentInput(root, scope) where Logic.eq(mode, "Within") over the rows a write adds to AssignAssignmentInputModeWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_within_in_6raoe3iecw"("slice"."__delta_news_assign_assignment_input_mode_within_dp7gguljme"[]) IS 'the row probe of rule AssignAssignmentInputModeWithin(root, scope) in AssignScope(root, scope) over the rows a write adds to AssignAssignmentInputModeWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_within_mpwvthv4pr"() IS 'row probe of AssignAssignmentInputModeWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_mode_within_in_qnbxql5dl2"("slice"."__delta_olds_assign_scope_lwangvjhno"[]) IS 'the row probe of rule AssignAssignmentInputModeWithin(root, scope) in AssignScope(root, scope) over the rows a write removes from AssignScope';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_near_in_assign_kyr2xnxp3t"("slice"."__delta_olds_assign_assignment_input_j6bpslocbl"[]) IS 'the row probe of rule AssignAssignmentInputNear(root, scope) in AssignAssignmentInput(root, scope) over the rows a write removes from AssignAssignmentInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_qqb5fulyko"() IS 'row probe of AssignAssignmentInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_near_in_assign_bo2om2fmfw"("slice"."__delta_news_assign_assignment_input_near_zf2nzgtnvs"[]) IS 'the row probe of rule AssignAssignmentInputNear(root, scope) in AssignAssignmentInput(root, scope) over the rows a write adds to AssignAssignmentInputNear';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_near_in_assign_scope_kakkc274um"("slice"."__delta_news_assign_assignment_input_near_zf2nzgtnvs"[]) IS 'the row probe of rule AssignAssignmentInputNear(root, scope) in AssignScope(root, scope) over the rows a write adds to AssignAssignmentInputNear';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_near_bf4elpxglz"() IS 'row probe of AssignAssignmentInputNear';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_assignment_input_near_in_assign_scope_xec73v6obv"("slice"."__delta_olds_assign_scope_lwangvjhno"[]) IS 'the row probe of rule AssignAssignmentInputNear(root, scope) in AssignScope(root, scope) over the rows a write removes from AssignScope';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_claim_in_assign_step_gbb4z7nqzz"("slice"."__delta_news_assign_claim_kxsrz43cxw"[]) IS 'the row probe of rule AssignClaim(root, step) in AssignStep(root, step) over the rows a write adds to AssignClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_claim_in_assign_step_dbp46ayq6v"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignClaim(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_in_assign_step_htl4fuwyji"("slice"."__delta_news_assign_decide_input_jfl5ysmwsy"[]) IS 'the row probe of rule AssignDecideInput(root, step) in AssignStep(root, step) over the rows a write adds to AssignDecideInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_in_assign_step_qh727ovqu2"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignDecideInput(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_in_assign_step_3rjb5egh2t"("slice"."__delta_news_assign_decide_input_jfl5ysmwsy"[]) IS 'the row probe of rule AssignDecideInput(root, step) in AssignStep(root, step) where Logic.eq(kind, "Decide") over the rows a write adds to AssignDecideInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_in_assign_step_bbglygfzf2"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignDecideInput(root, step) in AssignStep(root, step) where Logic.eq(kind, "Decide") over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_in_assign_decide_hjfr7riosv"("slice"."__delta_news_assign_decide_input_jfl5ysmwsy"[]) IS 'the row probe of rule AssignDecideInput(root, step) where Logic.eq(mode, "Nearest") in AssignDecideInputModeNearest(root, step) over the rows a write adds to AssignDecideInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_in_assign_decide_zla7q7e5m7"("slice"."__delta_olds_assign_decide_input_mode_nearest_opbi3ubof4"[]) IS 'the row probe of rule AssignDecideInput(root, step) where Logic.eq(mode, "Nearest") in AssignDecideInputModeNearest(root, step) over the rows a write removes from AssignDecideInputModeNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_in_assign_decide_yu4bqvdy65"("slice"."__delta_news_assign_decide_input_jfl5ysmwsy"[]) IS 'the row probe of rule AssignDecideInput(root, step) where Logic.eq(mode, "Within") in AssignDecideInputModeWithin(root, step) over the rows a write adds to AssignDecideInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_in_assign_decide_eavxqpz2nc"("slice"."__delta_olds_assign_decide_input_mode_within_swtn3ffz4v"[]) IS 'the row probe of rule AssignDecideInput(root, step) where Logic.eq(mode, "Within") in AssignDecideInputModeWithin(root, step) over the rows a write removes from AssignDecideInputModeWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_exclude_in_assign_decide_t7ewgjtavt"("slice"."__delta_olds_assign_decide_input_bwguu4gncv"[]) IS 'the row probe of rule AssignDecideInputExclude(root, step) in AssignDecideInput(root, step) over the rows a write removes from AssignDecideInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_exclude_in_assign_decide_g4vugfeqao"("slice"."__delta_news_assign_decide_input_exclude_5tmlolhggi"[]) IS 'the row probe of rule AssignDecideInputExclude(root, step) in AssignDecideInput(root, step) over the rows a write adds to AssignDecideInputExclude';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_exclude_in_assign_step_cibad6uaez"("slice"."__delta_news_assign_decide_input_exclude_5tmlolhggi"[]) IS 'the row probe of rule AssignDecideInputExclude(root, step) in AssignStep(root, step) over the rows a write adds to AssignDecideInputExclude';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_exclude_vbyxtjpwlg"() IS 'row probe of AssignDecideInputExclude';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_exclude_in_assign_step_vi7yahmcsq"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignDecideInputExclude(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_nearest_in_assign_xugjmycmzu"("slice"."__delta_olds_assign_decide_input_bwguu4gncv"[]) IS 'the row probe of rule AssignDecideInputModeNearest(root, step) in AssignDecideInput(root, step) where Logic.eq(mode, "Nearest") over the rows a write removes from AssignDecideInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_nearest_in_assign_7xkv2im6j7"("slice"."__delta_news_assign_decide_input_mode_nearest_hbq5ebmzm7"[]) IS 'the row probe of rule AssignDecideInputModeNearest(root, step) in AssignDecideInput(root, step) where Logic.eq(mode, "Nearest") over the rows a write adds to AssignDecideInputModeNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_nearest_in_assign_fjytvwcell"("slice"."__delta_news_assign_decide_input_mode_nearest_hbq5ebmzm7"[]) IS 'the row probe of rule AssignDecideInputModeNearest(root, step) in AssignStep(root, step) over the rows a write adds to AssignDecideInputModeNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_nearest_jqtgaujpnf"() IS 'row probe of AssignDecideInputModeNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_nearest_in_assign_kteij2axik"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignDecideInputModeNearest(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_within_in_assign_boakgqz32e"("slice"."__delta_olds_assign_decide_input_bwguu4gncv"[]) IS 'the row probe of rule AssignDecideInputModeWithin(root, step) in AssignDecideInput(root, step) where Logic.eq(mode, "Within") over the rows a write removes from AssignDecideInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_within_in_assign_l6onmydess"("slice"."__delta_news_assign_decide_input_mode_within_5serdc7z7y"[]) IS 'the row probe of rule AssignDecideInputModeWithin(root, step) in AssignDecideInput(root, step) where Logic.eq(mode, "Within") over the rows a write adds to AssignDecideInputModeWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_within_in_assign_g4fv5svq54"("slice"."__delta_news_assign_decide_input_mode_within_5serdc7z7y"[]) IS 'the row probe of rule AssignDecideInputModeWithin(root, step) in AssignStep(root, step) over the rows a write adds to AssignDecideInputModeWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_within_ik7ehb43b6"() IS 'row probe of AssignDecideInputModeWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_mode_within_in_assign_zentwylhhd"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignDecideInputModeWithin(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_in_assign_decide_input_jyympgqxst"("slice"."__delta_olds_assign_decide_input_bwguu4gncv"[]) IS 'the row probe of rule AssignDecideOutput(root, step) in AssignDecideInput(root, step) over the rows a write removes from AssignDecideInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_input_uac34dxffl"() IS 'row probe of AssignDecideInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_in_assign_decide_input_x3ns7eedpd"("slice"."__delta_news_assign_decide_output_3ac6vlflix"[]) IS 'the row probe of rule AssignDecideOutput(root, step) in AssignDecideInput(root, step) over the rows a write adds to AssignDecideOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_in_assign_done_62s5zj5yq7"("slice"."__delta_news_assign_decide_output_3ac6vlflix"[]) IS 'the row probe of rule AssignDecideOutput(root, step) in AssignDone(root, step) over the rows a write adds to AssignDecideOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_in_assign_done_n6szlrxfcm"("slice"."__delta_olds_assign_done_u6w3nrby4e"[]) IS 'the row probe of rule AssignDecideOutput(root, step) in AssignDone(root, step) over the rows a write removes from AssignDone';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_in_assign_step_hjdgrvmkkl"("slice"."__delta_news_assign_decide_output_3ac6vlflix"[]) IS 'the row probe of rule AssignDecideOutput(root, step) in AssignStep(root, step) over the rows a write adds to AssignDecideOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_in_assign_step_lk5agpiyzm"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignDecideOutput(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_in_assign_decide_e6xgpbrpu4"("slice"."__delta_news_assign_decide_output_3ac6vlflix"[]) IS 'the row probe of rule AssignDecideOutput(root, step) where Logic.eq(stage, "Rest") in AssignDecideOutputStageRest(root, step) over the rows a write adds to AssignDecideOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_in_assign_decide_i6fuxalyd5"("slice"."__delta_olds_assign_decide_output_stage_rest_wdhpmli5l2"[]) IS 'the row probe of rule AssignDecideOutput(root, step) where Logic.eq(stage, "Rest") in AssignDecideOutputStageRest(root, step) over the rows a write removes from AssignDecideOutputStageRest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_in_assign_decide_bzeex7mrko"("slice"."__delta_news_assign_decide_output_3ac6vlflix"[]) IS 'the row probe of rule AssignDecideOutput(root, step) where Logic.eq(stage, "Serve") in AssignDecideOutputStageServe(root, step) over the rows a write adds to AssignDecideOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_in_assign_decide_jxvpip6pmz"("slice"."__delta_olds_assign_decide_output_stage_serve_bak2tw2piy"[]) IS 'the row probe of rule AssignDecideOutput(root, step) where Logic.eq(stage, "Serve") in AssignDecideOutputStageServe(root, step) over the rows a write removes from AssignDecideOutputStageServe';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_rest_in_assign_fke6vkopeu"("slice"."__delta_olds_assign_decide_output_hry5fplupx"[]) IS 'the row probe of rule AssignDecideOutputStageRest(root, step) in AssignDecideOutput(root, step) where Logic.eq(stage, "Rest") over the rows a write removes from AssignDecideOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_rest_in_assign_coit4rzth3"("slice"."__delta_news_assign_decide_output_stage_rest_64yda3fhlj"[]) IS 'the row probe of rule AssignDecideOutputStageRest(root, step) in AssignDecideOutput(root, step) where Logic.eq(stage, "Rest") over the rows a write adds to AssignDecideOutputStageRest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_rest_in_assign_qqakl3rkao"("slice"."__delta_news_assign_decide_output_stage_rest_64yda3fhlj"[]) IS 'the row probe of rule AssignDecideOutputStageRest(root, step) in AssignStep(root, step) over the rows a write adds to AssignDecideOutputStageRest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_rest_fr4ffcto3i"() IS 'row probe of AssignDecideOutputStageRest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_rest_in_assign_obiaommmhw"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignDecideOutputStageRest(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_serve_in_assign_z5sxx5lmli"("slice"."__delta_olds_assign_decide_output_hry5fplupx"[]) IS 'the row probe of rule AssignDecideOutputStageServe(root, step) in AssignDecideOutput(root, step) where Logic.eq(stage, "Serve") over the rows a write removes from AssignDecideOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_serve_in_assign_dkgqh2l7yj"("slice"."__delta_news_assign_decide_output_stage_serve_srpacrfigs"[]) IS 'the row probe of rule AssignDecideOutputStageServe(root, step) in AssignDecideOutput(root, step) where Logic.eq(stage, "Serve") over the rows a write adds to AssignDecideOutputStageServe';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_serve_in_assign_zeqamrvzjh"("slice"."__delta_news_assign_decide_output_stage_serve_srpacrfigs"[]) IS 'the row probe of rule AssignDecideOutputStageServe(root, step) in AssignStep(root, step) over the rows a write adds to AssignDecideOutputStageServe';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_serve_ysktnimwv4"() IS 'row probe of AssignDecideOutputStageServe';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_stage_serve_in_assign_i22ft7wdhm"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignDecideOutputStageServe(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_weighed_in_assign_7vumosjijn"("slice"."__delta_olds_assign_decide_output_hry5fplupx"[]) IS 'the row probe of rule AssignDecideOutputWeighed(root, step) in AssignDecideOutput(root, step) over the rows a write removes from AssignDecideOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_pkfhl6fkdw"() IS 'row probe of AssignDecideOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_weighed_in_assign_2i3srw6qxe"("slice"."__delta_news_assign_decide_output_weighed_5ah7ccscya"[]) IS 'the row probe of rule AssignDecideOutputWeighed(root, step) in AssignDecideOutput(root, step) over the rows a write adds to AssignDecideOutputWeighed';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_weighed_in_assign_step_mlqxmbogdr"("slice"."__delta_news_assign_decide_output_weighed_5ah7ccscya"[]) IS 'the row probe of rule AssignDecideOutputWeighed(root, step) in AssignStep(root, step) over the rows a write adds to AssignDecideOutputWeighed';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_weighed_4ytftjmfwp"() IS 'row probe of AssignDecideOutputWeighed';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_output_weighed_in_assign_step_7zywguqb2m"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignDecideOutputWeighed(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_read_nearest_in_assign_result_cz4ykerob2"("slice"."__delta_news_assign_decide_read_nearest_gkko5cbxf6"[]) IS 'the row probe of rule AssignDecideReadNearest(root, step) in AssignResult(root, step) over the rows a write adds to AssignDecideReadNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_read_nearest_in_assign_result_yevgevzewg"("slice"."__delta_olds_assign_result_xxr4tvfqbc"[]) IS 'the row probe of rule AssignDecideReadNearest(root, step) in AssignResult(root, step) over the rows a write removes from AssignResult';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_read_nearest_in_assign_step_k6kun22c5d"("slice"."__delta_news_assign_decide_read_nearest_gkko5cbxf6"[]) IS 'the row probe of rule AssignDecideReadNearest(root, step) in AssignStep(root, step) over the rows a write adds to AssignDecideReadNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_read_nearest_bpncx47hgt"() IS 'row probe of AssignDecideReadNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_read_nearest_in_assign_step_kh7r754lb7"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignDecideReadNearest(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_read_seen_in_assign_result_i7gs2jigqo"("slice"."__delta_news_assign_decide_read_seen_kxbhdhcukm"[]) IS 'the row probe of rule AssignDecideReadSeen(root, step) in AssignResult(root, step) over the rows a write adds to AssignDecideReadSeen';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_read_seen_in_assign_result_vjgylxdpjw"("slice"."__delta_olds_assign_result_xxr4tvfqbc"[]) IS 'the row probe of rule AssignDecideReadSeen(root, step) in AssignResult(root, step) over the rows a write removes from AssignResult';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_read_seen_in_assign_step_df3a2l6ddk"("slice"."__delta_news_assign_decide_read_seen_kxbhdhcukm"[]) IS 'the row probe of rule AssignDecideReadSeen(root, step) in AssignStep(root, step) over the rows a write adds to AssignDecideReadSeen';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_read_seen_ejlgnsfg3r"() IS 'row probe of AssignDecideReadSeen';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_decide_read_seen_in_assign_step_4bekoiu7ed"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignDecideReadSeen(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_done_in_assign_result_x5sspsv4un"("slice"."__delta_news_assign_done_4jyjm5vsyi"[]) IS 'the row probe of rule AssignDone(root, step) in AssignResult(root, step) where Logic.eq(outcome, "done") over the rows a write adds to AssignDone';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_done_in_assign_result_lejibwdwmx"("slice"."__delta_olds_assign_result_xxr4tvfqbc"[]) IS 'the row probe of rule AssignDone(root, step) in AssignResult(root, step) where Logic.eq(outcome, "done") over the rows a write removes from AssignResult';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_done_in_assign_step_s2pb3wcfxz"("slice"."__delta_news_assign_done_4jyjm5vsyi"[]) IS 'the row probe of rule AssignDone(root, step) in AssignStep(root, step) over the rows a write adds to AssignDone';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_done_in_assign_step_nvntp5fhx6"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignDone(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_in_assign_step_rrpxofhvyc"("slice"."__delta_news_assign_embed_input_zmdovgoj33"[]) IS 'the row probe of rule AssignEmbedInput(root, step) in AssignStep(root, step) over the rows a write adds to AssignEmbedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_in_assign_step_ozi4enzdf3"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignEmbedInput(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_in_assign_step_xffceecsar"("slice"."__delta_news_assign_embed_input_zmdovgoj33"[]) IS 'the row probe of rule AssignEmbedInput(root, step) in AssignStep(root, step) where Logic.eq(kind, "Embed") over the rows a write adds to AssignEmbedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_in_assign_step_ybxyvkv4s2"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignEmbedInput(root, step) in AssignStep(root, step) where Logic.eq(kind, "Embed") over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_in_assign_embed_4y3tgaiser"("slice"."__delta_news_assign_embed_input_zmdovgoj33"[]) IS 'the row probe of rule AssignEmbedInput(root, step) where Logic.eq(mode, "Nearest") in AssignEmbedInputModeNearest(root, step) over the rows a write adds to AssignEmbedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_in_assign_embed_oc4oclt3cc"("slice"."__delta_olds_assign_embed_input_mode_nearest_ajulpavw4t"[]) IS 'the row probe of rule AssignEmbedInput(root, step) where Logic.eq(mode, "Nearest") in AssignEmbedInputModeNearest(root, step) over the rows a write removes from AssignEmbedInputModeNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_in_assign_embed_lytryxq5ln"("slice"."__delta_news_assign_embed_input_zmdovgoj33"[]) IS 'the row probe of rule AssignEmbedInput(root, step) where Logic.eq(mode, "Within") in AssignEmbedInputModeWithin(root, step) over the rows a write adds to AssignEmbedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_in_assign_embed_rxvpc3e3f2"("slice"."__delta_olds_assign_embed_input_mode_within_mj4usjhefl"[]) IS 'the row probe of rule AssignEmbedInput(root, step) where Logic.eq(mode, "Within") in AssignEmbedInputModeWithin(root, step) over the rows a write removes from AssignEmbedInputModeWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_exclude_in_assign_embed_5rixwozsxg"("slice"."__delta_olds_assign_embed_input_f5ve3ejiir"[]) IS 'the row probe of rule AssignEmbedInputExclude(root, step) in AssignEmbedInput(root, step) over the rows a write removes from AssignEmbedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_exclude_in_assign_embed_qo7enfp32o"("slice"."__delta_news_assign_embed_input_exclude_7kd7mhfqlc"[]) IS 'the row probe of rule AssignEmbedInputExclude(root, step) in AssignEmbedInput(root, step) over the rows a write adds to AssignEmbedInputExclude';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_exclude_in_assign_step_sciwodmxwb"("slice"."__delta_news_assign_embed_input_exclude_7kd7mhfqlc"[]) IS 'the row probe of rule AssignEmbedInputExclude(root, step) in AssignStep(root, step) over the rows a write adds to AssignEmbedInputExclude';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_exclude_uygd2swxik"() IS 'row probe of AssignEmbedInputExclude';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_exclude_in_assign_step_wkgjpu6ctd"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignEmbedInputExclude(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_nearest_in_assign_zsvzwkmc4l"("slice"."__delta_olds_assign_embed_input_f5ve3ejiir"[]) IS 'the row probe of rule AssignEmbedInputModeNearest(root, step) in AssignEmbedInput(root, step) where Logic.eq(mode, "Nearest") over the rows a write removes from AssignEmbedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_nearest_in_assign_u6va53dglo"("slice"."__delta_news_assign_embed_input_mode_nearest_cdfjwsvhka"[]) IS 'the row probe of rule AssignEmbedInputModeNearest(root, step) in AssignEmbedInput(root, step) where Logic.eq(mode, "Nearest") over the rows a write adds to AssignEmbedInputModeNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_nearest_in_assign_buviupee4y"("slice"."__delta_news_assign_embed_input_mode_nearest_cdfjwsvhka"[]) IS 'the row probe of rule AssignEmbedInputModeNearest(root, step) in AssignStep(root, step) over the rows a write adds to AssignEmbedInputModeNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_nearest_xivrlqe5wo"() IS 'row probe of AssignEmbedInputModeNearest';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_nearest_in_assign_2wci7sk2su"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignEmbedInputModeNearest(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_within_in_assign_bpzz6v2ego"("slice"."__delta_olds_assign_embed_input_f5ve3ejiir"[]) IS 'the row probe of rule AssignEmbedInputModeWithin(root, step) in AssignEmbedInput(root, step) where Logic.eq(mode, "Within") over the rows a write removes from AssignEmbedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_within_in_assign_fqxaoahq6v"("slice"."__delta_news_assign_embed_input_mode_within_t6ykk53tkb"[]) IS 'the row probe of rule AssignEmbedInputModeWithin(root, step) in AssignEmbedInput(root, step) where Logic.eq(mode, "Within") over the rows a write adds to AssignEmbedInputModeWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_within_in_assign_eqwlipk6md"("slice"."__delta_news_assign_embed_input_mode_within_t6ykk53tkb"[]) IS 'the row probe of rule AssignEmbedInputModeWithin(root, step) in AssignStep(root, step) over the rows a write adds to AssignEmbedInputModeWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_within_pncvfbyxb7"() IS 'row probe of AssignEmbedInputModeWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_mode_within_in_assign_ynytxxfhmy"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignEmbedInputModeWithin(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_near_in_assign_embed_lictgryuxh"("slice"."__delta_olds_assign_embed_input_f5ve3ejiir"[]) IS 'the row probe of rule AssignEmbedInputNear(root, step) in AssignEmbedInput(root, step) over the rows a write removes from AssignEmbedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_near_in_assign_embed_uygn5rfgw7"("slice"."__delta_news_assign_embed_input_near_usltiml7bi"[]) IS 'the row probe of rule AssignEmbedInputNear(root, step) in AssignEmbedInput(root, step) over the rows a write adds to AssignEmbedInputNear';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_near_in_assign_step_5hgvndypo2"("slice"."__delta_news_assign_embed_input_near_usltiml7bi"[]) IS 'the row probe of rule AssignEmbedInputNear(root, step) in AssignStep(root, step) over the rows a write adds to AssignEmbedInputNear';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_near_lvk64h4azk"() IS 'row probe of AssignEmbedInputNear';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_near_in_assign_step_ygqkf62aoa"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignEmbedInputNear(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_output_in_assign_done_ykxqlchvr5"("slice"."__delta_olds_assign_done_u6w3nrby4e"[]) IS 'the row probe of rule AssignEmbedOutput(root, step) in AssignDone(root, step) over the rows a write removes from AssignDone';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_done_5rolg5ewkl"() IS 'row probe of AssignDone';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_output_in_assign_done_mai6cwqfoi"("slice"."__delta_news_assign_embed_output_bmb353y5lf"[]) IS 'the row probe of rule AssignEmbedOutput(root, step) in AssignDone(root, step) over the rows a write adds to AssignEmbedOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_output_in_assign_embed_input_d7v3b3kfkd"("slice"."__delta_olds_assign_embed_input_f5ve3ejiir"[]) IS 'the row probe of rule AssignEmbedOutput(root, step) in AssignEmbedInput(root, step) over the rows a write removes from AssignEmbedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_input_ewv6s5o35h"() IS 'row probe of AssignEmbedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_output_in_assign_embed_input_g5axcszsu6"("slice"."__delta_news_assign_embed_output_bmb353y5lf"[]) IS 'the row probe of rule AssignEmbedOutput(root, step) in AssignEmbedInput(root, step) over the rows a write adds to AssignEmbedOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_output_in_assign_step_ovmsnskoo3"("slice"."__delta_news_assign_embed_output_bmb353y5lf"[]) IS 'the row probe of rule AssignEmbedOutput(root, step) in AssignStep(root, step) over the rows a write adds to AssignEmbedOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_output_ctupsmixvt"() IS 'row probe of AssignEmbedOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_embed_output_in_assign_step_fuovxvfwuz"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignEmbedOutput(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_ended_in_assign_step_ml6vmylxyc"("slice"."__delta_news_assign_ended_q5vcxzyrtp"[]) IS 'the row probe of rule AssignEnded(root, step) in AssignStep(root, step) over the rows a write adds to AssignEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_ended_in_assign_step_646e3gw3es"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignEnded(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_ended_in_assign_claim_zhdv4ikive"("slice"."__delta_olds_assign_claim_d66uk457yj"[]) IS 'the row probe of rule AssignEnded(root, step, attempt) in AssignClaim(root, step, attempt) over the rows a write removes from AssignClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_ended_in_assign_claim_cgbxdsumjo"("slice"."__delta_news_assign_ended_q5vcxzyrtp"[]) IS 'the row probe of rule AssignEnded(root, step, attempt) in AssignClaim(root, step, attempt) over the rows a write adds to AssignEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_exhausted_in_assign_failed_sqkmp5o5sh"("slice"."__delta_news_assign_exhausted_wgkwzddy3l"[]) IS 'the row probe of rule AssignExhausted(root, step) in AssignFailed(root, step) over the rows a write adds to AssignExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_exhausted_in_assign_failed_7y4frdr6ke"("slice"."__delta_olds_assign_failed_nwbugkhp43"[]) IS 'the row probe of rule AssignExhausted(root, step) in AssignFailed(root, step) over the rows a write removes from AssignFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_exhausted_in_assign_step_xsv2cvhdcy"("slice"."__delta_news_assign_exhausted_wgkwzddy3l"[]) IS 'the row probe of rule AssignExhausted(root, step) in AssignStep(root, step) over the rows a write adds to AssignExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_exhausted_inckdiwgkb"() IS 'row probe of AssignExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_exhausted_in_assign_step_lcr4t5hl5w"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignExhausted(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_failed_in_assign_result_6xztbvuxq7"("slice"."__delta_news_assign_failed_syt7inbxn7"[]) IS 'the row probe of rule AssignFailed(root, step) in AssignResult(root, step) where Logic.eq(outcome, "failed") over the rows a write adds to AssignFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_failed_in_assign_result_54dz77q675"("slice"."__delta_olds_assign_result_xxr4tvfqbc"[]) IS 'the row probe of rule AssignFailed(root, step) in AssignResult(root, step) where Logic.eq(outcome, "failed") over the rows a write removes from AssignResult';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_failed_in_assign_step_t7iqwez4w3"("slice"."__delta_news_assign_failed_syt7inbxn7"[]) IS 'the row probe of rule AssignFailed(root, step) in AssignStep(root, step) over the rows a write adds to AssignFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_failed_in_assign_step_priqwt642q"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignFailed(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_fenced_in_assign_step_4btyozgmpq"("slice"."__delta_news_assign_fenced_bjwonnru74"[]) IS 'the row probe of rule AssignFenced(root, step) in AssignStep(root, step) over the rows a write adds to AssignFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_fenced_in_assign_step_5bl5tsiuge"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignFenced(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_fenced_in_assign_ended_caefbclrak"("slice"."__delta_olds_assign_ended_4fzzgwz366"[]) IS 'the row probe of rule AssignFenced(root, step, attempt) in AssignEnded(root, step, attempt) over the rows a write removes from AssignEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_fenced_in_assign_ended_2wse4yhlyt"("slice"."__delta_news_assign_fenced_bjwonnru74"[]) IS 'the row probe of rule AssignFenced(root, step, attempt) in AssignEnded(root, step, attempt) over the rows a write adds to AssignFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_fenced_z256blbfly"() IS 'row probe of AssignFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_finish_in_assign_admitted_oi5zxrdi45"("slice"."__delta_olds_assign_admitted_s7p4nctvin"[]) IS 'the row probe of rule AssignFinish(root, scope) in AssignAdmitted(root, scope) over the rows a write removes from AssignAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_finish_in_assign_admitted_44seoxkpyl"("slice"."__delta_news_assign_finish_2jtmbnrgyu"[]) IS 'the row probe of rule AssignFinish(root, scope) in AssignAdmitted(root, scope) over the rows a write adds to AssignFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_finish_in_assign_scope_4y5exwlhkt"("slice"."__delta_news_assign_finish_2jtmbnrgyu"[]) IS 'the row probe of rule AssignFinish(root, scope) in AssignScope(root, scope) over the rows a write adds to AssignFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_finish_in_assign_scope_oi7rj7kwu5"("slice"."__delta_olds_assign_scope_lwangvjhno"[]) IS 'the row probe of rule AssignFinish(root, scope) in AssignScope(root, scope) over the rows a write removes from AssignScope';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_finish_in_assign_step_w3jayvw2z5"("slice"."__delta_news_assign_finish_2jtmbnrgyu"[]) IS 'the row probe of rule AssignFinish(root, step) in AssignStep(root, step) over the rows a write adds to AssignFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_finish_dadnxpryue"() IS 'row probe of AssignFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_finish_in_assign_step_zyircs6coc"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignFinish(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_held_in_assign_result_yrau2752ta"("slice"."__delta_news_assign_held_2i5ti6ux3f"[]) IS 'the row probe of rule AssignHeld(root, step) in AssignResult(root, step) over the rows a write adds to AssignHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_held_in_assign_result_6p4mbbmsmo"("slice"."__delta_olds_assign_result_xxr4tvfqbc"[]) IS 'the row probe of rule AssignHeld(root, step) in AssignResult(root, step) over the rows a write removes from AssignResult';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_held_in_assign_step_253agp4a3g"("slice"."__delta_news_assign_held_2i5ti6ux3f"[]) IS 'the row probe of rule AssignHeld(root, step) in AssignStep(root, step) over the rows a write adds to AssignHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_held_in_assign_step_l5uxwyiulk"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignHeld(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_held_in_assign_claim_h77lrabcg5"("slice"."__delta_olds_assign_claim_d66uk457yj"[]) IS 'the row probe of rule AssignHeld(root, step, attempt) in AssignClaim(root, step, attempt) over the rows a write removes from AssignClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_claim_u6qgumgifa"() IS 'row probe of AssignClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_held_in_assign_claim_6v4eucka26"("slice"."__delta_news_assign_held_2i5ti6ux3f"[]) IS 'the row probe of rule AssignHeld(root, step, attempt) in AssignClaim(root, step, attempt) over the rows a write adds to AssignHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_held_wosdzwv4ii"() IS 'row probe of AssignHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_refusal_in_assign_failed_qlvl26p2rv"("slice"."__delta_olds_assign_failed_nwbugkhp43"[]) IS 'the row probe of rule AssignRefusal(root, step) in AssignFailed(root, step) over the rows a write removes from AssignFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_failed_6ti2souigi"() IS 'row probe of AssignFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_refusal_in_assign_failed_sm5gk4jhb5"("slice"."__delta_news_assign_refusal_zw74v6etsm"[]) IS 'the row probe of rule AssignRefusal(root, step) in AssignFailed(root, step) over the rows a write adds to AssignRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_refusal_in_assign_step_r2w3ta27b6"("slice"."__delta_news_assign_refusal_zw74v6etsm"[]) IS 'the row probe of rule AssignRefusal(root, step) in AssignStep(root, step) over the rows a write adds to AssignRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_refusal_p4dheqflid"() IS 'row probe of AssignRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_refusal_in_assign_step_npl4tc5mhm"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignRefusal(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_result_in_assign_step_etx446cw7i"("slice"."__delta_news_assign_result_7ispl3zkui"[]) IS 'the row probe of rule AssignResult(root, step) in AssignStep(root, step) over the rows a write adds to AssignResult';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_result_yahr27hmgk"() IS 'row probe of AssignResult';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_result_in_assign_step_uusbi7ky6s"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignResult(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_retry_in_assign_step_mgyfhy6adv"("slice"."__delta_news_assign_retry_a3s5j2h4xf"[]) IS 'the row probe of rule AssignRetry(root, step) in AssignStep(root, step) over the rows a write adds to AssignRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_retry_in_assign_step_ls6awwqp3r"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignRetry(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_retry_in_assign_ended_m6qtqus5qz"("slice"."__delta_olds_assign_ended_4fzzgwz366"[]) IS 'the row probe of rule AssignRetry(root, step, attempt) in AssignEnded(root, step, attempt) over the rows a write removes from AssignEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_ended_s4mvfhd7ee"() IS 'row probe of AssignEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_retry_in_assign_ended_2q2v4mu6g2"("slice"."__delta_news_assign_retry_a3s5j2h4xf"[]) IS 'the row probe of rule AssignRetry(root, step, attempt) in AssignEnded(root, step, attempt) over the rows a write adds to AssignRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_retry_iqpusgxndr"() IS 'row probe of AssignRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_skipped_in_assign_scope_v3jf5naxax"("slice"."__delta_olds_assign_scope_lwangvjhno"[]) IS 'the row probe of rule AssignSkipped(root, scope) in AssignScope(root, scope) over the rows a write removes from AssignScope';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_skipped_in_assign_scope_ndbrvwk7ay"("slice"."__delta_news_assign_skipped_36eaxs5xee"[]) IS 'the row probe of rule AssignSkipped(root, scope) in AssignScope(root, scope) over the rows a write adds to AssignSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_skipped_hir35ciddr"() IS 'row probe of AssignSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_start_step_in_assign_admitted_qfkivpiies"("slice"."__delta_olds_assign_admitted_s7p4nctvin"[]) IS 'the row probe of rule AssignStartStep(root, scope) in AssignAdmitted(root, scope) over the rows a write removes from AssignAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_start_step_in_assign_admitted_hggxqzifxp"("slice"."__delta_news_assign_start_step_hvvolttexl"[]) IS 'the row probe of rule AssignStartStep(root, scope) in AssignAdmitted(root, scope) over the rows a write adds to AssignStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_start_step_in_assign_scope_5nlynsflcg"("slice"."__delta_olds_assign_scope_lwangvjhno"[]) IS 'the row probe of rule AssignStartStep(root, scope) in AssignScope(root, scope) over the rows a write removes from AssignScope';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_start_step_in_assign_scope_m5eejafrfu"("slice"."__delta_news_assign_start_step_hvvolttexl"[]) IS 'the row probe of rule AssignStartStep(root, scope) in AssignScope(root, scope) over the rows a write adds to AssignStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_start_step_in_assign_step_iuvz2wo7po"("slice"."__delta_news_assign_start_step_hvvolttexl"[]) IS 'the row probe of rule AssignStartStep(root, step) in AssignStep(root, step) over the rows a write adds to AssignStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_start_step_ah3452hgfo"() IS 'row probe of AssignStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_start_step_in_assign_step_3o7y3toatv"("slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the row probe of rule AssignStartStep(root, step) in AssignStep(root, step) over the rows a write removes from AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_step_in_assign_admitted_ykkko2ukey"("slice"."__delta_olds_assign_admitted_s7p4nctvin"[]) IS 'the row probe of rule AssignStep(root, scope) in AssignAdmitted(root, scope) over the rows a write removes from AssignAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_admitted_axuliqxfxd"() IS 'row probe of AssignAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_step_in_assign_admitted_spm7pw5omx"("slice"."__delta_news_assign_step_blvc2cz4wt"[]) IS 'the row probe of rule AssignStep(root, scope) in AssignAdmitted(root, scope) over the rows a write adds to AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_step_in_assign_scope_ak4ltl6tq7"("slice"."__delta_olds_assign_scope_lwangvjhno"[]) IS 'the row probe of rule AssignStep(root, scope) in AssignScope(root, scope) over the rows a write removes from AssignScope';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_scope_koeiutluew"() IS 'row probe of AssignScope';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_step_in_assign_scope_nmo6cgiogs"("slice"."__delta_news_assign_step_blvc2cz4wt"[]) IS 'the row probe of rule AssignStep(root, scope) in AssignScope(root, scope) over the rows a write adds to AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_assign_step_jpskk76nre"() IS 'row probe of AssignStep';
+
+COMMENT ON FUNCTION "slice"."__probe_audit_in_chain_result_wlobthijgw"("slice"."__delta_news_audit_ssqmk45qin"[]) IS 'the row probe of rule Audit(step, root) in ChainResult(step, root) over the rows a write adds to Audit';
+
+COMMENT ON FUNCTION "slice"."__probe_audit_wkty4q7xak"() IS 'row probe of Audit';
+
+COMMENT ON FUNCTION "slice"."__probe_audit_in_chain_result_izufqa34cp"("slice"."__delta_olds_chain_result_hsvvk6io2f"[]) IS 'the row probe of rule Audit(step, root) in ChainResult(step, root) over the rows a write removes from ChainResult';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_admitted_in_chain_scope_lvtkkxtere"("slice"."__delta_news_chain_admitted_tvj3ml2nyg"[]) IS 'the row probe of rule ChainAdmitted(root, scope) in ChainScope(root, scope) over the rows a write adds to ChainAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_admitted_in_chain_scope_nazby7cf7m"("slice"."__delta_olds_chain_scope_pybaok37kx"[]) IS 'the row probe of rule ChainAdmitted(root, scope) in ChainScope(root, scope) over the rows a write removes from ChainScope';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_chain_run_finish_output_in_chain_done_dhe5nzc6ux"("slice"."__delta_news_chain_chain_run_finish_output_oeosxyvrqb"[]) IS 'the row probe of rule ChainChainRunFinishOutput(root, step) in ChainDone(root, step) over the rows a write adds to ChainChainRunFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_chain_run_finish_output_in_chain_done_wu3h4rulip"("slice"."__delta_olds_chain_done_tnpm2mtelu"[]) IS 'the row probe of rule ChainChainRunFinishOutput(root, step) in ChainDone(root, step) over the rows a write removes from ChainDone';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_chain_run_finish_output_in_chain_step_imxv53t3qz"("slice"."__delta_news_chain_chain_run_finish_output_oeosxyvrqb"[]) IS 'the row probe of rule ChainChainRunFinishOutput(root, step) in ChainStep(root, step) over the rows a write adds to ChainChainRunFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_chain_run_finish_output_ekqbudb7jh"() IS 'row probe of ChainChainRunFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_chain_run_finish_output_in_chain_step_33yojksmil"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainChainRunFinishOutput(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_chain_run_input_in_chain_scope_sar3xmc4kt"("slice"."__delta_news_chain_chain_run_input_u4p2343dz7"[]) IS 'the row probe of rule ChainChainRunInput(root, scope) in ChainScope(root, scope) over the rows a write adds to ChainChainRunInput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_chain_run_input_62mlufr3d5"() IS 'row probe of ChainChainRunInput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_chain_run_input_in_chain_scope_boozsbundo"("slice"."__delta_olds_chain_scope_pybaok37kx"[]) IS 'the row probe of rule ChainChainRunInput(root, scope) in ChainScope(root, scope) over the rows a write removes from ChainScope';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_claim_in_chain_step_gypsv26imh"("slice"."__delta_news_chain_claim_kfumnjqufd"[]) IS 'the row probe of rule ChainClaim(root, step) in ChainStep(root, step) over the rows a write adds to ChainClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_claim_in_chain_step_7mkm2bgl6z"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainClaim(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_done_in_chain_result_7t355pp3li"("slice"."__delta_news_chain_done_h2rwbjw5s6"[]) IS 'the row probe of rule ChainDone(root, step) in ChainResult(root, step) where Logic.eq(outcome, "done") over the rows a write adds to ChainDone';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_done_in_chain_result_cw33arspbh"("slice"."__delta_olds_chain_result_hsvvk6io2f"[]) IS 'the row probe of rule ChainDone(root, step) in ChainResult(root, step) where Logic.eq(outcome, "done") over the rows a write removes from ChainResult';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_done_in_chain_step_4lepzwxwsv"("slice"."__delta_news_chain_done_h2rwbjw5s6"[]) IS 'the row probe of rule ChainDone(root, step) in ChainStep(root, step) over the rows a write adds to ChainDone';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_done_in_chain_step_zelooponjf"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainDone(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ended_in_chain_step_ymmqcdmhtk"("slice"."__delta_news_chain_ended_yknbmtitk6"[]) IS 'the row probe of rule ChainEnded(root, step) in ChainStep(root, step) over the rows a write adds to ChainEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ended_in_chain_step_jmy46e5qm5"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainEnded(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ended_in_chain_claim_tzheigk34b"("slice"."__delta_olds_chain_claim_cdrbtomb2o"[]) IS 'the row probe of rule ChainEnded(root, step, attempt) in ChainClaim(root, step, attempt) over the rows a write removes from ChainClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ended_in_chain_claim_okt3em5c4k"("slice"."__delta_news_chain_ended_yknbmtitk6"[]) IS 'the row probe of rule ChainEnded(root, step, attempt) in ChainClaim(root, step, attempt) over the rows a write adds to ChainEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_exhausted_in_chain_failed_3esjads4je"("slice"."__delta_news_chain_exhausted_sf64i7j53k"[]) IS 'the row probe of rule ChainExhausted(root, step) in ChainFailed(root, step) over the rows a write adds to ChainExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_exhausted_in_chain_failed_zih3j3zze6"("slice"."__delta_olds_chain_failed_ot3zi2fqhk"[]) IS 'the row probe of rule ChainExhausted(root, step) in ChainFailed(root, step) over the rows a write removes from ChainFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_exhausted_in_chain_step_nul4k2nhaf"("slice"."__delta_news_chain_exhausted_sf64i7j53k"[]) IS 'the row probe of rule ChainExhausted(root, step) in ChainStep(root, step) over the rows a write adds to ChainExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_exhausted_jrnuvvppwc"() IS 'row probe of ChainExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_exhausted_in_chain_step_mrxf4m27gd"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainExhausted(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_failed_in_chain_result_zdnpvlsyxw"("slice"."__delta_news_chain_failed_qd3opuak3m"[]) IS 'the row probe of rule ChainFailed(root, step) in ChainResult(root, step) where Logic.eq(outcome, "failed") over the rows a write adds to ChainFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_failed_in_chain_result_ztkupbks6k"("slice"."__delta_olds_chain_result_hsvvk6io2f"[]) IS 'the row probe of rule ChainFailed(root, step) in ChainResult(root, step) where Logic.eq(outcome, "failed") over the rows a write removes from ChainResult';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_failed_in_chain_step_3jdu2q6gzk"("slice"."__delta_news_chain_failed_qd3opuak3m"[]) IS 'the row probe of rule ChainFailed(root, step) in ChainStep(root, step) over the rows a write adds to ChainFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_failed_in_chain_step_ewyl2zeole"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainFailed(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_fenced_in_chain_step_u2xxgvisej"("slice"."__delta_news_chain_fenced_2al55bv3or"[]) IS 'the row probe of rule ChainFenced(root, step) in ChainStep(root, step) over the rows a write adds to ChainFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_fenced_in_chain_step_b3bfub4det"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainFenced(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_fenced_in_chain_ended_xcfygnx3oe"("slice"."__delta_olds_chain_ended_q4ebew37hh"[]) IS 'the row probe of rule ChainFenced(root, step, attempt) in ChainEnded(root, step, attempt) over the rows a write removes from ChainEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_fenced_in_chain_ended_fyt7qptq3d"("slice"."__delta_news_chain_fenced_2al55bv3or"[]) IS 'the row probe of rule ChainFenced(root, step, attempt) in ChainEnded(root, step, attempt) over the rows a write adds to ChainFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_fenced_masfmltitz"() IS 'row probe of ChainFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_finish_in_chain_admitted_fc7lwsr3xs"("slice"."__delta_olds_chain_admitted_qpafk2u7m5"[]) IS 'the row probe of rule ChainFinish(root, scope) in ChainAdmitted(root, scope) over the rows a write removes from ChainAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_finish_in_chain_admitted_2l5pl555gl"("slice"."__delta_news_chain_finish_4rzxevmrwr"[]) IS 'the row probe of rule ChainFinish(root, scope) in ChainAdmitted(root, scope) over the rows a write adds to ChainFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_finish_in_chain_scope_n2tlea7ba7"("slice"."__delta_news_chain_finish_4rzxevmrwr"[]) IS 'the row probe of rule ChainFinish(root, scope) in ChainScope(root, scope) over the rows a write adds to ChainFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_finish_in_chain_scope_4oconskqe5"("slice"."__delta_olds_chain_scope_pybaok37kx"[]) IS 'the row probe of rule ChainFinish(root, scope) in ChainScope(root, scope) over the rows a write removes from ChainScope';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_finish_in_chain_step_u2ze4nf4ye"("slice"."__delta_news_chain_finish_4rzxevmrwr"[]) IS 'the row probe of rule ChainFinish(root, step) in ChainStep(root, step) over the rows a write adds to ChainFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_finish_cfqfcccl43"() IS 'row probe of ChainFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_finish_in_chain_step_pcpkl3fvcy"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainFinish(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_held_in_chain_result_onxa5moenw"("slice"."__delta_news_chain_held_bkgst256m2"[]) IS 'the row probe of rule ChainHeld(root, step) in ChainResult(root, step) over the rows a write adds to ChainHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_held_in_chain_result_yctczzde2j"("slice"."__delta_olds_chain_result_hsvvk6io2f"[]) IS 'the row probe of rule ChainHeld(root, step) in ChainResult(root, step) over the rows a write removes from ChainResult';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_held_in_chain_step_cixlckbccz"("slice"."__delta_news_chain_held_bkgst256m2"[]) IS 'the row probe of rule ChainHeld(root, step) in ChainStep(root, step) over the rows a write adds to ChainHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_held_in_chain_step_ekhwl5d553"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainHeld(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_held_in_chain_claim_mrfq3gfspd"("slice"."__delta_olds_chain_claim_cdrbtomb2o"[]) IS 'the row probe of rule ChainHeld(root, step, attempt) in ChainClaim(root, step, attempt) over the rows a write removes from ChainClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_claim_azy4w7w4u4"() IS 'row probe of ChainClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_held_in_chain_claim_dgthjpud3l"("slice"."__delta_news_chain_held_bkgst256m2"[]) IS 'the row probe of rule ChainHeld(root, step, attempt) in ChainClaim(root, step, attempt) over the rows a write adds to ChainHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_held_b7bdvvqgtz"() IS 'row probe of ChainHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_next_in_chain_page_output_icykz56nhm"("slice"."__delta_news_chain_next_evrg5lomr3"[]) IS 'the row probe of rule ChainNext(root, from) in ChainPageOutput(root, step) over the rows a write adds to ChainNext';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_next_in_chain_page_output_kzwxacva7t"("slice"."__delta_olds_chain_page_output_25oij2m2js"[]) IS 'the row probe of rule ChainNext(root, from) in ChainPageOutput(root, step) over the rows a write removes from ChainPageOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_next_in_chain_step_fds2xo7cbd"("slice"."__delta_news_chain_next_evrg5lomr3"[]) IS 'the row probe of rule ChainNext(root, from) in ChainStep(root, step) over the rows a write adds to ChainNext';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_next_in_chain_step_qj5g3fy33a"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainNext(root, from) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_next_in_chain_page_input_alhpwn3nzj"("slice"."__delta_news_chain_next_evrg5lomr3"[]) IS 'the row probe of rule ChainNext(root, to) in ChainPageInput(root, step) over the rows a write adds to ChainNext';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_next_pyee3ocs27"() IS 'row probe of ChainNext';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_next_in_chain_page_input_aue4z4xadt"("slice"."__delta_olds_chain_page_input_ee43nbljzz"[]) IS 'the row probe of rule ChainNext(root, to) in ChainPageInput(root, step) over the rows a write removes from ChainPageInput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ordered_finish_output_in_chain_done_vwefxbaylf"("slice"."__delta_olds_chain_done_tnpm2mtelu"[]) IS 'the row probe of rule ChainOrderedFinishOutput(root, step) in ChainDone(root, step) over the rows a write removes from ChainDone';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ordered_finish_output_in_chain_done_fau3wqmzwt"("slice"."__delta_news_chain_ordered_finish_output_kx6sklvoio"[]) IS 'the row probe of rule ChainOrderedFinishOutput(root, step) in ChainDone(root, step) over the rows a write adds to ChainOrderedFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ordered_finish_output_in_chain_step_av3zsghm2v"("slice"."__delta_news_chain_ordered_finish_output_kx6sklvoio"[]) IS 'the row probe of rule ChainOrderedFinishOutput(root, step) in ChainStep(root, step) over the rows a write adds to ChainOrderedFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ordered_finish_output_dhodsjztvn"() IS 'row probe of ChainOrderedFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ordered_finish_output_in_chain_step_vrnnflauoi"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainOrderedFinishOutput(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ordered_input_in_chain_scope_gug4v2sfq2"("slice"."__delta_news_chain_ordered_input_5d67vi3oc5"[]) IS 'the row probe of rule ChainOrderedInput(root, scope) in ChainScope(root, scope) over the rows a write adds to ChainOrderedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ordered_input_ppyrzrzhpm"() IS 'row probe of ChainOrderedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ordered_input_in_chain_scope_g2fmk5y43a"("slice"."__delta_olds_chain_scope_pybaok37kx"[]) IS 'the row probe of rule ChainOrderedInput(root, scope) in ChainScope(root, scope) over the rows a write removes from ChainScope';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_input_in_chain_step_uq6mokuyon"("slice"."__delta_news_chain_page_input_asn3qao3vx"[]) IS 'the row probe of rule ChainPageInput(root, step) in ChainStep(root, step) over the rows a write adds to ChainPageInput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_input_in_chain_step_dljb5y2iyt"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainPageInput(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_input_in_chain_step_sddfop4e6u"("slice"."__delta_news_chain_page_input_asn3qao3vx"[]) IS 'the row probe of rule ChainPageInput(root, step) in ChainStep(root, step) where Logic.eq(kind, "Page") over the rows a write adds to ChainPageInput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_input_in_chain_step_4x5suwlkz3"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainPageInput(root, step) in ChainStep(root, step) where Logic.eq(kind, "Page") over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_input_after_in_chain_page_input_jozde4a2ui"("slice"."__delta_olds_chain_page_input_ee43nbljzz"[]) IS 'the row probe of rule ChainPageInputAfter(root, step) in ChainPageInput(root, step) over the rows a write removes from ChainPageInput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_input_after_in_chain_page_input_b4oiyminsi"("slice"."__delta_news_chain_page_input_after_pkat2zzsdp"[]) IS 'the row probe of rule ChainPageInputAfter(root, step) in ChainPageInput(root, step) over the rows a write adds to ChainPageInputAfter';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_input_after_in_chain_step_a3cc2nq2ml"("slice"."__delta_news_chain_page_input_after_pkat2zzsdp"[]) IS 'the row probe of rule ChainPageInputAfter(root, step) in ChainStep(root, step) over the rows a write adds to ChainPageInputAfter';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_input_after_ihibw6pxck"() IS 'row probe of ChainPageInputAfter';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_input_after_in_chain_step_rhcku556dd"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainPageInputAfter(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_output_in_chain_done_rpozuqrygp"("slice"."__delta_olds_chain_done_tnpm2mtelu"[]) IS 'the row probe of rule ChainPageOutput(root, step) in ChainDone(root, step) over the rows a write removes from ChainDone';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_done_qbhhlwbpn6"() IS 'row probe of ChainDone';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_output_in_chain_done_25ma7pqzxu"("slice"."__delta_news_chain_page_output_npknkddggw"[]) IS 'the row probe of rule ChainPageOutput(root, step) in ChainDone(root, step) over the rows a write adds to ChainPageOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_output_in_chain_page_input_rqzj7qzidn"("slice"."__delta_olds_chain_page_input_ee43nbljzz"[]) IS 'the row probe of rule ChainPageOutput(root, step) in ChainPageInput(root, step) over the rows a write removes from ChainPageInput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_input_wf565oh37o"() IS 'row probe of ChainPageInput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_output_in_chain_page_input_omcp4647wy"("slice"."__delta_news_chain_page_output_npknkddggw"[]) IS 'the row probe of rule ChainPageOutput(root, step) in ChainPageInput(root, step) over the rows a write adds to ChainPageOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_output_in_chain_step_f45vrycc4w"("slice"."__delta_news_chain_page_output_npknkddggw"[]) IS 'the row probe of rule ChainPageOutput(root, step) in ChainStep(root, step) over the rows a write adds to ChainPageOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_output_in_chain_step_xvgurmjsfi"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainPageOutput(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_output_next_in_chain_page_output_sxwebtexg2"("slice"."__delta_olds_chain_page_output_25oij2m2js"[]) IS 'the row probe of rule ChainPageOutputNext(root, step) in ChainPageOutput(root, step) over the rows a write removes from ChainPageOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_output_syc5s7vqhc"() IS 'row probe of ChainPageOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_output_next_in_chain_page_output_mflqjgl25k"("slice"."__delta_news_chain_page_output_next_qhby5skeh6"[]) IS 'the row probe of rule ChainPageOutputNext(root, step) in ChainPageOutput(root, step) over the rows a write adds to ChainPageOutputNext';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_output_next_in_chain_step_kraifjicmz"("slice"."__delta_news_chain_page_output_next_qhby5skeh6"[]) IS 'the row probe of rule ChainPageOutputNext(root, step) in ChainStep(root, step) over the rows a write adds to ChainPageOutputNext';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_output_next_cc2yaiol3a"() IS 'row probe of ChainPageOutputNext';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_output_next_in_chain_step_vstjblz77v"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainPageOutputNext(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_earlier_in_chain_result_rxzseuoylv"("slice"."__delta_news_chain_page_read_earlier_kvo3lxtyvo"[]) IS 'the row probe of rule ChainPageReadEarlier(root, step) in ChainResult(root, step) over the rows a write adds to ChainPageReadEarlier';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_earlier_in_chain_result_2xdodbvh5q"("slice"."__delta_olds_chain_result_hsvvk6io2f"[]) IS 'the row probe of rule ChainPageReadEarlier(root, step) in ChainResult(root, step) over the rows a write removes from ChainResult';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_earlier_in_chain_step_xexy2be6tv"("slice"."__delta_news_chain_page_read_earlier_kvo3lxtyvo"[]) IS 'the row probe of rule ChainPageReadEarlier(root, step) in ChainStep(root, step) over the rows a write adds to ChainPageReadEarlier';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_earlier_w5s7mkcjsh"() IS 'row probe of ChainPageReadEarlier';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_earlier_in_chain_step_qh7g22cbgm"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainPageReadEarlier(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_tree_in_chain_result_limj75l3g6"("slice"."__delta_news_chain_page_read_tree_rog7avsyka"[]) IS 'the row probe of rule ChainPageReadTree(root, step) in ChainResult(root, step) over the rows a write adds to ChainPageReadTree';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_tree_in_chain_result_2hjn325aat"("slice"."__delta_olds_chain_result_hsvvk6io2f"[]) IS 'the row probe of rule ChainPageReadTree(root, step) in ChainResult(root, step) over the rows a write removes from ChainResult';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_tree_in_chain_step_ilkxuwnkil"("slice"."__delta_news_chain_page_read_tree_rog7avsyka"[]) IS 'the row probe of rule ChainPageReadTree(root, step) in ChainStep(root, step) over the rows a write adds to ChainPageReadTree';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_tree_ijknyudmie"() IS 'row probe of ChainPageReadTree';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_tree_in_chain_step_k3mxa34oe7"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainPageReadTree(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_weights_in_chain_result_fevwtzpiul"("slice"."__delta_news_chain_page_read_weights_u365mhzrmz"[]) IS 'the row probe of rule ChainPageReadWeights(root, step) in ChainResult(root, step) over the rows a write adds to ChainPageReadWeights';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_weights_in_chain_result_lluj2j3yt7"("slice"."__delta_olds_chain_result_hsvvk6io2f"[]) IS 'the row probe of rule ChainPageReadWeights(root, step) in ChainResult(root, step) over the rows a write removes from ChainResult';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_weights_in_chain_step_3e7pycwk7r"("slice"."__delta_news_chain_page_read_weights_u365mhzrmz"[]) IS 'the row probe of rule ChainPageReadWeights(root, step) in ChainStep(root, step) over the rows a write adds to ChainPageReadWeights';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_weights_6swife2nu7"() IS 'row probe of ChainPageReadWeights';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_page_read_weights_in_chain_step_5x653c7jae"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainPageReadWeights(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_refusal_in_chain_failed_ojk5aufx7x"("slice"."__delta_olds_chain_failed_ot3zi2fqhk"[]) IS 'the row probe of rule ChainRefusal(root, step) in ChainFailed(root, step) over the rows a write removes from ChainFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_failed_oq27bvxhkj"() IS 'row probe of ChainFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_refusal_in_chain_failed_wxnde3ohhp"("slice"."__delta_news_chain_refusal_xiwarrxgno"[]) IS 'the row probe of rule ChainRefusal(root, step) in ChainFailed(root, step) over the rows a write adds to ChainRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_refusal_in_chain_step_p5jaquwfzy"("slice"."__delta_news_chain_refusal_xiwarrxgno"[]) IS 'the row probe of rule ChainRefusal(root, step) in ChainStep(root, step) over the rows a write adds to ChainRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_refusal_jgjmw66mxq"() IS 'row probe of ChainRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_refusal_in_chain_step_5lys5ocidp"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainRefusal(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_result_in_chain_step_quj6ygaqlo"("slice"."__delta_news_chain_result_g65yjwycz5"[]) IS 'the row probe of rule ChainResult(root, step) in ChainStep(root, step) over the rows a write adds to ChainResult';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_result_4k7v6qxthc"() IS 'row probe of ChainResult';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_result_in_chain_step_owc2iimjur"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainResult(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_retry_in_chain_step_styjxisihu"("slice"."__delta_news_chain_retry_6djzdyrhlr"[]) IS 'the row probe of rule ChainRetry(root, step) in ChainStep(root, step) over the rows a write adds to ChainRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_retry_in_chain_step_2syd7fo7gc"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainRetry(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_retry_in_chain_ended_pxt7b7frlp"("slice"."__delta_olds_chain_ended_q4ebew37hh"[]) IS 'the row probe of rule ChainRetry(root, step, attempt) in ChainEnded(root, step, attempt) over the rows a write removes from ChainEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_ended_d4q5s3of6z"() IS 'row probe of ChainEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_retry_in_chain_ended_ujpq2m4rk6"("slice"."__delta_news_chain_retry_6djzdyrhlr"[]) IS 'the row probe of rule ChainRetry(root, step, attempt) in ChainEnded(root, step, attempt) over the rows a write adds to ChainRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_retry_j3kztp6pow"() IS 'row probe of ChainRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_skipped_in_chain_scope_2rqqkcz5dp"("slice"."__delta_olds_chain_scope_pybaok37kx"[]) IS 'the row probe of rule ChainSkipped(root, scope) in ChainScope(root, scope) over the rows a write removes from ChainScope';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_skipped_in_chain_scope_dqxv26cu6z"("slice"."__delta_news_chain_skipped_5ec2voyuc3"[]) IS 'the row probe of rule ChainSkipped(root, scope) in ChainScope(root, scope) over the rows a write adds to ChainSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_skipped_fv2lmfhncn"() IS 'row probe of ChainSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_start_step_in_chain_admitted_pefjxr3qst"("slice"."__delta_olds_chain_admitted_qpafk2u7m5"[]) IS 'the row probe of rule ChainStartStep(root, scope) in ChainAdmitted(root, scope) over the rows a write removes from ChainAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_start_step_in_chain_admitted_h2xvz2p4rq"("slice"."__delta_news_chain_start_step_atkhgl77mv"[]) IS 'the row probe of rule ChainStartStep(root, scope) in ChainAdmitted(root, scope) over the rows a write adds to ChainStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_start_step_in_chain_scope_keilpao775"("slice"."__delta_olds_chain_scope_pybaok37kx"[]) IS 'the row probe of rule ChainStartStep(root, scope) in ChainScope(root, scope) over the rows a write removes from ChainScope';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_start_step_in_chain_scope_bzig2rg7k7"("slice"."__delta_news_chain_start_step_atkhgl77mv"[]) IS 'the row probe of rule ChainStartStep(root, scope) in ChainScope(root, scope) over the rows a write adds to ChainStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_start_step_in_chain_step_k35phcs37f"("slice"."__delta_news_chain_start_step_atkhgl77mv"[]) IS 'the row probe of rule ChainStartStep(root, step) in ChainStep(root, step) over the rows a write adds to ChainStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_start_step_7pwtpnvq3p"() IS 'row probe of ChainStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_start_step_in_chain_step_l3atafhs35"("slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the row probe of rule ChainStartStep(root, step) in ChainStep(root, step) over the rows a write removes from ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_step_in_chain_admitted_zj34mxqtzl"("slice"."__delta_olds_chain_admitted_qpafk2u7m5"[]) IS 'the row probe of rule ChainStep(root, scope) in ChainAdmitted(root, scope) over the rows a write removes from ChainAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_admitted_l24eyxh6df"() IS 'row probe of ChainAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_step_in_chain_admitted_jbgjlzkp36"("slice"."__delta_news_chain_step_36gpl3wris"[]) IS 'the row probe of rule ChainStep(root, scope) in ChainAdmitted(root, scope) over the rows a write adds to ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_step_in_chain_scope_eazs4552f7"("slice"."__delta_olds_chain_scope_pybaok37kx"[]) IS 'the row probe of rule ChainStep(root, scope) in ChainScope(root, scope) over the rows a write removes from ChainScope';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_scope_fh27ggk6ud"() IS 'row probe of ChainScope';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_step_in_chain_scope_yt75gq5cul"("slice"."__delta_news_chain_step_36gpl3wris"[]) IS 'the row probe of rule ChainStep(root, scope) in ChainScope(root, scope) over the rows a write adds to ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_chain_step_uohm2dtxdd"() IS 'row probe of ChainStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_admitted_in_clock_scope_ukmuac7gzv"("slice"."__delta_news_clock_admitted_cic3bbhfof"[]) IS 'the row probe of rule ClockAdmitted(root, scope) in ClockScope(root, scope) over the rows a write adds to ClockAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_admitted_in_clock_scope_g3ofghn2ms"("slice"."__delta_olds_clock_scope_xime2syqwo"[]) IS 'the row probe of rule ClockAdmitted(root, scope) in ClockScope(root, scope) over the rows a write removes from ClockScope';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_chime_input_in_clock_step_y7yclky3c5"("slice"."__delta_news_clock_chime_input_cj2pmaeqnw"[]) IS 'the row probe of rule ClockChimeInput(root, step) in ClockStep(root, step) over the rows a write adds to ClockChimeInput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_chime_input_in_clock_step_5sjtlgm45m"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockChimeInput(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_chime_input_in_clock_step_ura65tdc5a"("slice"."__delta_news_clock_chime_input_cj2pmaeqnw"[]) IS 'the row probe of rule ClockChimeInput(root, step) in ClockStep(root, step) where Logic.eq(kind, "Chime") over the rows a write adds to ClockChimeInput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_chime_input_in_clock_step_fw3z5vhtiv"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockChimeInput(root, step) in ClockStep(root, step) where Logic.eq(kind, "Chime") over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_chime_output_in_clock_chime_input_vhfiwqsrbm"("slice"."__delta_olds_clock_chime_input_mum3lkrars"[]) IS 'the row probe of rule ClockChimeOutput(root, step) in ClockChimeInput(root, step) over the rows a write removes from ClockChimeInput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_chime_input_x45ditynrk"() IS 'row probe of ClockChimeInput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_chime_output_in_clock_chime_input_p6xlhm3ma7"("slice"."__delta_news_clock_chime_output_fh6k47cki6"[]) IS 'the row probe of rule ClockChimeOutput(root, step) in ClockChimeInput(root, step) over the rows a write adds to ClockChimeOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_chime_output_in_clock_done_upbqlkhwc7"("slice"."__delta_news_clock_chime_output_fh6k47cki6"[]) IS 'the row probe of rule ClockChimeOutput(root, step) in ClockDone(root, step) over the rows a write adds to ClockChimeOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_chime_output_in_clock_done_uhzfwxz75n"("slice"."__delta_olds_clock_done_mifrlmcvou"[]) IS 'the row probe of rule ClockChimeOutput(root, step) in ClockDone(root, step) over the rows a write removes from ClockDone';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_chime_output_in_clock_step_pyzwzwue5z"("slice"."__delta_news_clock_chime_output_fh6k47cki6"[]) IS 'the row probe of rule ClockChimeOutput(root, step) in ClockStep(root, step) over the rows a write adds to ClockChimeOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_chime_output_wqq4hegwwi"() IS 'row probe of ClockChimeOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_chime_output_in_clock_step_w65etrt7xt"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockChimeOutput(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_claim_in_clock_step_4cwtdybv47"("slice"."__delta_news_clock_claim_ipdtub4uyy"[]) IS 'the row probe of rule ClockClaim(root, step) in ClockStep(root, step) over the rows a write adds to ClockClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_claim_in_clock_step_kpuorbmvpo"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockClaim(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_close_input_in_clock_step_z5j2ierjs5"("slice"."__delta_news_clock_close_input_dxs6jckwgz"[]) IS 'the row probe of rule ClockCloseInput(root, step) in ClockStep(root, step) over the rows a write adds to ClockCloseInput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_close_input_in_clock_step_yqpa4f7mk5"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockCloseInput(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_close_input_in_clock_step_xq23uq2gh4"("slice"."__delta_news_clock_close_input_dxs6jckwgz"[]) IS 'the row probe of rule ClockCloseInput(root, step) in ClockStep(root, step) where Logic.eq(kind, "Close") over the rows a write adds to ClockCloseInput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_close_input_in_clock_step_zxmxuzvz2h"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockCloseInput(root, step) in ClockStep(root, step) where Logic.eq(kind, "Close") over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_close_output_in_clock_close_input_4ckwo3k4qw"("slice"."__delta_olds_clock_close_input_ywixc3ey3e"[]) IS 'the row probe of rule ClockCloseOutput(root, step) in ClockCloseInput(root, step) over the rows a write removes from ClockCloseInput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_close_input_uz7dpp5tdf"() IS 'row probe of ClockCloseInput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_close_output_in_clock_close_input_b62qgsl2yr"("slice"."__delta_news_clock_close_output_jajaksb64j"[]) IS 'the row probe of rule ClockCloseOutput(root, step) in ClockCloseInput(root, step) over the rows a write adds to ClockCloseOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_close_output_in_clock_done_kjujgek6bs"("slice"."__delta_news_clock_close_output_jajaksb64j"[]) IS 'the row probe of rule ClockCloseOutput(root, step) in ClockDone(root, step) over the rows a write adds to ClockCloseOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_close_output_in_clock_done_qfwxogb4m7"("slice"."__delta_olds_clock_done_mifrlmcvou"[]) IS 'the row probe of rule ClockCloseOutput(root, step) in ClockDone(root, step) over the rows a write removes from ClockDone';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_close_output_in_clock_step_qt45gg5h2z"("slice"."__delta_news_clock_close_output_jajaksb64j"[]) IS 'the row probe of rule ClockCloseOutput(root, step) in ClockStep(root, step) over the rows a write adds to ClockCloseOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_close_output_rpulqpdjed"() IS 'row probe of ClockCloseOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_close_output_in_clock_step_wcshtvsczz"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockCloseOutput(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_done_in_clock_result_wjhtzf4uib"("slice"."__delta_news_clock_done_dteey6qagz"[]) IS 'the row probe of rule ClockDone(root, step) in ClockResult(root, step) where Logic.eq(outcome, "done") over the rows a write adds to ClockDone';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_done_in_clock_result_zaad4ogwg3"("slice"."__delta_olds_clock_result_rmzu3jtfxn"[]) IS 'the row probe of rule ClockDone(root, step) in ClockResult(root, step) where Logic.eq(outcome, "done") over the rows a write removes from ClockResult';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_done_in_clock_step_tmjg4juyfb"("slice"."__delta_news_clock_done_dteey6qagz"[]) IS 'the row probe of rule ClockDone(root, step) in ClockStep(root, step) over the rows a write adds to ClockDone';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_done_in_clock_step_n34uuanjyj"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockDone(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_ended_in_clock_step_6xcde2rsm6"("slice"."__delta_news_clock_ended_gu54iyxalw"[]) IS 'the row probe of rule ClockEnded(root, step) in ClockStep(root, step) over the rows a write adds to ClockEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_ended_in_clock_step_iqy4j3jerz"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockEnded(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_ended_in_clock_claim_xcyihjbfdn"("slice"."__delta_olds_clock_claim_ntd4s2lakw"[]) IS 'the row probe of rule ClockEnded(root, step, attempt) in ClockClaim(root, step, attempt) over the rows a write removes from ClockClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_ended_in_clock_claim_hejiobst6v"("slice"."__delta_news_clock_ended_gu54iyxalw"[]) IS 'the row probe of rule ClockEnded(root, step, attempt) in ClockClaim(root, step, attempt) over the rows a write adds to ClockEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_exhausted_in_clock_failed_hpi4dpmr4e"("slice"."__delta_news_clock_exhausted_mkcr2dowae"[]) IS 'the row probe of rule ClockExhausted(root, step) in ClockFailed(root, step) over the rows a write adds to ClockExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_exhausted_in_clock_failed_agkw3gkw7s"("slice"."__delta_olds_clock_failed_dkyuuyawx7"[]) IS 'the row probe of rule ClockExhausted(root, step) in ClockFailed(root, step) over the rows a write removes from ClockFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_exhausted_in_clock_step_6vvnkqj3jy"("slice"."__delta_news_clock_exhausted_mkcr2dowae"[]) IS 'the row probe of rule ClockExhausted(root, step) in ClockStep(root, step) over the rows a write adds to ClockExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_exhausted_igvqhuhctx"() IS 'row probe of ClockExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_exhausted_in_clock_step_mrjkkhrh3n"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockExhausted(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_failed_in_clock_result_k6wqo23dpk"("slice"."__delta_news_clock_failed_nmp5du74hb"[]) IS 'the row probe of rule ClockFailed(root, step) in ClockResult(root, step) where Logic.eq(outcome, "failed") over the rows a write adds to ClockFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_failed_in_clock_result_sybutgti2s"("slice"."__delta_olds_clock_result_rmzu3jtfxn"[]) IS 'the row probe of rule ClockFailed(root, step) in ClockResult(root, step) where Logic.eq(outcome, "failed") over the rows a write removes from ClockResult';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_failed_in_clock_step_maz35qydqm"("slice"."__delta_news_clock_failed_nmp5du74hb"[]) IS 'the row probe of rule ClockFailed(root, step) in ClockStep(root, step) over the rows a write adds to ClockFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_failed_in_clock_step_ihrfuoo5dd"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockFailed(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_fenced_in_clock_step_6klvytwaog"("slice"."__delta_news_clock_fenced_reipwbtk64"[]) IS 'the row probe of rule ClockFenced(root, step) in ClockStep(root, step) over the rows a write adds to ClockFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_fenced_in_clock_step_ecrubjsnbc"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockFenced(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_fenced_in_clock_ended_c6uvgco7kl"("slice"."__delta_olds_clock_ended_3s74yplnjn"[]) IS 'the row probe of rule ClockFenced(root, step, attempt) in ClockEnded(root, step, attempt) over the rows a write removes from ClockEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_fenced_in_clock_ended_uwnwvl6tgj"("slice"."__delta_news_clock_fenced_reipwbtk64"[]) IS 'the row probe of rule ClockFenced(root, step, attempt) in ClockEnded(root, step, attempt) over the rows a write adds to ClockFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_fenced_3sneyhz3hy"() IS 'row probe of ClockFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_finish_in_clock_admitted_gn3kj5ksf4"("slice"."__delta_olds_clock_admitted_nmpqy3qigo"[]) IS 'the row probe of rule ClockFinish(root, scope) in ClockAdmitted(root, scope) over the rows a write removes from ClockAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_finish_in_clock_admitted_fibc6xjycd"("slice"."__delta_news_clock_finish_7ptycnntih"[]) IS 'the row probe of rule ClockFinish(root, scope) in ClockAdmitted(root, scope) over the rows a write adds to ClockFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_finish_in_clock_scope_j7c3hrl6zb"("slice"."__delta_news_clock_finish_7ptycnntih"[]) IS 'the row probe of rule ClockFinish(root, scope) in ClockScope(root, scope) over the rows a write adds to ClockFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_finish_in_clock_scope_du4bua2xao"("slice"."__delta_olds_clock_scope_xime2syqwo"[]) IS 'the row probe of rule ClockFinish(root, scope) in ClockScope(root, scope) over the rows a write removes from ClockScope';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_finish_in_clock_step_wnwg7ggkne"("slice"."__delta_news_clock_finish_7ptycnntih"[]) IS 'the row probe of rule ClockFinish(root, step) in ClockStep(root, step) over the rows a write adds to ClockFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_finish_zqouddas6q"() IS 'row probe of ClockFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_finish_in_clock_step_kr7bgj6eqh"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockFinish(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_held_in_clock_result_hod6a2k6k5"("slice"."__delta_news_clock_held_wm47aiavlj"[]) IS 'the row probe of rule ClockHeld(root, step) in ClockResult(root, step) over the rows a write adds to ClockHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_held_in_clock_result_kq7mqellww"("slice"."__delta_olds_clock_result_rmzu3jtfxn"[]) IS 'the row probe of rule ClockHeld(root, step) in ClockResult(root, step) over the rows a write removes from ClockResult';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_held_in_clock_step_lwe6jbrwhe"("slice"."__delta_news_clock_held_wm47aiavlj"[]) IS 'the row probe of rule ClockHeld(root, step) in ClockStep(root, step) over the rows a write adds to ClockHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_held_in_clock_step_hkg7yq7oy3"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockHeld(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_held_in_clock_claim_fiej4dhu34"("slice"."__delta_olds_clock_claim_ntd4s2lakw"[]) IS 'the row probe of rule ClockHeld(root, step, attempt) in ClockClaim(root, step, attempt) over the rows a write removes from ClockClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_claim_bamuaomtiv"() IS 'row probe of ClockClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_held_in_clock_claim_5s5fheuai3"("slice"."__delta_news_clock_held_wm47aiavlj"[]) IS 'the row probe of rule ClockHeld(root, step, attempt) in ClockClaim(root, step, attempt) over the rows a write adds to ClockHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_held_vl4lmkjnlf"() IS 'row probe of ClockHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_hourly_finish_output_in_clock_done_my3bfuzre4"("slice"."__delta_olds_clock_done_mifrlmcvou"[]) IS 'the row probe of rule ClockHourlyFinishOutput(root, step) in ClockDone(root, step) over the rows a write removes from ClockDone';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_hourly_finish_output_in_clock_done_2scufqcpo4"("slice"."__delta_news_clock_hourly_finish_output_trt725zn4i"[]) IS 'the row probe of rule ClockHourlyFinishOutput(root, step) in ClockDone(root, step) over the rows a write adds to ClockHourlyFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_hourly_finish_output_in_clock_step_lk4ud6o3rr"("slice"."__delta_news_clock_hourly_finish_output_trt725zn4i"[]) IS 'the row probe of rule ClockHourlyFinishOutput(root, step) in ClockStep(root, step) over the rows a write adds to ClockHourlyFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_hourly_finish_output_54xsyygt5w"() IS 'row probe of ClockHourlyFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_hourly_finish_output_in_clock_step_6xudrog4lh"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockHourlyFinishOutput(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_hourly_input_in_clock_scope_occfspwckm"("slice"."__delta_news_clock_hourly_input_asfbgwg7az"[]) IS 'the row probe of rule ClockHourlyInput(root, scope) in ClockScope(root, scope) over the rows a write adds to ClockHourlyInput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_hourly_input_etoacxi2u4"() IS 'row probe of ClockHourlyInput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_hourly_input_in_clock_scope_celq6ywajw"("slice"."__delta_olds_clock_scope_xime2syqwo"[]) IS 'the row probe of rule ClockHourlyInput(root, scope) in ClockScope(root, scope) over the rows a write removes from ClockScope';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_refusal_in_clock_failed_zgl4rjnggd"("slice"."__delta_olds_clock_failed_dkyuuyawx7"[]) IS 'the row probe of rule ClockRefusal(root, step) in ClockFailed(root, step) over the rows a write removes from ClockFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_failed_2fnqhaqymw"() IS 'row probe of ClockFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_refusal_in_clock_failed_tjomraeg74"("slice"."__delta_news_clock_refusal_moxiix6zfc"[]) IS 'the row probe of rule ClockRefusal(root, step) in ClockFailed(root, step) over the rows a write adds to ClockRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_refusal_in_clock_step_qm4epqmuse"("slice"."__delta_news_clock_refusal_moxiix6zfc"[]) IS 'the row probe of rule ClockRefusal(root, step) in ClockStep(root, step) over the rows a write adds to ClockRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_refusal_ai3n5q5hhz"() IS 'row probe of ClockRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_refusal_in_clock_step_rqrrg74sgo"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockRefusal(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_result_in_clock_step_frad6xirkf"("slice"."__delta_news_clock_result_ftpdxywtem"[]) IS 'the row probe of rule ClockResult(root, step) in ClockStep(root, step) over the rows a write adds to ClockResult';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_result_2ir3ixblq6"() IS 'row probe of ClockResult';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_result_in_clock_step_z2kjqe55bl"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockResult(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_retry_in_clock_step_oqedgfgtvm"("slice"."__delta_news_clock_retry_y6syhh62hs"[]) IS 'the row probe of rule ClockRetry(root, step) in ClockStep(root, step) over the rows a write adds to ClockRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_retry_in_clock_step_reeeo53kk7"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockRetry(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_retry_in_clock_ended_u67b7lsfeu"("slice"."__delta_olds_clock_ended_3s74yplnjn"[]) IS 'the row probe of rule ClockRetry(root, step, attempt) in ClockEnded(root, step, attempt) over the rows a write removes from ClockEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_ended_5tzme7sq5p"() IS 'row probe of ClockEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_retry_in_clock_ended_c2dyzli6dl"("slice"."__delta_news_clock_retry_y6syhh62hs"[]) IS 'the row probe of rule ClockRetry(root, step, attempt) in ClockEnded(root, step, attempt) over the rows a write adds to ClockRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_retry_zpbevl3erg"() IS 'row probe of ClockRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_sitting_finish_output_in_clock_done_vrup54cszy"("slice"."__delta_olds_clock_done_mifrlmcvou"[]) IS 'the row probe of rule ClockSittingFinishOutput(root, step) in ClockDone(root, step) over the rows a write removes from ClockDone';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_done_4t2ilhkzhz"() IS 'row probe of ClockDone';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_sitting_finish_output_in_clock_done_3wlampin3s"("slice"."__delta_news_clock_sitting_finish_output_57thgncm4y"[]) IS 'the row probe of rule ClockSittingFinishOutput(root, step) in ClockDone(root, step) over the rows a write adds to ClockSittingFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_sitting_finish_output_in_clock_step_egwz2am67l"("slice"."__delta_news_clock_sitting_finish_output_57thgncm4y"[]) IS 'the row probe of rule ClockSittingFinishOutput(root, step) in ClockStep(root, step) over the rows a write adds to ClockSittingFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_sitting_finish_output_65injr4ooa"() IS 'row probe of ClockSittingFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_sitting_finish_output_in_clock_step_aa66zhiseq"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockSittingFinishOutput(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_sitting_input_in_clock_scope_cvxt3zspbr"("slice"."__delta_olds_clock_scope_xime2syqwo"[]) IS 'the row probe of rule ClockSittingInput(root, scope) in ClockScope(root, scope) over the rows a write removes from ClockScope';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_sitting_input_in_clock_scope_tjgu6s476q"("slice"."__delta_news_clock_sitting_input_mbxgr4dina"[]) IS 'the row probe of rule ClockSittingInput(root, scope) in ClockScope(root, scope) over the rows a write adds to ClockSittingInput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_sitting_input_ml32vz6sb4"() IS 'row probe of ClockSittingInput';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_skipped_in_clock_scope_h5ndueo754"("slice"."__delta_olds_clock_scope_xime2syqwo"[]) IS 'the row probe of rule ClockSkipped(root, scope) in ClockScope(root, scope) over the rows a write removes from ClockScope';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_skipped_in_clock_scope_vtt5ziswry"("slice"."__delta_news_clock_skipped_44qndooade"[]) IS 'the row probe of rule ClockSkipped(root, scope) in ClockScope(root, scope) over the rows a write adds to ClockSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_skipped_f5e65gul6w"() IS 'row probe of ClockSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_start_step_in_clock_admitted_k7zivnmltu"("slice"."__delta_olds_clock_admitted_nmpqy3qigo"[]) IS 'the row probe of rule ClockStartStep(root, scope) in ClockAdmitted(root, scope) over the rows a write removes from ClockAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_start_step_in_clock_admitted_s6n5orduqq"("slice"."__delta_news_clock_start_step_osq7ugaujm"[]) IS 'the row probe of rule ClockStartStep(root, scope) in ClockAdmitted(root, scope) over the rows a write adds to ClockStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_start_step_in_clock_scope_5cynh5cpdt"("slice"."__delta_olds_clock_scope_xime2syqwo"[]) IS 'the row probe of rule ClockStartStep(root, scope) in ClockScope(root, scope) over the rows a write removes from ClockScope';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_start_step_in_clock_scope_zqsluiuzvc"("slice"."__delta_news_clock_start_step_osq7ugaujm"[]) IS 'the row probe of rule ClockStartStep(root, scope) in ClockScope(root, scope) over the rows a write adds to ClockStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_start_step_in_clock_step_43am67drni"("slice"."__delta_news_clock_start_step_osq7ugaujm"[]) IS 'the row probe of rule ClockStartStep(root, step) in ClockStep(root, step) over the rows a write adds to ClockStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_start_step_wm7ynm65ut"() IS 'row probe of ClockStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_start_step_in_clock_step_tku6d7k43k"("slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the row probe of rule ClockStartStep(root, step) in ClockStep(root, step) over the rows a write removes from ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_step_in_clock_admitted_adj6ttcryh"("slice"."__delta_olds_clock_admitted_nmpqy3qigo"[]) IS 'the row probe of rule ClockStep(root, scope) in ClockAdmitted(root, scope) over the rows a write removes from ClockAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_admitted_6koi4hkams"() IS 'row probe of ClockAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_step_in_clock_admitted_3yjn62maq3"("slice"."__delta_news_clock_step_wipy6lyxqm"[]) IS 'the row probe of rule ClockStep(root, scope) in ClockAdmitted(root, scope) over the rows a write adds to ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_step_in_clock_scope_xljxzu2424"("slice"."__delta_olds_clock_scope_xime2syqwo"[]) IS 'the row probe of rule ClockStep(root, scope) in ClockScope(root, scope) over the rows a write removes from ClockScope';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_scope_alelxipyla"() IS 'row probe of ClockScope';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_step_in_clock_scope_iiutirrmw3"("slice"."__delta_news_clock_step_wipy6lyxqm"[]) IS 'the row probe of rule ClockStep(root, scope) in ClockScope(root, scope) over the rows a write adds to ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_clock_step_224a337m2f"() IS 'row probe of ClockStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_admitted_in_fan_scope_i7osuz6lxs"("slice"."__delta_news_fan_admitted_oqjze5trsh"[]) IS 'the row probe of rule FanAdmitted(root, scope) in FanScope(root, scope) over the rows a write adds to FanAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_admitted_in_fan_scope_pzjheq4fjq"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanAdmitted(root, scope) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_batch_finish_output_in_fan_done_pg4pp6blbn"("slice"."__delta_news_fan_batch_finish_output_gvh3rmotij"[]) IS 'the row probe of rule FanBatchFinishOutput(root, step) in FanDone(root, step) over the rows a write adds to FanBatchFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_batch_finish_output_in_fan_done_gf7azk6mba"("slice"."__delta_olds_fan_done_kjxylfurdr"[]) IS 'the row probe of rule FanBatchFinishOutput(root, step) in FanDone(root, step) over the rows a write removes from FanDone';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_batch_finish_output_in_fan_step_ivzigb4yth"("slice"."__delta_news_fan_batch_finish_output_gvh3rmotij"[]) IS 'the row probe of rule FanBatchFinishOutput(root, step) in FanStep(root, step) over the rows a write adds to FanBatchFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_batch_finish_output_7lhzwd6d4o"() IS 'row probe of FanBatchFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_batch_finish_output_in_fan_step_leikyqst54"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanBatchFinishOutput(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_batch_input_in_fan_scope_ujthltx7yj"("slice"."__delta_news_fan_batch_input_xjl4ee6vcj"[]) IS 'the row probe of rule FanBatchInput(root, scope) in FanScope(root, scope) over the rows a write adds to FanBatchInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_batch_input_in_fan_scope_5hvrs42cow"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanBatchInput(root, scope) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_batch_input_in_fan_within_thoohjepcc"("slice"."__delta_news_fan_batch_input_xjl4ee6vcj"[]) IS 'the row probe of rule FanBatchInput(root, scope) in FanWithin(root, scope) where Logic.eq(kind, "Batch") over the rows a write adds to FanBatchInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_batch_input_af7cechedo"() IS 'row probe of FanBatchInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_batch_input_in_fan_within_ur57dtfh5r"("slice"."__delta_olds_fan_within_3bi3ex3oid"[]) IS 'the row probe of rule FanBatchInput(root, scope) in FanWithin(root, scope) where Logic.eq(kind, "Batch") over the rows a write removes from FanWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_claim_in_fan_step_lv4zvbd7gc"("slice"."__delta_news_fan_claim_t5q4supubm"[]) IS 'the row probe of rule FanClaim(root, step) in FanStep(root, step) over the rows a write adds to FanClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_claim_in_fan_step_ctyhgxda6m"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanClaim(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_done_in_fan_result_nbjhr5wzac"("slice"."__delta_news_fan_done_7ceojovz3x"[]) IS 'the row probe of rule FanDone(root, step) in FanResult(root, step) where Logic.eq(outcome, "done") over the rows a write adds to FanDone';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_done_in_fan_result_fbkt2yqj2j"("slice"."__delta_olds_fan_result_az3luw73vx"[]) IS 'the row probe of rule FanDone(root, step) in FanResult(root, step) where Logic.eq(outcome, "done") over the rows a write removes from FanResult';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_done_in_fan_step_2qzedlgbdk"("slice"."__delta_news_fan_done_7ceojovz3x"[]) IS 'the row probe of rule FanDone(root, step) in FanStep(root, step) over the rows a write adds to FanDone';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_done_in_fan_step_47epw2f25b"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanDone(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_dust_input_in_fan_step_aji6vuhpcr"("slice"."__delta_news_fan_dust_input_b5utugp46z"[]) IS 'the row probe of rule FanDustInput(root, step) in FanStep(root, step) over the rows a write adds to FanDustInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_dust_input_in_fan_step_jqppzkmkqy"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanDustInput(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_dust_input_in_fan_step_3mo5b53hha"("slice"."__delta_news_fan_dust_input_b5utugp46z"[]) IS 'the row probe of rule FanDustInput(root, step) in FanStep(root, step) where Logic.eq(kind, "Dust") over the rows a write adds to FanDustInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_dust_input_in_fan_step_ojxypc7kio"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanDustInput(root, step) in FanStep(root, step) where Logic.eq(kind, "Dust") over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_dust_output_in_fan_done_ia5xkpy4ud"("slice"."__delta_olds_fan_done_kjxylfurdr"[]) IS 'the row probe of rule FanDustOutput(root, step) in FanDone(root, step) over the rows a write removes from FanDone';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_dust_output_in_fan_done_ho23hdpflo"("slice"."__delta_news_fan_dust_output_ibpljiwag7"[]) IS 'the row probe of rule FanDustOutput(root, step) in FanDone(root, step) over the rows a write adds to FanDustOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_dust_output_in_fan_dust_input_lffxlhnrf2"("slice"."__delta_olds_fan_dust_input_cub6t4f5ep"[]) IS 'the row probe of rule FanDustOutput(root, step) in FanDustInput(root, step) over the rows a write removes from FanDustInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_dust_input_bdxdc62epa"() IS 'row probe of FanDustInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_dust_output_in_fan_dust_input_ohnujesuyy"("slice"."__delta_news_fan_dust_output_ibpljiwag7"[]) IS 'the row probe of rule FanDustOutput(root, step) in FanDustInput(root, step) over the rows a write adds to FanDustOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_dust_output_in_fan_step_ub7xcrcey4"("slice"."__delta_news_fan_dust_output_ibpljiwag7"[]) IS 'the row probe of rule FanDustOutput(root, step) in FanStep(root, step) over the rows a write adds to FanDustOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_dust_output_wxi5r3khhm"() IS 'row probe of FanDustOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_dust_output_in_fan_step_xuuxlhoah7"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanDustOutput(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_ended_in_fan_step_raa6nmyigi"("slice"."__delta_news_fan_ended_4yqc7gkrhg"[]) IS 'the row probe of rule FanEnded(root, step) in FanStep(root, step) over the rows a write adds to FanEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_ended_in_fan_step_rlm4jexdz4"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanEnded(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_ended_in_fan_claim_cneuzfxdyl"("slice"."__delta_olds_fan_claim_i63l26zylp"[]) IS 'the row probe of rule FanEnded(root, step, attempt) in FanClaim(root, step, attempt) over the rows a write removes from FanClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_ended_in_fan_claim_ohb6ovtcnb"("slice"."__delta_news_fan_ended_4yqc7gkrhg"[]) IS 'the row probe of rule FanEnded(root, step, attempt) in FanClaim(root, step, attempt) over the rows a write adds to FanEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_exclusive_key_in_fan_scope_ul6ey2sgp4"("slice"."__delta_news_fan_exclusive_key_wolrdenhad"[]) IS 'the row probe of rule FanExclusiveKey(root, scope) in FanScope(root, scope) over the rows a write adds to FanExclusiveKey';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_exclusive_key_v5hksytsl4"() IS 'row probe of FanExclusiveKey';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_exclusive_key_in_fan_scope_ztdktl3azj"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanExclusiveKey(root, scope) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_exhausted_in_fan_failed_tkpcojrs6b"("slice"."__delta_news_fan_exhausted_xzqhlpqv43"[]) IS 'the row probe of rule FanExhausted(root, step) in FanFailed(root, step) over the rows a write adds to FanExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_exhausted_in_fan_failed_ukwtkhpcr3"("slice"."__delta_olds_fan_failed_5nifgbgtzv"[]) IS 'the row probe of rule FanExhausted(root, step) in FanFailed(root, step) over the rows a write removes from FanFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_exhausted_in_fan_step_bolek5wcpz"("slice"."__delta_news_fan_exhausted_xzqhlpqv43"[]) IS 'the row probe of rule FanExhausted(root, step) in FanStep(root, step) over the rows a write adds to FanExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_exhausted_w7rrlwvzx6"() IS 'row probe of FanExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_exhausted_in_fan_step_thp2aukn2y"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanExhausted(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_failed_in_fan_result_winnutig2e"("slice"."__delta_news_fan_failed_jx6nkel2hf"[]) IS 'the row probe of rule FanFailed(root, step) in FanResult(root, step) where Logic.eq(outcome, "failed") over the rows a write adds to FanFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_failed_in_fan_result_avuxnav2xf"("slice"."__delta_olds_fan_result_az3luw73vx"[]) IS 'the row probe of rule FanFailed(root, step) in FanResult(root, step) where Logic.eq(outcome, "failed") over the rows a write removes from FanResult';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_failed_in_fan_step_5tks5l2oce"("slice"."__delta_news_fan_failed_jx6nkel2hf"[]) IS 'the row probe of rule FanFailed(root, step) in FanStep(root, step) over the rows a write adds to FanFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_failed_in_fan_step_7nsnf6nnlo"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanFailed(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fan_run_finish_output_in_fan_done_ktnscosoqb"("slice"."__delta_olds_fan_done_kjxylfurdr"[]) IS 'the row probe of rule FanFanRunFinishOutput(root, step) in FanDone(root, step) over the rows a write removes from FanDone';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fan_run_finish_output_in_fan_done_xef57e7dru"("slice"."__delta_news_fan_fan_run_finish_output_lwgwaze3hg"[]) IS 'the row probe of rule FanFanRunFinishOutput(root, step) in FanDone(root, step) over the rows a write adds to FanFanRunFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fan_run_finish_output_in_fan_step_ofqgxdkyrs"("slice"."__delta_news_fan_fan_run_finish_output_lwgwaze3hg"[]) IS 'the row probe of rule FanFanRunFinishOutput(root, step) in FanStep(root, step) over the rows a write adds to FanFanRunFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fan_run_finish_output_gyrtppwzrx"() IS 'row probe of FanFanRunFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fan_run_finish_output_in_fan_step_3zcpjld5o4"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanFanRunFinishOutput(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fan_run_input_in_fan_scope_gw64iqv7sj"("slice"."__delta_news_fan_fan_run_input_rr2vhrfk7o"[]) IS 'the row probe of rule FanFanRunInput(root, scope) in FanScope(root, scope) over the rows a write adds to FanFanRunInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fan_run_input_damolj2xli"() IS 'row probe of FanFanRunInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fan_run_input_in_fan_scope_wz24o6lauf"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanFanRunInput(root, scope) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fenced_in_fan_step_ycayqsximu"("slice"."__delta_news_fan_fenced_e37gj5n3yp"[]) IS 'the row probe of rule FanFenced(root, step) in FanStep(root, step) over the rows a write adds to FanFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fenced_in_fan_step_jvzqeqt25t"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanFenced(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fenced_in_fan_ended_uw7mikptet"("slice"."__delta_olds_fan_ended_43ljvcgfjg"[]) IS 'the row probe of rule FanFenced(root, step, attempt) in FanEnded(root, step, attempt) over the rows a write removes from FanEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fenced_in_fan_ended_4mjikefn2e"("slice"."__delta_news_fan_fenced_e37gj5n3yp"[]) IS 'the row probe of rule FanFenced(root, step, attempt) in FanEnded(root, step, attempt) over the rows a write adds to FanFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_fenced_srvirevav3"() IS 'row probe of FanFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_finish_in_fan_admitted_d6zuegijbh"("slice"."__delta_olds_fan_admitted_rfjwqhfsjk"[]) IS 'the row probe of rule FanFinish(root, scope) in FanAdmitted(root, scope) over the rows a write removes from FanAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_finish_in_fan_admitted_uwjunb6r6h"("slice"."__delta_news_fan_finish_zctzh6t5of"[]) IS 'the row probe of rule FanFinish(root, scope) in FanAdmitted(root, scope) over the rows a write adds to FanFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_finish_in_fan_scope_ilnwaug3kd"("slice"."__delta_news_fan_finish_zctzh6t5of"[]) IS 'the row probe of rule FanFinish(root, scope) in FanScope(root, scope) over the rows a write adds to FanFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_finish_in_fan_scope_xg2grjwm3w"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanFinish(root, scope) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_finish_in_fan_step_veihglylil"("slice"."__delta_news_fan_finish_zctzh6t5of"[]) IS 'the row probe of rule FanFinish(root, step) in FanStep(root, step) over the rows a write adds to FanFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_finish_5y2hrrrqvc"() IS 'row probe of FanFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_finish_in_fan_step_sdynoean2m"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanFinish(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_held_in_fan_result_6idf5ygwcd"("slice"."__delta_news_fan_held_lnoruotpj3"[]) IS 'the row probe of rule FanHeld(root, step) in FanResult(root, step) over the rows a write adds to FanHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_held_in_fan_result_swuzylv4a6"("slice"."__delta_olds_fan_result_az3luw73vx"[]) IS 'the row probe of rule FanHeld(root, step) in FanResult(root, step) over the rows a write removes from FanResult';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_held_in_fan_step_vr4avyxx6z"("slice"."__delta_news_fan_held_lnoruotpj3"[]) IS 'the row probe of rule FanHeld(root, step) in FanStep(root, step) over the rows a write adds to FanHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_held_in_fan_step_slj6iyxqw3"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanHeld(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_held_in_fan_claim_2g3ujaqtff"("slice"."__delta_olds_fan_claim_i63l26zylp"[]) IS 'the row probe of rule FanHeld(root, step, attempt) in FanClaim(root, step, attempt) over the rows a write removes from FanClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_held_in_fan_claim_yvod7x43g4"("slice"."__delta_news_fan_held_lnoruotpj3"[]) IS 'the row probe of rule FanHeld(root, step, attempt) in FanClaim(root, step, attempt) over the rows a write adds to FanHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_held_witpoaogy7"() IS 'row probe of FanHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_mop_input_in_fan_step_4gbbbz42dk"("slice"."__delta_news_fan_mop_input_p56rkq2zzm"[]) IS 'the row probe of rule FanMopInput(root, step) in FanStep(root, step) over the rows a write adds to FanMopInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_mop_input_in_fan_step_42f5dedpuh"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanMopInput(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_mop_input_in_fan_step_gqpdaqhbk2"("slice"."__delta_news_fan_mop_input_p56rkq2zzm"[]) IS 'the row probe of rule FanMopInput(root, step) in FanStep(root, step) where Logic.eq(kind, "Mop") over the rows a write adds to FanMopInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_mop_input_in_fan_step_zkv2kvqvzv"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanMopInput(root, step) in FanStep(root, step) where Logic.eq(kind, "Mop") over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_mop_output_in_fan_done_3njmte3vhd"("slice"."__delta_olds_fan_done_kjxylfurdr"[]) IS 'the row probe of rule FanMopOutput(root, step) in FanDone(root, step) over the rows a write removes from FanDone';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_mop_output_in_fan_done_z6meq5ibpd"("slice"."__delta_news_fan_mop_output_7wjfst2n2j"[]) IS 'the row probe of rule FanMopOutput(root, step) in FanDone(root, step) over the rows a write adds to FanMopOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_mop_output_in_fan_mop_input_4mfy5foeid"("slice"."__delta_olds_fan_mop_input_k7xz6gyqur"[]) IS 'the row probe of rule FanMopOutput(root, step) in FanMopInput(root, step) over the rows a write removes from FanMopInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_mop_input_6fth2viwe6"() IS 'row probe of FanMopInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_mop_output_in_fan_mop_input_dpkrj4thz6"("slice"."__delta_news_fan_mop_output_7wjfst2n2j"[]) IS 'the row probe of rule FanMopOutput(root, step) in FanMopInput(root, step) over the rows a write adds to FanMopOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_mop_output_in_fan_step_synazlarpi"("slice"."__delta_news_fan_mop_output_7wjfst2n2j"[]) IS 'the row probe of rule FanMopOutput(root, step) in FanStep(root, step) over the rows a write adds to FanMopOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_mop_output_2mahh5v6zi"() IS 'row probe of FanMopOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_mop_output_in_fan_step_ibltifldrq"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanMopOutput(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_refusal_in_fan_failed_picssgo4mr"("slice"."__delta_olds_fan_failed_5nifgbgtzv"[]) IS 'the row probe of rule FanRefusal(root, step) in FanFailed(root, step) over the rows a write removes from FanFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_failed_f2f5rxmpcs"() IS 'row probe of FanFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_refusal_in_fan_failed_4ocobqlv4h"("slice"."__delta_news_fan_refusal_n7etwhkhx7"[]) IS 'the row probe of rule FanRefusal(root, step) in FanFailed(root, step) over the rows a write adds to FanRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_refusal_in_fan_step_23yb3tee7c"("slice"."__delta_news_fan_refusal_n7etwhkhx7"[]) IS 'the row probe of rule FanRefusal(root, step) in FanStep(root, step) over the rows a write adds to FanRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_refusal_pbvbgv5n2j"() IS 'row probe of FanRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_refusal_in_fan_step_h2ui77srs3"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanRefusal(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_result_in_fan_step_hhskp6ixom"("slice"."__delta_news_fan_result_zolntgj2gt"[]) IS 'the row probe of rule FanResult(root, step) in FanStep(root, step) over the rows a write adds to FanResult';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_result_5e4w7ursyc"() IS 'row probe of FanResult';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_result_in_fan_step_tls65rwhgx"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanResult(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_retry_in_fan_step_j2zgytbmt7"("slice"."__delta_news_fan_retry_376qcecmgl"[]) IS 'the row probe of rule FanRetry(root, step) in FanStep(root, step) over the rows a write adds to FanRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_retry_in_fan_step_cbbwej5mwh"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanRetry(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_retry_in_fan_ended_ufjrhzmeh6"("slice"."__delta_olds_fan_ended_43ljvcgfjg"[]) IS 'the row probe of rule FanRetry(root, step, attempt) in FanEnded(root, step, attempt) over the rows a write removes from FanEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_ended_hxtqkvjabn"() IS 'row probe of FanEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_retry_in_fan_ended_6qgmdckxi4"("slice"."__delta_news_fan_retry_376qcecmgl"[]) IS 'the row probe of rule FanRetry(root, step, attempt) in FanEnded(root, step, attempt) over the rows a write adds to FanRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_retry_ed7635yica"() IS 'row probe of FanRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_skipped_in_fan_scope_tz2oj7rzre"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanSkipped(root, scope) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_skipped_in_fan_scope_fwut6xn3h2"("slice"."__delta_news_fan_skipped_3a6cgddsvu"[]) IS 'the row probe of rule FanSkipped(root, scope) in FanScope(root, scope) over the rows a write adds to FanSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_skipped_ct76mbfaoq"() IS 'row probe of FanSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_input_in_fan_step_wjo3zmvwpw"("slice"."__delta_news_fan_square_input_hcz3x475s5"[]) IS 'the row probe of rule FanSquareInput(root, step) in FanStep(root, step) over the rows a write adds to FanSquareInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_input_in_fan_step_dotitrjqul"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanSquareInput(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_input_in_fan_step_koqp4ilueb"("slice"."__delta_news_fan_square_input_hcz3x475s5"[]) IS 'the row probe of rule FanSquareInput(root, step) in FanStep(root, step) where Logic.eq(kind, "Square") over the rows a write adds to FanSquareInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_input_in_fan_step_zncfpj3lxt"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanSquareInput(root, step) in FanStep(root, step) where Logic.eq(kind, "Square") over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_output_in_fan_done_7igpgvyv23"("slice"."__delta_olds_fan_done_kjxylfurdr"[]) IS 'the row probe of rule FanSquareOutput(root, step) in FanDone(root, step) over the rows a write removes from FanDone';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_output_in_fan_done_vvangol3b2"("slice"."__delta_news_fan_square_output_e7uxcxs5z2"[]) IS 'the row probe of rule FanSquareOutput(root, step) in FanDone(root, step) over the rows a write adds to FanSquareOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_output_in_fan_square_input_rhkkgqdzjt"("slice"."__delta_olds_fan_square_input_wpykpdxgzs"[]) IS 'the row probe of rule FanSquareOutput(root, step) in FanSquareInput(root, step) over the rows a write removes from FanSquareInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_input_cvkwga2co7"() IS 'row probe of FanSquareInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_output_in_fan_square_input_vkjlxhgb4x"("slice"."__delta_news_fan_square_output_e7uxcxs5z2"[]) IS 'the row probe of rule FanSquareOutput(root, step) in FanSquareInput(root, step) over the rows a write adds to FanSquareOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_output_in_fan_step_kgnf2z7spo"("slice"."__delta_news_fan_square_output_e7uxcxs5z2"[]) IS 'the row probe of rule FanSquareOutput(root, step) in FanStep(root, step) over the rows a write adds to FanSquareOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_output_ygzossvhhg"() IS 'row probe of FanSquareOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_output_in_fan_step_kqz2wzk6h2"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanSquareOutput(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_scope_in_fan_scope_psl3r3b5yz"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanStartScope(root, child) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_scope_in_fan_scope_fwhn5ttb7p"("slice"."__delta_news_fan_start_scope_43pko26h5w"[]) IS 'the row probe of rule FanStartScope(root, child) in FanScope(root, scope) over the rows a write adds to FanStartScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_scope_in_fan_admitted_bnte66kjbs"("slice"."__delta_olds_fan_admitted_rfjwqhfsjk"[]) IS 'the row probe of rule FanStartScope(root, scope) in FanAdmitted(root, scope) over the rows a write removes from FanAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_scope_in_fan_admitted_h5v2whkyms"("slice"."__delta_news_fan_start_scope_43pko26h5w"[]) IS 'the row probe of rule FanStartScope(root, scope) in FanAdmitted(root, scope) over the rows a write adds to FanStartScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_scope_in_fan_scope_2kmwpry7iy"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanStartScope(root, scope) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_scope_in_fan_scope_nylmae4ecz"("slice"."__delta_news_fan_start_scope_43pko26h5w"[]) IS 'the row probe of rule FanStartScope(root, scope) in FanScope(root, scope) over the rows a write adds to FanStartScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_scope_jq74fhpa6d"() IS 'row probe of FanStartScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_step_in_fan_admitted_cbmpd4sw7z"("slice"."__delta_olds_fan_admitted_rfjwqhfsjk"[]) IS 'the row probe of rule FanStartStep(root, scope) in FanAdmitted(root, scope) over the rows a write removes from FanAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_step_in_fan_admitted_dpkwmdv5wo"("slice"."__delta_news_fan_start_step_i5jdeaxpqf"[]) IS 'the row probe of rule FanStartStep(root, scope) in FanAdmitted(root, scope) over the rows a write adds to FanStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_step_in_fan_scope_uuwx66djbz"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanStartStep(root, scope) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_step_in_fan_scope_remmgusqeh"("slice"."__delta_news_fan_start_step_i5jdeaxpqf"[]) IS 'the row probe of rule FanStartStep(root, scope) in FanScope(root, scope) over the rows a write adds to FanStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_step_in_fan_step_frio6oe4j2"("slice"."__delta_news_fan_start_step_i5jdeaxpqf"[]) IS 'the row probe of rule FanStartStep(root, step) in FanStep(root, step) over the rows a write adds to FanStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_step_mkk5jabrfy"() IS 'row probe of FanStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_start_step_in_fan_step_agzl7zglku"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanStartStep(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_step_in_fan_admitted_bz2lnluazd"("slice"."__delta_olds_fan_admitted_rfjwqhfsjk"[]) IS 'the row probe of rule FanStep(root, scope) in FanAdmitted(root, scope) over the rows a write removes from FanAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_admitted_34lgwu2arz"() IS 'row probe of FanAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_step_in_fan_admitted_puwxvsu6bj"("slice"."__delta_news_fan_step_4gjwku3ynh"[]) IS 'the row probe of rule FanStep(root, scope) in FanAdmitted(root, scope) over the rows a write adds to FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_step_in_fan_scope_kye47ogazr"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanStep(root, scope) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_step_in_fan_scope_oidaggcd4j"("slice"."__delta_news_fan_step_4gjwku3ynh"[]) IS 'the row probe of rule FanStep(root, scope) in FanScope(root, scope) over the rows a write adds to FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_sweep_finish_output_in_fan_done_q722b4ualw"("slice"."__delta_olds_fan_done_kjxylfurdr"[]) IS 'the row probe of rule FanSweepFinishOutput(root, step) in FanDone(root, step) over the rows a write removes from FanDone';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_sweep_finish_output_in_fan_done_tcwxmnlaxx"("slice"."__delta_news_fan_sweep_finish_output_73n27plrdi"[]) IS 'the row probe of rule FanSweepFinishOutput(root, step) in FanDone(root, step) over the rows a write adds to FanSweepFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_sweep_finish_output_in_fan_step_nz7ubqc562"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanSweepFinishOutput(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_sweep_finish_output_in_fan_step_6sxhqlqfyn"("slice"."__delta_news_fan_sweep_finish_output_73n27plrdi"[]) IS 'the row probe of rule FanSweepFinishOutput(root, step) in FanStep(root, step) over the rows a write adds to FanSweepFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_sweep_finish_output_lbhfgppzor"() IS 'row probe of FanSweepFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_sweep_input_in_fan_scope_t6zee2o4os"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanSweepInput(root, scope) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_sweep_input_in_fan_scope_o5tvszxadr"("slice"."__delta_news_fan_sweep_input_zzutyplzlw"[]) IS 'the row probe of rule FanSweepInput(root, scope) in FanScope(root, scope) over the rows a write adds to FanSweepInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_sweep_input_ipdlmrqyfk"() IS 'row probe of FanSweepInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_wanted_finish_output_in_fan_done_kpeji5nluy"("slice"."__delta_olds_fan_done_kjxylfurdr"[]) IS 'the row probe of rule FanWantedFinishOutput(root, step) in FanDone(root, step) over the rows a write removes from FanDone';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_done_rrbtoq6lk3"() IS 'row probe of FanDone';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_wanted_finish_output_in_fan_done_tgx2mtuza6"("slice"."__delta_news_fan_wanted_finish_output_ibyrc7yeum"[]) IS 'the row probe of rule FanWantedFinishOutput(root, step) in FanDone(root, step) over the rows a write adds to FanWantedFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_wanted_finish_output_in_fan_step_rjqdc3c424"("slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the row probe of rule FanWantedFinishOutput(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_step_w7qqt2kr4z"() IS 'row probe of FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_wanted_finish_output_in_fan_step_t5ztkxw6mh"("slice"."__delta_news_fan_wanted_finish_output_ibyrc7yeum"[]) IS 'the row probe of rule FanWantedFinishOutput(root, step) in FanStep(root, step) over the rows a write adds to FanWantedFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_wanted_finish_output_h7p66lowht"() IS 'row probe of FanWantedFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_wanted_input_in_fan_scope_ohirbqlzld"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanWantedInput(root, scope) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_wanted_input_in_fan_scope_gr6atslxgs"("slice"."__delta_news_fan_wanted_input_5k7kyly57s"[]) IS 'the row probe of rule FanWantedInput(root, scope) in FanScope(root, scope) over the rows a write adds to FanWantedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_wanted_input_ch3tnaqheb"() IS 'row probe of FanWantedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_within_in_fan_scope_2temqqa7pi"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanWithin(root, parent) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_within_in_fan_scope_p35foqmpal"("slice"."__delta_news_fan_within_aqwx6wlvgt"[]) IS 'the row probe of rule FanWithin(root, parent) in FanScope(root, scope) over the rows a write adds to FanWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_within_in_fan_scope_zddlbcdx2e"("slice"."__delta_olds_fan_scope_y6ategky5x"[]) IS 'the row probe of rule FanWithin(root, scope) in FanScope(root, scope) over the rows a write removes from FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_scope_p2ki233xxq"() IS 'row probe of FanScope';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_within_in_fan_scope_572qrh5jp5"("slice"."__delta_news_fan_within_aqwx6wlvgt"[]) IS 'the row probe of rule FanWithin(root, scope) in FanScope(root, scope) over the rows a write adds to FanWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_within_jit5xcxrxh"() IS 'row probe of FanWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_admitted_in_retry_scope_6gg264u63q"("slice"."__delta_news_retry_admitted_phbkkidaz6"[]) IS 'the row probe of rule RetryAdmitted(root, scope) in RetryScope(root, scope) over the rows a write adds to RetryAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_admitted_in_retry_scope_vlyil2hpig"("slice"."__delta_olds_retry_scope_xy5dpk5mae"[]) IS 'the row probe of rule RetryAdmitted(root, scope) in RetryScope(root, scope) over the rows a write removes from RetryScope';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_brittle_input_in_retry_step_lgrvtfrkkv"("slice"."__delta_news_retry_brittle_input_bu3us45qwc"[]) IS 'the row probe of rule RetryBrittleInput(root, step) in RetryStep(root, step) over the rows a write adds to RetryBrittleInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_brittle_input_in_retry_step_oh3zny4dd5"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryBrittleInput(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_brittle_input_in_retry_step_srkhyrknav"("slice"."__delta_news_retry_brittle_input_bu3us45qwc"[]) IS 'the row probe of rule RetryBrittleInput(root, step) in RetryStep(root, step) where Logic.eq(kind, "Brittle") over the rows a write adds to RetryBrittleInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_brittle_input_in_retry_step_4m7oyqiirn"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryBrittleInput(root, step) in RetryStep(root, step) where Logic.eq(kind, "Brittle") over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_brittle_output_in_retry_brittle_input_gkakqgm6z3"("slice"."__delta_olds_retry_brittle_input_bsvx7tuxgk"[]) IS 'the row probe of rule RetryBrittleOutput(root, step) in RetryBrittleInput(root, step) over the rows a write removes from RetryBrittleInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_brittle_input_ajxo4pq7ta"() IS 'row probe of RetryBrittleInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_brittle_output_in_retry_brittle_input_ah2odd3ase"("slice"."__delta_news_retry_brittle_output_7dn5gejlsy"[]) IS 'the row probe of rule RetryBrittleOutput(root, step) in RetryBrittleInput(root, step) over the rows a write adds to RetryBrittleOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_brittle_output_in_retry_done_bxjtlbdple"("slice"."__delta_news_retry_brittle_output_7dn5gejlsy"[]) IS 'the row probe of rule RetryBrittleOutput(root, step) in RetryDone(root, step) over the rows a write adds to RetryBrittleOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_brittle_output_in_retry_done_g565hrnonp"("slice"."__delta_olds_retry_done_siwtfqzh7e"[]) IS 'the row probe of rule RetryBrittleOutput(root, step) in RetryDone(root, step) over the rows a write removes from RetryDone';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_brittle_output_in_retry_step_zlngegz67v"("slice"."__delta_news_retry_brittle_output_7dn5gejlsy"[]) IS 'the row probe of rule RetryBrittleOutput(root, step) in RetryStep(root, step) over the rows a write adds to RetryBrittleOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_brittle_output_petu7flj7b"() IS 'row probe of RetryBrittleOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_brittle_output_in_retry_step_4ylmosjftv"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryBrittleOutput(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_claim_in_retry_step_ndnji5mqst"("slice"."__delta_news_retry_claim_eifznxljjs"[]) IS 'the row probe of rule RetryClaim(root, step) in RetryStep(root, step) over the rows a write adds to RetryClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_claim_in_retry_step_zm2f65dmyt"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryClaim(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_done_in_retry_result_rv7hcaqbnc"("slice"."__delta_news_retry_done_6p5rgadurk"[]) IS 'the row probe of rule RetryDone(root, step) in RetryResult(root, step) where Logic.eq(outcome, "done") over the rows a write adds to RetryDone';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_done_in_retry_result_d4dqkkypcw"("slice"."__delta_olds_retry_result_mrab6zb5av"[]) IS 'the row probe of rule RetryDone(root, step) in RetryResult(root, step) where Logic.eq(outcome, "done") over the rows a write removes from RetryResult';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_done_in_retry_step_t6nqyemxkj"("slice"."__delta_news_retry_done_6p5rgadurk"[]) IS 'the row probe of rule RetryDone(root, step) in RetryStep(root, step) over the rows a write adds to RetryDone';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_done_in_retry_step_vgfcsoxkbm"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryDone(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ended_in_retry_step_pbljakd6g6"("slice"."__delta_news_retry_ended_eq4argubnl"[]) IS 'the row probe of rule RetryEnded(root, step) in RetryStep(root, step) over the rows a write adds to RetryEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ended_in_retry_step_herlaqtmyz"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryEnded(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ended_in_retry_claim_nsfbxvn2nj"("slice"."__delta_olds_retry_claim_oh5niul3k5"[]) IS 'the row probe of rule RetryEnded(root, step, attempt) in RetryClaim(root, step, attempt) over the rows a write removes from RetryClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ended_in_retry_claim_yboylw622n"("slice"."__delta_news_retry_ended_eq4argubnl"[]) IS 'the row probe of rule RetryEnded(root, step, attempt) in RetryClaim(root, step, attempt) over the rows a write adds to RetryEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_exhausted_in_retry_failed_g5r6brkczc"("slice"."__delta_news_retry_exhausted_xceagov5gu"[]) IS 'the row probe of rule RetryExhausted(root, step) in RetryFailed(root, step) over the rows a write adds to RetryExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_exhausted_in_retry_failed_wdcq3so4oo"("slice"."__delta_olds_retry_failed_x6mc63koxj"[]) IS 'the row probe of rule RetryExhausted(root, step) in RetryFailed(root, step) over the rows a write removes from RetryFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_exhausted_in_retry_step_xnfcxjdzhy"("slice"."__delta_news_retry_exhausted_xceagov5gu"[]) IS 'the row probe of rule RetryExhausted(root, step) in RetryStep(root, step) over the rows a write adds to RetryExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_exhausted_xoatkeb2iw"() IS 'row probe of RetryExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_exhausted_in_retry_step_zs3l3iuiwu"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryExhausted(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_failed_in_retry_result_4gqiwgwnys"("slice"."__delta_news_retry_failed_fg24jstmmn"[]) IS 'the row probe of rule RetryFailed(root, step) in RetryResult(root, step) where Logic.eq(outcome, "failed") over the rows a write adds to RetryFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_failed_in_retry_result_hnb5kxdlpi"("slice"."__delta_olds_retry_result_mrab6zb5av"[]) IS 'the row probe of rule RetryFailed(root, step) in RetryResult(root, step) where Logic.eq(outcome, "failed") over the rows a write removes from RetryResult';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_failed_in_retry_step_rsjvpd3bfe"("slice"."__delta_news_retry_failed_fg24jstmmn"[]) IS 'the row probe of rule RetryFailed(root, step) in RetryStep(root, step) over the rows a write adds to RetryFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_failed_in_retry_step_xxk6xo4gj5"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryFailed(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_fenced_in_retry_step_itkiurhyc4"("slice"."__delta_news_retry_fenced_loqsifiyt5"[]) IS 'the row probe of rule RetryFenced(root, step) in RetryStep(root, step) over the rows a write adds to RetryFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_fenced_in_retry_step_ywsz2776be"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryFenced(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_fenced_in_retry_ended_qd6hv6pxfc"("slice"."__delta_olds_retry_ended_wweep65amj"[]) IS 'the row probe of rule RetryFenced(root, step, attempt) in RetryEnded(root, step, attempt) over the rows a write removes from RetryEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_fenced_in_retry_ended_sdc7sqcygq"("slice"."__delta_news_retry_fenced_loqsifiyt5"[]) IS 'the row probe of rule RetryFenced(root, step, attempt) in RetryEnded(root, step, attempt) over the rows a write adds to RetryFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_fenced_oml5xvtc3b"() IS 'row probe of RetryFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_finish_in_retry_admitted_c75dkepm4m"("slice"."__delta_olds_retry_admitted_ca64so6klr"[]) IS 'the row probe of rule RetryFinish(root, scope) in RetryAdmitted(root, scope) over the rows a write removes from RetryAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_finish_in_retry_admitted_bd5jg42eqj"("slice"."__delta_news_retry_finish_wb7hfehpuc"[]) IS 'the row probe of rule RetryFinish(root, scope) in RetryAdmitted(root, scope) over the rows a write adds to RetryFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_finish_in_retry_scope_5k36sfnsor"("slice"."__delta_news_retry_finish_wb7hfehpuc"[]) IS 'the row probe of rule RetryFinish(root, scope) in RetryScope(root, scope) over the rows a write adds to RetryFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_finish_in_retry_scope_vatuysqi2b"("slice"."__delta_olds_retry_scope_xy5dpk5mae"[]) IS 'the row probe of rule RetryFinish(root, scope) in RetryScope(root, scope) over the rows a write removes from RetryScope';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_finish_in_retry_step_tpgbkmiknk"("slice"."__delta_news_retry_finish_wb7hfehpuc"[]) IS 'the row probe of rule RetryFinish(root, step) in RetryStep(root, step) over the rows a write adds to RetryFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_finish_4cccngo7tn"() IS 'row probe of RetryFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_finish_in_retry_step_tlkdvcsfwn"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryFinish(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_held_in_retry_result_wfc5gcoqaf"("slice"."__delta_news_retry_held_sjpqb26x7i"[]) IS 'the row probe of rule RetryHeld(root, step) in RetryResult(root, step) over the rows a write adds to RetryHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_held_in_retry_result_ddo4k3lgt4"("slice"."__delta_olds_retry_result_mrab6zb5av"[]) IS 'the row probe of rule RetryHeld(root, step) in RetryResult(root, step) over the rows a write removes from RetryResult';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_held_in_retry_step_flcwbdk36j"("slice"."__delta_news_retry_held_sjpqb26x7i"[]) IS 'the row probe of rule RetryHeld(root, step) in RetryStep(root, step) over the rows a write adds to RetryHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_held_in_retry_step_ow762ntefk"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryHeld(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_held_in_retry_claim_44zw3bc3nd"("slice"."__delta_olds_retry_claim_oh5niul3k5"[]) IS 'the row probe of rule RetryHeld(root, step, attempt) in RetryClaim(root, step, attempt) over the rows a write removes from RetryClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_claim_w7f5xljce6"() IS 'row probe of RetryClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_held_in_retry_claim_unmb7ya5mc"("slice"."__delta_news_retry_held_sjpqb26x7i"[]) IS 'the row probe of rule RetryHeld(root, step, attempt) in RetryClaim(root, step, attempt) over the rows a write adds to RetryHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_held_m6dhjgtw4d"() IS 'row probe of RetryHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ladders_finish_output_in_retry_done_733izntzmc"("slice"."__delta_olds_retry_done_siwtfqzh7e"[]) IS 'the row probe of rule RetryLaddersFinishOutput(root, step) in RetryDone(root, step) over the rows a write removes from RetryDone';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ladders_finish_output_in_retry_done_ppkemqbtqk"("slice"."__delta_news_retry_ladders_finish_output_rz53oz6nnl"[]) IS 'the row probe of rule RetryLaddersFinishOutput(root, step) in RetryDone(root, step) over the rows a write adds to RetryLaddersFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ladders_finish_output_in_retry_step_uwlg75nvvs"("slice"."__delta_news_retry_ladders_finish_output_rz53oz6nnl"[]) IS 'the row probe of rule RetryLaddersFinishOutput(root, step) in RetryStep(root, step) over the rows a write adds to RetryLaddersFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ladders_finish_output_vizw7jw5lh"() IS 'row probe of RetryLaddersFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ladders_finish_output_in_retry_step_6gpemvhhcj"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryLaddersFinishOutput(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ladders_input_in_retry_scope_5rvjv2cca4"("slice"."__delta_news_retry_ladders_input_ebwgfflhwv"[]) IS 'the row probe of rule RetryLaddersInput(root, scope) in RetryScope(root, scope) over the rows a write adds to RetryLaddersInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ladders_input_56x7qx5qgr"() IS 'row probe of RetryLaddersInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ladders_input_in_retry_scope_6ulsmvnnah"("slice"."__delta_olds_retry_scope_xy5dpk5mae"[]) IS 'the row probe of rule RetryLaddersInput(root, scope) in RetryScope(root, scope) over the rows a write removes from RetryScope';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_patient_input_in_retry_step_3tfd4x2vhp"("slice"."__delta_news_retry_patient_input_qjh5q7yr6r"[]) IS 'the row probe of rule RetryPatientInput(root, step) in RetryStep(root, step) over the rows a write adds to RetryPatientInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_patient_input_in_retry_step_q6awg7qecm"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryPatientInput(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_patient_input_in_retry_step_kaddggrjyf"("slice"."__delta_news_retry_patient_input_qjh5q7yr6r"[]) IS 'the row probe of rule RetryPatientInput(root, step) in RetryStep(root, step) where Logic.eq(kind, "Patient") over the rows a write adds to RetryPatientInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_patient_input_in_retry_step_2eaaus2mq2"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryPatientInput(root, step) in RetryStep(root, step) where Logic.eq(kind, "Patient") over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_patient_output_in_retry_done_xt6piiptez"("slice"."__delta_olds_retry_done_siwtfqzh7e"[]) IS 'the row probe of rule RetryPatientOutput(root, step) in RetryDone(root, step) over the rows a write removes from RetryDone';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_patient_output_in_retry_done_mf4y43s7gk"("slice"."__delta_news_retry_patient_output_sxtgz36y7j"[]) IS 'the row probe of rule RetryPatientOutput(root, step) in RetryDone(root, step) over the rows a write adds to RetryPatientOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_patient_output_in_retry_patient_input_ramdgmizw6"("slice"."__delta_olds_retry_patient_input_7xs55p6tuu"[]) IS 'the row probe of rule RetryPatientOutput(root, step) in RetryPatientInput(root, step) over the rows a write removes from RetryPatientInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_patient_input_vck7uo4lcw"() IS 'row probe of RetryPatientInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_patient_output_in_retry_patient_input_dfjeodtsyi"("slice"."__delta_news_retry_patient_output_sxtgz36y7j"[]) IS 'the row probe of rule RetryPatientOutput(root, step) in RetryPatientInput(root, step) over the rows a write adds to RetryPatientOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_patient_output_in_retry_step_hdre76dceh"("slice"."__delta_news_retry_patient_output_sxtgz36y7j"[]) IS 'the row probe of rule RetryPatientOutput(root, step) in RetryStep(root, step) over the rows a write adds to RetryPatientOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_patient_output_7um7e5w47d"() IS 'row probe of RetryPatientOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_patient_output_in_retry_step_dxgxsmrzid"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryPatientOutput(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_polite_input_in_retry_step_svhvef5mq6"("slice"."__delta_news_retry_polite_input_la2wessehu"[]) IS 'the row probe of rule RetryPoliteInput(root, step) in RetryStep(root, step) over the rows a write adds to RetryPoliteInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_polite_input_in_retry_step_k3ofpihwgw"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryPoliteInput(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_polite_input_in_retry_step_vj66weuztj"("slice"."__delta_news_retry_polite_input_la2wessehu"[]) IS 'the row probe of rule RetryPoliteInput(root, step) in RetryStep(root, step) where Logic.eq(kind, "Polite") over the rows a write adds to RetryPoliteInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_polite_input_in_retry_step_bdmtavjvwe"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryPoliteInput(root, step) in RetryStep(root, step) where Logic.eq(kind, "Polite") over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_polite_output_in_retry_done_vawgc3si3w"("slice"."__delta_olds_retry_done_siwtfqzh7e"[]) IS 'the row probe of rule RetryPoliteOutput(root, step) in RetryDone(root, step) over the rows a write removes from RetryDone';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_polite_output_in_retry_done_c7i7exxptb"("slice"."__delta_news_retry_polite_output_lxn52lqk7q"[]) IS 'the row probe of rule RetryPoliteOutput(root, step) in RetryDone(root, step) over the rows a write adds to RetryPoliteOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_polite_output_in_retry_polite_input_t2myobvjgn"("slice"."__delta_olds_retry_polite_input_dq6hbuczhu"[]) IS 'the row probe of rule RetryPoliteOutput(root, step) in RetryPoliteInput(root, step) over the rows a write removes from RetryPoliteInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_polite_input_ql73pnkcfg"() IS 'row probe of RetryPoliteInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_polite_output_in_retry_polite_input_vig5b7htsj"("slice"."__delta_news_retry_polite_output_lxn52lqk7q"[]) IS 'the row probe of rule RetryPoliteOutput(root, step) in RetryPoliteInput(root, step) over the rows a write adds to RetryPoliteOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_polite_output_in_retry_step_2nd72bvmdm"("slice"."__delta_news_retry_polite_output_lxn52lqk7q"[]) IS 'the row probe of rule RetryPoliteOutput(root, step) in RetryStep(root, step) over the rows a write adds to RetryPoliteOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_polite_output_vtmjahbi3b"() IS 'row probe of RetryPoliteOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_polite_output_in_retry_step_tnqpt3br5p"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryPoliteOutput(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_refusal_in_retry_failed_gr76xnitfa"("slice"."__delta_olds_retry_failed_x6mc63koxj"[]) IS 'the row probe of rule RetryRefusal(root, step) in RetryFailed(root, step) over the rows a write removes from RetryFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_failed_tixa4w77su"() IS 'row probe of RetryFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_refusal_in_retry_failed_rulv4tvzeo"("slice"."__delta_news_retry_refusal_mmm72splik"[]) IS 'the row probe of rule RetryRefusal(root, step) in RetryFailed(root, step) over the rows a write adds to RetryRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_refusal_in_retry_step_dzdeliiauv"("slice"."__delta_news_retry_refusal_mmm72splik"[]) IS 'the row probe of rule RetryRefusal(root, step) in RetryStep(root, step) over the rows a write adds to RetryRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_refusal_fakgd2iqsk"() IS 'row probe of RetryRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_refusal_in_retry_step_rp6ybgzwoa"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryRefusal(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_result_in_retry_step_4guaky5yln"("slice"."__delta_news_retry_result_vfugt5yt6p"[]) IS 'the row probe of rule RetryResult(root, step) in RetryStep(root, step) over the rows a write adds to RetryResult';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_result_j4trod6nlv"() IS 'row probe of RetryResult';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_result_in_retry_step_vgi4hjzgqg"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryResult(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_retry_in_retry_step_se2jrgimlr"("slice"."__delta_news_retry_retry_vtqycucbsx"[]) IS 'the row probe of rule RetryRetry(root, step) in RetryStep(root, step) over the rows a write adds to RetryRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_retry_in_retry_step_qsks6oqzy3"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryRetry(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_retry_in_retry_ended_ud74ot4aaq"("slice"."__delta_olds_retry_ended_wweep65amj"[]) IS 'the row probe of rule RetryRetry(root, step, attempt) in RetryEnded(root, step, attempt) over the rows a write removes from RetryEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_ended_awyy5y47ot"() IS 'row probe of RetryEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_retry_in_retry_ended_pjao4myrj4"("slice"."__delta_news_retry_retry_vtqycucbsx"[]) IS 'the row probe of rule RetryRetry(root, step, attempt) in RetryEnded(root, step, attempt) over the rows a write adds to RetryRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_retry_5sfkvlbxlj"() IS 'row probe of RetryRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_skipped_in_retry_scope_cbglotjilj"("slice"."__delta_olds_retry_scope_xy5dpk5mae"[]) IS 'the row probe of rule RetrySkipped(root, scope) in RetryScope(root, scope) over the rows a write removes from RetryScope';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_skipped_in_retry_scope_pzhd4ti5rw"("slice"."__delta_news_retry_skipped_24frlayoyy"[]) IS 'the row probe of rule RetrySkipped(root, scope) in RetryScope(root, scope) over the rows a write adds to RetrySkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_skipped_o5fz6shnbl"() IS 'row probe of RetrySkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_start_step_in_retry_admitted_epzmyydgwm"("slice"."__delta_olds_retry_admitted_ca64so6klr"[]) IS 'the row probe of rule RetryStartStep(root, scope) in RetryAdmitted(root, scope) over the rows a write removes from RetryAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_start_step_in_retry_admitted_kvlxluubrv"("slice"."__delta_news_retry_start_step_2vlaa6kuwo"[]) IS 'the row probe of rule RetryStartStep(root, scope) in RetryAdmitted(root, scope) over the rows a write adds to RetryStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_start_step_in_retry_scope_gfb5jj5bal"("slice"."__delta_olds_retry_scope_xy5dpk5mae"[]) IS 'the row probe of rule RetryStartStep(root, scope) in RetryScope(root, scope) over the rows a write removes from RetryScope';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_start_step_in_retry_scope_tokz6w2hnr"("slice"."__delta_news_retry_start_step_2vlaa6kuwo"[]) IS 'the row probe of rule RetryStartStep(root, scope) in RetryScope(root, scope) over the rows a write adds to RetryStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_start_step_in_retry_step_branoau5k6"("slice"."__delta_news_retry_start_step_2vlaa6kuwo"[]) IS 'the row probe of rule RetryStartStep(root, step) in RetryStep(root, step) over the rows a write adds to RetryStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_start_step_gpsdiqk5gi"() IS 'row probe of RetryStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_start_step_in_retry_step_uofkjqnglz"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryStartStep(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_steadfast_input_in_retry_step_ryq7ljhj4b"("slice"."__delta_news_retry_steadfast_input_q5r4gph4gf"[]) IS 'the row probe of rule RetrySteadfastInput(root, step) in RetryStep(root, step) over the rows a write adds to RetrySteadfastInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_steadfast_input_in_retry_step_goxsiqe5es"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetrySteadfastInput(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_steadfast_input_in_retry_step_xnbu3zgtuv"("slice"."__delta_news_retry_steadfast_input_q5r4gph4gf"[]) IS 'the row probe of rule RetrySteadfastInput(root, step) in RetryStep(root, step) where Logic.eq(kind, "Steadfast") over the rows a write adds to RetrySteadfastInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_steadfast_input_in_retry_step_regfarn4hu"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetrySteadfastInput(root, step) in RetryStep(root, step) where Logic.eq(kind, "Steadfast") over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_steadfast_output_in_retry_done_imbix7no7v"("slice"."__delta_olds_retry_done_siwtfqzh7e"[]) IS 'the row probe of rule RetrySteadfastOutput(root, step) in RetryDone(root, step) over the rows a write removes from RetryDone';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_steadfast_output_in_retry_done_q6t2ujyp7q"("slice"."__delta_news_retry_steadfast_output_wlvdgrwc2p"[]) IS 'the row probe of rule RetrySteadfastOutput(root, step) in RetryDone(root, step) over the rows a write adds to RetrySteadfastOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_steadfast_output_in_retry_steadfast_fwyynr2r6v"("slice"."__delta_olds_retry_steadfast_input_ny37im75po"[]) IS 'the row probe of rule RetrySteadfastOutput(root, step) in RetrySteadfastInput(root, step) over the rows a write removes from RetrySteadfastInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_steadfast_input_kg3236zuvk"() IS 'row probe of RetrySteadfastInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_steadfast_output_in_retry_steadfast_5ex2adkreu"("slice"."__delta_news_retry_steadfast_output_wlvdgrwc2p"[]) IS 'the row probe of rule RetrySteadfastOutput(root, step) in RetrySteadfastInput(root, step) over the rows a write adds to RetrySteadfastOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_steadfast_output_in_retry_step_aqfuhphle3"("slice"."__delta_news_retry_steadfast_output_wlvdgrwc2p"[]) IS 'the row probe of rule RetrySteadfastOutput(root, step) in RetryStep(root, step) over the rows a write adds to RetrySteadfastOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_steadfast_output_kmz7q2veyh"() IS 'row probe of RetrySteadfastOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_steadfast_output_in_retry_step_h76t3srixr"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetrySteadfastOutput(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_step_in_retry_admitted_aoeemyb7gp"("slice"."__delta_olds_retry_admitted_ca64so6klr"[]) IS 'the row probe of rule RetryStep(root, scope) in RetryAdmitted(root, scope) over the rows a write removes from RetryAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_admitted_3eyzjl2w6v"() IS 'row probe of RetryAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_step_in_retry_admitted_izqtnjtlm7"("slice"."__delta_news_retry_step_mycxdfp3vl"[]) IS 'the row probe of rule RetryStep(root, scope) in RetryAdmitted(root, scope) over the rows a write adds to RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_step_in_retry_scope_zxqxholibi"("slice"."__delta_olds_retry_scope_xy5dpk5mae"[]) IS 'the row probe of rule RetryStep(root, scope) in RetryScope(root, scope) over the rows a write removes from RetryScope';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_step_in_retry_scope_jdmtceerqh"("slice"."__delta_news_retry_step_mycxdfp3vl"[]) IS 'the row probe of rule RetryStep(root, scope) in RetryScope(root, scope) over the rows a write adds to RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_throttled_finish_output_in_retry_done_lhuiplysjn"("slice"."__delta_olds_retry_done_siwtfqzh7e"[]) IS 'the row probe of rule RetryThrottledFinishOutput(root, step) in RetryDone(root, step) over the rows a write removes from RetryDone';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_throttled_finish_output_in_retry_done_pavysvwwgq"("slice"."__delta_news_retry_throttled_finish_output_5ebofzkol6"[]) IS 'the row probe of rule RetryThrottledFinishOutput(root, step) in RetryDone(root, step) over the rows a write adds to RetryThrottledFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_throttled_finish_output_in_retry_step_k6jgph67uy"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryThrottledFinishOutput(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_throttled_finish_output_in_retry_step_rg6g3wtxdl"("slice"."__delta_news_retry_throttled_finish_output_5ebofzkol6"[]) IS 'the row probe of rule RetryThrottledFinishOutput(root, step) in RetryStep(root, step) over the rows a write adds to RetryThrottledFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_throttled_finish_output_cf4xne5nun"() IS 'row probe of RetryThrottledFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_throttled_input_in_retry_scope_ks5ad6vhqj"("slice"."__delta_olds_retry_scope_xy5dpk5mae"[]) IS 'the row probe of rule RetryThrottledInput(root, scope) in RetryScope(root, scope) over the rows a write removes from RetryScope';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_throttled_input_in_retry_scope_v7ur46o42e"("slice"."__delta_news_retry_throttled_input_fn7a4zsv4o"[]) IS 'the row probe of rule RetryThrottledInput(root, scope) in RetryScope(root, scope) over the rows a write adds to RetryThrottledInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_throttled_input_x6uw6ruv6b"() IS 'row probe of RetryThrottledInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_unhurried_finish_output_in_retry_done_2m66ujhhe4"("slice"."__delta_olds_retry_done_siwtfqzh7e"[]) IS 'the row probe of rule RetryUnhurriedFinishOutput(root, step) in RetryDone(root, step) over the rows a write removes from RetryDone';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_done_5ud2nfofqw"() IS 'row probe of RetryDone';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_unhurried_finish_output_in_retry_done_i3a4vke73v"("slice"."__delta_news_retry_unhurried_finish_output_yd4xz4g6xy"[]) IS 'the row probe of rule RetryUnhurriedFinishOutput(root, step) in RetryDone(root, step) over the rows a write adds to RetryUnhurriedFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_unhurried_finish_output_in_retry_step_su75igukd3"("slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the row probe of rule RetryUnhurriedFinishOutput(root, step) in RetryStep(root, step) over the rows a write removes from RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_step_jadooufeyt"() IS 'row probe of RetryStep';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_unhurried_finish_output_in_retry_step_l3fewtm7o2"("slice"."__delta_news_retry_unhurried_finish_output_yd4xz4g6xy"[]) IS 'the row probe of rule RetryUnhurriedFinishOutput(root, step) in RetryStep(root, step) over the rows a write adds to RetryUnhurriedFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_unhurried_finish_output_35gjwxh3zd"() IS 'row probe of RetryUnhurriedFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_unhurried_input_in_retry_scope_qvk4dbh3kx"("slice"."__delta_olds_retry_scope_xy5dpk5mae"[]) IS 'the row probe of rule RetryUnhurriedInput(root, scope) in RetryScope(root, scope) over the rows a write removes from RetryScope';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_scope_ex3h65nsmm"() IS 'row probe of RetryScope';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_unhurried_input_in_retry_scope_ro4lbjtdrr"("slice"."__delta_news_retry_unhurried_input_rigmm564al"[]) IS 'the row probe of rule RetryUnhurriedInput(root, scope) in RetryScope(root, scope) over the rows a write adds to RetryUnhurriedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_retry_unhurried_input_67tw6lqsch"() IS 'row probe of RetryUnhurriedInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_admitted_in_review_scope_sq4rom7pnq"("slice"."__delta_news_review_admitted_plnzwgovcb"[]) IS 'the row probe of rule ReviewAdmitted(root, scope) in ReviewScope(root, scope) over the rows a write adds to ReviewAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_review_admitted_in_review_scope_dn7rcagw7z"("slice"."__delta_olds_review_scope_3pgzubitiv"[]) IS 'the row probe of rule ReviewAdmitted(root, scope) in ReviewScope(root, scope) over the rows a write removes from ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_analyze_input_in_review_step_7cb2inifnd"("slice"."__delta_news_review_analyze_input_iosstcyu4k"[]) IS 'the row probe of rule ReviewAnalyzeInput(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewAnalyzeInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_analyze_input_in_review_step_u3gfzdxes2"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewAnalyzeInput(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_analyze_input_in_review_step_mo5zfuesri"("slice"."__delta_news_review_analyze_input_iosstcyu4k"[]) IS 'the row probe of rule ReviewAnalyzeInput(root, step) in ReviewStep(root, step) where Logic.eq(kind, "Analyze") over the rows a write adds to ReviewAnalyzeInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_analyze_input_in_review_step_cf5x2azfve"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewAnalyzeInput(root, step) in ReviewStep(root, step) where Logic.eq(kind, "Analyze") over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_analyze_output_in_review_analyze_j3rrd3du2m"("slice"."__delta_olds_review_analyze_input_g3vtm2ujir"[]) IS 'the row probe of rule ReviewAnalyzeOutput(root, step) in ReviewAnalyzeInput(root, step) over the rows a write removes from ReviewAnalyzeInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_analyze_input_gbgwbhlz2g"() IS 'row probe of ReviewAnalyzeInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_analyze_output_in_review_analyze_hdjx3gfd4j"("slice"."__delta_news_review_analyze_output_pfzrmhz3ct"[]) IS 'the row probe of rule ReviewAnalyzeOutput(root, step) in ReviewAnalyzeInput(root, step) over the rows a write adds to ReviewAnalyzeOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_analyze_output_in_review_done_yazltuj44s"("slice"."__delta_news_review_analyze_output_pfzrmhz3ct"[]) IS 'the row probe of rule ReviewAnalyzeOutput(root, step) in ReviewDone(root, step) over the rows a write adds to ReviewAnalyzeOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_analyze_output_in_review_done_hlfubxdi3x"("slice"."__delta_olds_review_done_d3wae662r6"[]) IS 'the row probe of rule ReviewAnalyzeOutput(root, step) in ReviewDone(root, step) over the rows a write removes from ReviewDone';
+
+COMMENT ON FUNCTION "slice"."__probe_review_analyze_output_in_review_step_ch4ck2r7x4"("slice"."__delta_news_review_analyze_output_pfzrmhz3ct"[]) IS 'the row probe of rule ReviewAnalyzeOutput(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewAnalyzeOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_analyze_output_ve6w3wupaw"() IS 'row probe of ReviewAnalyzeOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_analyze_output_in_review_step_mcwil4zgzf"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewAnalyzeOutput(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_claim_in_review_step_w6ab7z4mli"("slice"."__delta_news_review_claim_um2kgybpli"[]) IS 'the row probe of rule ReviewClaim(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_review_claim_in_review_step_aqyqmvw6nl"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewClaim(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_done_in_review_result_6a7q3mdh72"("slice"."__delta_news_review_done_blesqrzd4q"[]) IS 'the row probe of rule ReviewDone(root, step) in ReviewResult(root, step) where Logic.eq(outcome, "done") over the rows a write adds to ReviewDone';
+
+COMMENT ON FUNCTION "slice"."__probe_review_done_in_review_result_pnqzd26ewb"("slice"."__delta_olds_review_result_2ph262c37o"[]) IS 'the row probe of rule ReviewDone(root, step) in ReviewResult(root, step) where Logic.eq(outcome, "done") over the rows a write removes from ReviewResult';
+
+COMMENT ON FUNCTION "slice"."__probe_review_done_in_review_step_rmfk62esii"("slice"."__delta_news_review_done_blesqrzd4q"[]) IS 'the row probe of rule ReviewDone(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewDone';
+
+COMMENT ON FUNCTION "slice"."__probe_review_done_in_review_step_3o2krohlci"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewDone(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_ended_in_review_step_vedxgozifb"("slice"."__delta_news_review_ended_wba437kgfv"[]) IS 'the row probe of rule ReviewEnded(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_review_ended_in_review_step_vjrvpiueyb"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewEnded(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_ended_in_review_claim_pm4uypcxie"("slice"."__delta_olds_review_claim_k3mr6uxfaj"[]) IS 'the row probe of rule ReviewEnded(root, step, attempt) in ReviewClaim(root, step, attempt) over the rows a write removes from ReviewClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_review_ended_in_review_claim_fwzm7msgg4"("slice"."__delta_news_review_ended_wba437kgfv"[]) IS 'the row probe of rule ReviewEnded(root, step, attempt) in ReviewClaim(root, step, attempt) over the rows a write adds to ReviewEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_review_exhausted_in_review_failed_ecgj4sd3n2"("slice"."__delta_news_review_exhausted_knbjo7lvwt"[]) IS 'the row probe of rule ReviewExhausted(root, step) in ReviewFailed(root, step) over the rows a write adds to ReviewExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_review_exhausted_in_review_failed_rnv5xck344"("slice"."__delta_olds_review_failed_b2xxeampkd"[]) IS 'the row probe of rule ReviewExhausted(root, step) in ReviewFailed(root, step) over the rows a write removes from ReviewFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_review_exhausted_in_review_step_z6xtx7ujlm"("slice"."__delta_news_review_exhausted_knbjo7lvwt"[]) IS 'the row probe of rule ReviewExhausted(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_review_exhausted_fzippg2jqh"() IS 'row probe of ReviewExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_review_exhausted_in_review_step_x3edgctlf2"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewExhausted(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_failed_in_review_result_g4kn2xvqvu"("slice"."__delta_news_review_failed_rxnwx25da4"[]) IS 'the row probe of rule ReviewFailed(root, step) in ReviewResult(root, step) where Logic.eq(outcome, "failed") over the rows a write adds to ReviewFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_review_failed_in_review_result_au6t5xo5pj"("slice"."__delta_olds_review_result_2ph262c37o"[]) IS 'the row probe of rule ReviewFailed(root, step) in ReviewResult(root, step) where Logic.eq(outcome, "failed") over the rows a write removes from ReviewResult';
+
+COMMENT ON FUNCTION "slice"."__probe_review_failed_in_review_step_y3seq4iurm"("slice"."__delta_news_review_failed_rxnwx25da4"[]) IS 'the row probe of rule ReviewFailed(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_review_failed_in_review_step_m3m4boo6ey"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewFailed(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_fenced_in_review_step_yqvpuosel7"("slice"."__delta_news_review_fenced_lhfmc5yycx"[]) IS 'the row probe of rule ReviewFenced(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_review_fenced_in_review_step_vzuno6jzyn"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewFenced(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_fenced_in_review_ended_kqgsryoli3"("slice"."__delta_olds_review_ended_xkcklzn5p4"[]) IS 'the row probe of rule ReviewFenced(root, step, attempt) in ReviewEnded(root, step, attempt) over the rows a write removes from ReviewEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_review_fenced_in_review_ended_lqf3dkb7py"("slice"."__delta_news_review_fenced_lhfmc5yycx"[]) IS 'the row probe of rule ReviewFenced(root, step, attempt) in ReviewEnded(root, step, attempt) over the rows a write adds to ReviewFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_review_fenced_t6ku2p4s2u"() IS 'row probe of ReviewFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_review_finish_in_review_admitted_4vkhreyvh4"("slice"."__delta_olds_review_admitted_3zka4qsbop"[]) IS 'the row probe of rule ReviewFinish(root, scope) in ReviewAdmitted(root, scope) over the rows a write removes from ReviewAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_review_finish_in_review_admitted_p3teyvqj4k"("slice"."__delta_news_review_finish_72hp7jak4w"[]) IS 'the row probe of rule ReviewFinish(root, scope) in ReviewAdmitted(root, scope) over the rows a write adds to ReviewFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_review_finish_in_review_scope_vfsgcgeyzu"("slice"."__delta_news_review_finish_72hp7jak4w"[]) IS 'the row probe of rule ReviewFinish(root, scope) in ReviewScope(root, scope) over the rows a write adds to ReviewFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_review_finish_in_review_scope_zhlp2m6dix"("slice"."__delta_olds_review_scope_3pgzubitiv"[]) IS 'the row probe of rule ReviewFinish(root, scope) in ReviewScope(root, scope) over the rows a write removes from ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_finish_in_review_step_mqblrzlaz5"("slice"."__delta_news_review_finish_72hp7jak4w"[]) IS 'the row probe of rule ReviewFinish(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_review_finish_gg7on5a5jr"() IS 'row probe of ReviewFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_review_finish_in_review_step_3jrlvdo2fy"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewFinish(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_input_in_review_step_vzjdxcrgqu"("slice"."__delta_news_review_gather_input_v7hjuahx5v"[]) IS 'the row probe of rule ReviewGatherInput(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewGatherInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_input_in_review_step_fyi4r2pf5w"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewGatherInput(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_input_in_review_step_beyzitipco"("slice"."__delta_news_review_gather_input_v7hjuahx5v"[]) IS 'the row probe of rule ReviewGatherInput(root, step) in ReviewStep(root, step) where Logic.eq(kind, "Gather") over the rows a write adds to ReviewGatherInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_input_in_review_step_zitugwjped"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewGatherInput(root, step) in ReviewStep(root, step) where Logic.eq(kind, "Gather") over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_input_sizes_in_review_gather_rvgq4k7ga7"("slice"."__delta_olds_review_gather_input_wudufguhed"[]) IS 'the row probe of rule ReviewGatherInputSizes(root, step) in ReviewGatherInput(root, step) over the rows a write removes from ReviewGatherInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_input_sizes_in_review_gather_lacw2e25l3"("slice"."__delta_news_review_gather_input_sizes_gw6aayxcvj"[]) IS 'the row probe of rule ReviewGatherInputSizes(root, step) in ReviewGatherInput(root, step) over the rows a write adds to ReviewGatherInputSizes';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_input_sizes_in_review_step_fww5ya3k5t"("slice"."__delta_news_review_gather_input_sizes_gw6aayxcvj"[]) IS 'the row probe of rule ReviewGatherInputSizes(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewGatherInputSizes';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_input_sizes_lrxs7wk4dx"() IS 'row probe of ReviewGatherInputSizes';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_input_sizes_in_review_step_hf4uh3b6nd"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewGatherInputSizes(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_output_in_review_done_f5bjxhlbce"("slice"."__delta_olds_review_done_d3wae662r6"[]) IS 'the row probe of rule ReviewGatherOutput(root, step) in ReviewDone(root, step) over the rows a write removes from ReviewDone';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_output_in_review_done_tb7sg2s3jd"("slice"."__delta_news_review_gather_output_qxifx7zll2"[]) IS 'the row probe of rule ReviewGatherOutput(root, step) in ReviewDone(root, step) over the rows a write adds to ReviewGatherOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_output_in_review_gather_input_l7wm5j253i"("slice"."__delta_olds_review_gather_input_wudufguhed"[]) IS 'the row probe of rule ReviewGatherOutput(root, step) in ReviewGatherInput(root, step) over the rows a write removes from ReviewGatherInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_input_4o66qokcyt"() IS 'row probe of ReviewGatherInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_output_in_review_gather_input_bafayvyh6b"("slice"."__delta_news_review_gather_output_qxifx7zll2"[]) IS 'the row probe of rule ReviewGatherOutput(root, step) in ReviewGatherInput(root, step) over the rows a write adds to ReviewGatherOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_output_in_review_step_xrj6yu3evd"("slice"."__delta_news_review_gather_output_qxifx7zll2"[]) IS 'the row probe of rule ReviewGatherOutput(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewGatherOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_output_in_review_step_mynhiwmavr"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewGatherOutput(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_held_in_review_result_2t7hs6mf5t"("slice"."__delta_news_review_held_6d2is342ao"[]) IS 'the row probe of rule ReviewHeld(root, step) in ReviewResult(root, step) over the rows a write adds to ReviewHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_review_held_in_review_result_7hmsacrwe6"("slice"."__delta_olds_review_result_2ph262c37o"[]) IS 'the row probe of rule ReviewHeld(root, step) in ReviewResult(root, step) over the rows a write removes from ReviewResult';
+
+COMMENT ON FUNCTION "slice"."__probe_review_held_in_review_step_v5lz3tkayn"("slice"."__delta_news_review_held_6d2is342ao"[]) IS 'the row probe of rule ReviewHeld(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_review_held_in_review_step_hfztwmuaw5"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewHeld(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_held_in_review_claim_dcj3syhcw5"("slice"."__delta_olds_review_claim_k3mr6uxfaj"[]) IS 'the row probe of rule ReviewHeld(root, step, attempt) in ReviewClaim(root, step, attempt) over the rows a write removes from ReviewClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_review_held_in_review_claim_65xd5iwxl3"("slice"."__delta_news_review_held_6d2is342ao"[]) IS 'the row probe of rule ReviewHeld(root, step, attempt) in ReviewClaim(root, step, attempt) over the rows a write adds to ReviewHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_review_held_prxbs23men"() IS 'row probe of ReviewHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_review_questions_finish_output_in_review_ho6b5exavm"("slice"."__delta_olds_review_done_d3wae662r6"[]) IS 'the row probe of rule ReviewQuestionsFinishOutput(root, step) in ReviewDone(root, step) over the rows a write removes from ReviewDone';
+
+COMMENT ON FUNCTION "slice"."__probe_review_questions_finish_output_in_review_cncelzlaj7"("slice"."__delta_news_review_questions_finish_output_d6hsxjexzz"[]) IS 'the row probe of rule ReviewQuestionsFinishOutput(root, step) in ReviewDone(root, step) over the rows a write adds to ReviewQuestionsFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_questions_finish_output_in_review_2ne3bfvxo5"("slice"."__delta_news_review_questions_finish_output_d6hsxjexzz"[]) IS 'the row probe of rule ReviewQuestionsFinishOutput(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewQuestionsFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_questions_finish_output_in_review_4tlfbqvx52"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewQuestionsFinishOutput(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_questions_input_in_review_scope_yf56nab4hd"("slice"."__delta_news_review_questions_input_k2edcuthcf"[]) IS 'the row probe of rule ReviewQuestionsInput(root, scope) in ReviewScope(root, scope) over the rows a write adds to ReviewQuestionsInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_questions_input_in_review_scope_3pjxswa6cd"("slice"."__delta_olds_review_scope_3pgzubitiv"[]) IS 'the row probe of rule ReviewQuestionsInput(root, scope) in ReviewScope(root, scope) over the rows a write removes from ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_questions_input_in_review_within_htjgtickmu"("slice"."__delta_news_review_questions_input_k2edcuthcf"[]) IS 'the row probe of rule ReviewQuestionsInput(root, scope) in ReviewWithin(root, scope) where Logic.eq(kind, "Questions") over the rows a write adds to ReviewQuestionsInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_questions_input_in_review_within_zi432fvfgk"("slice"."__delta_olds_review_within_btoalxjcwi"[]) IS 'the row probe of rule ReviewQuestionsInput(root, scope) in ReviewWithin(root, scope) where Logic.eq(kind, "Questions") over the rows a write removes from ReviewWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_review_refusal_in_review_failed_4us7i7zhso"("slice"."__delta_olds_review_failed_b2xxeampkd"[]) IS 'the row probe of rule ReviewRefusal(root, step) in ReviewFailed(root, step) over the rows a write removes from ReviewFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_review_failed_lgslenli5f"() IS 'row probe of ReviewFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_review_refusal_in_review_failed_mzribpolsf"("slice"."__delta_news_review_refusal_bzbcbyfqmk"[]) IS 'the row probe of rule ReviewRefusal(root, step) in ReviewFailed(root, step) over the rows a write adds to ReviewRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_review_refusal_in_review_step_heokvcafmp"("slice"."__delta_news_review_refusal_bzbcbyfqmk"[]) IS 'the row probe of rule ReviewRefusal(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_review_refusal_rmoos6nwks"() IS 'row probe of ReviewRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_review_refusal_in_review_step_xshdmvwyhi"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewRefusal(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_result_in_review_step_y3yl4a75j4"("slice"."__delta_news_review_result_7taxqzmrxs"[]) IS 'the row probe of rule ReviewResult(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewResult';
+
+COMMENT ON FUNCTION "slice"."__probe_review_result_jv5atk2dvk"() IS 'row probe of ReviewResult';
+
+COMMENT ON FUNCTION "slice"."__probe_review_result_in_review_step_i32l67pqqk"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewResult(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_retry_in_review_step_xl7xemv4ma"("slice"."__delta_news_review_retry_kimdf4v6u2"[]) IS 'the row probe of rule ReviewRetry(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_review_retry_in_review_step_7tnruuzgir"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewRetry(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_retry_in_review_ended_iokmy7bngj"("slice"."__delta_olds_review_ended_xkcklzn5p4"[]) IS 'the row probe of rule ReviewRetry(root, step, attempt) in ReviewEnded(root, step, attempt) over the rows a write removes from ReviewEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_review_ended_wehafkg6mh"() IS 'row probe of ReviewEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_review_retry_in_review_ended_dufudjf5w5"("slice"."__delta_news_review_retry_kimdf4v6u2"[]) IS 'the row probe of rule ReviewRetry(root, step, attempt) in ReviewEnded(root, step, attempt) over the rows a write adds to ReviewRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_review_retry_mh3uppc2l4"() IS 'row probe of ReviewRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_finish_output_in_review_ankiksneez"("slice"."__delta_olds_review_done_d3wae662r6"[]) IS 'the row probe of rule ReviewReviewRunFinishOutput(root, step) in ReviewDone(root, step) over the rows a write removes from ReviewDone';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_finish_output_in_review_f4gqdxmbvo"("slice"."__delta_news_review_review_run_finish_output_bhbtjrdjzk"[]) IS 'the row probe of rule ReviewReviewRunFinishOutput(root, step) in ReviewDone(root, step) over the rows a write adds to ReviewReviewRunFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_finish_output_in_review_v2yw7zwqki"("slice"."__delta_news_review_review_run_finish_output_bhbtjrdjzk"[]) IS 'the row probe of rule ReviewReviewRunFinishOutput(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewReviewRunFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_finish_output_cgycqn2kic"() IS 'row probe of ReviewReviewRunFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_finish_output_in_review_fmoegwqlru"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewReviewRunFinishOutput(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_input_in_review_scope_bm2czfkk4z"("slice"."__delta_news_review_review_run_input_rprudsbb4m"[]) IS 'the row probe of rule ReviewReviewRunInput(root, scope) in ReviewScope(root, scope) over the rows a write adds to ReviewReviewRunInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_input_in_review_scope_w6tyv4okr7"("slice"."__delta_olds_review_scope_3pgzubitiv"[]) IS 'the row probe of rule ReviewReviewRunInput(root, scope) in ReviewScope(root, scope) over the rows a write removes from ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_input_sizes_in_review_7w4iadp4e2"("slice"."__delta_olds_review_review_run_input_4sdvrslmpa"[]) IS 'the row probe of rule ReviewReviewRunInputSizes(root, scope) in ReviewReviewRunInput(root, scope) over the rows a write removes from ReviewReviewRunInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_input_jwxvljp3vo"() IS 'row probe of ReviewReviewRunInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_input_sizes_in_review_6xa4hqmron"("slice"."__delta_news_review_review_run_input_sizes_awwgnqjy26"[]) IS 'the row probe of rule ReviewReviewRunInputSizes(root, scope) in ReviewReviewRunInput(root, scope) over the rows a write adds to ReviewReviewRunInputSizes';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_input_sizes_in_review_uzyxli24dj"("slice"."__delta_news_review_review_run_input_sizes_awwgnqjy26"[]) IS 'the row probe of rule ReviewReviewRunInputSizes(root, scope) in ReviewScope(root, scope) over the rows a write adds to ReviewReviewRunInputSizes';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_input_sizes_qdloeffcvn"() IS 'row probe of ReviewReviewRunInputSizes';
+
+COMMENT ON FUNCTION "slice"."__probe_review_review_run_input_sizes_in_review_55d7txyg5p"("slice"."__delta_olds_review_scope_3pgzubitiv"[]) IS 'the row probe of rule ReviewReviewRunInputSizes(root, scope) in ReviewScope(root, scope) over the rows a write removes from ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_save_input_in_review_step_rtyp47y2yz"("slice"."__delta_news_review_save_input_e3m6d7oh7g"[]) IS 'the row probe of rule ReviewSaveInput(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewSaveInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_save_input_in_review_step_dyerpwbjfk"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewSaveInput(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_save_input_in_review_step_j2bd3lhdyg"("slice"."__delta_news_review_save_input_e3m6d7oh7g"[]) IS 'the row probe of rule ReviewSaveInput(root, step) in ReviewStep(root, step) where Logic.eq(kind, "Save") over the rows a write adds to ReviewSaveInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_save_input_in_review_step_5x5e2on4uq"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewSaveInput(root, step) in ReviewStep(root, step) where Logic.eq(kind, "Save") over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_save_output_in_review_done_rb2zgl6rem"("slice"."__delta_olds_review_done_d3wae662r6"[]) IS 'the row probe of rule ReviewSaveOutput(root, step) in ReviewDone(root, step) over the rows a write removes from ReviewDone';
+
+COMMENT ON FUNCTION "slice"."__probe_review_done_trr6hptowb"() IS 'row probe of ReviewDone';
+
+COMMENT ON FUNCTION "slice"."__probe_review_save_output_in_review_done_idfoin5bul"("slice"."__delta_news_review_save_output_uesurm2ycw"[]) IS 'the row probe of rule ReviewSaveOutput(root, step) in ReviewDone(root, step) over the rows a write adds to ReviewSaveOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_save_output_in_review_save_input_eoyf5oqobc"("slice"."__delta_olds_review_save_input_dhvzl76lkl"[]) IS 'the row probe of rule ReviewSaveOutput(root, step) in ReviewSaveInput(root, step) over the rows a write removes from ReviewSaveInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_save_output_in_review_save_input_tye65ojygh"("slice"."__delta_news_review_save_output_uesurm2ycw"[]) IS 'the row probe of rule ReviewSaveOutput(root, step) in ReviewSaveInput(root, step) over the rows a write adds to ReviewSaveOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_save_output_in_review_step_spv7sctwuc"("slice"."__delta_news_review_save_output_uesurm2ycw"[]) IS 'the row probe of rule ReviewSaveOutput(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewSaveOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_save_output_ynwnsqvdoh"() IS 'row probe of ReviewSaveOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_save_output_in_review_step_zynajux26z"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewSaveOutput(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_saved_in_review_questions_finish_zqv6dzd2xk"("slice"."__delta_olds_review_questions_finish_output_mrsfyjbrk3"[]) IS 'the row probe of rule ReviewSaved(root, from) in ReviewQuestionsFinishOutput(root, step) over the rows a write removes from ReviewQuestionsFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_questions_finish_output_tn44xlmk4a"() IS 'row probe of ReviewQuestionsFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_saved_in_review_questions_finish_gbc7ly56n4"("slice"."__delta_news_review_saved_twoog3ljgw"[]) IS 'the row probe of rule ReviewSaved(root, from) in ReviewQuestionsFinishOutput(root, step) over the rows a write adds to ReviewSaved';
+
+COMMENT ON FUNCTION "slice"."__probe_review_saved_in_review_step_fc7renbcuh"("slice"."__delta_news_review_saved_twoog3ljgw"[]) IS 'the row probe of rule ReviewSaved(root, from) in ReviewStep(root, step) over the rows a write adds to ReviewSaved';
+
+COMMENT ON FUNCTION "slice"."__probe_review_saved_in_review_step_kcwmrt2lbl"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewSaved(root, from) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_saved_in_review_save_input_ijs4xvvmye"("slice"."__delta_olds_review_save_input_dhvzl76lkl"[]) IS 'the row probe of rule ReviewSaved(root, to) in ReviewSaveInput(root, step) over the rows a write removes from ReviewSaveInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_save_input_2ggrfnldep"() IS 'row probe of ReviewSaveInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_saved_in_review_save_input_l46xfmm66i"("slice"."__delta_news_review_saved_twoog3ljgw"[]) IS 'the row probe of rule ReviewSaved(root, to) in ReviewSaveInput(root, step) over the rows a write adds to ReviewSaved';
+
+COMMENT ON FUNCTION "slice"."__probe_review_saved_zfo3ht2hz3"() IS 'row probe of ReviewSaved';
+
+COMMENT ON FUNCTION "slice"."__probe_review_skipped_in_review_scope_uh7t5i3vjb"("slice"."__delta_olds_review_scope_3pgzubitiv"[]) IS 'the row probe of rule ReviewSkipped(root, scope) in ReviewScope(root, scope) over the rows a write removes from ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_skipped_in_review_scope_ub4f76ibyn"("slice"."__delta_news_review_skipped_a4ewwn6iaz"[]) IS 'the row probe of rule ReviewSkipped(root, scope) in ReviewScope(root, scope) over the rows a write adds to ReviewSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_review_skipped_2l7ubastyw"() IS 'row probe of ReviewSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_review_split_in_review_gather_output_4265i2mxq7"("slice"."__delta_olds_review_gather_output_6hrkpnea4h"[]) IS 'the row probe of rule ReviewSplit(root, from) in ReviewGatherOutput(root, step) over the rows a write removes from ReviewGatherOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_gather_output_b5nn4ln4nu"() IS 'row probe of ReviewGatherOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_split_in_review_gather_output_cpi63e6hgu"("slice"."__delta_news_review_split_sopioujcor"[]) IS 'the row probe of rule ReviewSplit(root, from) in ReviewGatherOutput(root, step) over the rows a write adds to ReviewSplit';
+
+COMMENT ON FUNCTION "slice"."__probe_review_split_in_review_step_wm57qrtdvj"("slice"."__delta_news_review_split_sopioujcor"[]) IS 'the row probe of rule ReviewSplit(root, from) in ReviewStep(root, step) over the rows a write adds to ReviewSplit';
+
+COMMENT ON FUNCTION "slice"."__probe_review_split_in_review_step_syzsyzr7dk"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewSplit(root, from) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_split_in_review_questions_input_mkrulfim6v"("slice"."__delta_olds_review_questions_input_3abkbmfzqn"[]) IS 'the row probe of rule ReviewSplit(root, to) in ReviewQuestionsInput(root, scope) over the rows a write removes from ReviewQuestionsInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_questions_input_ty577qpygw"() IS 'row probe of ReviewQuestionsInput';
+
+COMMENT ON FUNCTION "slice"."__probe_review_split_in_review_questions_input_g3jazw2ehj"("slice"."__delta_news_review_split_sopioujcor"[]) IS 'the row probe of rule ReviewSplit(root, to) in ReviewQuestionsInput(root, scope) over the rows a write adds to ReviewSplit';
+
+COMMENT ON FUNCTION "slice"."__probe_review_split_5jm6yyg65b"() IS 'row probe of ReviewSplit';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_scope_in_review_scope_rblui3nwce"("slice"."__delta_olds_review_scope_3pgzubitiv"[]) IS 'the row probe of rule ReviewStartScope(root, child) in ReviewScope(root, scope) over the rows a write removes from ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_scope_in_review_scope_arcv2upkoy"("slice"."__delta_news_review_start_scope_vggm3n7xna"[]) IS 'the row probe of rule ReviewStartScope(root, child) in ReviewScope(root, scope) over the rows a write adds to ReviewStartScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_scope_in_review_admitted_o4hf4ykabz"("slice"."__delta_olds_review_admitted_3zka4qsbop"[]) IS 'the row probe of rule ReviewStartScope(root, scope) in ReviewAdmitted(root, scope) over the rows a write removes from ReviewAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_scope_in_review_admitted_inxq4fsn4x"("slice"."__delta_news_review_start_scope_vggm3n7xna"[]) IS 'the row probe of rule ReviewStartScope(root, scope) in ReviewAdmitted(root, scope) over the rows a write adds to ReviewStartScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_scope_in_review_scope_wkgqkpifqp"("slice"."__delta_olds_review_scope_3pgzubitiv"[]) IS 'the row probe of rule ReviewStartScope(root, scope) in ReviewScope(root, scope) over the rows a write removes from ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_scope_in_review_scope_6p65nckezg"("slice"."__delta_news_review_start_scope_vggm3n7xna"[]) IS 'the row probe of rule ReviewStartScope(root, scope) in ReviewScope(root, scope) over the rows a write adds to ReviewStartScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_scope_rx5zerdfs7"() IS 'row probe of ReviewStartScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_step_in_review_admitted_lghhqz73vl"("slice"."__delta_olds_review_admitted_3zka4qsbop"[]) IS 'the row probe of rule ReviewStartStep(root, scope) in ReviewAdmitted(root, scope) over the rows a write removes from ReviewAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_step_in_review_admitted_4lcw6ukh4o"("slice"."__delta_news_review_start_step_sdkvhem2pc"[]) IS 'the row probe of rule ReviewStartStep(root, scope) in ReviewAdmitted(root, scope) over the rows a write adds to ReviewStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_step_in_review_scope_skbp2542mm"("slice"."__delta_olds_review_scope_3pgzubitiv"[]) IS 'the row probe of rule ReviewStartStep(root, scope) in ReviewScope(root, scope) over the rows a write removes from ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_step_in_review_scope_3pjyfnrwjq"("slice"."__delta_news_review_start_step_sdkvhem2pc"[]) IS 'the row probe of rule ReviewStartStep(root, scope) in ReviewScope(root, scope) over the rows a write adds to ReviewStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_step_in_review_step_3xnejp2dyt"("slice"."__delta_news_review_start_step_sdkvhem2pc"[]) IS 'the row probe of rule ReviewStartStep(root, step) in ReviewStep(root, step) over the rows a write adds to ReviewStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_step_4c6rjhl5qw"() IS 'row probe of ReviewStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_start_step_in_review_step_zyen6q6o2w"("slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the row probe of rule ReviewStartStep(root, step) in ReviewStep(root, step) over the rows a write removes from ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_step_in_review_admitted_ihp5o3ujxg"("slice"."__delta_olds_review_admitted_3zka4qsbop"[]) IS 'the row probe of rule ReviewStep(root, scope) in ReviewAdmitted(root, scope) over the rows a write removes from ReviewAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_review_admitted_k25dvfoyol"() IS 'row probe of ReviewAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_review_step_in_review_admitted_nxfarhwbph"("slice"."__delta_news_review_step_s463qkvvuu"[]) IS 'the row probe of rule ReviewStep(root, scope) in ReviewAdmitted(root, scope) over the rows a write adds to ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_step_in_review_scope_o3omdz6guj"("slice"."__delta_olds_review_scope_3pgzubitiv"[]) IS 'the row probe of rule ReviewStep(root, scope) in ReviewScope(root, scope) over the rows a write removes from ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_step_in_review_scope_jtf7j7n7re"("slice"."__delta_news_review_step_s463qkvvuu"[]) IS 'the row probe of rule ReviewStep(root, scope) in ReviewScope(root, scope) over the rows a write adds to ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_step_w4busdrat2"() IS 'row probe of ReviewStep';
+
+COMMENT ON FUNCTION "slice"."__probe_review_within_in_review_scope_rled5si7fk"("slice"."__delta_olds_review_scope_3pgzubitiv"[]) IS 'the row probe of rule ReviewWithin(root, parent) in ReviewScope(root, scope) over the rows a write removes from ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_within_in_review_scope_hxo56hqq6b"("slice"."__delta_news_review_within_tgucgg424m"[]) IS 'the row probe of rule ReviewWithin(root, parent) in ReviewScope(root, scope) over the rows a write adds to ReviewWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_review_within_in_review_scope_oqnloa7k3y"("slice"."__delta_olds_review_scope_3pgzubitiv"[]) IS 'the row probe of rule ReviewWithin(root, scope) in ReviewScope(root, scope) over the rows a write removes from ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_scope_io63gby5x2"() IS 'row probe of ReviewScope';
+
+COMMENT ON FUNCTION "slice"."__probe_review_within_in_review_scope_lmj5zn2wcc"("slice"."__delta_news_review_within_tgucgg424m"[]) IS 'the row probe of rule ReviewWithin(root, scope) in ReviewScope(root, scope) over the rows a write adds to ReviewWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_review_within_aqygaxenej"() IS 'row probe of ReviewWithin';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_admitted_in_sync_scope_wxcetw2nca"("slice"."__delta_news_sync_admitted_g65tyfhpjb"[]) IS 'the row probe of rule SyncAdmitted(root, scope) in SyncScope(root, scope) over the rows a write adds to SyncAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_admitted_in_sync_scope_dbfqfza2wf"("slice"."__delta_olds_sync_scope_tgror7smcr"[]) IS 'the row probe of rule SyncAdmitted(root, scope) in SyncScope(root, scope) over the rows a write removes from SyncScope';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_build_input_in_sync_step_vjilsqmwfg"("slice"."__delta_news_sync_build_input_dchfnojkw3"[]) IS 'the row probe of rule SyncBuildInput(root, step) in SyncStep(root, step) over the rows a write adds to SyncBuildInput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_build_input_in_sync_step_acywp4ruwn"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncBuildInput(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_build_input_in_sync_step_6bpue5jbtg"("slice"."__delta_news_sync_build_input_dchfnojkw3"[]) IS 'the row probe of rule SyncBuildInput(root, step) in SyncStep(root, step) where Logic.eq(kind, "Build") over the rows a write adds to SyncBuildInput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_build_input_in_sync_step_7ljyxz6jen"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncBuildInput(root, step) in SyncStep(root, step) where Logic.eq(kind, "Build") over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_build_output_in_sync_build_input_47rmlmpurz"("slice"."__delta_olds_sync_build_input_tnnttqz4zg"[]) IS 'the row probe of rule SyncBuildOutput(root, step) in SyncBuildInput(root, step) over the rows a write removes from SyncBuildInput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_build_input_q4ovy2a7pu"() IS 'row probe of SyncBuildInput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_build_output_in_sync_build_input_pm3ugoaiio"("slice"."__delta_news_sync_build_output_ipcnt5vghb"[]) IS 'the row probe of rule SyncBuildOutput(root, step) in SyncBuildInput(root, step) over the rows a write adds to SyncBuildOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_build_output_in_sync_done_c36d6yhypa"("slice"."__delta_news_sync_build_output_ipcnt5vghb"[]) IS 'the row probe of rule SyncBuildOutput(root, step) in SyncDone(root, step) over the rows a write adds to SyncBuildOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_build_output_in_sync_done_2f2tfx6gly"("slice"."__delta_olds_sync_done_z3yuopnv5f"[]) IS 'the row probe of rule SyncBuildOutput(root, step) in SyncDone(root, step) over the rows a write removes from SyncDone';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_build_output_in_sync_step_hdd64ces3r"("slice"."__delta_news_sync_build_output_ipcnt5vghb"[]) IS 'the row probe of rule SyncBuildOutput(root, step) in SyncStep(root, step) over the rows a write adds to SyncBuildOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_build_output_ql274shycp"() IS 'row probe of SyncBuildOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_build_output_in_sync_step_luf7wc5ps6"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncBuildOutput(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_claim_in_sync_step_pxfq45jtod"("slice"."__delta_news_sync_claim_fxgrkkev5f"[]) IS 'the row probe of rule SyncClaim(root, step) in SyncStep(root, step) over the rows a write adds to SyncClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_claim_in_sync_step_uypgnl3avw"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncClaim(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_copy_input_in_sync_step_o2c6pq6wwy"("slice"."__delta_news_sync_copy_input_gb73i54bd2"[]) IS 'the row probe of rule SyncCopyInput(root, step) in SyncStep(root, step) over the rows a write adds to SyncCopyInput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_copy_input_in_sync_step_eqz22utxjz"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncCopyInput(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_copy_input_in_sync_step_j5236h6omx"("slice"."__delta_news_sync_copy_input_gb73i54bd2"[]) IS 'the row probe of rule SyncCopyInput(root, step) in SyncStep(root, step) where Logic.eq(kind, "Copy") over the rows a write adds to SyncCopyInput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_copy_input_in_sync_step_3lz4p2kyoq"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncCopyInput(root, step) in SyncStep(root, step) where Logic.eq(kind, "Copy") over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_copy_output_in_sync_copy_input_iu7hrrmky6"("slice"."__delta_olds_sync_copy_input_hcefjfhi7p"[]) IS 'the row probe of rule SyncCopyOutput(root, step) in SyncCopyInput(root, step) over the rows a write removes from SyncCopyInput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_copy_input_cvuztatgmd"() IS 'row probe of SyncCopyInput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_copy_output_in_sync_copy_input_hlyyaikjyo"("slice"."__delta_news_sync_copy_output_imfipw6eqk"[]) IS 'the row probe of rule SyncCopyOutput(root, step) in SyncCopyInput(root, step) over the rows a write adds to SyncCopyOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_copy_output_in_sync_done_5ve6mdttip"("slice"."__delta_news_sync_copy_output_imfipw6eqk"[]) IS 'the row probe of rule SyncCopyOutput(root, step) in SyncDone(root, step) over the rows a write adds to SyncCopyOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_copy_output_in_sync_done_urismdlrik"("slice"."__delta_olds_sync_done_z3yuopnv5f"[]) IS 'the row probe of rule SyncCopyOutput(root, step) in SyncDone(root, step) over the rows a write removes from SyncDone';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_copy_output_in_sync_step_gjtgf7rdv2"("slice"."__delta_news_sync_copy_output_imfipw6eqk"[]) IS 'the row probe of rule SyncCopyOutput(root, step) in SyncStep(root, step) over the rows a write adds to SyncCopyOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_copy_output_6hzxnjqdkh"() IS 'row probe of SyncCopyOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_copy_output_in_sync_step_564pmqxmj2"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncCopyOutput(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_done_in_sync_result_thtsqcbykx"("slice"."__delta_news_sync_done_bzfotc3ioa"[]) IS 'the row probe of rule SyncDone(root, step) in SyncResult(root, step) where Logic.eq(outcome, "done") over the rows a write adds to SyncDone';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_done_in_sync_result_lidi2lokga"("slice"."__delta_olds_sync_result_u3qghclc2w"[]) IS 'the row probe of rule SyncDone(root, step) in SyncResult(root, step) where Logic.eq(outcome, "done") over the rows a write removes from SyncResult';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_done_in_sync_step_blz4bnqbm3"("slice"."__delta_news_sync_done_bzfotc3ioa"[]) IS 'the row probe of rule SyncDone(root, step) in SyncStep(root, step) over the rows a write adds to SyncDone';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_done_in_sync_step_yhxl7yi6l5"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncDone(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_ended_in_sync_step_62hrfu2ehr"("slice"."__delta_news_sync_ended_k65tyajmzs"[]) IS 'the row probe of rule SyncEnded(root, step) in SyncStep(root, step) over the rows a write adds to SyncEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_ended_in_sync_step_643kvepg6c"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncEnded(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_ended_in_sync_claim_opp5yf5rs5"("slice"."__delta_olds_sync_claim_mngtwtyh2v"[]) IS 'the row probe of rule SyncEnded(root, step, attempt) in SyncClaim(root, step, attempt) over the rows a write removes from SyncClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_ended_in_sync_claim_scazw3cywo"("slice"."__delta_news_sync_ended_k65tyajmzs"[]) IS 'the row probe of rule SyncEnded(root, step, attempt) in SyncClaim(root, step, attempt) over the rows a write adds to SyncEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_exclusive_key_in_sync_scope_mnapx36hve"("slice"."__delta_news_sync_exclusive_key_zxfsyy5sci"[]) IS 'the row probe of rule SyncExclusiveKey(root, scope) in SyncScope(root, scope) over the rows a write adds to SyncExclusiveKey';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_exclusive_key_juiscqdrgh"() IS 'row probe of SyncExclusiveKey';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_exclusive_key_in_sync_scope_i3yilylkrq"("slice"."__delta_olds_sync_scope_tgror7smcr"[]) IS 'the row probe of rule SyncExclusiveKey(root, scope) in SyncScope(root, scope) over the rows a write removes from SyncScope';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_exhausted_in_sync_failed_rq6tpgbhoq"("slice"."__delta_news_sync_exhausted_et7f36qois"[]) IS 'the row probe of rule SyncExhausted(root, step) in SyncFailed(root, step) over the rows a write adds to SyncExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_exhausted_in_sync_failed_2ul2mgd4wj"("slice"."__delta_olds_sync_failed_tgvpigjujj"[]) IS 'the row probe of rule SyncExhausted(root, step) in SyncFailed(root, step) over the rows a write removes from SyncFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_exhausted_in_sync_step_k7vqvk7slx"("slice"."__delta_news_sync_exhausted_et7f36qois"[]) IS 'the row probe of rule SyncExhausted(root, step) in SyncStep(root, step) over the rows a write adds to SyncExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_exhausted_ddvesjpqyi"() IS 'row probe of SyncExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_exhausted_in_sync_step_j3onmliuug"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncExhausted(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_failed_in_sync_result_qc3q4wbwfy"("slice"."__delta_news_sync_failed_ktwjp7vbbg"[]) IS 'the row probe of rule SyncFailed(root, step) in SyncResult(root, step) where Logic.eq(outcome, "failed") over the rows a write adds to SyncFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_failed_in_sync_result_mselqedivv"("slice"."__delta_olds_sync_result_u3qghclc2w"[]) IS 'the row probe of rule SyncFailed(root, step) in SyncResult(root, step) where Logic.eq(outcome, "failed") over the rows a write removes from SyncResult';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_failed_in_sync_step_4kc22a3u4z"("slice"."__delta_news_sync_failed_ktwjp7vbbg"[]) IS 'the row probe of rule SyncFailed(root, step) in SyncStep(root, step) over the rows a write adds to SyncFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_failed_in_sync_step_k6f4yunhtb"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncFailed(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_fenced_in_sync_step_ndep4oighz"("slice"."__delta_news_sync_fenced_sso4lf23ui"[]) IS 'the row probe of rule SyncFenced(root, step) in SyncStep(root, step) over the rows a write adds to SyncFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_fenced_in_sync_step_wzet4ie4cr"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncFenced(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_fenced_in_sync_ended_bn3stq7uhr"("slice"."__delta_olds_sync_ended_rghto3vli4"[]) IS 'the row probe of rule SyncFenced(root, step, attempt) in SyncEnded(root, step, attempt) over the rows a write removes from SyncEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_fenced_in_sync_ended_5yuex46dme"("slice"."__delta_news_sync_fenced_sso4lf23ui"[]) IS 'the row probe of rule SyncFenced(root, step, attempt) in SyncEnded(root, step, attempt) over the rows a write adds to SyncFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_fenced_bqfh5dqgwr"() IS 'row probe of SyncFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_finish_in_sync_admitted_ytdazn55af"("slice"."__delta_olds_sync_admitted_dmxcq4y32t"[]) IS 'the row probe of rule SyncFinish(root, scope) in SyncAdmitted(root, scope) over the rows a write removes from SyncAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_finish_in_sync_admitted_bhuwmbv47b"("slice"."__delta_news_sync_finish_cyy57ornwi"[]) IS 'the row probe of rule SyncFinish(root, scope) in SyncAdmitted(root, scope) over the rows a write adds to SyncFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_finish_in_sync_scope_pnpsvhe632"("slice"."__delta_news_sync_finish_cyy57ornwi"[]) IS 'the row probe of rule SyncFinish(root, scope) in SyncScope(root, scope) over the rows a write adds to SyncFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_finish_in_sync_scope_g7ancfakcz"("slice"."__delta_olds_sync_scope_tgror7smcr"[]) IS 'the row probe of rule SyncFinish(root, scope) in SyncScope(root, scope) over the rows a write removes from SyncScope';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_finish_in_sync_step_2kauyg2asi"("slice"."__delta_news_sync_finish_cyy57ornwi"[]) IS 'the row probe of rule SyncFinish(root, step) in SyncStep(root, step) over the rows a write adds to SyncFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_finish_ev3qzpauo6"() IS 'row probe of SyncFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_finish_in_sync_step_qg2sa6h54c"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncFinish(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_gold_finish_output_in_sync_done_uapcyg35c6"("slice"."__delta_olds_sync_done_z3yuopnv5f"[]) IS 'the row probe of rule SyncGoldFinishOutput(root, step) in SyncDone(root, step) over the rows a write removes from SyncDone';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_gold_finish_output_in_sync_done_34o4vfo6pz"("slice"."__delta_news_sync_gold_finish_output_sl7vqqn6z7"[]) IS 'the row probe of rule SyncGoldFinishOutput(root, step) in SyncDone(root, step) over the rows a write adds to SyncGoldFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_gold_finish_output_in_sync_step_au5ppwud6v"("slice"."__delta_news_sync_gold_finish_output_sl7vqqn6z7"[]) IS 'the row probe of rule SyncGoldFinishOutput(root, step) in SyncStep(root, step) over the rows a write adds to SyncGoldFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_gold_finish_output_74rf772gxg"() IS 'row probe of SyncGoldFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_gold_finish_output_in_sync_step_oboh3putby"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncGoldFinishOutput(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_gold_input_in_sync_scope_5ruwzgx4d6"("slice"."__delta_news_sync_gold_input_aooexp73co"[]) IS 'the row probe of rule SyncGoldInput(root, scope) in SyncScope(root, scope) over the rows a write adds to SyncGoldInput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_gold_input_6sknkdr6nj"() IS 'row probe of SyncGoldInput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_gold_input_in_sync_scope_oqw4du7u6x"("slice"."__delta_olds_sync_scope_tgror7smcr"[]) IS 'the row probe of rule SyncGoldInput(root, scope) in SyncScope(root, scope) over the rows a write removes from SyncScope';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_held_in_sync_result_b3oyawwz26"("slice"."__delta_news_sync_held_bxb7wczo2t"[]) IS 'the row probe of rule SyncHeld(root, step) in SyncResult(root, step) over the rows a write adds to SyncHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_held_in_sync_result_4wwgxolayc"("slice"."__delta_olds_sync_result_u3qghclc2w"[]) IS 'the row probe of rule SyncHeld(root, step) in SyncResult(root, step) over the rows a write removes from SyncResult';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_held_in_sync_step_c446om7dp4"("slice"."__delta_news_sync_held_bxb7wczo2t"[]) IS 'the row probe of rule SyncHeld(root, step) in SyncStep(root, step) over the rows a write adds to SyncHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_held_in_sync_step_lmllqjg7vn"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncHeld(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_held_in_sync_claim_np666h44rw"("slice"."__delta_olds_sync_claim_mngtwtyh2v"[]) IS 'the row probe of rule SyncHeld(root, step, attempt) in SyncClaim(root, step, attempt) over the rows a write removes from SyncClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_claim_33vusvge64"() IS 'row probe of SyncClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_held_in_sync_claim_awwzt4r7ae"("slice"."__delta_news_sync_held_bxb7wczo2t"[]) IS 'the row probe of rule SyncHeld(root, step, attempt) in SyncClaim(root, step, attempt) over the rows a write adds to SyncHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_held_kyy6bc764l"() IS 'row probe of SyncHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_refusal_in_sync_failed_5dvtd2eczp"("slice"."__delta_olds_sync_failed_tgvpigjujj"[]) IS 'the row probe of rule SyncRefusal(root, step) in SyncFailed(root, step) over the rows a write removes from SyncFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_failed_zj47v3xtwe"() IS 'row probe of SyncFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_refusal_in_sync_failed_e27mwovwpr"("slice"."__delta_news_sync_refusal_qhxuadzllu"[]) IS 'the row probe of rule SyncRefusal(root, step) in SyncFailed(root, step) over the rows a write adds to SyncRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_refusal_in_sync_step_vzquvvcn56"("slice"."__delta_news_sync_refusal_qhxuadzllu"[]) IS 'the row probe of rule SyncRefusal(root, step) in SyncStep(root, step) over the rows a write adds to SyncRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_refusal_qz7drustmd"() IS 'row probe of SyncRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_refusal_in_sync_step_ruoqjcqunm"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncRefusal(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_result_in_sync_step_qs4dfzzvkw"("slice"."__delta_news_sync_result_zejlhbylie"[]) IS 'the row probe of rule SyncResult(root, step) in SyncStep(root, step) over the rows a write adds to SyncResult';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_result_zwna4aiecn"() IS 'row probe of SyncResult';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_result_in_sync_step_qcyfam4bvy"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncResult(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_retry_in_sync_step_w4vqgxvdtp"("slice"."__delta_news_sync_retry_6i7t4so3w2"[]) IS 'the row probe of rule SyncRetry(root, step) in SyncStep(root, step) over the rows a write adds to SyncRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_retry_in_sync_step_i3mern6hdf"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncRetry(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_retry_in_sync_ended_nicsaqa6pk"("slice"."__delta_olds_sync_ended_rghto3vli4"[]) IS 'the row probe of rule SyncRetry(root, step, attempt) in SyncEnded(root, step, attempt) over the rows a write removes from SyncEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_ended_ytgjy3j6za"() IS 'row probe of SyncEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_retry_in_sync_ended_hrxwuyco4j"("slice"."__delta_news_sync_retry_6i7t4so3w2"[]) IS 'the row probe of rule SyncRetry(root, step, attempt) in SyncEnded(root, step, attempt) over the rows a write adds to SyncRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_retry_2l2hyi55cf"() IS 'row probe of SyncRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_skipped_in_sync_scope_wp74qagccq"("slice"."__delta_olds_sync_scope_tgror7smcr"[]) IS 'the row probe of rule SyncSkipped(root, scope) in SyncScope(root, scope) over the rows a write removes from SyncScope';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_skipped_in_sync_scope_ybazh72ssy"("slice"."__delta_news_sync_skipped_46k3xqktwm"[]) IS 'the row probe of rule SyncSkipped(root, scope) in SyncScope(root, scope) over the rows a write adds to SyncSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_skipped_by3mzhgi6f"() IS 'row probe of SyncSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_start_step_in_sync_admitted_r5n6xktfx3"("slice"."__delta_olds_sync_admitted_dmxcq4y32t"[]) IS 'the row probe of rule SyncStartStep(root, scope) in SyncAdmitted(root, scope) over the rows a write removes from SyncAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_start_step_in_sync_admitted_soqm6elzco"("slice"."__delta_news_sync_start_step_xg5k5fsvrk"[]) IS 'the row probe of rule SyncStartStep(root, scope) in SyncAdmitted(root, scope) over the rows a write adds to SyncStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_start_step_in_sync_scope_wqlcec2t7v"("slice"."__delta_olds_sync_scope_tgror7smcr"[]) IS 'the row probe of rule SyncStartStep(root, scope) in SyncScope(root, scope) over the rows a write removes from SyncScope';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_start_step_in_sync_scope_lbtaeqomvy"("slice"."__delta_news_sync_start_step_xg5k5fsvrk"[]) IS 'the row probe of rule SyncStartStep(root, scope) in SyncScope(root, scope) over the rows a write adds to SyncStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_start_step_in_sync_step_mlgahmomay"("slice"."__delta_news_sync_start_step_xg5k5fsvrk"[]) IS 'the row probe of rule SyncStartStep(root, step) in SyncStep(root, step) over the rows a write adds to SyncStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_start_step_s3civ2pz3q"() IS 'row probe of SyncStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_start_step_in_sync_step_oobgwbkz2p"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncStartStep(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_step_in_sync_admitted_64xlzlheqp"("slice"."__delta_olds_sync_admitted_dmxcq4y32t"[]) IS 'the row probe of rule SyncStep(root, scope) in SyncAdmitted(root, scope) over the rows a write removes from SyncAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_admitted_y2z3lyyexj"() IS 'row probe of SyncAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_step_in_sync_admitted_x4rj2xru6n"("slice"."__delta_news_sync_step_lea267drgz"[]) IS 'the row probe of rule SyncStep(root, scope) in SyncAdmitted(root, scope) over the rows a write adds to SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_step_in_sync_scope_kghuco4uci"("slice"."__delta_olds_sync_scope_tgror7smcr"[]) IS 'the row probe of rule SyncStep(root, scope) in SyncScope(root, scope) over the rows a write removes from SyncScope';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_step_in_sync_scope_gnudy3izr2"("slice"."__delta_news_sync_step_lea267drgz"[]) IS 'the row probe of rule SyncStep(root, scope) in SyncScope(root, scope) over the rows a write adds to SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_sync_run_finish_output_in_sync_done_dv3dfu2by7"("slice"."__delta_olds_sync_done_z3yuopnv5f"[]) IS 'the row probe of rule SyncSyncRunFinishOutput(root, step) in SyncDone(root, step) over the rows a write removes from SyncDone';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_done_bgsft4wpvk"() IS 'row probe of SyncDone';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_sync_run_finish_output_in_sync_done_tvwz23nv4y"("slice"."__delta_news_sync_sync_run_finish_output_52xji53mif"[]) IS 'the row probe of rule SyncSyncRunFinishOutput(root, step) in SyncDone(root, step) over the rows a write adds to SyncSyncRunFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_sync_run_finish_output_in_sync_step_hhzbqs6lss"("slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the row probe of rule SyncSyncRunFinishOutput(root, step) in SyncStep(root, step) over the rows a write removes from SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_step_z6oe5pgt6e"() IS 'row probe of SyncStep';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_sync_run_finish_output_in_sync_step_estlq33j5c"("slice"."__delta_news_sync_sync_run_finish_output_52xji53mif"[]) IS 'the row probe of rule SyncSyncRunFinishOutput(root, step) in SyncStep(root, step) over the rows a write adds to SyncSyncRunFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_sync_run_finish_output_ama7au3cdo"() IS 'row probe of SyncSyncRunFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_sync_run_input_in_sync_scope_safb24mbjo"("slice"."__delta_olds_sync_scope_tgror7smcr"[]) IS 'the row probe of rule SyncSyncRunInput(root, scope) in SyncScope(root, scope) over the rows a write removes from SyncScope';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_scope_ck6svikknt"() IS 'row probe of SyncScope';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_sync_run_input_in_sync_scope_go6pcykktz"("slice"."__delta_news_sync_sync_run_input_kcexe6pkhl"[]) IS 'the row probe of rule SyncSyncRunInput(root, scope) in SyncScope(root, scope) over the rows a write adds to SyncSyncRunInput';
+
+COMMENT ON FUNCTION "slice"."__probe_sync_sync_run_input_prkpirty6n"() IS 'row probe of SyncSyncRunInput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_admitted_in_writeback_scope_cmezdw3nfo"("slice"."__delta_news_writeback_admitted_x4cdvrp3r5"[]) IS 'the row probe of rule WritebackAdmitted(root, scope) in WritebackScope(root, scope) over the rows a write adds to WritebackAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_admitted_in_writeback_scope_4nbybfbj54"("slice"."__delta_olds_writeback_scope_zy6d5nsd6k"[]) IS 'the row probe of rule WritebackAdmitted(root, scope) in WritebackScope(root, scope) over the rows a write removes from WritebackScope';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_claim_in_writeback_step_imnkkyxk4r"("slice"."__delta_news_writeback_claim_gudhcj2zk4"[]) IS 'the row probe of rule WritebackClaim(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_claim_in_writeback_step_q6tzjkz7ju"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackClaim(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_deliver_input_in_writeback_step_ccl5ayixy6"("slice"."__delta_news_writeback_deliver_input_mu32g7dkd2"[]) IS 'the row probe of rule WritebackDeliverInput(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackDeliverInput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_deliver_input_in_writeback_step_fztnqbi26p"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackDeliverInput(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_deliver_input_in_writeback_step_b4fad3ldak"("slice"."__delta_news_writeback_deliver_input_mu32g7dkd2"[]) IS 'the row probe of rule WritebackDeliverInput(root, step) in WritebackStep(root, step) where Logic.eq(kind, "Deliver") over the rows a write adds to WritebackDeliverInput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_deliver_input_in_writeback_step_osahlxxfob"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackDeliverInput(root, step) in WritebackStep(root, step) where Logic.eq(kind, "Deliver") over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_deliver_output_in_writeback_cygtfqvnkf"("slice"."__delta_olds_writeback_deliver_input_t74jbsusqm"[]) IS 'the row probe of rule WritebackDeliverOutput(root, step) in WritebackDeliverInput(root, step) over the rows a write removes from WritebackDeliverInput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_deliver_input_3pa4ouoeys"() IS 'row probe of WritebackDeliverInput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_deliver_output_in_writeback_l4rpvifmwc"("slice"."__delta_news_writeback_deliver_output_pdrausng56"[]) IS 'the row probe of rule WritebackDeliverOutput(root, step) in WritebackDeliverInput(root, step) over the rows a write adds to WritebackDeliverOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_deliver_output_in_writeback_done_qogfsrvwbb"("slice"."__delta_news_writeback_deliver_output_pdrausng56"[]) IS 'the row probe of rule WritebackDeliverOutput(root, step) in WritebackDone(root, step) over the rows a write adds to WritebackDeliverOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_deliver_output_in_writeback_done_zksasbhlq5"("slice"."__delta_olds_writeback_done_nrw5tliwvb"[]) IS 'the row probe of rule WritebackDeliverOutput(root, step) in WritebackDone(root, step) over the rows a write removes from WritebackDone';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_deliver_output_in_writeback_step_262iks66c5"("slice"."__delta_news_writeback_deliver_output_pdrausng56"[]) IS 'the row probe of rule WritebackDeliverOutput(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackDeliverOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_deliver_output_grfd465qvl"() IS 'row probe of WritebackDeliverOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_deliver_output_in_writeback_step_p3fnti6ezd"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackDeliverOutput(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_done_in_writeback_result_trukfof25a"("slice"."__delta_news_writeback_done_4uaxjmf775"[]) IS 'the row probe of rule WritebackDone(root, step) in WritebackResult(root, step) where Logic.eq(outcome, "done") over the rows a write adds to WritebackDone';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_done_in_writeback_result_ladismpguy"("slice"."__delta_olds_writeback_result_xuzqnbgixz"[]) IS 'the row probe of rule WritebackDone(root, step) in WritebackResult(root, step) where Logic.eq(outcome, "done") over the rows a write removes from WritebackResult';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_done_in_writeback_step_hsih3vfni7"("slice"."__delta_news_writeback_done_4uaxjmf775"[]) IS 'the row probe of rule WritebackDone(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackDone';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_done_in_writeback_step_6n4qkql3y6"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackDone(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_ended_in_writeback_step_xjmo6tyxks"("slice"."__delta_news_writeback_ended_jpokkduuxc"[]) IS 'the row probe of rule WritebackEnded(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_ended_in_writeback_step_tq54v7qfz5"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackEnded(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_ended_in_writeback_claim_yvt26uyopr"("slice"."__delta_olds_writeback_claim_isja72ldjh"[]) IS 'the row probe of rule WritebackEnded(root, step, attempt) in WritebackClaim(root, step, attempt) over the rows a write removes from WritebackClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_ended_in_writeback_claim_6rce55vxcx"("slice"."__delta_news_writeback_ended_jpokkduuxc"[]) IS 'the row probe of rule WritebackEnded(root, step, attempt) in WritebackClaim(root, step, attempt) over the rows a write adds to WritebackEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_exhausted_in_writeback_failed_wflx5hnan2"("slice"."__delta_news_writeback_exhausted_jly2fdfipi"[]) IS 'the row probe of rule WritebackExhausted(root, step) in WritebackFailed(root, step) over the rows a write adds to WritebackExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_exhausted_in_writeback_failed_covfn752vf"("slice"."__delta_olds_writeback_failed_tn7h264mje"[]) IS 'the row probe of rule WritebackExhausted(root, step) in WritebackFailed(root, step) over the rows a write removes from WritebackFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_exhausted_in_writeback_step_6l5sswfcfj"("slice"."__delta_news_writeback_exhausted_jly2fdfipi"[]) IS 'the row probe of rule WritebackExhausted(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_exhausted_hvmtjwja5n"() IS 'row probe of WritebackExhausted';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_exhausted_in_writeback_step_osvavqlvuk"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackExhausted(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_failed_in_writeback_result_3fryhhfjlz"("slice"."__delta_news_writeback_failed_jw6wzdvqfr"[]) IS 'the row probe of rule WritebackFailed(root, step) in WritebackResult(root, step) where Logic.eq(outcome, "failed") over the rows a write adds to WritebackFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_failed_in_writeback_result_ctyiac4gyp"("slice"."__delta_olds_writeback_result_xuzqnbgixz"[]) IS 'the row probe of rule WritebackFailed(root, step) in WritebackResult(root, step) where Logic.eq(outcome, "failed") over the rows a write removes from WritebackResult';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_failed_in_writeback_step_jngj6zlpwk"("slice"."__delta_news_writeback_failed_jw6wzdvqfr"[]) IS 'the row probe of rule WritebackFailed(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_failed_in_writeback_step_i5lkaybjjm"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackFailed(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_fenced_in_writeback_step_h7p4hv6fbx"("slice"."__delta_news_writeback_fenced_33b743tfcq"[]) IS 'the row probe of rule WritebackFenced(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_fenced_in_writeback_step_fr774padbt"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackFenced(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_fenced_in_writeback_ended_osyls3o3ls"("slice"."__delta_olds_writeback_ended_4l4z5xhc4l"[]) IS 'the row probe of rule WritebackFenced(root, step, attempt) in WritebackEnded(root, step, attempt) over the rows a write removes from WritebackEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_fenced_in_writeback_ended_6cr372dj75"("slice"."__delta_news_writeback_fenced_33b743tfcq"[]) IS 'the row probe of rule WritebackFenced(root, step, attempt) in WritebackEnded(root, step, attempt) over the rows a write adds to WritebackFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_fenced_rae5nvkzlb"() IS 'row probe of WritebackFenced';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_finish_in_writeback_admitted_pbyixsqtzt"("slice"."__delta_olds_writeback_admitted_6oliosdnad"[]) IS 'the row probe of rule WritebackFinish(root, scope) in WritebackAdmitted(root, scope) over the rows a write removes from WritebackAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_finish_in_writeback_admitted_dvibdpivtb"("slice"."__delta_news_writeback_finish_lhlomg7veu"[]) IS 'the row probe of rule WritebackFinish(root, scope) in WritebackAdmitted(root, scope) over the rows a write adds to WritebackFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_finish_in_writeback_scope_n5bacfo5vm"("slice"."__delta_news_writeback_finish_lhlomg7veu"[]) IS 'the row probe of rule WritebackFinish(root, scope) in WritebackScope(root, scope) over the rows a write adds to WritebackFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_finish_in_writeback_scope_xawtq4ltk6"("slice"."__delta_olds_writeback_scope_zy6d5nsd6k"[]) IS 'the row probe of rule WritebackFinish(root, scope) in WritebackScope(root, scope) over the rows a write removes from WritebackScope';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_finish_in_writeback_step_crwzz7a5h2"("slice"."__delta_news_writeback_finish_lhlomg7veu"[]) IS 'the row probe of rule WritebackFinish(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_finish_7befsdnw5w"() IS 'row probe of WritebackFinish';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_finish_in_writeback_step_xb46vqbjrl"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackFinish(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_held_in_writeback_result_lvkvimjepb"("slice"."__delta_news_writeback_held_j6n5mm7w6v"[]) IS 'the row probe of rule WritebackHeld(root, step) in WritebackResult(root, step) over the rows a write adds to WritebackHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_held_in_writeback_result_wovbr3k3k5"("slice"."__delta_olds_writeback_result_xuzqnbgixz"[]) IS 'the row probe of rule WritebackHeld(root, step) in WritebackResult(root, step) over the rows a write removes from WritebackResult';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_held_in_writeback_step_vtpoeufebl"("slice"."__delta_news_writeback_held_j6n5mm7w6v"[]) IS 'the row probe of rule WritebackHeld(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_held_in_writeback_step_rrevmjzukp"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackHeld(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_held_in_writeback_claim_dnemaf5jpv"("slice"."__delta_olds_writeback_claim_isja72ldjh"[]) IS 'the row probe of rule WritebackHeld(root, step, attempt) in WritebackClaim(root, step, attempt) over the rows a write removes from WritebackClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_claim_v6dz4osej2"() IS 'row probe of WritebackClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_held_in_writeback_claim_vbe7kapeuh"("slice"."__delta_news_writeback_held_j6n5mm7w6v"[]) IS 'the row probe of rule WritebackHeld(root, step, attempt) in WritebackClaim(root, step, attempt) over the rows a write adds to WritebackHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_held_g4l6fvxg2x"() IS 'row probe of WritebackHeld';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_refusal_in_writeback_failed_uvm27amtrx"("slice"."__delta_olds_writeback_failed_tn7h264mje"[]) IS 'the row probe of rule WritebackRefusal(root, step) in WritebackFailed(root, step) over the rows a write removes from WritebackFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_failed_h2ary27tf5"() IS 'row probe of WritebackFailed';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_refusal_in_writeback_failed_yap52mocrt"("slice"."__delta_news_writeback_refusal_djbon22su4"[]) IS 'the row probe of rule WritebackRefusal(root, step) in WritebackFailed(root, step) over the rows a write adds to WritebackRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_refusal_in_writeback_step_faw4gx6sq4"("slice"."__delta_news_writeback_refusal_djbon22su4"[]) IS 'the row probe of rule WritebackRefusal(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_refusal_odioh6ztps"() IS 'row probe of WritebackRefusal';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_refusal_in_writeback_step_3p4p6ixpn7"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackRefusal(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_result_in_writeback_step_3lfasu24qi"("slice"."__delta_news_writeback_result_erhltoq2we"[]) IS 'the row probe of rule WritebackResult(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackResult';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_result_kwtdajyzig"() IS 'row probe of WritebackResult';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_result_in_writeback_step_tadlz3exmi"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackResult(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_retry_in_writeback_step_pse2s6owcm"("slice"."__delta_news_writeback_retry_wh4y4go7td"[]) IS 'the row probe of rule WritebackRetry(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_retry_in_writeback_step_ttcf7eno5i"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackRetry(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_retry_in_writeback_ended_aq3txzopot"("slice"."__delta_olds_writeback_ended_4l4z5xhc4l"[]) IS 'the row probe of rule WritebackRetry(root, step, attempt) in WritebackEnded(root, step, attempt) over the rows a write removes from WritebackEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_ended_dbw54qxt4d"() IS 'row probe of WritebackEnded';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_retry_in_writeback_ended_y6lwe34nrs"("slice"."__delta_news_writeback_retry_wh4y4go7td"[]) IS 'the row probe of rule WritebackRetry(root, step, attempt) in WritebackEnded(root, step, attempt) over the rows a write adds to WritebackRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_retry_52oaqq3l23"() IS 'row probe of WritebackRetry';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_skipped_in_writeback_scope_3vgzbpwgnl"("slice"."__delta_olds_writeback_scope_zy6d5nsd6k"[]) IS 'the row probe of rule WritebackSkipped(root, scope) in WritebackScope(root, scope) over the rows a write removes from WritebackScope';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_skipped_in_writeback_scope_4qikldjspe"("slice"."__delta_news_writeback_skipped_gg56bnruf4"[]) IS 'the row probe of rule WritebackSkipped(root, scope) in WritebackScope(root, scope) over the rows a write adds to WritebackSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_skipped_pn4p7g4d2l"() IS 'row probe of WritebackSkipped';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_start_step_in_writeback_admitted_obwwsesdpn"("slice"."__delta_olds_writeback_admitted_6oliosdnad"[]) IS 'the row probe of rule WritebackStartStep(root, scope) in WritebackAdmitted(root, scope) over the rows a write removes from WritebackAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_start_step_in_writeback_admitted_lnhnx23n6y"("slice"."__delta_news_writeback_start_step_3wd5gg6ebp"[]) IS 'the row probe of rule WritebackStartStep(root, scope) in WritebackAdmitted(root, scope) over the rows a write adds to WritebackStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_start_step_in_writeback_scope_my6qpgbgq6"("slice"."__delta_olds_writeback_scope_zy6d5nsd6k"[]) IS 'the row probe of rule WritebackStartStep(root, scope) in WritebackScope(root, scope) over the rows a write removes from WritebackScope';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_start_step_in_writeback_scope_tcxcqdd3o5"("slice"."__delta_news_writeback_start_step_3wd5gg6ebp"[]) IS 'the row probe of rule WritebackStartStep(root, scope) in WritebackScope(root, scope) over the rows a write adds to WritebackStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_start_step_in_writeback_step_6xsmbr26of"("slice"."__delta_news_writeback_start_step_3wd5gg6ebp"[]) IS 'the row probe of rule WritebackStartStep(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_start_step_ebyo3i3gm3"() IS 'row probe of WritebackStartStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_start_step_in_writeback_step_bbgmswjsxz"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackStartStep(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_step_in_writeback_admitted_2opar2jcqs"("slice"."__delta_olds_writeback_admitted_6oliosdnad"[]) IS 'the row probe of rule WritebackStep(root, scope) in WritebackAdmitted(root, scope) over the rows a write removes from WritebackAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_admitted_d2gl6x44sk"() IS 'row probe of WritebackAdmitted';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_step_in_writeback_admitted_mdvdjdczas"("slice"."__delta_news_writeback_step_cp4uv7462j"[]) IS 'the row probe of rule WritebackStep(root, scope) in WritebackAdmitted(root, scope) over the rows a write adds to WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_step_in_writeback_scope_bbug5nux7t"("slice"."__delta_olds_writeback_scope_zy6d5nsd6k"[]) IS 'the row probe of rule WritebackStep(root, scope) in WritebackScope(root, scope) over the rows a write removes from WritebackScope';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_step_in_writeback_scope_awdjvnrhgq"("slice"."__delta_news_writeback_step_cp4uv7462j"[]) IS 'the row probe of rule WritebackStep(root, scope) in WritebackScope(root, scope) over the rows a write adds to WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_writeback_finish_output_in_djzhsjnlvu"("slice"."__delta_olds_writeback_done_nrw5tliwvb"[]) IS 'the row probe of rule WritebackWritebackFinishOutput(root, step) in WritebackDone(root, step) over the rows a write removes from WritebackDone';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_done_azxqwterdy"() IS 'row probe of WritebackDone';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_writeback_finish_output_in_cocbsw3sib"("slice"."__delta_news_writeback_writeback_finish_output_cmcemidwba"[]) IS 'the row probe of rule WritebackWritebackFinishOutput(root, step) in WritebackDone(root, step) over the rows a write adds to WritebackWritebackFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_writeback_finish_output_in_6wkrqnxbyj"("slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the row probe of rule WritebackWritebackFinishOutput(root, step) in WritebackStep(root, step) over the rows a write removes from WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_step_h2y3sqg4am"() IS 'row probe of WritebackStep';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_writeback_finish_output_in_w2jhg45tez"("slice"."__delta_news_writeback_writeback_finish_output_cmcemidwba"[]) IS 'the row probe of rule WritebackWritebackFinishOutput(root, step) in WritebackStep(root, step) over the rows a write adds to WritebackWritebackFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_writeback_finish_output_xs3aghbsdr"() IS 'row probe of WritebackWritebackFinishOutput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_writeback_input_in_writeback_scope_2m42wcqdsd"("slice"."__delta_olds_writeback_scope_zy6d5nsd6k"[]) IS 'the row probe of rule WritebackWritebackInput(root, scope) in WritebackScope(root, scope) over the rows a write removes from WritebackScope';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_scope_pch3uuhmql"() IS 'row probe of WritebackScope';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_writeback_input_in_writeback_scope_haqpfpseuw"("slice"."__delta_news_writeback_writeback_input_gxb2tjig6t"[]) IS 'the row probe of rule WritebackWritebackInput(root, scope) in WritebackScope(root, scope) over the rows a write adds to WritebackWritebackInput';
+
+COMMENT ON FUNCTION "slice"."__probe_writeback_writeback_input_mr5ysf7ixu"() IS 'row probe of WritebackWritebackInput';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_hold_ordered_fan_claim_holds_atbze3bapf"("slice"."__delta_olds_fan_claim_i63l26zylp"[]) IS 'the row probe of rule ordered FanHold(root, step, attempt, at) in fin(FanClaim, holds) over the rows a write removes from FanClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_claim_fv4akvdzqf"() IS 'row probe of FanClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_hold_ordered_fan_claim_holds_2suhhgmijg"("slice"."__delta_news_fan_hold_dkrbgb234w"[]) IS 'the row probe of rule ordered FanHold(root, step, attempt, at) in fin(FanClaim, holds) over the rows a write adds to FanHold';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_hold_kmv2gqchp5"() IS 'row probe of FanHold';
+
+COMMENT ON FUNCTION "slice"."__probe_review_hold_ordered_review_claim_holds_rju532vlas"("slice"."__delta_olds_review_claim_k3mr6uxfaj"[]) IS 'the row probe of rule ordered ReviewHold(root, step, attempt, at) in fin(ReviewClaim, holds) over the rows a write removes from ReviewClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_review_claim_byzzkrtxzq"() IS 'row probe of ReviewClaim';
+
+COMMENT ON FUNCTION "slice"."__probe_review_hold_ordered_review_claim_holds_gl4yr3csvu"("slice"."__delta_news_review_hold_ui5fpfekfn"[]) IS 'the row probe of rule ordered ReviewHold(root, step, attempt, at) in fin(ReviewClaim, holds) over the rows a write adds to ReviewHold';
+
+COMMENT ON FUNCTION "slice"."__probe_review_hold_2t72kag5ky"() IS 'row probe of ReviewHold';
+
 COMMENT ON FUNCTION "slice"."__judge_fan_live_check_fan_seat_below_count_uvpfdkm5ii"("slice"."__delta_news_fan_claim_t5q4supubm"[]) IS 'the rule judge''s block of rule check FanSeatBelowCount of FanLive over the rows a write adds to FanClaim';
 
 COMMENT ON FUNCTION "slice"."__judge_fan_live_check_fan_seat_below_count_6yw2i47fmt"("slice"."__delta_olds_fan_ended_43ljvcgfjg"[]) IS 'the rule judge''s block of rule check FanSeatBelowCount of FanLive over the rows a write removes from FanEnded';
@@ -5906,65 +7870,11 @@ COMMENT ON FUNCTION "slice"."__judge_review_live_check_review_seat_below_count_i
 
 COMMENT ON FUNCTION "slice"."__judge_review_live_check_review_seat_below_count_3qz257q5ai"("slice"."__delta_news_review_hold_ui5fpfekfn"[]) IS 'the rule judge''s block of rule check ReviewSeatBelowCount of ReviewLive over the rows a write adds to ReviewHold';
 
-COMMENT ON FUNCTION "slice"."__judge_assign_assignment_input_mode_in_assign_hwxwvleywl"("slice"."__delta_news_assign_assignment_input_ygnhvqewxu"[], "slice"."__delta_olds_assign_assignment_input_mode_nearest_mpkwruylrr"[]) IS 'the rule judge''s block of rule AssignAssignmentInput(root, scope) where Logic.eq(mode, "Nearest") in AssignAssignmentInputModeNearest(root, scope) over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_assignment_input_mode_in_assign_ac3cxbqjci"("slice"."__delta_news_assign_assignment_input_ygnhvqewxu"[], "slice"."__delta_olds_assign_assignment_input_mode_within_vjraiix3dm"[]) IS 'the rule judge''s block of rule AssignAssignmentInput(root, scope) where Logic.eq(mode, "Within") in AssignAssignmentInputModeWithin(root, scope) over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_assignment_input_mode_nearest_in_giadxilddd"("slice"."__delta_olds_assign_assignment_input_j6bpslocbl"[], "slice"."__delta_news_assign_assignment_input_mode_nearest_222ouzrr6m"[]) IS 'the rule judge''s block of rule AssignAssignmentInputModeNearest(root, scope) in AssignAssignmentInput(root, scope) where Logic.eq(mode, "Nearest") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_assignment_input_mode_within_in_wt7mgskzad"("slice"."__delta_olds_assign_assignment_input_j6bpslocbl"[], "slice"."__delta_news_assign_assignment_input_mode_within_dp7gguljme"[]) IS 'the rule judge''s block of rule AssignAssignmentInputModeWithin(root, scope) in AssignAssignmentInput(root, scope) where Logic.eq(mode, "Within") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_input_in_assign_step_mfhndt47gr"("slice"."__delta_news_assign_decide_input_jfl5ysmwsy"[], "slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the rule judge''s block of rule AssignDecideInput(root, step) in AssignStep(root, step) where Logic.eq(kind, "Decide") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_input_mode_in_assign_decide_sd63r6itgb"("slice"."__delta_news_assign_decide_input_jfl5ysmwsy"[], "slice"."__delta_olds_assign_decide_input_mode_nearest_opbi3ubof4"[]) IS 'the rule judge''s block of rule AssignDecideInput(root, step) where Logic.eq(mode, "Nearest") in AssignDecideInputModeNearest(root, step) over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_input_mode_in_assign_decide_egkjd76jtv"("slice"."__delta_news_assign_decide_input_jfl5ysmwsy"[], "slice"."__delta_olds_assign_decide_input_mode_within_swtn3ffz4v"[]) IS 'the rule judge''s block of rule AssignDecideInput(root, step) where Logic.eq(mode, "Within") in AssignDecideInputModeWithin(root, step) over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_input_mode_nearest_in_assign_orrp3mxzr5"("slice"."__delta_olds_assign_decide_input_bwguu4gncv"[], "slice"."__delta_news_assign_decide_input_mode_nearest_hbq5ebmzm7"[]) IS 'the rule judge''s block of rule AssignDecideInputModeNearest(root, step) in AssignDecideInput(root, step) where Logic.eq(mode, "Nearest") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_input_mode_within_in_assign_no7zrfktj4"("slice"."__delta_olds_assign_decide_input_bwguu4gncv"[], "slice"."__delta_news_assign_decide_input_mode_within_5serdc7z7y"[]) IS 'the rule judge''s block of rule AssignDecideInputModeWithin(root, step) in AssignDecideInput(root, step) where Logic.eq(mode, "Within") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_output_stage_in_assign_decide_mpb3wtjgyi"("slice"."__delta_news_assign_decide_output_3ac6vlflix"[], "slice"."__delta_olds_assign_decide_output_stage_rest_wdhpmli5l2"[]) IS 'the rule judge''s block of rule AssignDecideOutput(root, step) where Logic.eq(stage, "Rest") in AssignDecideOutputStageRest(root, step) over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_output_stage_in_assign_decide_yaemsmrf3t"("slice"."__delta_news_assign_decide_output_3ac6vlflix"[], "slice"."__delta_olds_assign_decide_output_stage_serve_bak2tw2piy"[]) IS 'the rule judge''s block of rule AssignDecideOutput(root, step) where Logic.eq(stage, "Serve") in AssignDecideOutputStageServe(root, step) over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_output_stage_rest_in_assign_jlk3ly3ptf"("slice"."__delta_olds_assign_decide_output_hry5fplupx"[], "slice"."__delta_news_assign_decide_output_stage_rest_64yda3fhlj"[]) IS 'the rule judge''s block of rule AssignDecideOutputStageRest(root, step) in AssignDecideOutput(root, step) where Logic.eq(stage, "Rest") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_output_stage_serve_in_assign_mmicyxgqc7"("slice"."__delta_olds_assign_decide_output_hry5fplupx"[], "slice"."__delta_news_assign_decide_output_stage_serve_srpacrfigs"[]) IS 'the rule judge''s block of rule AssignDecideOutputStageServe(root, step) in AssignDecideOutput(root, step) where Logic.eq(stage, "Serve") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_done_in_assign_result_ti3h6zid6v"("slice"."__delta_news_assign_done_4jyjm5vsyi"[], "slice"."__delta_olds_assign_result_xxr4tvfqbc"[]) IS 'the rule judge''s block of rule AssignDone(root, step) in AssignResult(root, step) where Logic.eq(outcome, "done") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_embed_input_in_assign_step_w6hxu34ou4"("slice"."__delta_news_assign_embed_input_zmdovgoj33"[], "slice"."__delta_olds_assign_step_dw2t2wqhtv"[]) IS 'the rule judge''s block of rule AssignEmbedInput(root, step) in AssignStep(root, step) where Logic.eq(kind, "Embed") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_embed_input_mode_in_assign_embed_ewc3arvjag"("slice"."__delta_news_assign_embed_input_zmdovgoj33"[], "slice"."__delta_olds_assign_embed_input_mode_nearest_ajulpavw4t"[]) IS 'the rule judge''s block of rule AssignEmbedInput(root, step) where Logic.eq(mode, "Nearest") in AssignEmbedInputModeNearest(root, step) over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_embed_input_mode_in_assign_embed_qsv3uryzc2"("slice"."__delta_news_assign_embed_input_zmdovgoj33"[], "slice"."__delta_olds_assign_embed_input_mode_within_mj4usjhefl"[]) IS 'the rule judge''s block of rule AssignEmbedInput(root, step) where Logic.eq(mode, "Within") in AssignEmbedInputModeWithin(root, step) over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_embed_input_mode_nearest_in_assign_ffmnxuw6kn"("slice"."__delta_olds_assign_embed_input_f5ve3ejiir"[], "slice"."__delta_news_assign_embed_input_mode_nearest_cdfjwsvhka"[]) IS 'the rule judge''s block of rule AssignEmbedInputModeNearest(root, step) in AssignEmbedInput(root, step) where Logic.eq(mode, "Nearest") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_embed_input_mode_within_in_assign_2ivyrygblm"("slice"."__delta_olds_assign_embed_input_f5ve3ejiir"[], "slice"."__delta_news_assign_embed_input_mode_within_t6ykk53tkb"[]) IS 'the rule judge''s block of rule AssignEmbedInputModeWithin(root, step) in AssignEmbedInput(root, step) where Logic.eq(mode, "Within") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_failed_in_assign_result_e6fbsvorpn"("slice"."__delta_news_assign_failed_syt7inbxn7"[], "slice"."__delta_olds_assign_result_xxr4tvfqbc"[]) IS 'the rule judge''s block of rule AssignFailed(root, step) in AssignResult(root, step) where Logic.eq(outcome, "failed") over its units';
-
 COMMENT ON FUNCTION "slice"."__judge_assign_root_kind_in_assign_requested_with_drd2fkqzsb"("slice"."__delta_news_assign_root_n3e573yuho"[]) IS 'the rule judge''s block of rule AssignRoot(root) where Logic.eq(kind, "Assignment") in AssignRequestedWith(root) over the rows a write adds to AssignRoot';
-
-COMMENT ON FUNCTION "slice"."__judge_chain_done_in_chain_result_e7oxvtz6ez"("slice"."__delta_news_chain_done_h2rwbjw5s6"[], "slice"."__delta_olds_chain_result_hsvvk6io2f"[]) IS 'the rule judge''s block of rule ChainDone(root, step) in ChainResult(root, step) where Logic.eq(outcome, "done") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_chain_failed_in_chain_result_3viqtrm4fy"("slice"."__delta_news_chain_failed_qd3opuak3m"[], "slice"."__delta_olds_chain_result_hsvvk6io2f"[]) IS 'the rule judge''s block of rule ChainFailed(root, step) in ChainResult(root, step) where Logic.eq(outcome, "failed") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_chain_page_input_in_chain_step_hhg4754hnz"("slice"."__delta_news_chain_page_input_asn3qao3vx"[], "slice"."__delta_olds_chain_step_dv23izheod"[]) IS 'the rule judge''s block of rule ChainPageInput(root, step) in ChainStep(root, step) where Logic.eq(kind, "Page") over its units';
 
 COMMENT ON FUNCTION "slice"."__judge_chain_root_kind_in_chain_requested_with_7iuflo3txo"("slice"."__delta_news_chain_root_qgd7zuqnft"[]) IS 'the rule judge''s block of rule ChainRoot(root) where Logic.eq(kind, "ChainRun") in ChainRequestedWith(root) over the rows a write adds to ChainRoot';
 
 COMMENT ON FUNCTION "slice"."__judge_chain_root_kind_in_chain_requested_with_nr2523k5pp"("slice"."__delta_news_chain_root_qgd7zuqnft"[]) IS 'the rule judge''s block of rule ChainRoot(root) where Logic.eq(kind, "Ordered") in ChainRequestedWith(root) over the rows a write adds to ChainRoot';
-
-COMMENT ON FUNCTION "slice"."__judge_clock_chime_input_in_clock_step_b6efcmwq7t"("slice"."__delta_news_clock_chime_input_cj2pmaeqnw"[], "slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the rule judge''s block of rule ClockChimeInput(root, step) in ClockStep(root, step) where Logic.eq(kind, "Chime") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_clock_close_input_in_clock_step_e533tbi7kq"("slice"."__delta_news_clock_close_input_dxs6jckwgz"[], "slice"."__delta_olds_clock_step_tvgthtoae7"[]) IS 'the rule judge''s block of rule ClockCloseInput(root, step) in ClockStep(root, step) where Logic.eq(kind, "Close") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_clock_done_in_clock_result_ihgx7paxws"("slice"."__delta_news_clock_done_dteey6qagz"[], "slice"."__delta_olds_clock_result_rmzu3jtfxn"[]) IS 'the rule judge''s block of rule ClockDone(root, step) in ClockResult(root, step) where Logic.eq(outcome, "done") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_clock_failed_in_clock_result_uud72lqvcb"("slice"."__delta_news_clock_failed_nmp5du74hb"[], "slice"."__delta_olds_clock_result_rmzu3jtfxn"[]) IS 'the rule judge''s block of rule ClockFailed(root, step) in ClockResult(root, step) where Logic.eq(outcome, "failed") over its units';
 
 COMMENT ON FUNCTION "slice"."__judge_clock_hourly_key_in_clock_root_hlbhakiaql"("slice"."__delta_news_clock_hourly_key_5ltiorkpp5"[]) IS 'the rule judge''s block of rule ClockHourlyKey(root) in ClockRoot(root) where Logic.eq(kind, "Hourly") over the rows a write adds to ClockHourlyKey';
 
@@ -5972,35 +7882,13 @@ COMMENT ON FUNCTION "slice"."__judge_clock_root_kind_in_clock_hourly_key_jgqxf4h
 
 COMMENT ON FUNCTION "slice"."__judge_clock_root_kind_in_clock_requested_with_cgczwzvgxo"("slice"."__delta_news_clock_root_ph4g3ulltv"[]) IS 'the rule judge''s block of rule ClockRoot(root) where Logic.eq(kind, "Sitting") in ClockRequestedWith(root) over the rows a write adds to ClockRoot';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_batch_input_in_fan_within_rbanxtchd4"("slice"."__delta_news_fan_batch_input_xjl4ee6vcj"[], "slice"."__delta_olds_fan_within_3bi3ex3oid"[]) IS 'the rule judge''s block of rule FanBatchInput(root, scope) in FanWithin(root, scope) where Logic.eq(kind, "Batch") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_fan_done_in_fan_result_tu5v65hzns"("slice"."__delta_news_fan_done_7ceojovz3x"[], "slice"."__delta_olds_fan_result_az3luw73vx"[]) IS 'the rule judge''s block of rule FanDone(root, step) in FanResult(root, step) where Logic.eq(outcome, "done") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_fan_dust_input_in_fan_step_uwiqvrpxxb"("slice"."__delta_news_fan_dust_input_b5utugp46z"[], "slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the rule judge''s block of rule FanDustInput(root, step) in FanStep(root, step) where Logic.eq(kind, "Dust") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_fan_failed_in_fan_result_vu5dbtmlz5"("slice"."__delta_news_fan_failed_jx6nkel2hf"[], "slice"."__delta_olds_fan_result_az3luw73vx"[]) IS 'the rule judge''s block of rule FanFailed(root, step) in FanResult(root, step) where Logic.eq(outcome, "failed") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_fan_mop_input_in_fan_step_6skzerqpcf"("slice"."__delta_news_fan_mop_input_p56rkq2zzm"[], "slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the rule judge''s block of rule FanMopInput(root, step) in FanStep(root, step) where Logic.eq(kind, "Mop") over its units';
-
 COMMENT ON FUNCTION "slice"."__judge_fan_root_kind_in_fan_requested_with_jlhgz2qecq"("slice"."__delta_news_fan_root_huyxhfzerb"[]) IS 'the rule judge''s block of rule FanRoot(root) where Logic.eq(kind, "FanRun") in FanRequestedWith(root) over the rows a write adds to FanRoot';
 
 COMMENT ON FUNCTION "slice"."__judge_fan_root_kind_in_fan_requested_with_gs4x4cv427"("slice"."__delta_news_fan_root_huyxhfzerb"[]) IS 'the rule judge''s block of rule FanRoot(root) where Logic.eq(kind, "Sweep") in FanRequestedWith(root) over the rows a write adds to FanRoot';
 
 COMMENT ON FUNCTION "slice"."__judge_fan_root_kind_in_fan_wanted_key_qcdwqsvzgp"("slice"."__delta_news_fan_root_huyxhfzerb"[]) IS 'the rule judge''s block of rule FanRoot(root) where Logic.eq(kind, "Wanted") in FanWantedKey(root) over the rows a write adds to FanRoot';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_square_input_in_fan_step_g6qa7w4plr"("slice"."__delta_news_fan_square_input_hcz3x475s5"[], "slice"."__delta_olds_fan_step_hfsu7elc3c"[]) IS 'the rule judge''s block of rule FanSquareInput(root, step) in FanStep(root, step) where Logic.eq(kind, "Square") over its units';
-
 COMMENT ON FUNCTION "slice"."__judge_fan_wanted_key_in_fan_root_l4zwoa7lxl"("slice"."__delta_news_fan_wanted_key_ej5sixx6sb"[]) IS 'the rule judge''s block of rule FanWantedKey(root) in FanRoot(root) where Logic.eq(kind, "Wanted") over the rows a write adds to FanWantedKey';
-
-COMMENT ON FUNCTION "slice"."__judge_retry_brittle_input_in_retry_step_3xbntavl6v"("slice"."__delta_news_retry_brittle_input_bu3us45qwc"[], "slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the rule judge''s block of rule RetryBrittleInput(root, step) in RetryStep(root, step) where Logic.eq(kind, "Brittle") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_retry_done_in_retry_result_kl7cdiookx"("slice"."__delta_news_retry_done_6p5rgadurk"[], "slice"."__delta_olds_retry_result_mrab6zb5av"[]) IS 'the rule judge''s block of rule RetryDone(root, step) in RetryResult(root, step) where Logic.eq(outcome, "done") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_retry_failed_in_retry_result_ay4naky55v"("slice"."__delta_news_retry_failed_fg24jstmmn"[], "slice"."__delta_olds_retry_result_mrab6zb5av"[]) IS 'the rule judge''s block of rule RetryFailed(root, step) in RetryResult(root, step) where Logic.eq(outcome, "failed") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_retry_patient_input_in_retry_step_aazwk5wabc"("slice"."__delta_news_retry_patient_input_qjh5q7yr6r"[], "slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the rule judge''s block of rule RetryPatientInput(root, step) in RetryStep(root, step) where Logic.eq(kind, "Patient") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_retry_polite_input_in_retry_step_5v5hvgooyb"("slice"."__delta_news_retry_polite_input_la2wessehu"[], "slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the rule judge''s block of rule RetryPoliteInput(root, step) in RetryStep(root, step) where Logic.eq(kind, "Polite") over its units';
 
 COMMENT ON FUNCTION "slice"."__judge_retry_root_kind_in_retry_requested_with_hs3ieymfsl"("slice"."__delta_news_retry_root_imqbne2vnh"[]) IS 'the rule judge''s block of rule RetryRoot(root) where Logic.eq(kind, "Ladders") in RetryRequestedWith(root) over the rows a write adds to RetryRoot';
 
@@ -6008,39 +7896,11 @@ COMMENT ON FUNCTION "slice"."__judge_retry_root_kind_in_retry_requested_with_5ga
 
 COMMENT ON FUNCTION "slice"."__judge_retry_root_kind_in_retry_requested_with_cbii6vbbfz"("slice"."__delta_news_retry_root_imqbne2vnh"[]) IS 'the rule judge''s block of rule RetryRoot(root) where Logic.eq(kind, "Unhurried") in RetryRequestedWith(root) over the rows a write adds to RetryRoot';
 
-COMMENT ON FUNCTION "slice"."__judge_retry_steadfast_input_in_retry_step_bvumozhd5z"("slice"."__delta_news_retry_steadfast_input_q5r4gph4gf"[], "slice"."__delta_olds_retry_step_debu2zit5q"[]) IS 'the rule judge''s block of rule RetrySteadfastInput(root, step) in RetryStep(root, step) where Logic.eq(kind, "Steadfast") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_review_analyze_input_in_review_step_zum7rdp74m"("slice"."__delta_news_review_analyze_input_iosstcyu4k"[], "slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the rule judge''s block of rule ReviewAnalyzeInput(root, step) in ReviewStep(root, step) where Logic.eq(kind, "Analyze") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_review_done_in_review_result_vdmmrlo3pw"("slice"."__delta_news_review_done_blesqrzd4q"[], "slice"."__delta_olds_review_result_2ph262c37o"[]) IS 'the rule judge''s block of rule ReviewDone(root, step) in ReviewResult(root, step) where Logic.eq(outcome, "done") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_review_failed_in_review_result_gipzs47dgf"("slice"."__delta_news_review_failed_rxnwx25da4"[], "slice"."__delta_olds_review_result_2ph262c37o"[]) IS 'the rule judge''s block of rule ReviewFailed(root, step) in ReviewResult(root, step) where Logic.eq(outcome, "failed") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_review_gather_input_in_review_step_2576fo4yeh"("slice"."__delta_news_review_gather_input_v7hjuahx5v"[], "slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the rule judge''s block of rule ReviewGatherInput(root, step) in ReviewStep(root, step) where Logic.eq(kind, "Gather") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_review_questions_input_in_review_within_r5ob4rff3f"("slice"."__delta_news_review_questions_input_k2edcuthcf"[], "slice"."__delta_olds_review_within_btoalxjcwi"[]) IS 'the rule judge''s block of rule ReviewQuestionsInput(root, scope) in ReviewWithin(root, scope) where Logic.eq(kind, "Questions") over its units';
-
 COMMENT ON FUNCTION "slice"."__judge_review_root_kind_in_review_requested_with_a4wol5squf"("slice"."__delta_news_review_root_iwdy5aju6i"[]) IS 'the rule judge''s block of rule ReviewRoot(root) where Logic.eq(kind, "ReviewRun") in ReviewRequestedWith(root) over the rows a write adds to ReviewRoot';
-
-COMMENT ON FUNCTION "slice"."__judge_review_save_input_in_review_step_pgf6prdxl3"("slice"."__delta_news_review_save_input_e3m6d7oh7g"[], "slice"."__delta_olds_review_step_lh3csopksr"[]) IS 'the rule judge''s block of rule ReviewSaveInput(root, step) in ReviewStep(root, step) where Logic.eq(kind, "Save") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_sync_build_input_in_sync_step_tfpid5lh24"("slice"."__delta_news_sync_build_input_dchfnojkw3"[], "slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the rule judge''s block of rule SyncBuildInput(root, step) in SyncStep(root, step) where Logic.eq(kind, "Build") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_sync_copy_input_in_sync_step_zgc64yxjwx"("slice"."__delta_news_sync_copy_input_gb73i54bd2"[], "slice"."__delta_olds_sync_step_twjvhg26h5"[]) IS 'the rule judge''s block of rule SyncCopyInput(root, step) in SyncStep(root, step) where Logic.eq(kind, "Copy") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_sync_done_in_sync_result_l3ctddstlf"("slice"."__delta_news_sync_done_bzfotc3ioa"[], "slice"."__delta_olds_sync_result_u3qghclc2w"[]) IS 'the rule judge''s block of rule SyncDone(root, step) in SyncResult(root, step) where Logic.eq(outcome, "done") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_sync_failed_in_sync_result_uyzorrir6j"("slice"."__delta_news_sync_failed_ktwjp7vbbg"[], "slice"."__delta_olds_sync_result_u3qghclc2w"[]) IS 'the rule judge''s block of rule SyncFailed(root, step) in SyncResult(root, step) where Logic.eq(outcome, "failed") over its units';
 
 COMMENT ON FUNCTION "slice"."__judge_sync_root_kind_in_sync_requested_with_syezb4swek"("slice"."__delta_news_sync_root_vthg7tzqs2"[]) IS 'the rule judge''s block of rule SyncRoot(root) where Logic.eq(kind, "Gold") in SyncRequestedWith(root) over the rows a write adds to SyncRoot';
 
 COMMENT ON FUNCTION "slice"."__judge_sync_root_kind_in_sync_requested_with_nbm6bweg2v"("slice"."__delta_news_sync_root_vthg7tzqs2"[]) IS 'the rule judge''s block of rule SyncRoot(root) where Logic.eq(kind, "SyncRun") in SyncRequestedWith(root) over the rows a write adds to SyncRoot';
-
-COMMENT ON FUNCTION "slice"."__judge_writeback_deliver_input_in_writeback_step_ux7qqdpf6e"("slice"."__delta_news_writeback_deliver_input_mu32g7dkd2"[], "slice"."__delta_olds_writeback_step_wqsmfpf45b"[]) IS 'the rule judge''s block of rule WritebackDeliverInput(root, step) in WritebackStep(root, step) where Logic.eq(kind, "Deliver") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_writeback_done_in_writeback_result_a77wuoecdi"("slice"."__delta_news_writeback_done_4uaxjmf775"[], "slice"."__delta_olds_writeback_result_xuzqnbgixz"[]) IS 'the rule judge''s block of rule WritebackDone(root, step) in WritebackResult(root, step) where Logic.eq(outcome, "done") over its units';
-
-COMMENT ON FUNCTION "slice"."__judge_writeback_failed_in_writeback_result_dydgmhbcje"("slice"."__delta_news_writeback_failed_jw6wzdvqfr"[], "slice"."__delta_olds_writeback_result_xuzqnbgixz"[]) IS 'the rule judge''s block of rule WritebackFailed(root, step) in WritebackResult(root, step) where Logic.eq(outcome, "failed") over its units';
 
 COMMENT ON FUNCTION "slice"."__judge_writeback_root_kind_in_writeback_requested_yqvyt25sgg"("slice"."__delta_news_writeback_root_eyums3lvxg"[]) IS 'the rule judge''s block of rule WritebackRoot(root) where Logic.eq(kind, "Writeback") in WritebackRequestedWith(root) over the rows a write adds to WritebackRoot';
 
@@ -6060,45 +7920,15 @@ COMMENT ON FUNCTION "slice"."__judge_review_live_key_resource_seat_dmizyold6c"("
 
 COMMENT ON FUNCTION "slice"."__judge_review_live_key_resource_seat_puym2rczsg"("slice"."__delta_news_review_hold_ui5fpfekfn"[]) IS 'the rule judge''s block of rule key ReviewLive(resource, seat) over the rows a write adds to ReviewHold';
 
-COMMENT ON FUNCTION "slice"."__judge_assign_assignment_input_l6dyll7jmc"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignAssignmentInput and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_assignment_input_wipyhtri6k"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignAssignmentInput and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_input_f5yha6q2iw"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignDecideInput and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_input_cnwadowtlp"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignDecideInput and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_output_r453hkirf4"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignDecideOutput and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_decide_output_a4paqfrexm"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignDecideOutput and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_done_bixyhuvtjv"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignDone and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_assign_embed_input_4q5d5vr7eo"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignEmbedInput and the relations its rules join it to';
-
 COMMENT ON FUNCTION "slice"."__judge_assign_root_rz4vg62wkx"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_chain_done_qg7npatbfy"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ChainDone and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_chain_page_input_hywt4zw5iq"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ChainPageInput and the relations its rules join it to';
-
 COMMENT ON FUNCTION "slice"."__judge_chain_root_eo6ggmem42"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ChainRoot and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_clock_chime_input_kuxbi5qg32"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ClockChimeInput and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_clock_done_ov7z34wzuf"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ClockDone and the relations its rules join it to';
 
 COMMENT ON FUNCTION "slice"."__judge_clock_hourly_key_esolz3eg7j"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ClockHourlyKey and the relations its rules join it to';
 
 COMMENT ON FUNCTION "slice"."__judge_clock_root_tmxe27v5sf"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ClockRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_batch_input_onullx3lxd"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanBatchInput and the relations its rules join it to';
-
 COMMENT ON FUNCTION "slice"."__judge_fan_claim_gnmffngh4d"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanClaim and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_fan_done_jupntepxzh"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanDone and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_fan_dust_input_w4wrnlus2y"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanDustInput and the relations its rules join it to';
 
 COMMENT ON FUNCTION "slice"."__judge_fan_ended_jycwpgl2nt"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanEnded and the relations its rules join it to';
 
@@ -6110,17 +7940,9 @@ COMMENT ON FUNCTION "slice"."__judge_fan_root_cpkhsqhan7"("pg_catalog"."tid"[], 
 
 COMMENT ON FUNCTION "slice"."__judge_fan_wanted_key_7izqoykds7"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanWantedKey and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_retry_brittle_input_tnk2gve44s"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of RetryBrittleInput and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_retry_done_6waqln72r5"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of RetryDone and the relations its rules join it to';
-
 COMMENT ON FUNCTION "slice"."__judge_retry_root_5gwxlt3elm"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of RetryRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_analyze_input_jpbdsjds3r"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewAnalyzeInput and the relations its rules join it to';
-
 COMMENT ON FUNCTION "slice"."__judge_review_claim_gnp3n3qlmy"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewClaim and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_review_done_fyvq576okh"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewDone and the relations its rules join it to';
 
 COMMENT ON FUNCTION "slice"."__judge_review_ended_37qbh5q6h5"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewEnded and the relations its rules join it to';
 
@@ -6128,191 +7950,51 @@ COMMENT ON FUNCTION "slice"."__judge_review_held_3dbncphqwm"("pg_catalog"."tid"[
 
 COMMENT ON FUNCTION "slice"."__judge_review_hold_gqc6c5gh3l"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewHold and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_questions_input_rgsgv2vkfr"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewQuestionsInput and the relations its rules join it to';
-
 COMMENT ON FUNCTION "slice"."__judge_review_root_k6o7dsh5uw"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewRoot and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_sync_build_input_zbmd73fyxj"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of SyncBuildInput and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_sync_done_cli726wfb5"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of SyncDone and the relations its rules join it to';
 
 COMMENT ON FUNCTION "slice"."__judge_sync_root_gjr6nkkd2g"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of SyncRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_writeback_deliver_input_7ygucmklde"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of WritebackDeliverInput and the relations its rules join it to';
-
-COMMENT ON FUNCTION "slice"."__judge_writeback_done_g4febfj5yf"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of WritebackDone and the relations its rules join it to';
-
 COMMENT ON FUNCTION "slice"."__judge_writeback_root_qjdt44ct6a"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of WritebackRoot and the relations its rules join it to';
 
-COMMENT ON TABLE "slice"."__judge_arm_p3zzoycg3t" IS 'the rule judge''s arm of schema Slice';
+COMMENT ON TABLE "slice"."__judge_log_ngkwwrzgbx" IS 'the rule judge''s log of schema Slice';
 
-COMMENT ON CONSTRAINT "__judge_arm_pk_duj3jruljo" ON "slice"."__judge_arm_p3zzoycg3t" IS 'key of the rule judge''s arm of schema Slice';
-
-COMMENT ON TABLE "slice"."__judge_deltas_2fjja2ttgq" IS 'the rule judge''s delta log of schema Slice';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_assignment_input_v4dsbpafdp"() IS 'rule capture of AssignAssignmentInput';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_assignment_input_mode_nearest_cz7fec2bmo"() IS 'rule capture of AssignAssignmentInputModeNearest';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_assignment_input_mode_within_zcwpiu2ek3"() IS 'rule capture of AssignAssignmentInputModeWithin';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_decide_input_njdynt4fid"() IS 'rule capture of AssignDecideInput';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_decide_input_mode_nearest_wixai5r2vy"() IS 'rule capture of AssignDecideInputModeNearest';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_decide_input_mode_within_z4yiact3e2"() IS 'rule capture of AssignDecideInputModeWithin';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_decide_output_ha3hhjgf66"() IS 'rule capture of AssignDecideOutput';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_decide_output_stage_rest_6zt5hnpimr"() IS 'rule capture of AssignDecideOutputStageRest';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_decide_output_stage_serve_ksfwcs5uqr"() IS 'rule capture of AssignDecideOutputStageServe';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_done_ma3msfdp3b"() IS 'rule capture of AssignDone';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_embed_input_42cyh7nkt5"() IS 'rule capture of AssignEmbedInput';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_embed_input_mode_nearest_iersiff2v4"() IS 'rule capture of AssignEmbedInputModeNearest';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_embed_input_mode_within_nppeylhr6x"() IS 'rule capture of AssignEmbedInputModeWithin';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_failed_cqtrnqesux"() IS 'rule capture of AssignFailed';
-
-COMMENT ON FUNCTION "slice"."__capture_assign_result_3zix6jjqic"() IS 'rule capture of AssignResult';
+COMMENT ON CONSTRAINT "__judge_slot_dk5lu7byuv" ON "slice"."__judge_log_ngkwwrzgbx" IS 'the slot of the rule judge''s log of schema Slice';
 
 COMMENT ON FUNCTION "slice"."__capture_assign_root_lbkcscnsqf"() IS 'rule capture of AssignRoot';
 
-COMMENT ON FUNCTION "slice"."__capture_assign_step_bxkkty5l67"() IS 'rule capture of AssignStep';
-
-COMMENT ON FUNCTION "slice"."__capture_chain_done_3sufn6jr7y"() IS 'rule capture of ChainDone';
-
-COMMENT ON FUNCTION "slice"."__capture_chain_failed_pmft65pzdb"() IS 'rule capture of ChainFailed';
-
-COMMENT ON FUNCTION "slice"."__capture_chain_page_input_ct4d2gjnsb"() IS 'rule capture of ChainPageInput';
-
-COMMENT ON FUNCTION "slice"."__capture_chain_result_y3xtf6otn5"() IS 'rule capture of ChainResult';
-
 COMMENT ON FUNCTION "slice"."__capture_chain_root_3cootamwgf"() IS 'rule capture of ChainRoot';
-
-COMMENT ON FUNCTION "slice"."__capture_chain_step_2uxbeo7tjg"() IS 'rule capture of ChainStep';
-
-COMMENT ON FUNCTION "slice"."__capture_clock_chime_input_lqffb4ba6u"() IS 'rule capture of ClockChimeInput';
-
-COMMENT ON FUNCTION "slice"."__capture_clock_close_input_yjeq7jdopp"() IS 'rule capture of ClockCloseInput';
-
-COMMENT ON FUNCTION "slice"."__capture_clock_done_dfh6reh5mi"() IS 'rule capture of ClockDone';
-
-COMMENT ON FUNCTION "slice"."__capture_clock_failed_6qny3r6u6y"() IS 'rule capture of ClockFailed';
 
 COMMENT ON FUNCTION "slice"."__capture_clock_hourly_key_ct3wxddm4v"() IS 'rule capture of ClockHourlyKey';
 
-COMMENT ON FUNCTION "slice"."__capture_clock_result_jy4vcxcejz"() IS 'rule capture of ClockResult';
-
 COMMENT ON FUNCTION "slice"."__capture_clock_root_tuedr7b4mb"() IS 'rule capture of ClockRoot';
-
-COMMENT ON FUNCTION "slice"."__capture_clock_step_u5p64rffid"() IS 'rule capture of ClockStep';
-
-COMMENT ON FUNCTION "slice"."__capture_fan_batch_input_6csjqygwks"() IS 'rule capture of FanBatchInput';
 
 COMMENT ON FUNCTION "slice"."__capture_fan_claim_ctcrhycatd"() IS 'rule capture of FanClaim';
 
-COMMENT ON FUNCTION "slice"."__capture_fan_done_mvcdb3g7le"() IS 'rule capture of FanDone';
-
-COMMENT ON FUNCTION "slice"."__capture_fan_dust_input_nul3zoihk6"() IS 'rule capture of FanDustInput';
-
 COMMENT ON FUNCTION "slice"."__capture_fan_ended_gzzovkkada"() IS 'rule capture of FanEnded';
-
-COMMENT ON FUNCTION "slice"."__capture_fan_failed_ecscfsee25"() IS 'rule capture of FanFailed';
 
 COMMENT ON FUNCTION "slice"."__capture_fan_held_ekrigwpm7j"() IS 'rule capture of FanHeld';
 
 COMMENT ON FUNCTION "slice"."__capture_fan_hold_ddvc7a2pzn"() IS 'rule capture of FanHold';
 
-COMMENT ON FUNCTION "slice"."__capture_fan_mop_input_6phw2xwhnz"() IS 'rule capture of FanMopInput';
-
-COMMENT ON FUNCTION "slice"."__capture_fan_result_tevufz2c53"() IS 'rule capture of FanResult';
-
 COMMENT ON FUNCTION "slice"."__capture_fan_root_cjk7n6ydwg"() IS 'rule capture of FanRoot';
-
-COMMENT ON FUNCTION "slice"."__capture_fan_square_input_x66yegc6bz"() IS 'rule capture of FanSquareInput';
-
-COMMENT ON FUNCTION "slice"."__capture_fan_step_hmyykvgk4j"() IS 'rule capture of FanStep';
 
 COMMENT ON FUNCTION "slice"."__capture_fan_wanted_key_uz74r5skox"() IS 'rule capture of FanWantedKey';
 
-COMMENT ON FUNCTION "slice"."__capture_fan_within_pwsrdikydc"() IS 'rule capture of FanWithin';
-
-COMMENT ON FUNCTION "slice"."__capture_retry_brittle_input_ngy5ff2dfr"() IS 'rule capture of RetryBrittleInput';
-
-COMMENT ON FUNCTION "slice"."__capture_retry_done_b7rnilmjoe"() IS 'rule capture of RetryDone';
-
-COMMENT ON FUNCTION "slice"."__capture_retry_failed_jarzybi4cd"() IS 'rule capture of RetryFailed';
-
-COMMENT ON FUNCTION "slice"."__capture_retry_patient_input_cfxejzkw67"() IS 'rule capture of RetryPatientInput';
-
-COMMENT ON FUNCTION "slice"."__capture_retry_polite_input_4s6i2erlwp"() IS 'rule capture of RetryPoliteInput';
-
-COMMENT ON FUNCTION "slice"."__capture_retry_result_oof7kiqgid"() IS 'rule capture of RetryResult';
-
 COMMENT ON FUNCTION "slice"."__capture_retry_root_nujht4q2jp"() IS 'rule capture of RetryRoot';
-
-COMMENT ON FUNCTION "slice"."__capture_retry_steadfast_input_iqvn32jr3j"() IS 'rule capture of RetrySteadfastInput';
-
-COMMENT ON FUNCTION "slice"."__capture_retry_step_gox3p6ldla"() IS 'rule capture of RetryStep';
-
-COMMENT ON FUNCTION "slice"."__capture_review_analyze_input_fkzkzvqpo6"() IS 'rule capture of ReviewAnalyzeInput';
 
 COMMENT ON FUNCTION "slice"."__capture_review_claim_qyslgqsqs7"() IS 'rule capture of ReviewClaim';
 
-COMMENT ON FUNCTION "slice"."__capture_review_done_gxpax2oqid"() IS 'rule capture of ReviewDone';
-
 COMMENT ON FUNCTION "slice"."__capture_review_ended_3o7fwr7f2y"() IS 'rule capture of ReviewEnded';
-
-COMMENT ON FUNCTION "slice"."__capture_review_failed_3nd4cow637"() IS 'rule capture of ReviewFailed';
-
-COMMENT ON FUNCTION "slice"."__capture_review_gather_input_kgvjnvjsxw"() IS 'rule capture of ReviewGatherInput';
 
 COMMENT ON FUNCTION "slice"."__capture_review_held_p4ye73l7sh"() IS 'rule capture of ReviewHeld';
 
 COMMENT ON FUNCTION "slice"."__capture_review_hold_3d64vgpezl"() IS 'rule capture of ReviewHold';
 
-COMMENT ON FUNCTION "slice"."__capture_review_questions_input_yqxbkx73iq"() IS 'rule capture of ReviewQuestionsInput';
-
-COMMENT ON FUNCTION "slice"."__capture_review_result_m25jokn327"() IS 'rule capture of ReviewResult';
-
 COMMENT ON FUNCTION "slice"."__capture_review_root_qgu5iwjyle"() IS 'rule capture of ReviewRoot';
-
-COMMENT ON FUNCTION "slice"."__capture_review_save_input_pdrqqmy66f"() IS 'rule capture of ReviewSaveInput';
-
-COMMENT ON FUNCTION "slice"."__capture_review_step_3y2i7xqqpk"() IS 'rule capture of ReviewStep';
-
-COMMENT ON FUNCTION "slice"."__capture_review_within_aqblir65lf"() IS 'rule capture of ReviewWithin';
-
-COMMENT ON FUNCTION "slice"."__capture_sync_build_input_uauzzgsmyw"() IS 'rule capture of SyncBuildInput';
-
-COMMENT ON FUNCTION "slice"."__capture_sync_copy_input_sm343um5xv"() IS 'rule capture of SyncCopyInput';
-
-COMMENT ON FUNCTION "slice"."__capture_sync_done_ohhkaujpgx"() IS 'rule capture of SyncDone';
-
-COMMENT ON FUNCTION "slice"."__capture_sync_failed_xpbhxdlx72"() IS 'rule capture of SyncFailed';
-
-COMMENT ON FUNCTION "slice"."__capture_sync_result_led6m2o22r"() IS 'rule capture of SyncResult';
 
 COMMENT ON FUNCTION "slice"."__capture_sync_root_s5cwtqjc6s"() IS 'rule capture of SyncRoot';
 
-COMMENT ON FUNCTION "slice"."__capture_sync_step_35gtwztkwz"() IS 'rule capture of SyncStep';
-
-COMMENT ON FUNCTION "slice"."__capture_writeback_deliver_input_zk6wjx47wq"() IS 'rule capture of WritebackDeliverInput';
-
-COMMENT ON FUNCTION "slice"."__capture_writeback_done_qfh7utr7q5"() IS 'rule capture of WritebackDone';
-
-COMMENT ON FUNCTION "slice"."__capture_writeback_failed_xewjzd2yye"() IS 'rule capture of WritebackFailed';
-
-COMMENT ON FUNCTION "slice"."__capture_writeback_result_cd63iav5l7"() IS 'rule capture of WritebackResult';
-
 COMMENT ON FUNCTION "slice"."__capture_writeback_root_4gkeh6e4ge"() IS 'rule capture of WritebackRoot';
-
-COMMENT ON FUNCTION "slice"."__capture_writeback_step_dklkh3hpav"() IS 'rule capture of WritebackStep';
 
 COMMENT ON FUNCTION "slice"."__immutable_assign_decide_read_nearest_row_lab3k5wovp"() IS 'immutability guard of AssignDecideReadNearestRow';
 

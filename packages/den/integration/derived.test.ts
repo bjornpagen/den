@@ -415,8 +415,10 @@ const composer = g.role(App, "composer", g.wholeEntriesOf(App), {
 })
 
 export default g.defineConfig({
-	schemas: [App],
-	logins: [g.login(App, "composing", [composer], { workload: [composerPrograms(composer)] })],
+	installations: async () => ({
+		schemas: [App] as const,
+		logins: [g.login(App, "composing", [composer], { workload: [composerPrograms(composer)] })] as const
+	}),
 	migrations: "migrations",
 	rolePrefixBytes: 13,
 	connection: () => {

@@ -39,7 +39,16 @@ export default defineConfig(
 				]
 			},
 			"no-raw-sql": { sources: [], writers: [] },
-			"no-dynamic-imports": { allowed: [] },
+			"no-dynamic-imports": {
+				/** The slice's configuration imports its installations lazily, as grizzle's configuration requires: only the
+				 * commands that compile them load the schemas. */
+				allowed: [
+					{
+						file: "packages/den/integration/slice/grizzle.config.ts",
+						specifier: "#integration/slice/installations.ts"
+					}
+				]
+			},
 			"no-spread-argument": { tuples: [] },
 			"no-case-list": {
 				searches: CASE_LISTS.searches,
