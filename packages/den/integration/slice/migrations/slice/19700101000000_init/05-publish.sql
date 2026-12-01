@@ -1,5 +1,5 @@
 CREATE PUBLICATION "__live_wzkq6p2yii"
-  FOR TABLE "slice_den"."assign_admitted" ("root", "scope"), "slice_den"."__assign_assignment_input_jkityquzjz" ("root", "scope"), "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" ("root", "scope", "ordinal"), "slice_den"."__assign_assignment_input_mode_nearest_rphbo3zi77" ("root", "scope"), "slice_den"."__assign_assignment_input_mode_within_ct54emb5dy" ("root", "scope"), "slice_den"."__assign_assignment_input_near_6teditkssg" ("root", "scope", "ordinal"), "slice_den"."assign_claim" ("root", "step", "attempt"), "slice_den"."__assign_decide_input_x2ivfl6dr6" ("root", "step"), "slice_den"."__assign_decide_input_exclude_hsjt7zirht" ("root", "step", "ordinal"), "slice_den"."__assign_decide_input_mode_nearest_cl7wnjtnl6" ("root", "step"), "slice_den"."__assign_decide_input_mode_within_wyrtyk7xxz" ("root", "step"), "slice_den"."__assign_decide_output_lzpgzlkjyw" ("root", "step"), "slice_den"."__assign_decide_output_stage_rest_zhvgamofet" ("root", "step"), "slice_den"."__assign_decide_output_stage_serve_t5rc4e7rkh" ("root", "step"), "slice_den"."__assign_decide_output_weighed_3owmsgm56c" ("root", "step", "ordinal"), "slice_den"."__assign_decide_read_nearest_rpgjzn2izt" ("root", "step", "ordinal"), "slice_den"."__assign_decide_read_nearest_rgphb72gov" ("digest"), "slice_den"."__assign_decide_read_seen_imbphpples" ("root", "step", "ordinal"), "slice_den"."__assign_decide_read_seen_74cjs74p4e" ("digest"), "slice_den"."__assign_embed_input_plsl5oyfme" ("root", "step"), "slice_den"."__assign_embed_input_exclude_jck2tra3om" ("root", "step", "ordinal"), "slice_den"."__assign_embed_input_mode_nearest_arzebnvbjm" ("root", "step"), "slice_den"."__assign_embed_input_mode_within_ngfsonab43" ("root", "step"), "slice_den"."__assign_embed_input_near_jmllazcmpe" ("root", "step", "ordinal"), "slice_den"."assign_fenced" ("root", "step", "attempt"), "slice_den"."assign_finish" ("root", "scope"), "slice_den"."assign_held" ("root", "step"), "slice_den"."assign_paused" ("target", "turn"), "slice_den"."assign_result" ("root", "step"), "slice_den"."assign_resumed" ("target", "turn"), "slice_den"."assign_retry" ("root", "step", "attempt"), "slice_den"."assign_root" ("root"), "slice_den"."assign_scope" ("root", "scope"), "slice_den"."assign_skipped" ("root", "scope"), "slice_den"."assign_step" ("root", "step"), "slice"."assigned" ("learner"), "slice_den"."audit" ("step"), "slice"."built" ("build"), "slice_den"."chain_admitted" ("root", "scope"), "slice_den"."__chain_chain_run_input_bmdsmqbrk2" ("root", "scope"), "slice_den"."chain_claim" ("root", "step", "attempt"), "slice_den"."chain_fenced" ("root", "step", "attempt"), "slice_den"."chain_finish" ("root", "scope"), "slice_den"."chain_held" ("root", "step"), "slice_den"."__chain_next_hix6yqf25z" ("root", "from", "ordinal"), "slice_den"."__chain_ordered_input_tlj4ihbubo" ("root", "scope"), "slice_den"."__chain_page_input_kbmuk2fo2o" ("root", "step"), "slice_den"."__chain_page_input_after_lml64urvyw" ("root", "step"), "slice_den"."__chain_page_output_ar56neu7kw" ("root", "step"), "slice_den"."__chain_page_output_next_ettneiluga" ("root", "step"), "slice_den"."__chain_page_read_earlier_z5dqatdfnb" ("digest"), "slice_den"."__chain_page_read_tree_mt76djloc5" ("root", "step", "ordinal"), "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" ("digest", "at"), "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at"), "slice_den"."__chain_page_read_tree_nd6esoa3d3" ("digest"), "slice_den"."__chain_page_read_weights_fcely5x3ye" ("root", "step", "ordinal"), "slice_den"."__chain_page_read_weights_as4vhffas4" ("digest"), "slice_den"."chain_paused" ("target", "turn"), "slice_den"."chain_requested_with" ("root"), "slice_den"."chain_result" ("root", "step"), "slice_den"."chain_resumed" ("target", "turn"), "slice_den"."chain_retry" ("root", "step", "attempt"), "slice_den"."chain_root" ("root"), "slice_den"."chain_scope" ("root", "scope"), "slice_den"."chain_skipped" ("root", "scope"), "slice_den"."chain_start_step" ("root", "scope", "ordinal"), "slice_den"."chain_step" ("root", "step"), "slice"."chimed" ("hour", "bell"), "slice_den"."clock_admitted" ("root", "scope"), "slice_den"."__clock_chime_input_nc7szz5fdz" ("root", "step"), "slice_den"."clock_claim" ("root", "step", "attempt"), "slice_den"."__clock_close_input_h75u27cqtv" ("root", "step"), "slice_den"."clock_fenced" ("root", "step", "attempt"), "slice_den"."clock_finish" ("root", "scope"), "slice_den"."clock_held" ("root", "step"), "slice_den"."__clock_hourly_input_nq4knj5mda" ("root", "scope"), "slice_den"."clock_paused" ("target", "turn"), "slice_den"."clock_result" ("root", "step"), "slice_den"."clock_resumed" ("target", "turn"), "slice_den"."clock_retry" ("root", "step", "attempt"), "slice_den"."clock_root" ("root"), "slice_den"."clock_scope" ("root", "scope"), "slice_den"."__clock_sitting_input_rjgg4hnzuz" ("root", "scope"), "slice_den"."clock_skipped" ("root", "scope"), "slice_den"."clock_step" ("root", "step"), "slice"."concluded" ("learner"), "slice"."copied" ("relation", "run"), "slice"."cursor" ("feed", "position"), "slice"."delivered" ("attempt"), "slice_den"."fan_admitted" ("root", "scope"), "slice_den"."__fan_batch_finish_output_w3ybhcpn32" ("root", "step"), "slice_den"."__fan_batch_input_g7ltcwxihg" ("root", "scope"), "slice_den"."fan_claim" ("root", "step", "attempt"), "slice_den"."__fan_dust_input_nl5ryyxwda" ("root", "step"), "slice_den"."fan_ended" ("root", "step", "attempt"), "slice_den"."fan_exclusive" ("kind", "key", "turn"), "slice_den"."fan_exclusive_key" ("root", "scope"), "slice_den"."__fan_fan_run_input_lbk743wucv" ("root", "scope"), "slice_den"."fan_fenced" ("root", "step", "attempt"), "slice_den"."fan_finish" ("root", "scope"), "slice_den"."fan_held" ("root", "step"), "slice_den"."fan_hold" ("resource", "root", "step", "attempt"), "slice_den"."__fan_mop_input_dygkjxsbxg" ("root", "step"), "slice_den"."fan_paused" ("target", "turn"), "slice_den"."fan_released" ("kind", "key", "turn"), "slice_den"."fan_result" ("root", "step"), "slice_den"."fan_resumed" ("target", "turn"), "slice_den"."fan_retry" ("root", "step", "attempt"), "slice_den"."fan_root" ("root"), "slice_den"."fan_scope" ("root", "scope"), "slice_den"."fan_skipped" ("root", "scope"), "slice_den"."__fan_square_input_nrma7ymfpq" ("root", "step"), "slice_den"."__fan_square_output_gjyqmfzpg4" ("root", "step"), "slice_den"."fan_start_scope" ("root", "scope", "ordinal"), "slice_den"."fan_start_step" ("root", "scope", "ordinal"), "slice_den"."fan_step" ("root", "step"), "slice_den"."__fan_sweep_input_zh2fwcaxpj" ("root", "scope"), "slice_den"."__fan_wanted_input_chczog66p4" ("root", "scope"), "slice_den"."__fan_wanted_key_zqopchzdok" ("root"), "slice_den"."fan_within" ("root", "scope"), "slice"."heard" ("key"), "slice"."item" ("feed", "seq", "n"), "slice"."order" ("order"), "slice"."passage", "slice_den"."retry_admitted" ("root", "scope"), "slice_den"."__retry_brittle_input_zxa27dfpcf" ("root", "step"), "slice_den"."__retry_brittle_output_bvdj5xglgr" ("root", "step"), "slice_den"."retry_claim" ("root", "step", "attempt"), "slice_den"."retry_exhausted" ("root", "step"), "slice_den"."retry_fenced" ("root", "step", "attempt"), "slice_den"."retry_finish" ("root", "scope"), "slice_den"."retry_held" ("root", "step"), "slice_den"."__retry_ladders_input_kwlnpvmkji" ("root", "scope"), "slice_den"."__retry_patient_input_jgz2ypwo6h" ("root", "step"), "slice_den"."__retry_patient_output_4efhqtb55s" ("root", "step"), "slice_den"."retry_paused" ("target", "turn"), "slice_den"."__retry_polite_input_i6nfplmbrq" ("root", "step"), "slice_den"."__retry_polite_output_5gkkilaesu" ("root", "step"), "slice_den"."retry_result" ("root", "step"), "slice_den"."retry_resumed" ("target", "turn"), "slice_den"."retry_retry" ("root", "step", "attempt"), "slice_den"."retry_root" ("root"), "slice_den"."retry_scope" ("root", "scope"), "slice_den"."retry_skipped" ("root", "scope"), "slice_den"."__retry_steadfast_input_ktw6jkjsgs" ("root", "step"), "slice_den"."__retry_steadfast_output_mluqjs7euo" ("root", "step"), "slice_den"."retry_step" ("root", "step"), "slice_den"."__retry_throttled_input_khzxxl3wcp" ("root", "scope"), "slice_den"."__retry_unhurried_input_2o2io4czfn" ("root", "scope"), "slice_den"."review_admitted" ("root", "scope"), "slice_den"."__review_analyze_input_ihh24uynlq" ("root", "step"), "slice_den"."__review_analyze_output_q7frt4d7gx" ("root", "step"), "slice_den"."review_claim" ("root", "step", "attempt"), "slice_den"."review_ended" ("root", "step", "attempt"), "slice_den"."review_fenced" ("root", "step", "attempt"), "slice_den"."review_finish" ("root", "scope"), "slice_den"."__review_gather_input_ctew4fh6k4" ("root", "step"), "slice_den"."__review_gather_input_sizes_bcltwv6ebr" ("root", "step", "ordinal"), "slice_den"."review_held" ("root", "step"), "slice_den"."review_hold" ("resource", "root", "step", "attempt"), "slice_den"."review_paused" ("target", "turn"), "slice_den"."__review_questions_finish_output_fzoucv66df" ("root", "step"), "slice_den"."__review_questions_input_mdxrdossfi" ("root", "scope"), "slice_den"."review_result" ("root", "step"), "slice_den"."review_resumed" ("target", "turn"), "slice_den"."review_retry" ("root", "step", "attempt"), "slice_den"."__review_review_run_input_jzp47telwo" ("root", "scope"), "slice_den"."__review_review_run_input_sizes_cuh2lwogrl" ("root", "scope", "ordinal"), "slice_den"."review_root" ("root"), "slice_den"."__review_save_input_co47sfi2mr" ("root", "step"), "slice_den"."__review_save_output_lyuy6h4srf" ("root", "step"), "slice_den"."review_scope" ("root", "scope"), "slice_den"."review_skipped" ("root", "scope"), "slice_den"."review_step" ("root", "step"), "slice_den"."review_within" ("root", "scope"), "slice"."reviewed" ("review", "group"), "slice"."seen" ("learner", "passage"), "slice"."settled" ("batch"), "slice"."summary" ("review"), "slice_den"."sync_admitted" ("root", "scope"), "slice_den"."__sync_build_input_2ax6pwgsaz" ("root", "step"), "slice_den"."sync_claim" ("root", "step", "attempt"), "slice_den"."__sync_copy_input_wrlz7dd6wx" ("root", "step"), "slice_den"."sync_exclusive" ("kind", "key", "turn"), "slice_den"."sync_exclusive_key" ("root", "scope"), "slice_den"."sync_fenced" ("root", "step", "attempt"), "slice_den"."sync_finish" ("root", "scope"), "slice_den"."__sync_gold_input_3odt2l5j2i" ("root", "scope"), "slice_den"."sync_held" ("root", "step"), "slice_den"."sync_paused" ("target", "turn"), "slice_den"."sync_released" ("kind", "key", "turn"), "slice_den"."sync_result" ("root", "step"), "slice_den"."sync_resumed" ("target", "turn"), "slice_den"."sync_retry" ("root", "step", "attempt"), "slice_den"."sync_root" ("root"), "slice_den"."sync_scope" ("root", "scope"), "slice_den"."sync_skipped" ("root", "scope"), "slice_den"."sync_step" ("root", "step"), "slice_den"."__sync_sync_run_input_qo4lf3kyiy" ("root", "scope"), "slice"."tally" ("batch"), "slice"."weight" ("feed", "factor"), "slice_den"."writeback_admitted" ("root", "scope"), "slice_den"."writeback_claim" ("root", "step", "attempt"), "slice_den"."__writeback_deliver_input_ka7ox24nbt" ("root", "step"), "slice_den"."writeback_fenced" ("root", "step", "attempt"), "slice_den"."writeback_finish" ("root", "scope"), "slice_den"."writeback_held" ("root", "step"), "slice_den"."writeback_paused" ("target", "turn"), "slice_den"."writeback_result" ("root", "step"), "slice_den"."writeback_resumed" ("target", "turn"), "slice_den"."writeback_retry" ("root", "step", "attempt"), "slice_den"."writeback_root" ("root"), "slice_den"."writeback_scope" ("root", "scope"), "slice_den"."writeback_skipped" ("root", "scope"), "slice_den"."writeback_step" ("root", "step"), "slice_den"."__writeback_writeback_input_zalrrn5ggs" ("root", "scope"), "slice"."__ledger"
+  FOR TABLE "slice_den"."assign_admitted" ("root", "scope"), "slice_den"."__assign_assignment_input_jkityquzjz" ("root", "scope"), "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" ("root", "scope", "ordinal"), "slice_den"."__assign_assignment_input_mode_nearest_rphbo3zi77" ("root", "scope"), "slice_den"."__assign_assignment_input_mode_within_ct54emb5dy" ("root", "scope"), "slice_den"."__assign_assignment_input_near_6teditkssg" ("root", "scope", "ordinal"), "slice_den"."assign_claim" ("root", "step", "attempt"), "slice_den"."__assign_decide_input_x2ivfl6dr6" ("root", "step"), "slice_den"."__assign_decide_input_exclude_hsjt7zirht" ("root", "step", "ordinal"), "slice_den"."__assign_decide_input_mode_nearest_cl7wnjtnl6" ("root", "step"), "slice_den"."__assign_decide_input_mode_within_wyrtyk7xxz" ("root", "step"), "slice_den"."__assign_decide_output_lzpgzlkjyw" ("root", "step"), "slice_den"."__assign_decide_output_stage_rest_zhvgamofet" ("root", "step"), "slice_den"."__assign_decide_output_stage_serve_t5rc4e7rkh" ("root", "step"), "slice_den"."__assign_decide_output_weighed_3owmsgm56c" ("root", "step", "ordinal"), "slice_den"."__assign_decide_read_nearest_rpgjzn2izt" ("root", "step", "ordinal"), "slice_den"."__assign_decide_read_nearest_rgphb72gov" ("digest"), "slice_den"."__assign_decide_read_seen_imbphpples" ("root", "step", "ordinal"), "slice_den"."__assign_decide_read_seen_74cjs74p4e" ("digest"), "slice_den"."__assign_embed_input_plsl5oyfme" ("root", "step"), "slice_den"."__assign_embed_input_exclude_jck2tra3om" ("root", "step", "ordinal"), "slice_den"."__assign_embed_input_mode_nearest_arzebnvbjm" ("root", "step"), "slice_den"."__assign_embed_input_mode_within_ngfsonab43" ("root", "step"), "slice_den"."__assign_embed_input_near_jmllazcmpe" ("root", "step", "ordinal"), "slice_den"."assign_fenced" ("root", "step", "attempt"), "slice_den"."assign_finish" ("root", "scope"), "slice_den"."assign_held" ("root", "step"), "slice_den"."assign_paused" ("target", "turn"), "slice_den"."assign_result" ("root", "step"), "slice_den"."assign_resumed" ("target", "turn"), "slice_den"."assign_retry" ("root", "step", "attempt"), "slice_den"."assign_root" ("root"), "slice_den"."assign_scope" ("root", "scope"), "slice_den"."assign_skipped" ("root", "scope"), "slice_den"."assign_step" ("root", "step"), "slice"."assigned" ("learner"), "slice_den"."audit" ("root", "step"), "slice"."built" ("build"), "slice_den"."chain_admitted" ("root", "scope"), "slice_den"."__chain_chain_run_input_bmdsmqbrk2" ("root", "scope"), "slice_den"."chain_claim" ("root", "step", "attempt"), "slice_den"."chain_fenced" ("root", "step", "attempt"), "slice_den"."chain_finish" ("root", "scope"), "slice_den"."chain_held" ("root", "step"), "slice_den"."__chain_next_hix6yqf25z" ("root", "from", "ordinal"), "slice_den"."__chain_ordered_input_tlj4ihbubo" ("root", "scope"), "slice_den"."__chain_page_input_kbmuk2fo2o" ("root", "step"), "slice_den"."__chain_page_input_after_lml64urvyw" ("root", "step"), "slice_den"."__chain_page_output_ar56neu7kw" ("root", "step"), "slice_den"."__chain_page_output_next_ettneiluga" ("root", "step"), "slice_den"."__chain_page_read_earlier_z5dqatdfnb" ("digest"), "slice_den"."__chain_page_read_tree_mt76djloc5" ("root", "step", "ordinal"), "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" ("digest", "at"), "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at"), "slice_den"."__chain_page_read_tree_nd6esoa3d3" ("digest"), "slice_den"."__chain_page_read_weights_fcely5x3ye" ("root", "step", "ordinal"), "slice_den"."__chain_page_read_weights_as4vhffas4" ("digest"), "slice_den"."chain_paused" ("target", "turn"), "slice_den"."chain_requested_with" ("root"), "slice_den"."chain_result" ("root", "step"), "slice_den"."chain_resumed" ("target", "turn"), "slice_den"."chain_retry" ("root", "step", "attempt"), "slice_den"."chain_root" ("root"), "slice_den"."chain_scope" ("root", "scope"), "slice_den"."chain_skipped" ("root", "scope"), "slice_den"."chain_start_step" ("root", "scope", "ordinal"), "slice_den"."chain_step" ("root", "step"), "slice"."chimed" ("hour", "bell"), "slice_den"."clock_admitted" ("root", "scope"), "slice_den"."__clock_chime_input_nc7szz5fdz" ("root", "step"), "slice_den"."clock_claim" ("root", "step", "attempt"), "slice_den"."__clock_close_input_h75u27cqtv" ("root", "step"), "slice_den"."clock_fenced" ("root", "step", "attempt"), "slice_den"."clock_finish" ("root", "scope"), "slice_den"."clock_held" ("root", "step"), "slice_den"."__clock_hourly_input_nq4knj5mda" ("root", "scope"), "slice_den"."clock_paused" ("target", "turn"), "slice_den"."clock_result" ("root", "step"), "slice_den"."clock_resumed" ("target", "turn"), "slice_den"."clock_retry" ("root", "step", "attempt"), "slice_den"."clock_root" ("root"), "slice_den"."clock_scope" ("root", "scope"), "slice_den"."__clock_sitting_input_rjgg4hnzuz" ("root", "scope"), "slice_den"."clock_skipped" ("root", "scope"), "slice_den"."clock_step" ("root", "step"), "slice"."concluded" ("learner"), "slice"."copied" ("relation", "run"), "slice"."cursor" ("feed", "position"), "slice"."delivered" ("attempt"), "slice_den"."fan_admitted" ("root", "scope"), "slice_den"."__fan_batch_finish_output_w3ybhcpn32" ("root", "step"), "slice_den"."__fan_batch_input_g7ltcwxihg" ("root", "scope"), "slice_den"."fan_claim" ("root", "step", "attempt"), "slice_den"."__fan_dust_input_nl5ryyxwda" ("root", "step"), "slice_den"."fan_ended" ("root", "step", "attempt"), "slice_den"."fan_exclusive" ("kind", "key", "turn"), "slice_den"."fan_exclusive_key" ("root", "scope"), "slice_den"."__fan_fan_run_input_lbk743wucv" ("root", "scope"), "slice_den"."fan_fenced" ("root", "step", "attempt"), "slice_den"."fan_finish" ("root", "scope"), "slice_den"."fan_held" ("root", "step"), "slice_den"."fan_hold" ("resource", "root", "step", "attempt"), "slice_den"."__fan_mop_input_dygkjxsbxg" ("root", "step"), "slice_den"."fan_paused" ("target", "turn"), "slice_den"."fan_released" ("kind", "key", "turn"), "slice_den"."fan_result" ("root", "step"), "slice_den"."fan_resumed" ("target", "turn"), "slice_den"."fan_retry" ("root", "step", "attempt"), "slice_den"."fan_root" ("root"), "slice_den"."fan_scope" ("root", "scope"), "slice_den"."fan_skipped" ("root", "scope"), "slice_den"."__fan_square_input_nrma7ymfpq" ("root", "step"), "slice_den"."__fan_square_output_gjyqmfzpg4" ("root", "step"), "slice_den"."fan_start_scope" ("root", "scope", "ordinal"), "slice_den"."fan_start_step" ("root", "scope", "ordinal"), "slice_den"."fan_step" ("root", "step"), "slice_den"."__fan_sweep_input_zh2fwcaxpj" ("root", "scope"), "slice_den"."__fan_wanted_input_chczog66p4" ("root", "scope"), "slice_den"."__fan_wanted_key_zqopchzdok" ("root"), "slice_den"."fan_within" ("root", "scope"), "slice"."heard" ("key"), "slice"."item" ("feed", "seq", "n"), "slice"."order" ("order"), "slice"."passage", "slice_den"."retry_admitted" ("root", "scope"), "slice_den"."__retry_brittle_input_zxa27dfpcf" ("root", "step"), "slice_den"."__retry_brittle_output_bvdj5xglgr" ("root", "step"), "slice_den"."retry_claim" ("root", "step", "attempt"), "slice_den"."retry_exhausted" ("root", "step"), "slice_den"."retry_fenced" ("root", "step", "attempt"), "slice_den"."retry_finish" ("root", "scope"), "slice_den"."retry_held" ("root", "step"), "slice_den"."__retry_ladders_input_kwlnpvmkji" ("root", "scope"), "slice_den"."__retry_patient_input_jgz2ypwo6h" ("root", "step"), "slice_den"."__retry_patient_output_4efhqtb55s" ("root", "step"), "slice_den"."retry_paused" ("target", "turn"), "slice_den"."__retry_polite_input_i6nfplmbrq" ("root", "step"), "slice_den"."__retry_polite_output_5gkkilaesu" ("root", "step"), "slice_den"."retry_result" ("root", "step"), "slice_den"."retry_resumed" ("target", "turn"), "slice_den"."retry_retry" ("root", "step", "attempt"), "slice_den"."retry_root" ("root"), "slice_den"."retry_scope" ("root", "scope"), "slice_den"."retry_skipped" ("root", "scope"), "slice_den"."__retry_steadfast_input_ktw6jkjsgs" ("root", "step"), "slice_den"."__retry_steadfast_output_mluqjs7euo" ("root", "step"), "slice_den"."retry_step" ("root", "step"), "slice_den"."__retry_throttled_input_khzxxl3wcp" ("root", "scope"), "slice_den"."__retry_unhurried_input_2o2io4czfn" ("root", "scope"), "slice_den"."review_admitted" ("root", "scope"), "slice_den"."__review_analyze_input_ihh24uynlq" ("root", "step"), "slice_den"."__review_analyze_output_q7frt4d7gx" ("root", "step"), "slice_den"."review_claim" ("root", "step", "attempt"), "slice_den"."review_ended" ("root", "step", "attempt"), "slice_den"."review_fenced" ("root", "step", "attempt"), "slice_den"."review_finish" ("root", "scope"), "slice_den"."__review_gather_input_ctew4fh6k4" ("root", "step"), "slice_den"."__review_gather_input_sizes_bcltwv6ebr" ("root", "step", "ordinal"), "slice_den"."review_held" ("root", "step"), "slice_den"."review_hold" ("resource", "root", "step", "attempt"), "slice_den"."review_paused" ("target", "turn"), "slice_den"."__review_questions_finish_output_fzoucv66df" ("root", "step"), "slice_den"."__review_questions_input_mdxrdossfi" ("root", "scope"), "slice_den"."review_result" ("root", "step"), "slice_den"."review_resumed" ("target", "turn"), "slice_den"."review_retry" ("root", "step", "attempt"), "slice_den"."__review_review_run_input_jzp47telwo" ("root", "scope"), "slice_den"."__review_review_run_input_sizes_cuh2lwogrl" ("root", "scope", "ordinal"), "slice_den"."review_root" ("root"), "slice_den"."__review_save_input_co47sfi2mr" ("root", "step"), "slice_den"."__review_save_output_lyuy6h4srf" ("root", "step"), "slice_den"."review_scope" ("root", "scope"), "slice_den"."review_skipped" ("root", "scope"), "slice_den"."review_step" ("root", "step"), "slice_den"."review_within" ("root", "scope"), "slice"."reviewed" ("review", "group"), "slice"."seen" ("learner", "passage"), "slice"."settled" ("batch"), "slice"."summary" ("review"), "slice_den"."sync_admitted" ("root", "scope"), "slice_den"."__sync_build_input_2ax6pwgsaz" ("root", "step"), "slice_den"."sync_claim" ("root", "step", "attempt"), "slice_den"."__sync_copy_input_wrlz7dd6wx" ("root", "step"), "slice_den"."sync_exclusive" ("kind", "key", "turn"), "slice_den"."sync_exclusive_key" ("root", "scope"), "slice_den"."sync_fenced" ("root", "step", "attempt"), "slice_den"."sync_finish" ("root", "scope"), "slice_den"."__sync_gold_input_3odt2l5j2i" ("root", "scope"), "slice_den"."sync_held" ("root", "step"), "slice_den"."sync_paused" ("target", "turn"), "slice_den"."sync_released" ("kind", "key", "turn"), "slice_den"."sync_result" ("root", "step"), "slice_den"."sync_resumed" ("target", "turn"), "slice_den"."sync_retry" ("root", "step", "attempt"), "slice_den"."sync_root" ("root"), "slice_den"."sync_scope" ("root", "scope"), "slice_den"."sync_skipped" ("root", "scope"), "slice_den"."sync_step" ("root", "step"), "slice_den"."__sync_sync_run_input_qo4lf3kyiy" ("root", "scope"), "slice"."tally" ("batch"), "slice"."weight" ("feed", "factor"), "slice_den"."writeback_admitted" ("root", "scope"), "slice_den"."writeback_claim" ("root", "step", "attempt"), "slice_den"."__writeback_deliver_input_ka7ox24nbt" ("root", "step"), "slice_den"."writeback_fenced" ("root", "step", "attempt"), "slice_den"."writeback_finish" ("root", "scope"), "slice_den"."writeback_held" ("root", "step"), "slice_den"."writeback_paused" ("target", "turn"), "slice_den"."writeback_result" ("root", "step"), "slice_den"."writeback_resumed" ("target", "turn"), "slice_den"."writeback_retry" ("root", "step", "attempt"), "slice_den"."writeback_root" ("root"), "slice_den"."writeback_scope" ("root", "scope"), "slice_den"."writeback_skipped" ("root", "scope"), "slice_den"."writeback_step" ("root", "step"), "slice_den"."__writeback_writeback_input_zalrrn5ggs" ("root", "scope"), "slice"."__ledger"
   WITH (publish_generated_columns = stored);
 
 SELECT "r1"."c1"::"slice"."__domain_azhscbpabj" AS "value"
@@ -7,67 +7,131 @@ FROM (VALUES (2::bigint) OFFSET 0) AS "r1"("c1");
 
 CREATE ROLE :"slice_seats__app" LOGIN NOINHERIT;
 
+GRANT :"slice_seats__app" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__assign_coordinator" NOLOGIN;
+
+GRANT :"slice_seats__assign_coordinator" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__assign_den" NOLOGIN;
 
+GRANT :"slice_seats__assign_den" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__assign_retirer" NOLOGIN;
+
+GRANT :"slice_seats__assign_retirer" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__auditor" NOLOGIN;
 
+GRANT :"slice_seats__auditor" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__chain_coordinator" NOLOGIN;
+
+GRANT :"slice_seats__chain_coordinator" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__chain_den" NOLOGIN;
 
+GRANT :"slice_seats__chain_den" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__chain_retirer" NOLOGIN;
+
+GRANT :"slice_seats__chain_retirer" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__clock_coordinator" NOLOGIN;
 
+GRANT :"slice_seats__clock_coordinator" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__clock_den" NOLOGIN;
+
+GRANT :"slice_seats__clock_den" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__clock_retirer" NOLOGIN;
 
+GRANT :"slice_seats__clock_retirer" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__composer" NOLOGIN;
+
+GRANT :"slice_seats__composer" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__composing" LOGIN NOINHERIT;
 
+GRANT :"slice_seats__composing" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__editor" NOLOGIN;
+
+GRANT :"slice_seats__editor" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__fan_coordinator" NOLOGIN;
 
+GRANT :"slice_seats__fan_coordinator" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__fan_den" NOLOGIN;
+
+GRANT :"slice_seats__fan_den" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__fan_retirer" NOLOGIN;
 
+GRANT :"slice_seats__fan_retirer" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__loader" NOLOGIN;
+
+GRANT :"slice_seats__loader" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__retry_coordinator" NOLOGIN;
 
+GRANT :"slice_seats__retry_coordinator" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__retry_den" NOLOGIN;
+
+GRANT :"slice_seats__retry_den" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__retry_retirer" NOLOGIN;
 
+GRANT :"slice_seats__retry_retirer" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__review_coordinator" NOLOGIN;
+
+GRANT :"slice_seats__review_coordinator" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__review_den" NOLOGIN;
 
+GRANT :"slice_seats__review_den" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__review_retirer" NOLOGIN;
+
+GRANT :"slice_seats__review_retirer" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__sync_coordinator" NOLOGIN;
 
+GRANT :"slice_seats__sync_coordinator" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__sync_den" NOLOGIN;
+
+GRANT :"slice_seats__sync_den" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__sync_retirer" NOLOGIN;
 
+GRANT :"slice_seats__sync_retirer" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__worker" LOGIN NOINHERIT;
+
+GRANT :"slice_seats__worker" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__writeback_coordinator" NOLOGIN;
 
+GRANT :"slice_seats__writeback_coordinator" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"slice_seats__writeback_den" NOLOGIN;
+
+GRANT :"slice_seats__writeback_den" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE ROLE :"slice_seats__writeback_retirer" NOLOGIN;
 
+GRANT :"slice_seats__writeback_retirer" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+
 CREATE ROLE :"__live_wzkq6p2yii" LOGIN NOINHERIT;
+
+GRANT :"__live_wzkq6p2yii" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
 CREATE SCHEMA "__slice";
 
@@ -7926,41 +7990,41 @@ COMMENT ON FUNCTION "slice"."__judge_review_live_key_resource_seat_dmizyold6c"("
 
 COMMENT ON FUNCTION "slice"."__judge_review_live_key_resource_seat_puym2rczsg"("slice"."__delta_news_review_hold_ui5fpfekfn"[]) IS 'the rule judge''s block of rule key ReviewLive(resource, seat) over the rows a write adds to ReviewHold';
 
-COMMENT ON FUNCTION "slice"."__judge_assign_root_rz4vg62wkx"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_assign_root_rz4vg62wkx"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of AssignRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_chain_root_eo6ggmem42"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ChainRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_chain_root_eo6ggmem42"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ChainRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_clock_hourly_key_esolz3eg7j"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ClockHourlyKey and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_clock_hourly_key_esolz3eg7j"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ClockHourlyKey and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_clock_root_tmxe27v5sf"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ClockRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_clock_root_tmxe27v5sf"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ClockRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_claim_gnmffngh4d"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanClaim and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_claim_gnmffngh4d"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanClaim and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_ended_jycwpgl2nt"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanEnded and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_ended_jycwpgl2nt"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanEnded and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_held_emswoqftwo"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanHeld and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_held_emswoqftwo"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanHeld and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_hold_5mptg7tnnq"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanHold and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_hold_5mptg7tnnq"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanHold and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_root_cpkhsqhan7"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_root_cpkhsqhan7"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_fan_wanted_key_7izqoykds7"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanWantedKey and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_fan_wanted_key_7izqoykds7"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of FanWantedKey and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_retry_root_5gwxlt3elm"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of RetryRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_retry_root_5gwxlt3elm"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of RetryRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_claim_gnp3n3qlmy"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewClaim and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_claim_gnp3n3qlmy"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewClaim and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_ended_37qbh5q6h5"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewEnded and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_ended_37qbh5q6h5"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewEnded and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_held_3dbncphqwm"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewHeld and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_held_3dbncphqwm"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewHeld and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_hold_gqc6c5gh3l"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewHold and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_hold_gqc6c5gh3l"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewHold and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_review_root_k6o7dsh5uw"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_review_root_k6o7dsh5uw"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of ReviewRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_sync_root_gjr6nkkd2g"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of SyncRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_sync_root_gjr6nkkd2g"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of SyncRoot and the relations its rules join it to';
 
-COMMENT ON FUNCTION "slice"."__judge_writeback_root_qjdt44ct6a"("pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of WritebackRoot and the relations its rules join it to';
+COMMENT ON FUNCTION "slice"."__judge_writeback_root_qjdt44ct6a"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) IS 'the rule judge of the deltas of WritebackRoot and the relations its rules join it to';
 
 COMMENT ON TABLE "slice"."__judge_log_ngkwwrzgbx" IS 'the rule judge''s log of schema Slice';
 

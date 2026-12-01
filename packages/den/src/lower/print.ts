@@ -829,9 +829,28 @@ export const printFragment = (l: Lowered, place: Placement): string => {
 		Arr.map(l.relations, (r) => r.name),
 		(r) => !coordination.has(r)
 	)
-	/** A law of the coordination group names its relations alone; a unit names none, and is the graph's. */
+	/**
+	 * The relations a unit holds: each whose primary key leads with the unit's heading, its fields as a set, as grizzle
+	 * places a relation under a unit (279e5307).
+	 */
+	const underUnit = (heading: ReadonlyArray<{ readonly name: string }>): ReadonlyArray<string> => {
+		const fields = new Set(Arr.map(heading, (f) => f.name))
+		return Arr.map(
+			Arr.filter(
+				l.relations,
+				(r) =>
+					r.key.length >= fields.size &&
+					Arr.every(Arr.take(r.key, fields.size), (k) => fields.has(k))
+			),
+			(r) => r.name
+		)
+	}
+	/**
+	 * A law of the coordination group names its relations alone; a unit names none, and is the group of the relations it
+	 * holds: the coordination group's where every one of them is (DenPromotion, over Served), else the graph's.
+	 */
 	const coordinating = (law: LawIR) => {
-		const named = lawRelations(law)
+		const named = law.kind === "unit" ? underUnit(law.heading) : lawRelations(law)
 		return Arr.isReadonlyArrayNonEmpty(named) && Arr.every(named, (r) => coordination.has(r))
 	}
 	return `${lines([

@@ -451,7 +451,8 @@ export const retryCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(RetryResumed, "target", "turn"), g.on(RetryPaused, "target", "turn")),
-		g.contained(g.on(RetryPaused, "target", g.pred("turn")), g.on(RetryResumed, "target", "turn"))
+		g.contained(g.on(RetryPaused, "target", g.pred("turn")), g.on(RetryResumed, "target", "turn")),
+		g.unit("DenPromotion", { environment: DenEnvironment })
 	]
 )
 

@@ -391,7 +391,8 @@ export const clockCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(ClockResumed, "target", "turn"), g.on(ClockPaused, "target", "turn")),
-		g.contained(g.on(ClockPaused, "target", g.pred("turn")), g.on(ClockResumed, "target", "turn"))
+		g.contained(g.on(ClockPaused, "target", g.pred("turn")), g.on(ClockResumed, "target", "turn")),
+		g.unit("DenPromotion", { environment: DenEnvironment })
 	]
 )
 

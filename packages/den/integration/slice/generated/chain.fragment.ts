@@ -477,7 +477,8 @@ export const chainCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(ChainResumed, "target", "turn"), g.on(ChainPaused, "target", "turn")),
-		g.contained(g.on(ChainPaused, "target", g.pred("turn")), g.on(ChainResumed, "target", "turn"))
+		g.contained(g.on(ChainPaused, "target", g.pred("turn")), g.on(ChainResumed, "target", "turn")),
+		g.unit("DenPromotion", { environment: DenEnvironment })
 	]
 )
 

@@ -341,7 +341,8 @@ export const writebackCoordination = g.fragment(
 		g.contained(
 			g.on(WritebackPaused, "target", g.pred("turn")),
 			g.on(WritebackResumed, "target", "turn")
-		)
+		),
+		g.unit("DenPromotion", { environment: DenEnvironment })
 	]
 )
 

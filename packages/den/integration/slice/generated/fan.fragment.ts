@@ -546,7 +546,8 @@ export const fanCoordination = g.fragment(
 			g.on(FanReleased, "kind", "key", "turn")
 		),
 		g.contained(g.on(FanResumed, "target", "turn"), g.on(FanPaused, "target", "turn")),
-		g.contained(g.on(FanPaused, "target", g.pred("turn")), g.on(FanResumed, "target", "turn"))
+		g.contained(g.on(FanPaused, "target", g.pred("turn")), g.on(FanResumed, "target", "turn")),
+		g.unit("DenPromotion", { environment: DenEnvironment })
 	]
 )
 

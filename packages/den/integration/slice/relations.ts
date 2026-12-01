@@ -136,6 +136,13 @@ export const PassageUnit = g.unit("Passage", { passage: Name })
  */
 export const LearnerUnit = g.unit("Learner", { learner: Name })
 
+/**
+ * A batch's unit, its key: the sizes the app wants a batch at (Want) and its settled mark (Settled), each keyed by the
+ * batch first, so a want of a batch and the fan request that reads the batch's greatest wanted size take one lock, and
+ * a request never decides on a set of wants another call is still adding to.
+ */
+export const BatchUnit = g.unit("Batch", { batch: Name })
+
 /** The passage an assignment gave a learner. */
 export const Assigned = g.relation("Assigned", { learner: Name, passage: Name }, ["learner"])
 
@@ -148,6 +155,12 @@ export const Concluded = g.relation(
 
 /**
  * An auditor's note on a step's result, which references den's Result relation by its key, the step and its root, and
- * so keeps the step's graph from retiring while it stands.
+ * so keeps the step's graph from retiring while it stands. It is keyed by its root first, so it sits under den's unit
+ * DenRoot with the graph it references: a note holds its root, as a retirement does, so the two run one after the
+ * other and a retirement reads every note of its root, where under READ COMMITTED a note inserted beside a retirement
+ * would reference a result the retirement deletes unseen.
  */
-export const Audit = g.relation("Audit", { step: g.sha256, root: g.sha256, note: Text }, ["step"])
+export const Audit = g.relation("Audit", { step: g.sha256, root: g.sha256, note: Text }, [
+	"root",
+	"step"
+])

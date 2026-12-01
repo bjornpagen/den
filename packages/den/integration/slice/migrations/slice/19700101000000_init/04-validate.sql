@@ -2476,10 +2476,10 @@ $$;
 REVOKE EXECUTE ON FUNCTION "slice"."__probe_assign_step_jpskk76nre"() FROM PUBLIC;
 
 CREATE OR REPLACE FUNCTION "slice"."__probe_audit_in_chain_result_wlobthijgw"("__delta_news_audit_ssqmk45qin" "slice"."__delta_news_audit_ssqmk45qin"[]) RETURNS "pg_catalog"."void"
-LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'NO_GATHER(r3@r2) INDEX_ONLY_SCAN(r5@r4 slice_den.__chain_result_pk_btw3jzlkgl) NO_GATHER(r5@r4) NO_GATHER(r2@r1) NO_GATHER(r1) INDEX_SCAN(r9@r8 slice_den.__audit_pk_dcvpvv5cjz) NO_GATHER(r9@r8) JOIN_ORDER(r7@r6 r8@r6) NESTED_LOOP_PLAIN(r8@r6) NO_GATHER(r7@r6) NO_GATHER(r8@r6)'
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'NO_GATHER(r3@r2) INDEX_ONLY_SCAN(r5@r4 slice_den.__chain_result_pk_btw3jzlkgl) NO_GATHER(r5@r4) NO_GATHER(r2@r1) NO_GATHER(r1) INDEX_ONLY_SCAN(r9@r8 slice_den.__audit_pk_dcvpvv5cjz) NO_GATHER(r9@r8) JOIN_ORDER(r7@r6 r8@r6) NESTED_LOOP_PLAIN(r8@r6) NO_GATHER(r7@r6) NO_GATHER(r8@r6)'
 AS $$
 BEGIN
-  PERFORM 1 FROM (SELECT "r1"."c13", "r1"."c14" FROM (SELECT DISTINCT "r2"."c2", "r2"."c1" FROM (SELECT "r3"."c2", "r3"."c3" FROM "pg_catalog"."unnest"("__delta_news_audit_ssqmk45qin") AS "r3"("c1", "c2", "c3") OFFSET 0::bigint) AS "r2"("c1", "c2") WHERE NOT EXISTS (SELECT 1 FROM (SELECT "r5"."step", "r5"."root" FROM "slice_den"."chain_result" AS "r5" WHERE "r5"."step" = "r2"."c2" AND "r5"."root" = "r2"."c1" OFFSET 0) AS "r4"("c11", "c12"))) AS "r1"("c13", "c14")) AS "found"; IF FOUND THEN IF EXISTS (SELECT FROM (SELECT FROM "pg_catalog"."unnest"("__delta_news_audit_ssqmk45qin") AS "r7" CROSS JOIN LATERAL (SELECT "r9"."root", "r9"."step" FROM "slice_den"."audit" AS "r9" WHERE "r9"."step" = "r7"."step" AND "r9"."root" = "r7"."root" LIMIT 1) AS "r8"("root", "step") OFFSET 0::bigint) AS "r6") THEN RAISE EXCEPTION 'a write breaks a rule over a query' USING ERRCODE = 'foreign_key_violation'::"pg_catalog"."text", CONSTRAINT = '__rule_audit_in_chain_result_glm2zsn43z'::"pg_catalog"."text", SCHEMA = 'slice_den'::"pg_catalog"."text", TABLE = 'audit'::"pg_catalog"."text"; END IF; END IF;
+  PERFORM 1 FROM (SELECT "r1"."c13", "r1"."c14" FROM (SELECT DISTINCT "r2"."c2", "r2"."c1" FROM (SELECT "r3"."c2", "r3"."c3" FROM "pg_catalog"."unnest"("__delta_news_audit_ssqmk45qin") AS "r3"("c1", "c2", "c3") OFFSET 0::bigint) AS "r2"("c1", "c2") WHERE NOT EXISTS (SELECT 1 FROM (SELECT "r5"."step", "r5"."root" FROM "slice_den"."chain_result" AS "r5" WHERE "r5"."step" = "r2"."c2" AND "r5"."root" = "r2"."c1" OFFSET 0) AS "r4"("c11", "c12"))) AS "r1"("c13", "c14")) AS "found"; IF FOUND THEN IF EXISTS (SELECT FROM (SELECT FROM "pg_catalog"."unnest"("__delta_news_audit_ssqmk45qin") AS "r7" CROSS JOIN LATERAL (SELECT "r9"."root", "r9"."step" FROM "slice_den"."audit" AS "r9" WHERE "r9"."root" = "r7"."root" AND "r9"."step" = "r7"."step" LIMIT 1) AS "r8"("root", "step") OFFSET 0::bigint) AS "r6") THEN RAISE EXCEPTION 'a write breaks a rule over a query' USING ERRCODE = 'foreign_key_violation'::"pg_catalog"."text", CONSTRAINT = '__rule_audit_in_chain_result_glm2zsn43z'::"pg_catalog"."text", SCHEMA = 'slice_den'::"pg_catalog"."text", TABLE = 'audit'::"pg_catalog"."text"; END IF; END IF;
 END
 $$;
 
@@ -2491,7 +2491,7 @@ AS $$
 DECLARE
   "__delta_news_audit_ssqmk45qin" "slice"."__delta_news_audit_ssqmk45qin"[];
 BEGIN
-  IF TG_OP = 'INSERT'::"pg_catalog"."text" THEN SELECT COALESCE("pg_catalog"."array_agg"((NEW."note", NEW."root", NEW."step", 1::smallint)::"slice"."__delta_news_audit_ssqmk45qin"), '{}'::"slice"."__delta_news_audit_ssqmk45qin"[]) INTO "__delta_news_audit_ssqmk45qin"; ELSIF TG_OP = 'UPDATE'::"pg_catalog"."text" THEN IF (OLD."step", OLD."root") <> (NEW."step", NEW."root") THEN SELECT COALESCE("pg_catalog"."array_agg"((NEW."note", NEW."root", NEW."step", 1::smallint)::"slice"."__delta_news_audit_ssqmk45qin"), '{}'::"slice"."__delta_news_audit_ssqmk45qin"[]) INTO "__delta_news_audit_ssqmk45qin"; ELSE "__delta_news_audit_ssqmk45qin" := '{}'::"slice"."__delta_news_audit_ssqmk45qin"[]; END IF; ELSIF TG_OP = 'DELETE'::"pg_catalog"."text" THEN "__delta_news_audit_ssqmk45qin" := '{}'::"slice"."__delta_news_audit_ssqmk45qin"[]; END IF;
+  IF TG_OP = 'INSERT'::"pg_catalog"."text" THEN SELECT COALESCE("pg_catalog"."array_agg"((NEW."note", NEW."root", NEW."step", 1::smallint)::"slice"."__delta_news_audit_ssqmk45qin"), '{}'::"slice"."__delta_news_audit_ssqmk45qin"[]) INTO "__delta_news_audit_ssqmk45qin"; ELSIF TG_OP = 'UPDATE'::"pg_catalog"."text" THEN IF (OLD."root", OLD."step") <> (NEW."root", NEW."step") THEN SELECT COALESCE("pg_catalog"."array_agg"((NEW."note", NEW."root", NEW."step", 1::smallint)::"slice"."__delta_news_audit_ssqmk45qin"), '{}'::"slice"."__delta_news_audit_ssqmk45qin"[]) INTO "__delta_news_audit_ssqmk45qin"; ELSE "__delta_news_audit_ssqmk45qin" := '{}'::"slice"."__delta_news_audit_ssqmk45qin"[]; END IF; ELSIF TG_OP = 'DELETE'::"pg_catalog"."text" THEN "__delta_news_audit_ssqmk45qin" := '{}'::"slice"."__delta_news_audit_ssqmk45qin"[]; END IF;
   IF "pg_catalog"."cardinality"("__delta_news_audit_ssqmk45qin") > 0 THEN PERFORM "slice"."__probe_audit_in_chain_result_wlobthijgw"("__delta_news_audit_ssqmk45qin"); END IF;
   RETURN NEW;
 END
@@ -2500,7 +2500,7 @@ $$;
 REVOKE EXECUTE ON FUNCTION "slice"."__probe_audit_wkty4q7xak"() FROM PUBLIC;
 
 CREATE OR REPLACE FUNCTION "slice"."__probe_audit_in_chain_result_izufqa34cp"("__delta_olds_chain_result_hsvvk6io2f" "slice"."__delta_olds_chain_result_hsvvk6io2f"[]) RETURNS "pg_catalog"."void"
-LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'NO_GATHER(r4@r3) NO_GATHER(r3@r2) INDEX_SCAN(r6@r5 slice_den.__audit_pk_dcvpvv5cjz) NO_GATHER(r6@r5) JOIN_ORDER(r2@r1 r5@r1) NESTED_LOOP_PLAIN(r5@r1) NO_GATHER(r2@r1) NO_GATHER(r5@r1) INDEX_ONLY_SCAN(r8@r7 slice_den.__chain_result_pk_btw3jzlkgl) NO_GATHER(r8@r7) NO_GATHER(r1)'
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'NO_GATHER(r4@r3) NO_GATHER(r3@r2) INDEX_ONLY_SCAN(r6@r5 slice_den.__audit_pk_dcvpvv5cjz) NO_GATHER(r6@r5) JOIN_ORDER(r2@r1 r5@r1) NESTED_LOOP_PLAIN(r5@r1) NO_GATHER(r2@r1) NO_GATHER(r5@r1) INDEX_ONLY_SCAN(r8@r7 slice_den.__chain_result_pk_btw3jzlkgl) NO_GATHER(r8@r7) NO_GATHER(r1)'
 AS $$
 BEGIN
   PERFORM 1 FROM (SELECT "r1"."c24", "r1"."c23" FROM (SELECT "r2"."c9", "r2"."c10" FROM (SELECT DISTINCT "r3"."c7", "r3"."c8" FROM (SELECT "r4"."c2", "r4"."c3" FROM "pg_catalog"."unnest"("__delta_olds_chain_result_hsvvk6io2f") AS "r4"("c1", "c2", "c3") OFFSET 0) AS "r3"("c7", "c8")) AS "r2"("c9", "c10") CROSS JOIN LATERAL (SELECT true FROM "slice_den"."audit" AS "r6" WHERE "r6"."step" = "r2"."c10" AND "r6"."root" = "r2"."c9" LIMIT 1) AS "r5"("c18") OFFSET 0) AS "r1"("c23", "c24") WHERE NOT EXISTS (SELECT 1 FROM (SELECT true FROM "slice_den"."chain_result" AS "r8" WHERE "r8"."step" = "r1"."c24" AND "r8"."root" = "r1"."c23" LIMIT 1) AS "r7"("c34"))) AS "found"; IF FOUND THEN RAISE EXCEPTION 'a write breaks a rule over a query' USING ERRCODE = 'foreign_key_violation'::"pg_catalog"."text", CONSTRAINT = '__rule_audit_in_chain_result_glm2zsn43z'::"pg_catalog"."text", SCHEMA = 'slice_den'::"pg_catalog"."text", TABLE = 'chain_result'::"pg_catalog"."text"; END IF;
@@ -13678,7 +13678,7 @@ $$;
 
 REVOKE EXECUTE ON FUNCTION "slice"."__judge_review_live_key_resource_seat_puym2rczsg"("slice"."__delta_news_review_hold_ui5fpfekfn"[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_assign_root_rz4vg62wkx"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_assign_root_rz4vg62wkx"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4) NO_GATHER(r6)'
 AS $$
 DECLARE
@@ -13691,9 +13691,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_assign_root_rz4vg62wkx"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_assign_root_rz4vg62wkx"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_chain_root_eo6ggmem42"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_chain_root_eo6ggmem42"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4) NO_GATHER(r6)'
 AS $$
 DECLARE
@@ -13712,9 +13712,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_chain_root_eo6ggmem42"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_chain_root_eo6ggmem42"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_clock_hourly_key_esolz3eg7j"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_clock_hourly_key_esolz3eg7j"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4)'
 AS $$
 DECLARE
@@ -13725,9 +13725,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_clock_hourly_key_esolz3eg7j"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_clock_hourly_key_esolz3eg7j"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_clock_root_tmxe27v5sf"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_clock_root_tmxe27v5sf"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4) NO_GATHER(r6)'
 AS $$
 DECLARE
@@ -13746,9 +13746,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_clock_root_tmxe27v5sf"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_clock_root_tmxe27v5sf"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_fan_claim_gnmffngh4d"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_fan_claim_gnmffngh4d"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4)'
 AS $$
 DECLARE
@@ -13760,9 +13760,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_fan_claim_gnmffngh4d"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_fan_claim_gnmffngh4d"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_fan_ended_jycwpgl2nt"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_fan_ended_jycwpgl2nt"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3)'
 AS $$
 DECLARE
@@ -13774,9 +13774,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_fan_ended_jycwpgl2nt"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_fan_ended_jycwpgl2nt"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_fan_held_emswoqftwo"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_fan_held_emswoqftwo"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3)'
 AS $$
 DECLARE
@@ -13788,9 +13788,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_fan_held_emswoqftwo"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_fan_held_emswoqftwo"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_fan_hold_5mptg7tnnq"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_fan_hold_5mptg7tnnq"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4)'
 AS $$
 DECLARE
@@ -13802,9 +13802,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_fan_hold_5mptg7tnnq"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_fan_hold_5mptg7tnnq"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_fan_root_cpkhsqhan7"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_fan_root_cpkhsqhan7"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4) NO_GATHER(r6)'
 AS $$
 DECLARE
@@ -13826,9 +13826,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_fan_root_cpkhsqhan7"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_fan_root_cpkhsqhan7"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_fan_wanted_key_7izqoykds7"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_fan_wanted_key_7izqoykds7"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4)'
 AS $$
 DECLARE
@@ -13839,9 +13839,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_fan_wanted_key_7izqoykds7"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_fan_wanted_key_7izqoykds7"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_retry_root_5gwxlt3elm"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_retry_root_5gwxlt3elm"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4) NO_GATHER(r6)'
 AS $$
 DECLARE
@@ -13863,9 +13863,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_retry_root_5gwxlt3elm"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_retry_root_5gwxlt3elm"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_review_claim_gnp3n3qlmy"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_review_claim_gnp3n3qlmy"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4)'
 AS $$
 DECLARE
@@ -13877,9 +13877,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_review_claim_gnp3n3qlmy"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_review_claim_gnp3n3qlmy"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_review_ended_37qbh5q6h5"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_review_ended_37qbh5q6h5"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3)'
 AS $$
 DECLARE
@@ -13891,9 +13891,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_review_ended_37qbh5q6h5"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_review_ended_37qbh5q6h5"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_review_held_3dbncphqwm"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_review_held_3dbncphqwm"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3)'
 AS $$
 DECLARE
@@ -13905,9 +13905,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_review_held_3dbncphqwm"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_review_held_3dbncphqwm"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_review_hold_gqc6c5gh3l"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_review_hold_gqc6c5gh3l"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4)'
 AS $$
 DECLARE
@@ -13919,9 +13919,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_review_hold_gqc6c5gh3l"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_review_hold_gqc6c5gh3l"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_review_root_k6o7dsh5uw"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_review_root_k6o7dsh5uw"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4) NO_GATHER(r6)'
 AS $$
 DECLARE
@@ -13934,9 +13934,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_review_root_k6o7dsh5uw"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_review_root_k6o7dsh5uw"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_sync_root_gjr6nkkd2g"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_sync_root_gjr6nkkd2g"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4) NO_GATHER(r6)'
 AS $$
 DECLARE
@@ -13955,9 +13955,9 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_sync_root_gjr6nkkd2g"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_sync_root_gjr6nkkd2g"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__judge_writeback_root_qjdt44ct6a"("__tids" "pg_catalog"."tid"[], "__tags" smallint[]) RETURNS "pg_catalog"."void"
+CREATE OR REPLACE FUNCTION "slice"."__judge_writeback_root_qjdt44ct6a"("__tids" "pg_catalog"."tid"[], "__tags" smallint[], "__netted_tids" "pg_catalog"."tid"[], "__netted_tags" smallint[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'JOIN_ORDER(r1 r2 r3) NESTED_LOOP_PLAIN(r2) NESTED_LOOP_PLAIN(r3) TID_SCAN(r2) NO_GATHER(r1) NO_GATHER(r2) NO_GATHER(r3) NO_GATHER(r5@r4) NO_GATHER(r4) NO_GATHER(r6)'
 AS $$
 DECLARE
@@ -13970,7 +13970,7 @@ BEGIN
 END
 $$;
 
-REVOKE EXECUTE ON FUNCTION "slice"."__judge_writeback_root_qjdt44ct6a"("pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION "slice"."__judge_writeback_root_qjdt44ct6a"("pg_catalog"."tid"[], smallint[], "pg_catalog"."tid"[], smallint[]) FROM PUBLIC;
 
 CREATE OR REPLACE FUNCTION "slice"."__judge"() RETURNS "pg_catalog"."trigger"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'TID_SCAN(r4@r3) NO_GATHER(r4@r3) JOIN_ORDER(r6@r5 r7@r5) NESTED_LOOP_PLAIN(r7@r5) TID_SCAN(r7@r5) NO_GATHER(r6@r5) NO_GATHER(r7@r5) NO_GATHER(r8) NO_GATHER(r9) NO_GATHER(r10) JOIN_ORDER(r11 r12) NESTED_LOOP_PLAIN(r12) TID_SCAN(r12) NO_GATHER(r11) NO_GATHER(r12)'
@@ -13986,15 +13986,20 @@ DECLARE
   "__tag" smallint;
   "__due" smallint[];
   "__part" smallint;
+  "__netted_tids" "pg_catalog"."tid"[];
+  "__netted_tags" smallint[];
+  "__netted" "pg_catalog"."tid";
 BEGIN
   "__due" := '{}'::smallint[];
+  "__netted_tids" := '{}'::"pg_catalog"."tid"[];
+  "__netted_tags" := '{}'::smallint[];
   INSERT INTO "slice"."__judge_log_ngkwwrzgbx" AS "r1" ("__xact", "__moved") VALUES ("pg_catalog"."pg_current_xact_id"(), false) ON CONFLICT ("__xact", "__moved") DO SELECT RETURNING "r1"."ctid", "r1"."__last" INTO "__slot", "__head";
   "__head" := COALESCE("__head", "__slot");
   WITH RECURSIVE "r2"("c1", "c2", "c3") AS ( SELECT "r3"."c1" AS "c1", "r3"."c2" AS "c2", "r3"."c3" AS "c3" FROM (SELECT "r4"."ctid", "r4"."__of", "r4"."__prev" FROM "slice"."__judge_log_ngkwwrzgbx" AS "r4" WHERE "r4"."ctid" = "__head" AND "pg_catalog"."num_nonnulls"("__head") > 0 OFFSET 0::bigint) AS "r3"("c1", "c2", "c3") UNION ALL SELECT "r5"."c1" AS "c1", "r5"."c2" AS "c2", "r5"."c3" AS "c3" FROM (SELECT "r7"."ctid", "r7"."__of", "r7"."__prev" FROM "r2" AS "r6" CROSS JOIN "slice"."__judge_log_ngkwwrzgbx" AS "r7" WHERE "r7"."ctid" = "r6"."c3" AND "pg_catalog"."num_nonnulls"("r6"."c3") > 0 OFFSET 0::bigint) AS "r5"("c1", "c2", "c3") ) SELECT COALESCE("pg_catalog"."array_agg"("r8"."c1"), '{}'::"pg_catalog"."tid"[]), COALESCE("pg_catalog"."array_agg"("r8"."c2"), '{}'::smallint[]) FROM "r2" AS "r8" INTO "__tids", "__tags";
   FOR "__tag" IN SELECT DISTINCT "r9"."c1" AS "c1" FROM "pg_catalog"."unnest"("__tags") AS "r9"("c1") LOOP IF "__tag" < 9::smallint THEN IF "__tag" < 4::smallint THEN IF "__tag" < 2::smallint THEN IF "__tag" < 1::smallint THEN "__due" := "__due" || '{0}'::smallint[]; ELSE "__due" := "__due" || '{1}'::smallint[]; END IF; ELSE IF "__tag" < 3::smallint THEN "__due" := "__due" || '{2}'::smallint[]; ELSE "__due" := "__due" || '{3}'::smallint[]; END IF; END IF; ELSE IF "__tag" < 6::smallint THEN IF "__tag" < 5::smallint THEN "__due" := "__due" || '{4}'::smallint[]; ELSE "__due" := "__due" || '{5}'::smallint[]; END IF; ELSE IF "__tag" < 7::smallint THEN "__due" := "__due" || '{6}'::smallint[]; ELSE IF "__tag" < 8::smallint THEN "__due" := "__due" || '{7}'::smallint[]; ELSE "__due" := "__due" || '{8}'::smallint[]; END IF; END IF; END IF; END IF; ELSE IF "__tag" < 13::smallint THEN IF "__tag" < 11::smallint THEN IF "__tag" < 10::smallint THEN "__due" := "__due" || '{9}'::smallint[]; ELSE "__due" := "__due" || '{10}'::smallint[]; END IF; ELSE IF "__tag" < 12::smallint THEN "__due" := "__due" || '{11}'::smallint[]; ELSE "__due" := "__due" || '{12}'::smallint[]; END IF; END IF; ELSE IF "__tag" < 15::smallint THEN IF "__tag" < 14::smallint THEN "__due" := "__due" || '{13}'::smallint[]; ELSE "__due" := "__due" || '{14}'::smallint[]; END IF; ELSE IF "__tag" < 16::smallint THEN "__due" := "__due" || '{15}'::smallint[]; ELSE IF "__tag" < 17::smallint THEN "__due" := "__due" || '{16}'::smallint[]; ELSE "__due" := "__due" || '{17}'::smallint[]; END IF; END IF; END IF; END IF; END IF; END LOOP;
   "__seen" := "__head";
-  FOR "__part" IN SELECT DISTINCT "r10"."c1" AS "c1" FROM "pg_catalog"."unnest"("__due") AS "r10"("c1") WHERE "r10"."c1" >= 0::smallint AND "r10"."c1" < 18::smallint ORDER BY "r10"."c1" LOOP IF "__part" < 9::smallint THEN IF "__part" < 4::smallint THEN IF "__part" < 2::smallint THEN IF "__part" < 1::smallint THEN PERFORM "slice"."__judge_assign_root_rz4vg62wkx"("__tids", "__tags"); ELSE PERFORM "slice"."__judge_chain_root_eo6ggmem42"("__tids", "__tags"); END IF; ELSE IF "__part" < 3::smallint THEN PERFORM "slice"."__judge_clock_hourly_key_esolz3eg7j"("__tids", "__tags"); ELSE PERFORM "slice"."__judge_clock_root_tmxe27v5sf"("__tids", "__tags"); END IF; END IF; ELSE IF "__part" < 6::smallint THEN IF "__part" < 5::smallint THEN PERFORM "slice"."__judge_fan_claim_gnmffngh4d"("__tids", "__tags"); ELSE PERFORM "slice"."__judge_fan_ended_jycwpgl2nt"("__tids", "__tags"); END IF; ELSE IF "__part" < 7::smallint THEN PERFORM "slice"."__judge_fan_held_emswoqftwo"("__tids", "__tags"); ELSE IF "__part" < 8::smallint THEN PERFORM "slice"."__judge_fan_hold_5mptg7tnnq"("__tids", "__tags"); ELSE PERFORM "slice"."__judge_fan_root_cpkhsqhan7"("__tids", "__tags"); END IF; END IF; END IF; END IF; ELSE IF "__part" < 13::smallint THEN IF "__part" < 11::smallint THEN IF "__part" < 10::smallint THEN PERFORM "slice"."__judge_fan_wanted_key_7izqoykds7"("__tids", "__tags"); ELSE PERFORM "slice"."__judge_retry_root_5gwxlt3elm"("__tids", "__tags"); END IF; ELSE IF "__part" < 12::smallint THEN PERFORM "slice"."__judge_review_claim_gnp3n3qlmy"("__tids", "__tags"); ELSE PERFORM "slice"."__judge_review_ended_37qbh5q6h5"("__tids", "__tags"); END IF; END IF; ELSE IF "__part" < 15::smallint THEN IF "__part" < 14::smallint THEN PERFORM "slice"."__judge_review_held_3dbncphqwm"("__tids", "__tags"); ELSE PERFORM "slice"."__judge_review_hold_gqc6c5gh3l"("__tids", "__tags"); END IF; ELSE IF "__part" < 16::smallint THEN PERFORM "slice"."__judge_review_root_k6o7dsh5uw"("__tids", "__tags"); ELSE IF "__part" < 17::smallint THEN PERFORM "slice"."__judge_sync_root_gjr6nkkd2g"("__tids", "__tags"); ELSE PERFORM "slice"."__judge_writeback_root_qjdt44ct6a"("__tids", "__tags"); END IF; END IF; END IF; END IF; END IF; END LOOP;
-  DELETE FROM "slice"."__judge_log_ngkwwrzgbx" AS "r12" USING "pg_catalog"."unnest"("__tids" || "__slot") AS "r11"("c1") WHERE "r12"."ctid" = "r11"."c1" ;
+  FOR "__part" IN SELECT DISTINCT "r10"."c1" AS "c1" FROM "pg_catalog"."unnest"("__due") AS "r10"("c1") WHERE "r10"."c1" >= 0::smallint AND "r10"."c1" < 18::smallint ORDER BY "r10"."c1" LOOP IF "__part" < 9::smallint THEN IF "__part" < 4::smallint THEN IF "__part" < 2::smallint THEN IF "__part" < 1::smallint THEN PERFORM "slice"."__judge_assign_root_rz4vg62wkx"("__tids", "__tags", "__netted_tids", "__netted_tags"); ELSE PERFORM "slice"."__judge_chain_root_eo6ggmem42"("__tids", "__tags", "__netted_tids", "__netted_tags"); END IF; ELSE IF "__part" < 3::smallint THEN PERFORM "slice"."__judge_clock_hourly_key_esolz3eg7j"("__tids", "__tags", "__netted_tids", "__netted_tags"); ELSE PERFORM "slice"."__judge_clock_root_tmxe27v5sf"("__tids", "__tags", "__netted_tids", "__netted_tags"); END IF; END IF; ELSE IF "__part" < 6::smallint THEN IF "__part" < 5::smallint THEN PERFORM "slice"."__judge_fan_claim_gnmffngh4d"("__tids", "__tags", "__netted_tids", "__netted_tags"); ELSE PERFORM "slice"."__judge_fan_ended_jycwpgl2nt"("__tids", "__tags", "__netted_tids", "__netted_tags"); END IF; ELSE IF "__part" < 7::smallint THEN PERFORM "slice"."__judge_fan_held_emswoqftwo"("__tids", "__tags", "__netted_tids", "__netted_tags"); ELSE IF "__part" < 8::smallint THEN PERFORM "slice"."__judge_fan_hold_5mptg7tnnq"("__tids", "__tags", "__netted_tids", "__netted_tags"); ELSE PERFORM "slice"."__judge_fan_root_cpkhsqhan7"("__tids", "__tags", "__netted_tids", "__netted_tags"); END IF; END IF; END IF; END IF; ELSE IF "__part" < 13::smallint THEN IF "__part" < 11::smallint THEN IF "__part" < 10::smallint THEN PERFORM "slice"."__judge_fan_wanted_key_7izqoykds7"("__tids", "__tags", "__netted_tids", "__netted_tags"); ELSE PERFORM "slice"."__judge_retry_root_5gwxlt3elm"("__tids", "__tags", "__netted_tids", "__netted_tags"); END IF; ELSE IF "__part" < 12::smallint THEN PERFORM "slice"."__judge_review_claim_gnp3n3qlmy"("__tids", "__tags", "__netted_tids", "__netted_tags"); ELSE PERFORM "slice"."__judge_review_ended_37qbh5q6h5"("__tids", "__tags", "__netted_tids", "__netted_tags"); END IF; END IF; ELSE IF "__part" < 15::smallint THEN IF "__part" < 14::smallint THEN PERFORM "slice"."__judge_review_held_3dbncphqwm"("__tids", "__tags", "__netted_tids", "__netted_tags"); ELSE PERFORM "slice"."__judge_review_hold_gqc6c5gh3l"("__tids", "__tags", "__netted_tids", "__netted_tags"); END IF; ELSE IF "__part" < 16::smallint THEN PERFORM "slice"."__judge_review_root_k6o7dsh5uw"("__tids", "__tags", "__netted_tids", "__netted_tags"); ELSE IF "__part" < 17::smallint THEN PERFORM "slice"."__judge_sync_root_gjr6nkkd2g"("__tids", "__tags", "__netted_tids", "__netted_tags"); ELSE PERFORM "slice"."__judge_writeback_root_qjdt44ct6a"("__tids", "__tags", "__netted_tids", "__netted_tags"); END IF; END IF; END IF; END IF; END IF; END LOOP;
+  DELETE FROM "slice"."__judge_log_ngkwwrzgbx" AS "r12" USING "pg_catalog"."unnest"("__tids" || "__netted_tids" || "__slot") AS "r11"("c1") WHERE "r12"."ctid" = "r11"."c1" ;
   RETURN NEW;
 END
 $$;

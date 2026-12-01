@@ -829,7 +829,11 @@ export const assignCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(AssignResumed, "target", "turn"), g.on(AssignPaused, "target", "turn")),
-		g.contained(g.on(AssignPaused, "target", g.pred("turn")), g.on(AssignResumed, "target", "turn"))
+		g.contained(
+			g.on(AssignPaused, "target", g.pred("turn")),
+			g.on(AssignResumed, "target", "turn")
+		),
+		g.unit("DenPromotion", { environment: DenEnvironment })
 	]
 )
 

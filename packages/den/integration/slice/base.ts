@@ -1,6 +1,7 @@
 import * as g from "@bjornpagen/grizzle"
 import {
 	Assigned,
+	BatchUnit,
 	Built,
 	Chimed,
 	Concluded,
@@ -28,7 +29,8 @@ import {
  * each derived root's input is read from (`derived(key, SliceBase, read)`), so the records grizzle makes of a read's
  * query stand on a level over the query's, as metis's essay grading reads its delivery level. The app role `loader`
  * holds every relation of it, so its workload serves the reads over it. Every relation is closed but a passage and a
- * seen passage, which the editor rewrites and takes back, each open inside its unit.
+ * seen passage, which the editor rewrites and takes back, each open inside its unit; a batch's wants and settled mark
+ * sit under its unit.
  */
 export const SliceBase = g.schema(
 	"Slice",
@@ -53,5 +55,5 @@ export const SliceBase = g.schema(
 		Heard,
 		Chimed
 	],
-	[PassageUnit, g.mutable(Passage), LearnerUnit, g.mutable(Seen)]
+	[PassageUnit, g.mutable(Passage), LearnerUnit, g.mutable(Seen), BatchUnit]
 )

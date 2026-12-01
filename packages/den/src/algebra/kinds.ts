@@ -1,5 +1,4 @@
 import type * as g from "@bjornpagen/grizzle"
-import type * as gDomain from "@bjornpagen/grizzle/domain"
 import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { regex } from "arkregex"
 import {
@@ -13,7 +12,7 @@ import {
 	Result,
 	Schema,
 	SchemaGetter,
-	SchemaIssue
+	SchemaParser
 } from "effect"
 import type { Later } from "#algebra/later.ts"
 
@@ -233,13 +232,13 @@ export type DomainBaseSchema = Schema.String | Schema.BigInt | Schema.Finite | S
 export type DomainField = g.FieldBase & { readonly name: string }
 
 /**
- * A consumer's contract parser as den takes it, grizzle's domainParser's answer (@bjornpagen/grizzle/contract), built by
- * the key's holder, its checker derived from the contract itself: the contract, a grizzle field, by its name, and its
- * checked mint of a value of its base, M the contract's host type.
+ * A consumer's contract's checked mint as den takes it: the contract, a grizzle field, by its name, and grizzle's
+ * `schemaOf(contract, key)` (@bjornpagen/grizzle/domain), built by the key's holder, its checker derived from the
+ * contract itself, decoding a value of its base A to the contract's host type M exactly where PostgreSQL would store it.
  */
-export interface DomainParserOf<A, M extends A, C extends DomainField> {
+export interface DomainMintOf<A, M extends A, C extends DomainField> {
 	readonly domain: C
-	readonly parse: (value: A) => Result.Result<M, gDomain.DomainParseRefused<string>>
+	readonly mint: Schema.Codec<M, A>
 }
 
 /**
@@ -264,44 +263,31 @@ export interface DomainInputOf {
 const domainInputs = new WeakMap<Schema.Top, DomainInputOf>()
 
 /**
- * A field of a consumer's contract, from its parser, grizzle's domainParser(domain, key), which only the key's holder
+ * A field of a consumer's contract, from its checked mint, grizzle's schemaOf(domain, key), which only the key's holder
  * builds and exports beside its mint, and its base's schema: decoding reads a value of the base, then the contract's
- * check, minting the value under the key, or failing with the contract's refusal (its issue's `refusal`, grizzle's
- * DomainParseRefused); encoding gives the value as its base holds it. A step's or a scope's value may hold one as a column,
+ * check, minting the value under the key, or failing with the mint's issue (grizzle's InvalidValue naming the type);
+ * encoding gives the value as its base holds it. A step's or a scope's value may hold one as a column,
  * which lowers to a column of the contract itself (lower/schema.ts), so PostgreSQL holds every value den stores to the
  * contract's domain and grizzle's column of it delivers the contract's host type back: den neither checks it again nor
  * makes one, and the parse is the boundary's.
  */
 export const domainInput = <B extends DomainBaseSchema, M extends B["Type"], C extends DomainField>(
-	parser: DomainParserOf<B["Type"], M, C>,
+	contract: DomainMintOf<B["Type"], M, C>,
 	base: B
 ): DomainInputSchema<C, M, B> => {
 	const holds = Schema.is(base)
+	const parse = SchemaParser.decodeUnknownResult(contract.mint)
 	const minted = Schema.declare(
-		(value: unknown): value is M => holds(value) && Result.isSuccess(parser.parse(value))
+		(value: unknown): value is M => holds(value) && Result.isSuccess(parse(value))
 	)
 	const schema = Object.assign(
 		Schema.decodeTo<Schema.declare<M>, B>(minted, {
-			decode: SchemaGetter.transformEffect((value: B["Type"]) =>
-				Result.match(parser.parse(value), {
-					onSuccess: (contracted) => Effect.succeed(contracted),
-					onFailure: (refusal) =>
-						Effect.fail(
-							new SchemaIssue.InvalidValue(
-								{
-									message: `${refusal.domain} refuses ${String(value)}: ${refusal._tag}`,
-									refusal
-								},
-								value
-							)
-						)
-				})
-			),
+			decode: SchemaGetter.transformEffect((value: B["Type"]) => Effect.fromResult(parse(value))),
 			encode: SchemaGetter.passthroughSubtype<B["Type"], M>()
 		})(base),
-		{ domain: parser.domain }
+		{ domain: contract.domain }
 	)
-	domainInputs.set(schema, { domain: parser.domain, base })
+	domainInputs.set(schema, { domain: contract.domain, base })
 	return schema
 }
 

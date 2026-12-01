@@ -15,21 +15,25 @@ export default g.defineConfig({
 	installations: () => import("#integration/slice/installations.ts"),
 	migrations: "migrations",
 	rolePrefixBytes: 13,
-	connection: () => ({
-		driver: pgDriver,
-		transport: {
-			kind: "sslRequest",
-			host: "localhost",
-			port: Effect.runSync(Config.Int("DEN_PG_PORT")),
-			open: () => new net.Socket(),
-			ca: Effect.runSync(Config.String("DEN_PG_CA")),
-			servername: "localhost"
-		},
-		database: Effect.runSync(Config.String("DEN_DATABASE")),
-		role: Effect.runSync(Config.String("DEN_PG_ROLE")),
-		rolePrefix: Effect.runSync(Config.String("DEN_ROLE_PREFIX")),
-		password: Config.Redacted("DEN_PG_PASSWORD").pipe(
-			Effect.mapError((cause) => new g.CredentialError({ cause }))
-		)
+	connection: Effect.gen(function* () {
+		const connection: g.MigrationConnectionConfig = {
+			driver: pgDriver,
+			transport: {
+				kind: "sslRequest",
+				host: "localhost",
+				port: yield* Config.Int("DEN_PG_PORT"),
+				open: () => new net.Socket(),
+				ca: yield* Config.String("DEN_PG_CA"),
+				servername: "localhost"
+			},
+			database: yield* Config.String("DEN_DATABASE"),
+			role: yield* Config.String("DEN_PG_ROLE"),
+			rolePrefix: yield* Config.String("DEN_ROLE_PREFIX"),
+			password: () =>
+				Config.Redacted("DEN_PG_PASSWORD").pipe(
+					Effect.mapError((cause) => new g.CredentialError({ cause }))
+				)
+		}
+		return connection
 	})
 })

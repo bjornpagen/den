@@ -1504,6 +1504,10 @@ export const lower = (flow: AnyFlow): Lowered => {
 	 * promotion it read, none for an environment's first, and writes its row only where that one is still the latest, in
 	 * its one statement (print.ts's PromoteFirst and PromoteAfter), so a promotion decided on what an older reading
 	 * showed, a late tick on a deployment the production alias has left, changes nothing (runtime/turn.ts promoteIf).
+	 * Its rows sit under one unit of grizzle's, `DenPromotion`, keyed by the environment, which every flow's fragment
+	 * states alike and so one unit: a promotion holds its environment exclusively, so two promotions of one environment
+	 * run one after the other, and the second reads the first's row, where under READ COMMITTED both would read no row
+	 * (PromoteFirst's absence) or one latest (PromoteAfter's) and both insert, at two instants.
 	 */
 	const Served = relation({
 		name: name("Served"),
@@ -1515,6 +1519,11 @@ export const lower = (flow: AnyFlow): Lowered => {
 		key: ["environment", "at"]
 	})
 	coordination.push(Served)
+	laws.push({
+		kind: "unit",
+		name: "DenPromotion",
+		heading: [{ name: "environment", type: { kind: "key", contract: "DenEnvironment" } }]
+	})
 
 	const spawning = [
 		Step,
@@ -1540,8 +1549,8 @@ export const lower = (flow: AnyFlow): Lowered => {
 	 * fact that it was requested, and so is what it was requested with (RequestedWith) and a derived root's key
 	 * (its kind's key relation); every other graph relation is mutable inside the unit, since a finished root's graph is cleared
 	 * under its root, every row of it deleted but those. A claim's holds sit under the flow's seat unit and are cleared
-	 * with their claims. The coordination group is no part of any unit: its chains of turns outlive the graphs whose
-	 * steps took them.
+	 * with their claims. The coordination group's chains of turns are no part of any unit, since they outlive the
+	 * graphs whose steps took them; its promotions sit under their own (DenPromotion, beside Served).
 	 *
 	 * A row's root is its owner's. Each identity is held by one relation keyed by it alone beside its root, a step by
 	 * Step and a scope by Scope, since den derives it from its parent's (runtime/identity.ts): it names one row, of one

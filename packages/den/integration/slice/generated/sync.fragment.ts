@@ -403,7 +403,8 @@ export const syncCoordination = g.fragment(
 			g.on(SyncReleased, "kind", "key", "turn")
 		),
 		g.contained(g.on(SyncResumed, "target", "turn"), g.on(SyncPaused, "target", "turn")),
-		g.contained(g.on(SyncPaused, "target", g.pred("turn")), g.on(SyncResumed, "target", "turn"))
+		g.contained(g.on(SyncPaused, "target", g.pred("turn")), g.on(SyncResumed, "target", "turn")),
+		g.unit("DenPromotion", { environment: DenEnvironment })
 	]
 )
 

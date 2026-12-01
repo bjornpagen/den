@@ -35,10 +35,11 @@ import { laterOf } from "@bjornpagen/den/algebra/later"
 import * as g from "@bjornpagen/grizzle"
 import { Array as Arr, Context, Cron, Effect, Option, Order, Schema } from "effect"
 import { SliceBase } from "#integration/slice/base.ts"
-import { buildNumberParser } from "#integration/slice/contracts.ts"
+import { buildNumberMint } from "#integration/slice/contracts.ts"
 import { DecideReads, HourlyOf, PageReads, WantedOf } from "#integration/slice/reads.ts"
 import {
 	Assigned,
+	BuildNumber,
 	Built,
 	builtAtKey,
 	Chimed,
@@ -490,7 +491,9 @@ const SyncRun = root("SyncRun", {
 })
 
 /** A Gold build's number, BuildNumber's, decoded through its checked mint: den's column of it is BuildNumber itself. */
-const BuildInput = Schema.Struct({ build: domainInput(buildNumberParser, Schema.BigInt) })
+const BuildInput = Schema.Struct({
+	build: domainInput({ domain: BuildNumber, mint: buildNumberMint }, Schema.BigInt)
+})
 
 /** One Gold build. */
 const Build = step(

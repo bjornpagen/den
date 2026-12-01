@@ -41,20 +41,19 @@ import { caseHangMillis } from "#test/support/suites.ts"
 
 /**
  * A field of a consumer's contract (algebra/kinds.ts domainInput), from the contract's checked mint, grizzle's
- * contractParser(contract, key), and its base's schema, as metis's essay binding takes a sitting's stage, qti-pie's
+ * schemaOf(contract, key), and its base's schema, as metis's essay binding takes a sitting's stage, qti-pie's
  * SittingKey, where a plain Schema.BigInt could not type the read parameter of SittingKey its step's read binds.
  *
  * - Decoding reads a value of the base and holds it to the contract: a value inside it decodes as itself, minted under
- *   the contract's key, and encodes back to the base as itself; a value outside it is refused at decode, its issue's
- *   `refusal` the contract's own refusal of it (grizzle's ContractRefused), DomainRefused below zero and ValueRefused
- *   past int8.
+ *   the contract's key, and encodes back to the base as itself; a value outside it is refused at decode with the mint's own issue, grizzle's
+ *   InvalidValue naming the type: "a value outside SittingKey" below zero and "no value of SittingKey (...)" past int8.
  * - Lowering types the field's column by the contract itself, wherever a value holds it (a column, an Option's value, an
  *   array's element or a field of its structs, a tagged union's variant's field): the fragment imports the contract
  *   from the placement's contracts module under its name and declares the column by it, so PostgreSQL holds every value
  *   den stores to the contract's domain and grizzle's column delivers the contract's host type back into the step's
  *   port; den generate refuses a placement whose contracts module exports another value under the contract's name.
  *
- * Oracle (specification): the contract's parser, its verdict of each value; and the lowering's own relations and the
+ * Oracle (specification): the contract's checked mint, its verdict of each value; and the lowering's own relations and the
  * printed fragment's text. Mutants it kills: decoding that skips the contract's check (the decode getter succeeding
  * with its value), and the column lowered as its base again (columnOf's contract branch dropped).
  */
@@ -67,10 +66,10 @@ const SittingKey = g.domain<typeof sittingKeyKey>()("SittingKey", g.int8, (k) =>
 )
 
 /** SittingKey's checked mint, its checker derived from the contract, as qti-pie exports it beside its mint. */
-const sittingKeyParser = gDomain.domainParser(SittingKey, sittingKeyKey)
+const sittingKeyMint = gDomain.schemaOf(SittingKey, sittingKeyKey)
 
 /** A sitting's stage as a step's input holds it, metis's essay shape. */
-const Stage = domainInput(sittingKeyParser, Schema.BigInt)
+const Stage = domainInput({ domain: SittingKey, mint: sittingKeyMint }, Schema.BigInt)
 
 /** A sitting, as metis's essay flow's Pending step takes it. */
 const Sitting = Schema.Struct({ child: Schema.String, stage: Stage })
@@ -103,15 +102,15 @@ const PendingReads = reads(
 
 type Feature = "minted" | "refused by its domain" | "refused by its type"
 
-/** The refusals an issue's tree carries, each an InvalidValue's `refusal`, with the path each stands at. */
+/** The refusals an issue's tree carries, each an InvalidValue's `message`, with the path each stands at. */
 const refusalsOf = (
 	issue: SchemaIssue.Issue,
 	path: ReadonlyArray<PropertyKey>
 ): ReadonlyArray<{ readonly path: ReadonlyArray<PropertyKey>; readonly refusal: unknown }> => {
 	switch (issue._tag) {
 		case "InvalidValue":
-			return issue.annotations !== undefined && "refusal" in issue.annotations
-				? [{ path, refusal: issue.annotations["refusal"] }]
+			return issue.annotations !== undefined && "message" in issue.annotations
+				? [{ path, refusal: issue.annotations.message }]
 				: []
 		case "Composite":
 		case "AnyOf":
@@ -242,7 +241,7 @@ describe("a field of a consumer's contract", () => {
 					suite: "contract input decode",
 					oracle: {
 						kind: "specification",
-						name: "the contract's parser, its verdict of each value"
+						name: "the contract's checked mint, grizzle's schemaOf, its verdict of each value"
 					},
 					draw: drawn(bigintGen),
 					literal: Formatter.format,
@@ -252,13 +251,13 @@ describe("a field of a consumer's contract", () => {
 					}),
 					kept: [
 						{
-							note: "a sitting key of -1n, an int8 outside SittingKey: refused at decode by the contract's own refusal, DomainRefused, never minted",
+							note: "a sitting key of -1n, an int8 outside SittingKey: refused at decode by the contract's checked mint as a value outside it, never minted",
 							sketch: -1n,
 							draws: "",
 							reaches: ["refused by its domain"]
 						},
 						{
-							note: "a sitting key of 2^63, past int8: refused at decode by the contract's own refusal, ValueRefused, where decoding that skips the check refuses it by the declaration's guard alone (the floor's first failure under that mutant)",
+							note: "a sitting key of 2^63, past int8: refused at decode by the contract's checked mint as no value of it, where decoding that skips the check refuses it by the declaration's guard alone (the floor's first failure under that mutant)",
 							sketch: 9223372036854775808n,
 							draws: "",
 							reaches: ["refused by its type"]
@@ -271,7 +270,7 @@ describe("a field of a consumer's contract", () => {
 				},
 				(value, c) =>
 					Effect.gen(function* () {
-						const expected = sittingKeyParser.parse(value)
+						const expected = SchemaParser.decodeResult(sittingKeyMint)(value)
 						const decoded = yield* Effect.result(
 							SchemaParser.decodeEffect(Sitting)({ child: "ada", stage: value })
 						)
@@ -285,15 +284,17 @@ describe("a field of a consumer's contract", () => {
 							}
 							return
 						}
+						const [refusal] = refusalsOf(expected.failure, [])
 						c.note(
-							expected.failure._tag === "DomainRefused"
+							typeof refusal?.refusal === "string" &&
+								Str.startsWith("a value outside")(refusal.refusal)
 								? "refused by its domain"
 								: "refused by its type"
 						)
 						assert.isTrue(Result.isFailure(decoded), `${String(value)} is refused`)
 						if (Result.isFailure(decoded)) {
 							assert.deepStrictEqual(refusalsOf(decoded.failure, []), [
-								{ path: ["stage"], refusal: expected.failure }
+								{ path: ["stage"], refusal: refusal?.refusal }
 							])
 						}
 					})

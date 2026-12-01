@@ -557,7 +557,11 @@ export const reviewCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(ReviewResumed, "target", "turn"), g.on(ReviewPaused, "target", "turn")),
-		g.contained(g.on(ReviewPaused, "target", g.pred("turn")), g.on(ReviewResumed, "target", "turn"))
+		g.contained(
+			g.on(ReviewPaused, "target", g.pred("turn")),
+			g.on(ReviewResumed, "target", "turn")
+		),
+		g.unit("DenPromotion", { environment: DenEnvironment })
 	]
 )
 

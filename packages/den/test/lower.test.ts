@@ -744,8 +744,12 @@ it.effect(
 									? [[law.name, ...Arr.map(law.heading, (field) => field.name)]]
 									: []
 							),
-							[["DenRoot", "root"], ...Arr.map(held, () => [`${P}Seat`, "resource"])],
-							"one root unit, and a seat unit exactly where the flow seats"
+							[
+								["DenRoot", "root"],
+								...Arr.map(held, () => [`${P}Seat`, "resource"]),
+								["DenPromotion", "environment"]
+							],
+							"one root unit, a seat unit exactly where the flow seats, and the promotions' unit"
 						)
 						assertThat(
 							Arr.flatMap(lowered.laws, (law) => (law.kind === "mutable" ? [law.relation] : [])),

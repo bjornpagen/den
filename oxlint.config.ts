@@ -8,7 +8,7 @@ const { active, lintConfig } = standard(toolchain)
 /** den's lists for the shared standard; everything else comes from the dev tools' preset. */
 export default defineConfig(
 	lintConfig({
-		ignorePatterns: ["sources/**", "vendor/**"],
+		ignorePatterns: ["sources/**", "vendor/**", "**/migrations/**"],
 		restrictedImports: { paths: [], patterns: [] },
 		restrictedGlobals: [],
 		restrictedProperties: [],

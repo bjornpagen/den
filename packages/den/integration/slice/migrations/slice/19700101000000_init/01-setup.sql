@@ -656,6 +656,41 @@ REVOKE ALL ON FUNCTION "slice"."__writeback_root_kind_live_ifibfl2f7i"() FROM PU
 
 CREATE DOMAIN "slice"."__sha256" AS "pg_catalog"."bytea" CONSTRAINT "check" CHECK (VALUE IS NULL OR ("pg_catalog"."octet_length"(VALUE) = 32) IS TRUE);
 
+CREATE TABLE "slice"."__ledger" (
+  "folder" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
+  "ordinal" integer NOT NULL,
+  "file" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
+  "source" "slice"."__sha256" NOT NULL,
+  "target" "slice"."__sha256" NOT NULL,
+  "files" integer NOT NULL,
+  "digest" "slice"."__sha256" NOT NULL,
+  CONSTRAINT "__ledger_pk" PRIMARY KEY ("folder", "ordinal"),
+  CONSTRAINT "__ledger_ordinal_check" CHECK (("ordinal" >= 0) IS TRUE),
+  CONSTRAINT "__ledger_files_check" CHECK (("files" >= 0) IS TRUE)
+);
+
+REVOKE ALL ON TABLE "slice"."__ledger" FROM PUBLIC;
+
+CREATE TABLE "slice"."__ledger_head" (
+  "head" boolean NOT NULL,
+  "folder" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
+  "target" "slice"."__sha256" NOT NULL,
+  "complete" boolean NOT NULL,
+  CONSTRAINT "__ledger_head_pk" PRIMARY KEY ("head"),
+  CONSTRAINT "__ledger_head_row_check" CHECK (("head") IS TRUE)
+);
+
+REVOKE ALL ON TABLE "slice"."__ledger_head" FROM PUBLIC;
+
+CREATE TABLE "slice"."__drift_proofs" (
+  "object" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
+  "ddl" "slice"."__sha256" NOT NULL,
+  "description" "slice"."__sha256" NOT NULL,
+  CONSTRAINT "__drift_proofs_pk" PRIMARY KEY ("object")
+);
+
+REVOKE ALL ON TABLE "slice"."__drift_proofs" FROM PUBLIC;
+
 CREATE DOMAIN "slice"."feed" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__feed_live_pfwkvulieq"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
 
 CREATE DOMAIN "slice"."__domain_ejq7cmialv" AS "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" CONSTRAINT "check" CHECK (VALUE IS NULL OR (VALUE ~ '\A[\-0-9A-Z\_a-z]{1,64}\Z'::"pg_catalog"."text") IS TRUE);
@@ -2151,64 +2186,6 @@ END
 $$;
 
 REVOKE EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) FROM PUBLIC;
-
-CREATE OR REPLACE FUNCTION "slice"."__require_serializable"() RETURNS "pg_catalog"."trigger"
-LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
-AS $$
-BEGIN
-  IF "pg_catalog"."current_setting"('transaction_isolation'::"pg_catalog"."text") <> 'serializable'::"pg_catalog"."text" THEN RAISE EXCEPTION 'a write to a grizzle table requires SERIALIZABLE' USING ERRCODE = 'invalid_transaction_state'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'write at SERIALIZABLE'::"pg_catalog"."text"; END IF;
-  RETURN NEW;
-END
-$$;
-
-REVOKE EXECUTE ON FUNCTION "slice"."__require_serializable"() FROM PUBLIC;
-
-CREATE TABLE "slice"."__ledger" (
-  "folder" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  "ordinal" integer NOT NULL,
-  "file" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  "source" "slice"."__sha256" NOT NULL,
-  "target" "slice"."__sha256" NOT NULL,
-  "files" integer NOT NULL,
-  "digest" "slice"."__sha256" NOT NULL,
-  CONSTRAINT "__ledger_pk" PRIMARY KEY ("folder", "ordinal"),
-  CONSTRAINT "__ledger_ordinal_check" CHECK (("ordinal" >= 0) IS TRUE),
-  CONSTRAINT "__ledger_files_check" CHECK (("files" >= 0) IS TRUE)
-);
-
-REVOKE ALL ON TABLE "slice"."__ledger" FROM PUBLIC;
-
-CREATE TRIGGER "__isolation"
-  BEFORE INSERT OR UPDATE OR DELETE OR TRUNCATE ON "slice"."__ledger"
-  FOR EACH STATEMENT EXECUTE FUNCTION "slice"."__require_serializable"();
-
-CREATE TABLE "slice"."__ledger_head" (
-  "head" boolean NOT NULL,
-  "folder" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  "target" "slice"."__sha256" NOT NULL,
-  "complete" boolean NOT NULL,
-  CONSTRAINT "__ledger_head_pk" PRIMARY KEY ("head"),
-  CONSTRAINT "__ledger_head_row_check" CHECK (("head") IS TRUE)
-);
-
-REVOKE ALL ON TABLE "slice"."__ledger_head" FROM PUBLIC;
-
-CREATE TRIGGER "__isolation"
-  BEFORE INSERT OR UPDATE OR DELETE OR TRUNCATE ON "slice"."__ledger_head"
-  FOR EACH STATEMENT EXECUTE FUNCTION "slice"."__require_serializable"();
-
-CREATE TABLE "slice"."__drift_proofs" (
-  "object" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  "ddl" "slice"."__sha256" NOT NULL,
-  "description" "slice"."__sha256" NOT NULL,
-  CONSTRAINT "__drift_proofs_pk" PRIMARY KEY ("object")
-);
-
-REVOKE ALL ON TABLE "slice"."__drift_proofs" FROM PUBLIC;
-
-CREATE TRIGGER "__isolation"
-  BEFORE INSERT OR UPDATE OR DELETE OR TRUNCATE ON "slice"."__drift_proofs"
-  FOR EACH STATEMENT EXECUTE FUNCTION "slice"."__require_serializable"();
 
 CREATE OR REPLACE FUNCTION "slice"."__snapshot_guard"("fingerprint" "pg_catalog"."text") RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'SEQ_SCAN(r3@r2) NO_GATHER(r3@r2)'
