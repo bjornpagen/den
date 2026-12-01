@@ -140,7 +140,7 @@ it.effect("the consumer acknowledges every delivery, a stale ending included", (
 					{ cases: 200, sense: notesOnly }
 				),
 				kept: [],
-				runs: 200,
+				floor: 50,
 				shrink: boundedShrink(40),
 				steerEvery: 16,
 				caseHang: caseHangMillis

@@ -666,7 +666,7 @@ describe("eligibility", () => {
 							{ cases: 120, sense: notesOnly }
 						),
 						kept: [],
-						runs: 300,
+						floor: 75,
 						shrink: boundedShrink(60),
 						steerEvery: 16,
 						caseHang: caseHangMillis
@@ -844,7 +844,7 @@ describe("windows", () => {
 						}
 					),
 					kept: [],
-					runs: 200,
+					floor: 50,
 					shrink: boundedShrink(40),
 					steerEvery: 16,
 					caseHang: caseHangMillis
@@ -915,7 +915,7 @@ describe("the retry ladder", () => {
 							}
 						),
 						kept: [],
-						runs: 100,
+						floor: 25,
 						shrink: boundedShrink(40),
 						steerEvery: 16,
 						caseHang: caseHangMillis

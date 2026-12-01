@@ -433,7 +433,7 @@ export const aReadsRowsAreStoredOnceAndEachRootReadsBackWhatItFound = property.e
 		kind: "second-implementation",
 		name: "today's per-root copies, as a model of the sources at each root's read computes them"
 	},
-	budget: { runs: 12, steered: 12 },
+	budget: { floor: 3, steered: 12 },
 	kept: [],
 	kills: [
 		{

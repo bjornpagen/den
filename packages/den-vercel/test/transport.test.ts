@@ -182,7 +182,7 @@ it.effect("every wake a ring sends is delivered at least once or healed by a cen
 					{ cases: 200, sense: notesOnly }
 				),
 				kept: [],
-				runs: 200,
+				floor: 50,
 				shrink: boundedShrink(40),
 				steerEvery: 16,
 				caseHang: caseHangMillis
@@ -342,7 +342,7 @@ it.effect(
 						}
 					),
 					kept: [],
-					runs: 100,
+					floor: 25,
 					shrink: boundedShrink(40),
 					steerEvery: 16,
 					caseHang: caseHangMillis
@@ -447,7 +447,7 @@ it.effect(
 						sense: notesOnly
 					}),
 					kept: [],
-					runs: 100,
+					floor: 25,
 					shrink: boundedShrink(40),
 					steerEvery: 16,
 					caseHang: caseHangMillis

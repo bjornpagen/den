@@ -264,7 +264,7 @@ describe("a field of a consumer's contract", () => {
 							reaches: ["refused by its type"]
 						}
 					],
-					runs: 150,
+					floor: 38,
 					shrink: boundedShrink(40),
 					steerEvery: 16,
 					caseHang: caseHangMillis
@@ -322,7 +322,7 @@ describe("a field of a consumer's contract", () => {
 							reaches: ["column"]
 						}
 					],
-					runs: 20,
+					floor: 5,
 					shrink: boundedShrink(20),
 					steerEvery: 4,
 					caseHang: caseHangMillis

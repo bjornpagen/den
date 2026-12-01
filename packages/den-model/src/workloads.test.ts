@@ -74,7 +74,7 @@ export const edullmsWorkloadsKeepEveryLawAndTheirOwn = property.explore(
 			kind: "specification",
 			name: "den's laws, and each workload's own: cursors move only over work that landed, no present child is hung up, every report is delivered"
 		},
-		budget: { runs: 500, steered: 300 },
+		budget: { floor: 125, steered: 300 },
 		kept: [],
 		kills: [
 			{

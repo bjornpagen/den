@@ -127,7 +127,7 @@ export const aLadderRetriesUntilItSucceedsAndFailsOnePastItsAttempts = property.
 		kind: "specification",
 		name: "the step retried until it settles done after its deaths; the step never retried done or exhausted on its one claim"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [],
 	kills: [
 		{

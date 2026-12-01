@@ -943,7 +943,7 @@ export const theDifferentialHarnessCommitsTheFactsTheReferenceModelCommits = pro
 			kind: "second-implementation",
 			name: "the reference model's ledger, sharing no code with den"
 		},
-		budget: { runs: 12, steered: 24 },
+		budget: { floor: 3, steered: 24 },
 		kept: [],
 		kills: [
 			{

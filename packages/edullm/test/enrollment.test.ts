@@ -77,7 +77,7 @@ export const reconciliation = property.explore(scenarioGen, {
 		kind: "specification",
 		name: "edullm's plan: Timeback's word on membership, admin over automatic, an applied version settled"
 	},
-	budget: { runs: 400, steered: 200 },
+	budget: { floor: 100, steered: 200 },
 	kept: [],
 	kills: [
 		{

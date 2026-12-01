@@ -58,7 +58,7 @@ export const deliveries = property.explore(raceGen, {
 		kind: "specification",
 		name: "a Caliper endpoint idempotent by report id: first acceptance kept, an outage until its instant, a malformed report refused"
 	},
-	budget: { runs: 300, steered: 200 },
+	budget: { floor: 75, steered: 200 },
 	kept: [],
 	kills: [
 		{

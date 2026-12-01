@@ -300,7 +300,7 @@ export const aDerivedRootsInputIsItsReadAtItsRequest = property.explore(events, 
 		kind: "specification",
 		name: "a derived root's input is its read's row at its request's commit, and a request again of its key keeps it"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [
 		{
 			token: ReplayToken(

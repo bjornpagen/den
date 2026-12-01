@@ -112,7 +112,7 @@ describe("a source's named delay", () => {
 						{ cases: 80, sense: notesOnly }
 					),
 					kept: [],
-					runs: 200,
+					floor: 50,
 					shrink: boundedShrink(40),
 					steerEvery: 16,
 					caseHang: caseHangMillis

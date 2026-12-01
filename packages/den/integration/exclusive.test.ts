@@ -117,7 +117,7 @@ export const exclusivityAdmitsOneLiveSyncPerRelation = property.explore(runs, {
 		kind: "specification",
 		name: "one admitted live root per relation; the others skipped, naming it; a later root admitted once it finished"
 	},
-	budget: { runs: 6, steered: 6 },
+	budget: { floor: 2, steered: 6 },
 	kept: [],
 	kills: [
 		{

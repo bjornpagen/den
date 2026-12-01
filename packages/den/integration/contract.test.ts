@@ -81,7 +81,7 @@ export const aBuildNumberOutsideItsContractIsRefusedByItsDomainAndOneInsideIsBui
 			kind: "postgresql",
 			name: "PostgreSQL's domain of BuildNumber on den's columns, beside the contract's parser's verdict"
 		},
-		budget: { runs: 7, steered: 7 },
+		budget: { floor: 2, steered: 7 },
 		kept: [],
 		kills: []
 	})

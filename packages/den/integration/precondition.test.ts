@@ -118,7 +118,7 @@ export const aPreconditionRootAdmitsTheGoldBuildOnlyOnceTheChainHasNothingPendin
 			kind: "specification",
 			name: "no build while a chain step is pending; the build admitted once the chain is idle"
 		},
-		budget: { runs: 6, steered: 6 },
+		budget: { floor: 2, steered: 6 },
 		kept: [],
 		kills: [
 			{

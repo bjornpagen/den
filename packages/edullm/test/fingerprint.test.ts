@@ -53,7 +53,7 @@ export const prune = property.explore(scenarioGen, {
 		kind: "specification",
 		name: "a prune deletes exactly Silver's keys the source lacks in buckets whose tallies differ, and fetches within its budget"
 	},
-	budget: { runs: 500, steered: 200 },
+	budget: { floor: 125, steered: 200 },
 	kept: [],
 	kills: [
 		{

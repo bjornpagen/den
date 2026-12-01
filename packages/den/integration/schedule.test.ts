@@ -105,7 +105,7 @@ export const aRetiredScheduledRootsKeyRequestedAgainStartsNothing = property.exp
 		kind: "specification",
 		name: "one chime per bell, each root retired, and every tick after it ringing nothing and failing nothing"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [],
 	kills: [
 		{

@@ -92,7 +92,7 @@ export const knees = property.explore(
 			kind: "specification",
 			name: "a bottleneck of the measured rate whose latency at the knee is window ÷ rate: min(window, knee) ÷ knee of the rate"
 		},
-		budget: { runs: 120, steered: 60 },
+		budget: { floor: 30, steered: 60 },
 		kept: [],
 		kills: [
 			{
@@ -140,7 +140,7 @@ export const gateway = property.explore(scenarioGen, {
 		kind: "specification",
 		name: "API Gateway's trailing-second throttle, a listing of 200-row pages, each target's one final status"
 	},
-	budget: { runs: 400, steered: 200 },
+	budget: { floor: 100, steered: 200 },
 	kept: [],
 	kills: [
 		{

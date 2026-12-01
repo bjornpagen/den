@@ -168,7 +168,7 @@ export const aStaleHolderLosesWhenAnotherAttemptsCommitHoldsItsStep = property.e
 		kind: "specification",
 		name: "one holder committed, the other lost, the winner's attempt held, a forged attempt lost"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [],
 	kills: [
 		{

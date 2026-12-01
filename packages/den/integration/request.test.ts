@@ -130,7 +130,7 @@ export const aCommittedRequestRingsItsRootsAdmission = property.explore(runs, {
 		kind: "specification",
 		name: "a committed request's one admission ring, which alone runs its chain to the finish; none for a refused one"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [],
 	kills: [
 		{
@@ -358,7 +358,7 @@ export const aRepeatedRequestIsTheSameFact = property.explore(repeats, {
 		kind: "specification",
 		name: "a root's request is a fact identified by its root: a repeat adds no fact and refuses no app write, and retirement keeps the Root, so a retired graph never returns"
 	},
-	budget: { runs: 16, steered: 16 },
+	budget: { floor: 4, steered: 16 },
 	kept: [],
 	kills: [
 		{
@@ -542,7 +542,7 @@ export const aKeyRequestedAgainAcrossDeploysIsTheSameAct = property.explore(depl
 		kind: "specification",
 		name: "a key names one input within one input heading; across a deploy that changed it, a request again is the same keyed act, and a schedule's key records no input"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [],
 	kills: [
 		{
@@ -698,7 +698,7 @@ export const aKeyNamesItsWholeInput = property.explore(probes, {
 		kind: "specification",
 		name: "a key names one input: every row of every relation its input lowers to is read into its digest, and a value its type does not admit is refused typed"
 	},
-	budget: { runs: 8, steered: 24 },
+	budget: { floor: 2, steered: 24 },
 	kept: [],
 	kills: [
 		{

@@ -179,7 +179,7 @@ export const aStepDueAtItsInputsInstantRunsAtItAndNotBefore = property.explore(s
 		kind: "specification",
 		name: "a step due at its input's instant is spawned due at it and rung timed to it, runs at the first tick once it is past, and never before it"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [],
 	kills: [
 		{

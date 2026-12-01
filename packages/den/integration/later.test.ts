@@ -258,7 +258,7 @@ export const aSourcesNamedDelayIsAWaitThatSpendsNothingUntilItSettles = property
 		kind: "specification",
 		name: "each refusal of a step that waits a wait due the source's delay with nothing spent, then done on its refusals plus one claims with each refusal one wait; a step that does not wait failed at its first refusal"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [],
 	kills: [
 		{

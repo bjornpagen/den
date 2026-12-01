@@ -107,7 +107,7 @@ export const aRefusalOfAStepsChangeSetRefusesItsResultWithIt = property.explore(
 		kind: "specification",
 		name: "a finish's ChangeSet and its result commit as one: done with both, or refused with both"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [],
 	kills: [
 		{

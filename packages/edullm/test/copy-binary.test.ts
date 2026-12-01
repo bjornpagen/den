@@ -69,7 +69,7 @@ export const frames = property.explore(scenarioGen, {
 		kind: "specification",
 		name: "PostgreSQL's binary COPY grammar: a body's tuple count, or its first malformed byte"
 	},
-	budget: { runs: 600, steered: 200 },
+	budget: { floor: 150, steered: 200 },
 	kept: [],
 	kills: [
 		{

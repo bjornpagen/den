@@ -275,7 +275,7 @@ export const theLedgerAnswersAsTheSpecificationOfAFlatProgram = property.explore
 		kind: "second-implementation",
 		name: "a flat program's ledger as the laws state it, written apart from ledger.ts"
 	},
-	budget: { runs: 600, steered: 400 },
+	budget: { floor: 150, steered: 400 },
 	kept: [],
 	kills: [
 		{

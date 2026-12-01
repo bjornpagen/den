@@ -57,7 +57,7 @@ export const createOnly = property.explore(raceGen, {
 		kind: "specification",
 		name: "S3 create-only puts under content addresses: one object a body, written once, an answered put stored"
 	},
-	budget: { runs: 300, steered: 200 },
+	budget: { floor: 75, steered: 200 },
 	kept: [],
 	kills: [
 		{

@@ -305,7 +305,7 @@ export const racingClaimsSeatsAndCommitsKeepTheLaws = property.explore(raceGen, 
 		kind: "specification",
 		name: "den's laws (properties.ts) over the trace of every interleaving the sessions can run"
 	},
-	budget: { runs: 60, steered: 120 },
+	budget: { floor: 15, steered: 120 },
 	kept: [],
 	kills: [
 		{

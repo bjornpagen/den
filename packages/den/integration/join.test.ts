@@ -98,7 +98,7 @@ export const aStepJoinedOnTwoFactsRunsOnceBothExist = property.explore(joined, {
 		kind: "specification",
 		name: "Gather never claimed before its fact, run once at attempt 0 in either order, and the review summarised"
 	},
-	budget: { runs: 10, steered: 10 },
+	budget: { floor: 3, steered: 10 },
 	kept: [],
 	kills: [
 		{

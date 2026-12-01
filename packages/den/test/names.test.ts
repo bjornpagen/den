@@ -624,7 +624,7 @@ it.effect(
 							]
 						}
 					],
-					runs: 120,
+					floor: 30,
 					shrink: boundedShrink(40),
 					steerEvery: 16,
 					caseHang: caseHangMillis

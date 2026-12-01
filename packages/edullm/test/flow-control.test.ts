@@ -88,7 +88,7 @@ export const controller = property.explore(scenarioGen, {
 		kind: "specification",
 		name: "BBR's probe rule and TCP's once-per-event halving, against a bottleneck flat above its knee"
 	},
-	budget: { runs: 300, steered: 200 },
+	budget: { floor: 75, steered: 200 },
 	kept: [],
 	kills: [
 		{

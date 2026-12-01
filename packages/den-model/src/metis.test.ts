@@ -63,7 +63,7 @@ export const alphatestsWorkKeepsEveryLawAndItsOwn = property.explore(
 			kind: "specification",
 			name: "den's laws, and each workload's own: written back only once every call landed, a report from every analysis, a turn hearing every subagent, every segment delivered, every row loaded"
 		},
-		budget: { runs: 500, steered: 300 },
+		budget: { floor: 125, steered: 300 },
 		kept: [],
 		kills: [
 			{

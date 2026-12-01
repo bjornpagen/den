@@ -145,7 +145,7 @@ export const aTurnRunsOnlyOnTheDeploymentItsEnvironmentServes = property.explore
 		kind: "specification",
 		name: "a turn runs only on the deployment its environment serves; an unserved or replaced one writes and rings nothing"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [],
 	kills: [
 		{

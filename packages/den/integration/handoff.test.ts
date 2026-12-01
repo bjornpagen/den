@@ -152,7 +152,7 @@ export const aSeatGivenBackRingsTheStepsWaitingOnIt = property.explore(runs, {
 		kind: "specification",
 		name: "every square of a seat-bound batch done with no census tick, its tally whole, every seat given back"
 	},
-	budget: { runs: 10, steered: 10 },
+	budget: { floor: 3, steered: 10 },
 	kept: [],
 	kills: [
 		{

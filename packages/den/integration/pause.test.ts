@@ -136,7 +136,7 @@ export const pausesAndResumesATargetAsOneLiveTurnAtATime = property.explore(oper
 		kind: "specification",
 		name: "a flag each pause sets and each resume clears, at once, read back as the live pauses"
 	},
-	budget: { runs: 12, steered: 9 },
+	budget: { floor: 3, steered: 9 },
 	kept: [],
 	kills: [
 		{

@@ -154,7 +154,7 @@ export const aScopesFinishSpawnsTheNextStageInItsParent = property.explore(runs,
 		kind: "specification",
 		name: "each group saved in the review from its cluster's output, the summary over every group, one done finish per scope"
 	},
-	budget: { runs: 10, steered: 10 },
+	budget: { floor: 3, steered: 10 },
 	kept: [],
 	kills: [
 		{

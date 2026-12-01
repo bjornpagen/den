@@ -62,7 +62,7 @@ it.effect("the census runs its tick only for the cron secret, and says how the t
 					sense: notesOnly
 				}),
 				kept: [],
-				runs: 200,
+				floor: 50,
 				shrink: boundedShrink(40),
 				steerEvery: 16,
 				caseHang: caseHangMillis

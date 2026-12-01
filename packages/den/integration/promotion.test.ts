@@ -141,7 +141,7 @@ export const anEnvironmentServesTheDeploymentTheAliasNamedAtItsTick = property.e
 		kind: "specification",
 		name: "an environment serves the deployment of the latest tick the alias answered"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [],
 	kills: [
 		{

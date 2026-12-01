@@ -390,7 +390,7 @@ it.effect(
 						{ cases: 80, sense: notesOnly }
 					),
 					kept: [],
-					runs: 160,
+					floor: 40,
 					shrink: boundedShrink(40),
 					steerEvery: 16,
 					caseHang: caseHangMillis

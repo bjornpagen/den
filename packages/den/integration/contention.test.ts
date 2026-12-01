@@ -267,7 +267,7 @@ export const neverSeatsMoreThanTwoOfFiveEligibleSquaresAtOnce = property.explore
 		kind: "postgresql",
 		name: "the live holds keyed by their seat, read after every move of five claimers of two seats"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [],
 	kills: [
 		{

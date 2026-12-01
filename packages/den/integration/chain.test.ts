@@ -226,7 +226,7 @@ export const theChainFlowRunsAFeedsPagesToItsCursor = property.explore(runs, {
 		kind: "specification",
 		name: "n typed pages with their reads recorded, each read row stored once per root, their items, one finish, the cursor at n − 1, no change on a rerun"
 	},
-	budget: { runs: 12, steered: 12 },
+	budget: { floor: 3, steered: 12 },
 	kept: [],
 	kills: [
 		{

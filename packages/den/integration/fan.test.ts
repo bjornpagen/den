@@ -89,7 +89,7 @@ export const theFanOutFlowTalliesEverySquare = property.explore(runs, {
 		kind: "specification",
 		name: "a tally of every square, one done finish per scope, the root's after the batch's, every seat given back"
 	},
-	budget: { runs: 10, steered: 10 },
+	budget: { floor: 3, steered: 10 },
 	kept: [],
 	kills: [
 		{

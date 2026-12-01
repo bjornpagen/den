@@ -98,7 +98,7 @@ export const aCensusWakeTicksEveryFlowAndRingsTheNextPeriods = property.explore(
 		kind: "specification",
 		name: "a lost admission healed by a census wake alone, which holds exactly the next period's census, once a period"
 	},
-	budget: { runs: 8, steered: 8 },
+	budget: { floor: 2, steered: 8 },
 	kept: [],
 	kills: [
 		{

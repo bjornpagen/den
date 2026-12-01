@@ -73,7 +73,7 @@ export const cuts = property.explore(cutGen, {
 		kind: "specification",
 		name: "a window's pages tile it, each as wide as the page budget allows and at least one block"
 	},
-	budget: { runs: 400, steered: 150 },
+	budget: { floor: 100, steered: 150 },
 	kept: [],
 	kills: [
 		{
@@ -156,7 +156,7 @@ export const halves = property.explore(rangeGen, {
 		kind: "specification",
 		name: "a split's halves tile their range, none is empty, and halving ends at single blocks within ⌈log2 width⌉ splits"
 	},
-	budget: { runs: 400, steered: 100 },
+	budget: { floor: 100, steered: 100 },
 	kept: [],
 	kills: [
 		{

@@ -113,7 +113,7 @@ export const theRelayRingsARootTheAppRequestedInItsOwnTransaction = property.exp
 		kind: "postgresql",
 		name: "the live source's decoding of the app's commit at wal_level replica, rung as the root's admission"
 	},
-	budget: { runs: 4, steered: 4 },
+	budget: { floor: 1, steered: 4 },
 	kept: [],
 	kills: [
 		{

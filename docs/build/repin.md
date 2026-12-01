@@ -252,4 +252,10 @@ for the coordination group, and DBCLOCK:
   is drafted anew: `02-structure.sql`'s validating step records its advice in `meta.json`, and the snapshot records how
   PostgreSQL validates each foreign key; its SQL is unchanged.
 
+- **A property's rotating stream states no count (toolchain fa46e17d), and a rule's check over rows a first migration
+  creates is no statement (grizzle d9960049).** Every budget and exploration is `{ floor, steered }` and `floor`, the
+  floor stream a quarter of the `runs` it replaced, and the rotating stream runs to its Good–Turing bound; every feature
+  vocabulary den states was already closed. The slice's init migration is drafted anew: `04-validate.sql` checks no rule
+  over the tables the migration itself creates. No den source moves.
+
 Still to come from the grizzle session: GUARD and SCHEMAMAP.

@@ -307,7 +307,7 @@ export const anAssignmentDecidesFromTheNearestPassagesAndRecordsItsAnswer = prop
 		kind: "second-implementation",
 		name: "the exact cosine search over the same vectors, and the decision recomputed from the two records"
 	},
-	budget: { runs: 12, steered: 12 },
+	budget: { floor: 3, steered: 12 },
 	kept: [],
 	kills: [
 		{

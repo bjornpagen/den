@@ -77,7 +77,7 @@ describe("derived identity", () => {
 						sense: notesOnly
 					}),
 					kept: [],
-					runs: 100,
+					floor: 25,
 					shrink: boundedShrink(40),
 					steerEvery: 16,
 					caseHang: caseHangMillis

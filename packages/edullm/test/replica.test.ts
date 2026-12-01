@@ -64,7 +64,7 @@ export const dailyRead = property.explore(scenarioGen, {
 		kind: "specification",
 		name: "binary COPY pages of a heap at the bastion's measured share, and a bucketed-fingerprint prune"
 	},
-	budget: { runs: 200, steered: 200 },
+	budget: { floor: 50, steered: 200 },
 	kept: [],
 	kills: [
 		{

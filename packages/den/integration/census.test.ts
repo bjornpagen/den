@@ -153,7 +153,7 @@ export const theCensusRingsEveryLostWakeAndReclaimsADeadHoldersStep = property.e
 			kind: "specification",
 			name: "every page and the finish done after the ticks, a standing lease never rung, the dead holder's step held by attempt 1"
 		},
-		budget: { runs: 8, steered: 8 },
+		budget: { floor: 2, steered: 8 },
 		kept: [],
 		kills: [
 			{

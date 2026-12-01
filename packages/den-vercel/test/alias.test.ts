@@ -66,7 +66,7 @@ it.effect("a deployment is production exactly when the alias's whoami answers it
 				literal: Formatter.format,
 				coverage: required<Stands>(STANDS, { cases: 40, sense: notesOnly }),
 				kept: [],
-				runs: 200,
+				floor: 50,
 				shrink: boundedShrink(40),
 				steerEvery: 16,
 				caseHang: caseHangMillis

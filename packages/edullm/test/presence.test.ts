@@ -83,7 +83,7 @@ export const takedown = property.explore(scenarioGen, {
 		kind: "specification",
 		name: "away is the first gap of idleMillis without a beacon or silenceMillis without the child, derived and permanent"
 	},
-	budget: { runs: 400, steered: 200 },
+	budget: { floor: 100, steered: 200 },
 	kept: [],
 	kills: [
 		{

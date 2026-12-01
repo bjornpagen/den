@@ -53,7 +53,7 @@ export const densLawsHoldOverGeneratedPrograms = property.explore(
 			kind: "specification",
 			name: "den's laws (properties.ts), checked over the trace a simulated run commits"
 		},
-		budget: { runs: 2000, steered: 400 },
+		budget: { floor: 500, steered: 400 },
 		kept: [],
 		kills: [
 			{
