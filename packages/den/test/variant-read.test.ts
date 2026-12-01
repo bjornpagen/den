@@ -238,6 +238,7 @@ const essayOf = (completeReading: ReadsOver<SittingInput>) => {
 
 /** Where the modules are placed: printed, never loaded. */
 const placement = (completeReading: ReadsOver<SittingInput>): Placement => ({
+	roster: "#roster.ts",
 	fragment: "#fragment.ts",
 	programs: "#programs.ts",
 	relations: "#relations.ts",

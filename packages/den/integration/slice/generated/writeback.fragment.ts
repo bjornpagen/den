@@ -1,6 +1,10 @@
-import { DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
+import { DenDeployment, DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
 /** The fragment den lowered the flow Writeback to; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
+import type { Flow } from "#integration/slice/generated/roster.ts"
+
+/** The flow's name, one of its app's roster: a fragment of a flow the roster omits fails to compile. */
+export const writebackRostered = "Writeback" satisfies Flow
 
 export const WritebackKind = g.closed.unordered("WritebackKind", ["Deliver", "WritebackFinish"])
 export const WritebackRootKind = g.closed.unordered("WritebackRootKind", ["Writeback"])
@@ -144,8 +148,8 @@ export const WritebackResumed = g.relation(
 )
 export const WritebackServed = g.relation(
 	"WritebackServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: Text },
-	["environment", "at"]
+	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+	["environment", "deployment"]
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -337,7 +341,8 @@ export const writebackCoordination = g.fragment(
 		g.contained(
 			g.on(WritebackPaused, "target", g.pred("turn")),
 			g.on(WritebackResumed, "target", "turn")
-		)
+		),
+		g.key(g.on(WritebackServed, "environment", "at"))
 	]
 )
 

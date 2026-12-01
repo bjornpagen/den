@@ -1,4 +1,5 @@
-import { generate } from "@bjornpagen/den/lower/generate"
+import type { AnyFlow } from "@bjornpagen/den/algebra/flow"
+import { type AppFlow, generate } from "@bjornpagen/den/lower/generate"
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime"
 import * as NodeServices from "@effect/platform-node/NodeServices"
 import { Effect } from "effect"
@@ -15,8 +16,9 @@ import {
 import * as slicesReads from "#integration/slice/reads.ts"
 import * as sliceRelations from "#integration/slice/relations.ts"
 
-/** `den generate` for the slice: each flow's fragment, programs and binding, into generated/. */
+/** `den generate` for the slice: each flow's fragment, programs and binding, and the app's roster, into generated/. */
 const placement = (name: string) => ({
+	roster: "#integration/slice/generated/roster.ts",
 	fragment: `#integration/slice/generated/${name}.fragment.ts`,
 	programs: `#integration/slice/generated/${name}.programs.ts`,
 	relations: "#integration/slice/relations.ts",
@@ -35,17 +37,28 @@ const files = (name: string) => ({
 
 const directory = `${import.meta.dirname}/generated`
 
+/** The slice's flow, its modules named by `name`. */
+const appFlow = (flow: AnyFlow, name: string): AppFlow => ({
+	flow,
+	place: placement(name),
+	directory,
+	files: files(name)
+})
+
 if (import.meta.main) {
 	NodeRuntime.runMain(
-		Effect.all([
-			generate(chain, directory, placement("chain"), files("chain")),
-			generate(fan, directory, placement("fan"), files("fan")),
-			generate(sync, directory, placement("sync"), files("sync")),
-			generate(retry, directory, placement("retry"), files("retry")),
-			generate(assign, directory, placement("assign"), files("assign")),
-			generate(review, directory, placement("review"), files("review")),
-			generate(writeback, directory, placement("writeback"), files("writeback")),
-			generate(clock, directory, placement("clock"), files("clock"))
-		]).pipe(Effect.provide(NodeServices.layer))
+		generate(
+			[
+				appFlow(chain, "chain"),
+				appFlow(fan, "fan"),
+				appFlow(sync, "sync"),
+				appFlow(retry, "retry"),
+				appFlow(assign, "assign"),
+				appFlow(review, "review"),
+				appFlow(writeback, "writeback"),
+				appFlow(clock, "clock")
+			],
+			`${directory}/roster.ts`
+		).pipe(Effect.provide(NodeServices.layer))
 	)
 }

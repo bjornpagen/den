@@ -5,7 +5,6 @@ import { instantOf, rootScope } from "@bjornpagen/den/runtime/identity"
 import { refusedLaws } from "@bjornpagen/den/runtime/ledger"
 import { settled } from "@bjornpagen/den/runtime/settled"
 import { serve } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
 import { assert } from "@bjornpagen/testing/assert"
@@ -276,11 +275,7 @@ export const aDerivedRootsInputIsItsReadAtItsRequest = property.explore(events, 
 						const ends = instantOf(Number(at) + longestLeaseMillis)
 						/** Each batch's run admitted before any runs, each at its own seat, its key's. */
 						const admitted = yield* Effect.forEach(started, (run) =>
-							serve(
-								ledgers,
-								{ _tag: "Admit", flow: FlowName.make("Fan"), scope: run.asked.scope },
-								ends
-							)
+							serve(ledgers, { _tag: "Admit", flow: "Fan", scope: run.asked.scope }, ends)
 						)
 						assert.deepEqual(
 							Arr.map(admitted, (served) => served.ending.kind),

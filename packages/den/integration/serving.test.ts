@@ -89,7 +89,8 @@ export const aTurnRunsOnlyOnTheDeploymentItsEnvironmentServes = property.explore
 							])
 							return yield* drain(ledgers)
 						})
-						const ended = (endings: ReadonlyArray<Ending>) => Arr.map(endings, (e) => e.kind)
+						const ended = (endings: ReadonlyArray<Ending<string>>) =>
+							Arr.map(endings, (e) => e.kind)
 						const stale = run.deploy === "first" ? hostOf("fresh", "first") : sliceHost
 						const serving =
 							run.deploy === "first" ? hostOf("fresh", "first") : hostOf("case", "next")

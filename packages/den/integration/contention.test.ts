@@ -3,7 +3,6 @@ import type { SeatAt } from "@bjornpagen/den/runtime/ledger"
 import { seatsFor, seatTaken } from "@bjornpagen/den/runtime/seats"
 import type { Settled } from "@bjornpagen/den/runtime/settled"
 import { serve } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
@@ -83,7 +82,7 @@ export const neverSeatsMoreThanTwoOfFiveEligibleSquaresAtOnce = property.explore
 						const ends = instantOf(Number(at) + longestLeaseMillis)
 						const admitted = yield* serve(
 							ledgers,
-							{ _tag: "Admit", flow: FlowName.make("Fan"), scope: requested.scope },
+							{ _tag: "Admit", flow: "Fan", scope: requested.scope },
 							ends
 						)
 						const squares = admitted.ending.kind === "admitted" ? admitted.ending.spawned.steps : []

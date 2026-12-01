@@ -1,4 +1,12 @@
-import { boolean, characterOf, type Gen, int, oneOf, string } from "@bjornpagen/testing/gen"
+import {
+	boolean,
+	characterOf,
+	element,
+	type Gen,
+	int,
+	oneOf,
+	string
+} from "@bjornpagen/testing/gen"
 import { Array as Arr } from "effect"
 
 /**
@@ -18,36 +26,50 @@ const hex = characterOf(["0", "1", "a"])
 /** A SHA-256 digest's text, 64 hex digits, as den derives a key. */
 const digest: Gen<string> = string(hex, { min: 64, max: 64 })
 
-/** A flow's name, from letters a key also spells and its separator. */
-const flow: Gen<string> = string(characterOf(["Q", ":", "s", "t", "e", "p", "a"]), {
-	min: 1,
-	max: 6
-})
+/**
+ * The roster of the app the suites' consumer serves: flows whose names hold the words a key spells and its separator, so
+ * a wake's text joins them with its parts.
+ */
+export const roster = ["Q", "step", "s:tep", "a:admit:p"] as const
+
+/** A flow's name, one of the roster's. */
+const flow: Gen<string> = element(roster)
+
+/** A flow's name off the roster, from letters a key also spells and its separator: a wake no consumer of it serves. */
+const strayFlow: Gen<string> = (source) =>
+	`${source.draw(string(characterOf(["Q", ":", "s", "t", "e", "p", "a"]), { min: 0, max: 5 }))}!`
 
 /** A step's attempt. */
 const attempt: Gen<number> = int(0, 11)
 
-/** A wake for a step's attempt, beside its root. */
-const step: Gen<Encoded> = (source) => ({
-	_tag: "Step",
-	flow: source.draw(flow),
-	root: source.draw(digest),
-	step: source.draw(digest),
-	attempt: source.draw(attempt)
-})
+/** A wake for a step's attempt of a flow `flows` draws, beside its root. */
+const stepOf =
+	(flows: Gen<string>): Gen<Encoded> =>
+	(source) => ({
+		_tag: "Step",
+		flow: source.draw(flows),
+		root: source.draw(digest),
+		step: source.draw(digest),
+		attempt: source.draw(attempt)
+	})
 
-/** A wake for a scope's admission. */
-const admit: Gen<Encoded> = (source) => ({
-	_tag: "Admit",
-	flow: source.draw(flow),
-	scope: source.draw(digest)
-})
+/** A wake for a scope's admission of a flow `flows` draws. */
+const admitOf =
+	(flows: Gen<string>): Gen<Encoded> =>
+	(source) => ({
+		_tag: "Admit",
+		flow: source.draw(flows),
+		scope: source.draw(digest)
+	})
 
 /** A wake for a period's census: one of a few periods' starts, a minute apart, so two often name one period. */
 const census: Gen<Encoded> = (source) => ({ _tag: "Census", at: source.draw(int(0, 2)) * 60_000 })
 
-/** A wake of any kind. */
-export const encodedWake: Gen<Encoded> = oneOf([step, admit, census])
+/** A wake of any kind, of a flow of the roster. */
+export const encodedWake: Gen<Encoded> = oneOf([stepOf(flow), admitOf(flow), census])
+
+/** A step's or an admission's wake of a flow off the roster. */
+export const strayWake: Gen<Encoded> = oneOf([stepOf(strayFlow), admitOf(strayFlow)])
 
 /** A ring's cause as the suites draw it, a turn's by the wake it served in its encoded form. */
 export type EncodedCause =

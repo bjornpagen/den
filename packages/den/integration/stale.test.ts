@@ -1,7 +1,7 @@
 import { delayOf, instantOf } from "@bjornpagen/den/runtime/identity"
 import type { Ran, Turn } from "@bjornpagen/den/runtime/ledger"
 import { lostRace, serve } from "@bjornpagen/den/runtime/turn"
-import { AttemptNumber, FlowName } from "@bjornpagen/den/transport"
+import { AttemptNumber } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { assert } from "@bjornpagen/testing/assert"
@@ -61,7 +61,7 @@ export const aStaleHolderLosesWhenAnotherAttemptsCommitHoldsItsStep = property.e
 						c.note(race.order)
 						const { chain, ledgers } = yield* openLedgers
 						const app = yield* openAuditor
-						const flow = FlowName.make("Chain")
+						const flow = "Chain"
 						const at = yield* chain.ledger.now
 						const key = "stale"
 						const requested = yield* chain.request.ChainRun(key, {

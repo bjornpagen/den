@@ -22,13 +22,16 @@ import { consumer } from "#consumer.ts"
 import { TOPIC, VercelQueue, WakeJson } from "#queue.ts"
 import { maxDeliveries } from "#send.ts"
 import { type Fates, fake } from "#test/fake.ts"
-import { type Encoded, encodedWake } from "#test/wakes.ts"
+import { type Encoded, encodedWake, roster, strayWake } from "#test/wakes.ts"
 
 /**
  * The consumer acknowledges every delivery: a wake whatever its turn ended in (the deploy fence's `fenced` included),
- * a runtime that died or was interrupted, a body that is no JSON or JSON that is no wake, and an acknowledgement the
- * network lost, which the retry hook acknowledges again. No delivery is ever handed back for a delay or left to fail,
- * and only a body that decodes as a wake reaches the runtime, once per delivery, as it was sent.
+ * a runtime that died or was interrupted, a body that is no JSON or JSON that is no wake, a wake of a flow off the app's
+ * roster, and an acknowledgement the network lost, which the retry hook acknowledges again. No delivery is ever handed
+ * back for a delay or left to fail, and only a body that decodes as a wake of the roster reaches the runtime, once per
+ * delivery, as it was sent. Mutant it kills: the consumer's schema reading a wake's flow as any text
+ * (`wireWakeOf(Schema.String)` in rosterWakeSchema), which hands a stray flow's wake to the runtime, where no ledger
+ * serves it.
  */
 
 /** How den's runtime ends the turn a wake rings: one of its endings, or a death or an interruption of its own. */
@@ -37,6 +40,7 @@ type Outcome = "done" | "failed" | "retry" | "lost" | "fenced" | "dies" | "inter
 /** What a delivery carries: a wake and how its turn ends, or text from some other sender. */
 type Body =
 	| Readonly<{ kind: "wake"; wake: Encoded; outcome: Outcome }>
+	| Readonly<{ kind: "stray"; wake: Encoded }>
 	| Readonly<{ kind: "text"; text: string }>
 
 /** The deliveries of one case, and how many acknowledgements the network may lose. */
@@ -61,6 +65,7 @@ const body: Gen<Body> = oneOf<Body>([
 		wake: source.draw(encodedWake),
 		outcome: source.draw(element(OUTCOMES))
 	}),
+	(source) => ({ kind: "stray", wake: source.draw(strayWake) }),
 	(source) => ({
 		kind: "text",
 		text: source.draw(
@@ -80,6 +85,7 @@ type Acknowledging =
 	| "the runtime was interrupted"
 	| "no JSON"
 	| "JSON that is no wake"
+	| "a wake of a flow off the roster"
 	| "an acknowledgement lost, acknowledged by the retry hook"
 	| "both acknowledgements lost, delivered again"
 
@@ -127,6 +133,7 @@ it.effect("the consumer acknowledges every delivery, a stale ending included", (
 						"the runtime was interrupted",
 						"no JSON",
 						"JSON that is no wake",
+						"a wake of a flow off the roster",
 						"an acknowledgement lost, acknowledged by the retry hook",
 						"both acknowledgements lost, delivered again"
 					],
@@ -144,28 +151,37 @@ it.effect("the consumer acknowledges every delivery, a stale ending included", (
 						{ topic: TOPIC, maxDeliveries: maxDeliveries },
 						losing(c, drawnDeliveries.losses)
 					)
-					const bodies = yield* Effect.forEach(drawnDeliveries.bodies, (b) =>
-						b.kind === "wake"
-							? Effect.map(
-									Effect.orDie(
-										Effect.flatMap(Schema.decodeEffect(WireWakeSchema)(b.wake), (wire) =>
-											Effect.fromResult(wakeOf(wire))
-										)
-									),
-									(wake) => ({
-										wake: Option.some({ wake, outcome: b.outcome }),
-										payload: Effect.orDie(Schema.encodeEffect(WakeJson)(wireOf(wake)))
-									})
-								)
-							: Effect.succeed({ wake: Option.none(), payload: Effect.succeed(b.text) })
-					)
+					const decoded = (encoded: Encoded) =>
+						Effect.orDie(
+							Effect.flatMap(Schema.decodeEffect(WireWakeSchema)(encoded), (wire) =>
+								Effect.fromResult(wakeOf(wire))
+							)
+						)
+					const payloadOf = (wake: Wake<string>) =>
+						Effect.orDie(Schema.encodeEffect(WakeJson)(wireOf(wake)))
+					const bodies = yield* Effect.forEach(drawnDeliveries.bodies, (b) => {
+						switch (b.kind) {
+							case "wake":
+								return Effect.map(decoded(b.wake), (wake) => ({
+									wake: Option.some({ wake, outcome: b.outcome }),
+									payload: payloadOf(wake)
+								}))
+							case "stray":
+								return Effect.map(decoded(b.wake), (wake) => ({
+									wake: Option.none(),
+									payload: payloadOf(wake)
+								}))
+							case "text":
+								return Effect.succeed({ wake: Option.none(), payload: Effect.succeed(b.text) })
+						}
+					})
 					const outcomes = new Map(
 						Arr.flatMap(bodies, (b) =>
 							Option.toArray(Option.map(b.wake, (w) => [wakeText(w.wake), w.outcome] as const))
 						)
 					)
-					const served: Array<Wake> = []
-					const route = yield* consumer((wake: Wake) =>
+					const served: Array<Wake<string>> = []
+					const route = yield* consumer(roster, (wake: Wake<string>) =>
 						Effect.suspend(() => {
 							served.push(wake)
 							const outcome = outcomes.get(wakeText(wake)) ?? "done"
@@ -235,6 +251,9 @@ it.effect("the consumer acknowledges every delivery, a stale ending included", (
 					}
 					if (Arr.contains(outcomesServed, "interrupted")) {
 						c.note("the runtime was interrupted")
+					}
+					if (Arr.some(drawnDeliveries.bodies, (b) => b.kind === "stray")) {
+						c.note("a wake of a flow off the roster")
 					}
 					yield* Effect.forEach(
 						Arr.filter(drawnDeliveries.bodies, (b) => b.kind === "text"),

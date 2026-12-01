@@ -1,4 +1,4 @@
-import { mintEnvironment } from "@bjornpagen/den/lower/keys"
+import { mintDeployment, mintEnvironment } from "@bjornpagen/den/lower/keys"
 import {
 	any,
 	committedFacts,
@@ -35,7 +35,6 @@ import { UnknownPauseTarget } from "@bjornpagen/den/runtime/ledger"
 import { type PauseChains, pauseIn, resumeIn } from "@bjornpagen/den/runtime/seats"
 import { settled } from "@bjornpagen/den/runtime/settled"
 import { runnerOf } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 /** The ledger port of the flow Retry over its served programs; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
@@ -43,6 +42,7 @@ import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option, pipe, Result, Stream } from "effect"
 import { retry } from "#integration/slice/flows.ts"
 import {
+	retryRostered,
 	RetryPausable,
 	RetryLaddersInput,
 	RetryThrottledInput,
@@ -139,7 +139,7 @@ const pausableOf = (
 ): Effect.Effect<(typeof RetryPausable)["handles"][number], UnknownPauseTarget> =>
 	Effect.mapError(
 		Effect.fromOption(Arr.findFirst(RetryPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: FlowName.make("Retry"), target })
+		() => new UnknownPauseTarget({ flow: retryRostered, target })
 	)
 
 /** The ledger of the flow Retry over its handles, with the requests of the roots den requests. */
@@ -318,7 +318,7 @@ export const retryLedger = (h: RetryHandles) => {
 			return Option.map(row, (found) => ({ key: found.key }))
 		})
 	const pauseChains: PauseChains<(typeof RetryPausable)["handles"][number]> = {
-		flow: FlowName.make("Retry"),
+		flow: retryRostered,
 		turns: Effect.map(
 			settled(h.coordinator.retryPauseTurns.once({ params: {}, facts: {} })),
 			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
@@ -340,7 +340,7 @@ export const retryLedger = (h: RetryHandles) => {
 				)
 			)
 	}
-	const coordination: Ledger<never>["coordination"] = {
+	const coordination: Ledger<never, typeof retryRostered>["coordination"] = {
 		seatTurn: () => Effect.succeedNone,
 		released: () => Effect.succeed(false),
 		exclusives: Effect.succeed([]),
@@ -393,7 +393,7 @@ export const retryLedger = (h: RetryHandles) => {
 					}),
 					settled,
 					fresh,
-					Effect.map((accepted) => ({ flow: FlowName.make("Retry"), scope, fresh: accepted }))
+					Effect.map((accepted) => ({ flow: retryRostered, scope, fresh: accepted }))
 				)
 			),
 		Throttled: (key: string, input: Parameters<(typeof retry.kinds)[4]["start"]>[0]) =>
@@ -428,7 +428,7 @@ export const retryLedger = (h: RetryHandles) => {
 					}),
 					settled,
 					fresh,
-					Effect.map((accepted) => ({ flow: FlowName.make("Retry"), scope, fresh: accepted }))
+					Effect.map((accepted) => ({ flow: retryRostered, scope, fresh: accepted }))
 				)
 			),
 		Unhurried: (key: string, input: Parameters<(typeof retry.kinds)[6]["start"]>[0]) =>
@@ -463,7 +463,7 @@ export const retryLedger = (h: RetryHandles) => {
 					}),
 					settled,
 					fresh,
-					Effect.map((accepted) => ({ flow: FlowName.make("Retry"), scope, fresh: accepted }))
+					Effect.map((accepted) => ({ flow: retryRostered, scope, fresh: accepted }))
 				)
 			)
 	}
@@ -1088,8 +1088,8 @@ export const retryLedger = (h: RetryHandles) => {
 				})
 		}
 	}
-	const ledger: Ledger<FlowNeeds<typeof retry>> = {
-		flow: FlowName.make("Retry"),
+	const ledger: Ledger<FlowNeeds<typeof retry>, typeof retryRostered> = {
+		flow: retryRostered,
 		now: Effect.flatMap(settled(h.den.retryNow.once({ params: {}, facts: {} })), readingOf),
 		reading: (environment) =>
 			Effect.flatMap(
@@ -1111,7 +1111,10 @@ export const retryLedger = (h: RetryHandles) => {
 			Effect.asVoid(
 				settled(
 					h.coordinator.retryPromote.once({
-						params: { environment: mintEnvironment(host.environment), deployment: host.deployment },
+						params: {
+							environment: mintEnvironment(host.environment),
+							deployment: mintDeployment(host.deployment)
+						},
 						facts: {}
 					})
 				)

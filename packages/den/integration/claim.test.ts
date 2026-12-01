@@ -1,7 +1,6 @@
 import { delayOf, instantOf } from "@bjornpagen/den/runtime/identity"
 import type { StepKey } from "@bjornpagen/den/runtime/ledger"
 import { lostRace, serve } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { finite, int } from "@bjornpagen/testing/gen"
@@ -56,7 +55,7 @@ export const admitsOneClaimerOfAnAttemptInEveryInterleaving = property.exhaust(f
 							})
 							const served = yield* serve(
 								ledgers,
-								{ _tag: "Admit", flow: FlowName.make("Chain"), scope: requested.scope },
+								{ _tag: "Admit", flow: "Chain", scope: requested.scope },
 								instantOf(Number(at) + longestLeaseMillis)
 							)
 							const first =

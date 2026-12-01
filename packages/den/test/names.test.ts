@@ -350,6 +350,7 @@ const rosterOf = (r: Lowered["rosters"][number]): g.AnyRoster => {
 
 /** Where the probe prints a lowering's modules: printed, never loaded. */
 const placement: Placement = {
+	roster: "#roster.ts",
 	fragment: "#fragment.ts",
 	programs: "#programs.ts",
 	relations: "#relations.ts",

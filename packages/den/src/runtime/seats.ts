@@ -15,7 +15,6 @@ import type {
 } from "#runtime/ledger.ts"
 import { refusedLaws, refusedOnKey } from "#runtime/ledger.ts"
 import type { Settled } from "#runtime/settled.ts"
-import type { FlowName } from "#transport.ts"
 
 /**
  * The seat module. A step's seats are its claim's: a claim's one write holds them, each a member of the claim carrying
@@ -99,7 +98,7 @@ export type Seated =
  * take on its key, and the seat is judged again from a fresh read. Each read is one probe of the seat's own chain.
  */
 export const holdExclusive = <R>(
-	ledger: Ledger<R>,
+	ledger: Ledger<R, string>,
 	seat: ExclusiveAt & { readonly scope: g.Sha256; readonly at: Instant }
 ): Effect.Effect<Seated, Settled> =>
 	Effect.gen(function* () {
@@ -133,7 +132,7 @@ export const queueFrom = (latest: Option.Option<ExclusiveRow>): Instant =>
  * the first root waiting from its holder's request instant (queueFrom), two probes whatever the seat's history.
  */
 export const queueHeadOf = <R>(
-	ledger: Ledger<R>,
+	ledger: Ledger<R, string>,
 	seat: ExclusiveAt
 ): Effect.Effect<Option.Option<{ readonly scope: g.Sha256; readonly at: Instant }>, Settled> =>
 	Effect.flatMap(ledger.coordination.seatTurn(seat), (latest) =>
@@ -191,7 +190,7 @@ export const heldByAnother = (
 
 /** Releases the live turns of exclusivity seats whose scopes finished. */
 export const releaseExclusive = <R>(
-	ledger: Ledger<R>,
+	ledger: Ledger<R, string>,
 	rows: ReadonlyArray<ExclusiveTurn>
 ): Effect.Effect<void> =>
 	Arr.isReadonlyArrayEmpty(rows)
@@ -204,7 +203,7 @@ export const releaseExclusive = <R>(
  * own seat's chain, whatever other seats live; a child scope holds none.
  */
 export const exclusiveOf = <R>(
-	ledger: Ledger<R>,
+	ledger: Ledger<R, string>,
 	at: ScopeKey
 ): Effect.Effect<ReadonlyArray<ExclusiveRow>, Settled> =>
 	Effect.flatMap(ledger.scopeOf(at), (viewed) =>
@@ -239,7 +238,7 @@ export const exclusiveOf = <R>(
  * pause's turn taken and a live turn resumed.
  */
 export interface PauseChains<T extends string> {
-	readonly flow: FlowName
+	readonly flow: string
 	readonly turns: Effect.Effect<ReadonlyArray<PauseOf<T>>, Settled>
 	readonly live: Effect.Effect<ReadonlyArray<PauseOf<T>>, Settled>
 	readonly pause: (row: PauseOf<T>) => Effect.Effect<void, Settled>

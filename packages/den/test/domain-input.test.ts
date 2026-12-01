@@ -222,6 +222,7 @@ const essayColumn: Place = "column"
 
 /** Where the modules are placed, its contracts module the one exporting SittingKey under its name. */
 const placement = (exports: { readonly [name: string]: unknown }): Placement => ({
+	roster: "#roster.ts",
 	fragment: "#fragment.ts",
 	programs: "#programs.ts",
 	relations: "#relations.ts",

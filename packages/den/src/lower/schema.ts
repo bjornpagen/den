@@ -31,7 +31,8 @@ export type Base = "text" | "bigint" | "double" | "boolean"
  */
 export const denContracts = {
 	DenInstant: "bigint",
-	DenEnvironment: "text"
+	DenEnvironment: "text",
+	DenDeployment: "text"
 } as const satisfies Record<string, Base>
 
 /** One of den's own contracts, every flow's alike. */

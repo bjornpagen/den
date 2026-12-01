@@ -1,5 +1,5 @@
 import { type Ending, serve } from "@bjornpagen/den/runtime/turn"
-import { AttemptNumber, FlowName } from "@bjornpagen/den/transport"
+import { AttemptNumber } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
@@ -196,13 +196,13 @@ export const theChainFlowRunsAFeedsPagesToItsCursor = property.explore(runs, {
 						assert.equal(again.fresh, false)
 						c.note("request again")
 						const ends = yield* chain.ledger.now
-						const rerung: ReadonlyArray<Ending> = yield* Effect.forEach(pages, (page) =>
+						const rerung: ReadonlyArray<Ending<string>> = yield* Effect.forEach(pages, (page) =>
 							Effect.map(
 								serve(
 									ledgers,
 									{
 										_tag: "Step",
-										flow: FlowName.make("Chain"),
+										flow: "Chain",
 										root: scope,
 										step: page.step,
 										attempt: AttemptNumber.make(0)

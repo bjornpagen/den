@@ -41,6 +41,11 @@ import { framedText } from "#runtime/identity.ts"
 
 /** Where the printed modules find what they import, each by the module specifier the app imports it under. */
 export interface Placement {
+	/**
+	 * The app's roster module (printRoster), which the fragment names its flow in, so a fragment of a flow the roster
+	 * omits fails to compile.
+	 */
+	readonly roster: string
 	/** The fragment module, which the programs and the binding import. */
 	readonly fragment: string
 	/** The programs module, which the binding imports for its types. */
@@ -107,7 +112,8 @@ const brandMint = (brand: string): string => `${lower1(brand)}Mint`
 /** The mint of each of den's own contracts' host types (lower/keys.ts). */
 const denMints = {
 	DenInstant: "mintInstant",
-	DenEnvironment: "mintEnvironment"
+	DenEnvironment: "mintEnvironment",
+	DenDeployment: "mintDeployment"
 } as const satisfies Record<keyof typeof denContracts, string>
 
 /** The TypeScript type of a base's host value. */
@@ -347,6 +353,7 @@ const naming = (l: Lowered) => {
 	const snake = Str.camelToSnake(Str.uncapitalize(l.prefix))
 	return {
 		graph: n("Graph"),
+		rostered: n("Rostered"),
 		coordination: n("Coordination"),
 		seatLevel: n("SeatLevel"),
 		writerInserts: n("Writer"),
@@ -831,6 +838,7 @@ export const printFragment = (l: Lowered, place: Placement): string => {
 		`/** The fragment den lowered the flow ${l.prefix} to; \`den generate\` writes it, and nothing edits it. */`,
 		`import * as g from "@bjornpagen/grizzle"`,
 		`import { ${commas(denKeysOf(l))} } from "@bjornpagen/den/lower/keys"`,
+		`import type { Flow } from ${q(place.roster)}`,
 		...(Arr.isReadonlyArrayNonEmpty(reads)
 			? [`import { ${commas(reads)} } from ${q(place.relations)}`]
 			: []),
@@ -846,6 +854,9 @@ export const printFragment = (l: Lowered, place: Placement): string => {
 				`import { ${commas(Arr.map(contracts, (c) => c.name))} } from ${q(place.contracts.from)}`
 			]
 		}),
+		"",
+		`/** The flow's name, one of its app's roster: a fragment of a flow the roster omits fails to compile. */`,
+		`export const ${n.rostered} = ${q(l.prefix)} satisfies Flow`,
 		"",
 		...Arr.flatMap(l.brands, (b) => [
 			`const ${brandKey(b.name)} = Symbol(${q(b.name)})`,
@@ -2002,6 +2013,29 @@ const familyFields = (f: ValueIR["families"][number]): ReadonlyArray<string> => 
 		: Arr.map(f.field.element.columns, (c) => c.name))
 ]
 
+/**
+ * The app's roster module: its flows' names, in the order its census ticks them; `Flow`, their union, which each flow's
+ * fragment names its flow in, so a fragment of a flow the roster omits fails to compile; and `ledgersOf`, the one
+ * constructor of the app's ledgers, which takes a ledger of every flow the roster names, so a flow left unbound fails to
+ * compile too.
+ */
+export const printRoster = (flows: Arr.NonEmptyReadonlyArray<string>): string =>
+	lines([
+		`/** The app's roster of flows; \`den generate\` writes it, and nothing edits it. */`,
+		`import type { Ledger } from "@bjornpagen/den/runtime/ledger"`,
+		`import type { Ledgers } from "@bjornpagen/den/runtime/turn"`,
+		"",
+		`/** The app's flows, in the order its census ticks them. */`,
+		`const flows = [${commas(Arr.map(flows, q))}] as const`,
+		"",
+		`/** A flow of the app's roster. */`,
+		`export type Flow = (typeof flows)[number]`,
+		"",
+		`/** The app's ledgers, one of every flow of its roster by its name: what den's runtime serves the app's wakes and ticks its census over. */`,
+		`export const ledgersOf = <R>(of: { readonly [K in Flow]: Ledger<R, K> }): Ledgers<R, Flow> => ({ roster: flows, of })`,
+		""
+	])
+
 /** The binding module: the ledger port over the programs' served handles. */
 export const printBinding = (l: Lowered, place: Placement): string => {
 	const n = naming(l)
@@ -2423,11 +2457,11 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		/** The root's idempotency key: a given root's as its request names it, a derived root's its key's text. */
 		const keyText = derivedKind ? "keyText" : "key"
 		const params = `{ ${commas([`${names.scope}: scope`, `${names.key}: ${keyText}`, ...requestRows(j)])} }`
-		const requested = `({ flow: FlowName.make(${q(P)}), scope, params: ${params} })`
+		const requested = `({ flow: ${n.rostered}, scope, params: ${params} })`
 		const body = isApp(j)
 			? keys(requested)
 			: keys(
-					`pipe(h.den.${n.program(`Request${j.name}`)}.once({ params: ${params}, facts: {} }), settled, fresh, Effect.map((accepted) => ({ flow: FlowName.make(${q(P)}), scope, fresh: accepted })))`
+					`pipe(h.den.${n.program(`Request${j.name}`)}.once({ params: ${params}, facts: {} }), settled, fresh, Effect.map((accepted) => ({ flow: ${n.rostered}, scope, fresh: accepted })))`
 				)
 		const scoped = `pipe(rootScope(${q(P)}, ${q(j.name)}, ${keyText}), (scope) => ${body})`
 		return derivedKind
@@ -2452,7 +2486,7 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		`Effect.asVoid(${call(program, `{ params: {}, facts: { insert: { ${facts} } } }`)})`
 	const pauseChains = lines([
 		`{`,
-		`\tflow: FlowName.make(${q(P)}),`,
+		`\tflow: ${n.rostered},`,
 		`\tturns: ${read("PauseTurns", "{ target: row.target, turn: row.turn }")},`,
 		`\tlive: ${read("PausedAll", "{ target: row.target, turn: row.turn }")},`,
 		`\tpause: (row) => ${write("Pause", `${r("Paused")}: [row]`)},`,
@@ -2538,6 +2572,7 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		)
 	)
 	const fragmentValues = Arr.dedupe([
+		n.rostered,
 		...Arr.map(l.brands, (b) => brandMint(b.name)),
 		...boundRostersOf(l),
 		...recordsValues,
@@ -2604,8 +2639,7 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		`import { type PauseChains, pauseIn, resumeIn } from "@bjornpagen/den/runtime/seats"`,
 		`import { settled } from "@bjornpagen/den/runtime/settled"`,
 		`import { runnerOf } from "@bjornpagen/den/runtime/turn"`,
-		`import { FlowName } from "@bjornpagen/den/transport"`,
-		`import { ${commas(["mintEnvironment", ...(Arr.some(contracted, (t) => t.kind === "den" && t.contract === "DenInstant") ? ["mintInstant"] : [])])} } from "@bjornpagen/den/lower/keys"`,
+		`import { ${commas(["mintDeployment", "mintEnvironment", ...(Arr.some(contracted, (t) => t.kind === "den" && t.contract === "DenInstant") ? ["mintInstant"] : [])])} } from "@bjornpagen/den/lower/keys"`,
 		`import { ${commas(["Array as Arr", ...(Arr.isReadonlyArrayNonEmpty(contracted) ? ["Brand"] : []), "Effect", "Option", "pipe", ...(Arr.some(roots, recordsRequest) ? ["Result"] : []), "Stream"])} } from "effect"`,
 		`import { ${F} } from ${q(place.flow.from)}`,
 		`import { ${commas(fragmentValues)} } from ${q(place.fragment)}`,
@@ -2647,7 +2681,7 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		"}",
 		"",
 		...(exclusives ? [`const rootKindOf = ${handleOf(r("RootKind"))}`] : []),
-		`const pausableOf = (target: string): Effect.Effect<${scoped(r("Pausable"))}, UnknownPauseTarget> => Effect.mapError(Effect.fromOption(Arr.findFirst(${r("Pausable")}.handles, (handle) => handle === target)), () => new UnknownPauseTarget({ flow: FlowName.make(${q(P)}), target }))`,
+		`const pausableOf = (target: string): Effect.Effect<${scoped(r("Pausable"))}, UnknownPauseTarget> => Effect.mapError(Effect.fromOption(Arr.findFirst(${r("Pausable")}.handles, (handle) => handle === target)), () => new UnknownPauseTarget({ flow: ${n.rostered}, target }))`,
 		...(resources ? [`const resourceOf = ${handleOf(r("Resource"))}`] : []),
 		...(resources
 			? [
@@ -2682,7 +2716,7 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		...Arr.map(l.joins, (j) => `\t${indented("\t")(startOf(j))}`),
 		...Arr.map(valueReaders, (v) => `\t${indented("\t")(readerDef(v))}`),
 		`\tconst pauseChains: PauseChains<${scoped(r("Pausable"))}> = ${indented("\t")(pauseChains)}`,
-		`\tconst coordination: Ledger<never>["coordination"] = ${indented("\t")(coordination)}`,
+		`\tconst coordination: Ledger<never, typeof ${n.rostered}>["coordination"] = ${indented("\t")(coordination)}`,
 		...(Arr.isReadonlyArrayNonEmpty(l.idle) ? [`\t${busyOf}`] : []),
 		`\tconst request = { ${commas(Arr.map(denRoots, requestOf))} }`,
 		"\tconst runners = {",
@@ -2696,11 +2730,11 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 				`\t\t${j.name}: { window: ${kindAt(j.index)}.window, precondition: ${kindAt(j.index)}.precondition, exclusive: ${kindAt(j.index)}.exclusive, admit: ${indented("\t\t")(admitOf(j))} },`
 		),
 		"\t}",
-		`\tconst ledger: Ledger<FlowNeeds<typeof ${F}>> = {`,
-		`\t\tflow: FlowName.make(${q(P)}),`,
+		`\tconst ledger: Ledger<FlowNeeds<typeof ${F}>, typeof ${n.rostered}> = {`,
+		`\t\tflow: ${n.rostered},`,
 		`\t\tnow: Effect.flatMap(settled(h.den.${n.program("Now")}.once({ params: {}, facts: {} })), readingOf),`,
 		`\t\treading: (environment) => Effect.flatMap(settled(h.den.${n.program("Reading")}.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })), (rows) => Effect.flatMap(only(rows), (row) => Effect.map(readingOf(row.now), (now) => ({ now, serving: Option.map(Arr.head(row.serving), (served) => served.deployment) })))),`,
-		`\t\tpromote: (host) => Effect.asVoid(settled(h.coordinator.${n.program("Promote")}.once({ params: { environment: mintEnvironment(host.environment), deployment: host.deployment }, facts: {} }))),`,
+		`\t\tpromote: (host) => Effect.asVoid(settled(h.coordinator.${n.program("Promote")}.once({ params: { environment: mintEnvironment(host.environment), deployment: mintDeployment(host.deployment) }, facts: {} }))),`,
 		`\t\tauthenticated: Effect.asVoid(settled(h.commits.${n.program("Authenticated")}.once({ params: {}, facts: {} }))),`,
 		resources
 			? `\t\tholds: Effect.map(settled(h.den.${n.program("Holds")}.once({ params: {}, facts: {} })), rowsOf),`

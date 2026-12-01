@@ -237,8 +237,9 @@ CREATE TABLE "slice_den"."assign_scope" (
 CREATE TABLE "slice_den"."assign_served" (
   "environment" "slice"."__domain_y5d2qkqlff" NOT NULL,
   "at" "slice"."__domain_gb3yxhowih" NOT NULL,
-  "deployment" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  CONSTRAINT "__assign_served_pk_gahaxyiegw" PRIMARY KEY ("environment", "at")
+  "deployment" "slice"."__domain_ejq7cmialv" NOT NULL,
+  CONSTRAINT "__assign_served_pk_gahaxyiegw" PRIMARY KEY ("environment", "deployment"),
+  CONSTRAINT "__assign_served_key_environment_at_br2oglxiei" UNIQUE NULLS DISTINCT ("environment", "at")
 );
 
 CREATE TABLE "slice_den"."assign_skipped" (
@@ -399,8 +400,9 @@ CREATE TABLE "slice_den"."chain_scope" (
 CREATE TABLE "slice_den"."chain_served" (
   "environment" "slice"."__domain_y5d2qkqlff" NOT NULL,
   "at" "slice"."__domain_gb3yxhowih" NOT NULL,
-  "deployment" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  CONSTRAINT "__chain_served_pk_wzbdafznld" PRIMARY KEY ("environment", "at")
+  "deployment" "slice"."__domain_ejq7cmialv" NOT NULL,
+  CONSTRAINT "__chain_served_pk_wzbdafznld" PRIMARY KEY ("environment", "deployment"),
+  CONSTRAINT "__chain_served_key_environment_at_4w4zebp5cc" UNIQUE NULLS DISTINCT ("environment", "at")
 );
 
 CREATE TABLE "slice_den"."chain_skipped" (
@@ -554,8 +556,9 @@ CREATE TABLE "slice_den"."clock_scope" (
 CREATE TABLE "slice_den"."clock_served" (
   "environment" "slice"."__domain_y5d2qkqlff" NOT NULL,
   "at" "slice"."__domain_gb3yxhowih" NOT NULL,
-  "deployment" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  CONSTRAINT "__clock_served_pk_t5lm3cvd5b" PRIMARY KEY ("environment", "at")
+  "deployment" "slice"."__domain_ejq7cmialv" NOT NULL,
+  CONSTRAINT "__clock_served_pk_t5lm3cvd5b" PRIMARY KEY ("environment", "deployment"),
+  CONSTRAINT "__clock_served_key_environment_at_hauem2zi7l" UNIQUE NULLS DISTINCT ("environment", "at")
 );
 
 CREATE TABLE "slice_den"."clock_skipped" (
@@ -752,8 +755,9 @@ CREATE TABLE "slice_den"."fan_scope" (
 CREATE TABLE "slice_den"."fan_served" (
   "environment" "slice"."__domain_y5d2qkqlff" NOT NULL,
   "at" "slice"."__domain_gb3yxhowih" NOT NULL,
-  "deployment" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  CONSTRAINT "__fan_served_pk_hcfoxxhdsr" PRIMARY KEY ("environment", "at")
+  "deployment" "slice"."__domain_ejq7cmialv" NOT NULL,
+  CONSTRAINT "__fan_served_pk_hcfoxxhdsr" PRIMARY KEY ("environment", "deployment"),
+  CONSTRAINT "__fan_served_key_environment_at_vujtfmazkz" UNIQUE NULLS DISTINCT ("environment", "at")
 );
 
 CREATE TABLE "slice_den"."fan_skipped" (
@@ -924,8 +928,9 @@ CREATE TABLE "slice_den"."retry_scope" (
 CREATE TABLE "slice_den"."retry_served" (
   "environment" "slice"."__domain_y5d2qkqlff" NOT NULL,
   "at" "slice"."__domain_gb3yxhowih" NOT NULL,
-  "deployment" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  CONSTRAINT "__retry_served_pk_wgxtug7z34" PRIMARY KEY ("environment", "at")
+  "deployment" "slice"."__domain_ejq7cmialv" NOT NULL,
+  CONSTRAINT "__retry_served_pk_wgxtug7z34" PRIMARY KEY ("environment", "deployment"),
+  CONSTRAINT "__retry_served_key_environment_at_zs4j33ki7m" UNIQUE NULLS DISTINCT ("environment", "at")
 );
 
 CREATE TABLE "slice_den"."retry_skipped" (
@@ -1096,8 +1101,9 @@ CREATE TABLE "slice_den"."review_scope" (
 CREATE TABLE "slice_den"."review_served" (
   "environment" "slice"."__domain_y5d2qkqlff" NOT NULL,
   "at" "slice"."__domain_gb3yxhowih" NOT NULL,
-  "deployment" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  CONSTRAINT "__review_served_pk_bkbrtbk3k7" PRIMARY KEY ("environment", "at")
+  "deployment" "slice"."__domain_ejq7cmialv" NOT NULL,
+  CONSTRAINT "__review_served_pk_bkbrtbk3k7" PRIMARY KEY ("environment", "deployment"),
+  CONSTRAINT "__review_served_key_environment_at_j2urakxp5h" UNIQUE NULLS DISTINCT ("environment", "at")
 );
 
 CREATE TABLE "slice_den"."review_skipped" (
@@ -1294,8 +1300,9 @@ CREATE TABLE "slice_den"."sync_scope" (
 CREATE TABLE "slice_den"."sync_served" (
   "environment" "slice"."__domain_y5d2qkqlff" NOT NULL,
   "at" "slice"."__domain_gb3yxhowih" NOT NULL,
-  "deployment" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  CONSTRAINT "__sync_served_pk_ed5gkrpyzv" PRIMARY KEY ("environment", "at")
+  "deployment" "slice"."__domain_ejq7cmialv" NOT NULL,
+  CONSTRAINT "__sync_served_pk_ed5gkrpyzv" PRIMARY KEY ("environment", "deployment"),
+  CONSTRAINT "__sync_served_key_environment_at_3kbjxk2orn" UNIQUE NULLS DISTINCT ("environment", "at")
 );
 
 CREATE TABLE "slice_den"."sync_skipped" (
@@ -1449,8 +1456,9 @@ CREATE TABLE "slice_den"."writeback_scope" (
 CREATE TABLE "slice_den"."writeback_served" (
   "environment" "slice"."__domain_y5d2qkqlff" NOT NULL,
   "at" "slice"."__domain_gb3yxhowih" NOT NULL,
-  "deployment" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  CONSTRAINT "__writeback_served_pk_pw2fwekjjm" PRIMARY KEY ("environment", "at")
+  "deployment" "slice"."__domain_ejq7cmialv" NOT NULL,
+  CONSTRAINT "__writeback_served_pk_pw2fwekjjm" PRIMARY KEY ("environment", "deployment"),
+  CONSTRAINT "__writeback_served_key_environment_at_scdyousa7k" UNIQUE NULLS DISTINCT ("environment", "at")
 );
 
 CREATE TABLE "slice_den"."writeback_skipped" (

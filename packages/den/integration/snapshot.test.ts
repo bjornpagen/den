@@ -1,7 +1,6 @@
 import { tick } from "@bjornpagen/den/runtime/census"
 import { instantOf } from "@bjornpagen/den/runtime/identity"
 import { serve } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { finite, int } from "@bjornpagen/testing/gen"
@@ -68,7 +67,7 @@ export const theCensusKeepsTheSeatOfEveryRootAdmittedWhileItReads = property.exh
 										})
 										const served = yield* serve(
 											ledgers,
-											{ _tag: "Admit", flow: FlowName.make("Sync"), scope: requested.scope },
+											{ _tag: "Admit", flow: "Sync", scope: requested.scope },
 											ends
 										)
 										assert.equal(served.ending.kind, "admitted")

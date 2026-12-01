@@ -65,7 +65,7 @@ import type {
 import { backoffFirstMillis, backoffLastMillis } from "#runtime/turn.ts"
 import { rungMillis, spentBefore } from "#runtime/turn.ts"
 import { caseHangMillis } from "#test/support/suites.ts"
-import { FlowName, type Wake, wakeText } from "#transport.ts"
+import { type Wake, wakeText } from "#transport.ts"
 
 /**
  * Eligibility, the relay's and the census's one rule, over generated snapshots of a small world: admitted roots of one
@@ -86,7 +86,7 @@ import { FlowName, type Wake, wakeText } from "#transport.ts"
  * Oracle (specification): the proposal's §7, eligibility and order, written apart from `eligible`.
  */
 
-const flowName = FlowName.make("Elig")
+const flowName = "Elig"
 
 /** The flow a precondition names, declared before the roots that name it. */
 const other = flow("Other", {
@@ -153,7 +153,7 @@ const runnersOf = (seats: number) => ({
 	SyncFinish: runnerOf("SyncFinish", [], Option.some("Sync"))
 })
 
-const ledger: Ledger<never> = {
+const ledger: Ledger<never, string> = {
 	flow: flowName,
 	now: Effect.die("eligibility judges the instant it is given"),
 	authenticated: Effect.die("the census asks after the deployment, never eligibility"),
@@ -314,7 +314,7 @@ interface Built {
 	readonly snapshot: Snapshot<never>
 	readonly now: Instant
 	readonly window: Window
-	readonly ledger: Ledger<never>
+	readonly ledger: Ledger<never, string>
 	/** Each step's kind, by its key's hex (Sha256.toHex). */
 	readonly kinds: ReadonlyMap<string, string>
 	readonly seats: number
@@ -598,7 +598,7 @@ const specified = (
 	}
 }
 
-const textOf = (wake: Wake): string => {
+const textOf = (wake: Wake<string>): string => {
 	switch (wake._tag) {
 		case "Admit":
 			return `admit ${g.Sha256.toHex(wake.scope)}`
@@ -625,10 +625,10 @@ type Feature =
 	| "a pause"
 	| "a step waiting on a fact"
 
-const ringsStep = (wakes: ReadonlyArray<Wake>, step: g.Sha256) =>
+const ringsStep = (wakes: ReadonlyArray<Wake<string>>, step: g.Sha256) =>
 	Arr.some(wakes, (wake) => wake._tag === "Step" && g.Sha256.equals(wake.step, step))
 
-const ringsAdmit = (wakes: ReadonlyArray<Wake>, scope: g.Sha256) =>
+const ringsAdmit = (wakes: ReadonlyArray<Wake<string>>, scope: g.Sha256) =>
 	Arr.some(wakes, (wake) => wake._tag === "Admit" && g.Sha256.equals(wake.scope, scope))
 
 describe("eligibility", () => {

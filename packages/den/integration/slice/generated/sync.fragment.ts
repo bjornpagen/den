@@ -1,7 +1,11 @@
-import { DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
+import { DenDeployment, DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
 /** The fragment den lowered the flow Sync to; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
+import type { Flow } from "#integration/slice/generated/roster.ts"
 import { BuildNumber } from "#integration/slice/relations.ts"
+
+/** The flow's name, one of its app's roster: a fragment of a flow the roster omits fails to compile. */
+export const syncRostered = "Sync" satisfies Flow
 
 export const SyncKind = g.closed.unordered("SyncKind", [
 	"Copy",
@@ -174,8 +178,8 @@ export const SyncResumed = g.relation(
 )
 export const SyncServed = g.relation(
 	"SyncServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: Text },
-	["environment", "at"]
+	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+	["environment", "deployment"]
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -399,7 +403,8 @@ export const syncCoordination = g.fragment(
 			g.on(SyncReleased, "kind", "key", "turn")
 		),
 		g.contained(g.on(SyncResumed, "target", "turn"), g.on(SyncPaused, "target", "turn")),
-		g.contained(g.on(SyncPaused, "target", g.pred("turn")), g.on(SyncResumed, "target", "turn"))
+		g.contained(g.on(SyncPaused, "target", g.pred("turn")), g.on(SyncResumed, "target", "turn")),
+		g.key(g.on(SyncServed, "environment", "at"))
 	]
 )
 

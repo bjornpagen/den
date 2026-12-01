@@ -658,6 +658,8 @@ CREATE DOMAIN "slice"."__sha256" AS "pg_catalog"."bytea" CONSTRAINT "check" CHEC
 
 CREATE DOMAIN "slice"."feed" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__feed_live_pfwkvulieq"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
 
+CREATE DOMAIN "slice"."__domain_ejq7cmialv" AS "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" CONSTRAINT "check" CHECK (VALUE IS NULL OR (VALUE ~ '\A[\-0-9A-Z\_a-z]{1,64}\Z'::"pg_catalog"."text") IS TRUE);
+
 CREATE DOMAIN "slice"."__domain_azhscbpabj" AS bigint CONSTRAINT "check" CHECK (VALUE IS NULL OR (VALUE >= 0::bigint) IS TRUE);
 
 CREATE DOMAIN "slice"."__domain_kcvkiq2rj3" AS bigint CONSTRAINT "check" CHECK (VALUE IS NULL OR (VALUE BETWEEN 0::bigint AND 9223372036854775807::bigint) IS TRUE);

@@ -1498,19 +1498,23 @@ export const lower = (flow: AnyFlow): Lowered => {
 		)
 	)
 	/**
-	 * Each deployment an environment served, from the instant its deploy step promoted it, on the database's clock: the
-	 * environment serves its latest, so a promotion replaces the deployment before it with no update, and a turn on a
-	 * deployment its environment no longer serves ends itself (runtime/turn.ts invoke).
+	 * Each deployment an environment served, from the instant its first promotion promoted it, on the database's clock:
+	 * the environment serves its latest, so a promotion replaces the deployment before it with no update, and a turn on a
+	 * deployment its environment no longer serves ends itself (runtime/turn.ts invoke). A deployment is promoted once:
+	 * its row is keyed by its environment and itself, so its instant, keyed too, is its generation, and a later
+	 * promotion of a deployment the environment holds, a late tick on a deployment a newer one replaced, is refused on
+	 * that key in its one statement and changes nothing (runtime/turn.ts promote).
 	 */
 	const Served = relation({
 		name: name("Served"),
 		fields: [
 			{ name: "environment", type: { kind: "key", contract: "DenEnvironment" } },
 			{ name: "at", type: { kind: "key", contract: "DenInstant" } },
-			{ name: "deployment", type: { kind: "base", base: "text" } }
+			{ name: "deployment", type: { kind: "key", contract: "DenDeployment" } }
 		],
-		key: ["environment", "at"]
+		key: ["environment", "deployment"]
 	})
+	laws.push(keyOf(Served, ["environment", "at"]))
 	coordination.push(Served)
 
 	const spawning = [

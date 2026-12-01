@@ -4,7 +4,7 @@ import { Array as Arr, type Cron, Data, type Effect, Option, type Stream } from 
 import type { Again, Exclusive, Precondition, Use, Window } from "#algebra/kinds.ts"
 import type { Delay, Instant } from "#runtime/identity.ts"
 import type { Settled } from "#runtime/settled.ts"
-import type { DeploymentId, EnvironmentName, FlowName } from "#transport.ts"
+import type { DeploymentId, EnvironmentName } from "#transport.ts"
 
 /**
  * The ledger port: what den's runtime asks of a flow's relations, in den's own types. The module den generates for an
@@ -291,7 +291,7 @@ export interface PauseRow {
  * of it would leave the target the operator meant paused.
  */
 export class UnknownPauseTarget extends Data.TaggedError("UnknownPauseTarget")<{
-	readonly flow: FlowName
+	readonly flow: string
 	readonly target: string
 }> {}
 
@@ -363,10 +363,10 @@ export interface Reading {
 /**
  * A flow's ledger: its name (the prefix its lowered relations carry), its declared kinds, the database's instant,
  * reads by key, the claim and the endings every kind shares, the scheduler's snapshot, the coordinator role, and each
- * kind's runner. R is what the flow's bodies require.
+ * kind's runner. R is what the flow's bodies require, and F its name, one of its app's roster.
  */
-export interface Ledger<R> {
-	readonly flow: FlowName
+export interface Ledger<R, F extends string> {
+	readonly flow: F
 	/**
 	 * The database's instant, a clocked read of `transaction_timestamp()` in milliseconds, one reading per call: every
 	 * lease, due instant and window is judged at a reading of it, and a claim's lease and a retry's due instant are
@@ -385,7 +385,9 @@ export interface Ledger<R> {
 	readonly reading: (environment: EnvironmentName) => Effect.Effect<Reading, Settled>
 	/**
 	 * The promotion of `host`'s deployment to serve its environment, from the call's reading of the database's clock: the
-	 * deploy step's, which replaces the deployment the environment served before.
+	 * deploy step's, which replaces the deployment the environment served before. A deployment is promoted once: a
+	 * promotion of one the environment holds already, served or replaced, is refused on its key (`<P>Served`'s) and writes
+	 * nothing.
 	 */
 	readonly promote: (host: {
 		readonly environment: EnvironmentName

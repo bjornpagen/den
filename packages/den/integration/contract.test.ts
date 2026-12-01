@@ -1,6 +1,5 @@
 import { instantOf } from "@bjornpagen/den/runtime/identity"
 import { serve } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { type Gen, int } from "@bjornpagen/testing/gen"
@@ -64,7 +63,7 @@ export const aBuildNumberOutsideItsContractIsRefusedByItsDomainAndOneInsideIsBui
 							assert.ok(gold.fresh)
 							const admitted = yield* serve(
 								ledgers,
-								{ _tag: "Admit", flow: FlowName.make("Sync"), scope: gold.scope },
+								{ _tag: "Admit", flow: "Sync", scope: gold.scope },
 								ends
 							)
 							assert.equal(admitted.ending.kind, "admitted")

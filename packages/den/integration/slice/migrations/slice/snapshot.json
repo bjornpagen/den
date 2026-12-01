@@ -11,6 +11,11 @@
 					"__natural_gmmo37xygd"
 				]
 			},
+			"__domain_ejq7cmialv": {
+				"check": [
+					"__den_deployment_ywjmud3ctj"
+				]
+			},
 			"__domain_kcvkiq2rj3": {
 				"check": [
 					"__build_number_24fmmcnoxp"
@@ -1783,8 +1788,11 @@
 				]
 			},
 			"assign_served": {
+				"__assign_served_key_environment_at_br2oglxiei": [
+					"__assign_served_key_environment_at_xt3etifttg"
+				],
 				"__assign_served_pk_gahaxyiegw": [
-					"__assign_served_pk_environment_at_jnwmqjcobx"
+					"__assign_served_pk_environment_deployment_jtvri4v2pr"
 				]
 			},
 			"assign_skipped": {
@@ -2209,8 +2217,11 @@
 				]
 			},
 			"chain_served": {
+				"__chain_served_key_environment_at_4w4zebp5cc": [
+					"__chain_served_key_environment_at_2lgciej23l"
+				],
 				"__chain_served_pk_wzbdafznld": [
-					"__chain_served_pk_environment_at_scwedmshxk"
+					"__chain_served_pk_environment_deployment_znhuk3nu47"
 				]
 			},
 			"chain_skipped": {
@@ -2586,8 +2597,11 @@
 				]
 			},
 			"clock_served": {
+				"__clock_served_key_environment_at_hauem2zi7l": [
+					"__clock_served_key_environment_at_uhfs2vrbr5"
+				],
 				"__clock_served_pk_t5lm3cvd5b": [
-					"__clock_served_pk_environment_at_awypt2z2hi"
+					"__clock_served_pk_environment_deployment_2m7raurecl"
 				]
 			},
 			"clock_skipped": {
@@ -3079,8 +3093,11 @@
 				]
 			},
 			"fan_served": {
+				"__fan_served_key_environment_at_vujtfmazkz": [
+					"__fan_served_key_environment_at_eyseuitnuo"
+				],
 				"__fan_served_pk_hcfoxxhdsr": [
-					"__fan_served_pk_environment_at_v5ylsoqbdv"
+					"__fan_served_pk_environment_deployment_bow47i73yj"
 				]
 			},
 			"fan_skipped": {
@@ -3523,8 +3540,11 @@
 				]
 			},
 			"retry_served": {
+				"__retry_served_key_environment_at_zs4j33ki7m": [
+					"__retry_served_key_environment_at_cafs7rksic"
+				],
 				"__retry_served_pk_wgxtug7z34": [
-					"__retry_served_pk_environment_at_cdinmfhvgl"
+					"__retry_served_pk_environment_deployment_gnowsmdkti"
 				]
 			},
 			"retry_skipped": {
@@ -3975,8 +3995,11 @@
 				]
 			},
 			"review_served": {
+				"__review_served_key_environment_at_j2urakxp5h": [
+					"__review_served_key_environment_at_i7gsncyzdh"
+				],
 				"__review_served_pk_bkbrtbk3k7": [
-					"__review_served_pk_environment_at_qdetbaeiwi"
+					"__review_served_pk_environment_deployment_izw2siobfq"
 				]
 			},
 			"review_skipped": {
@@ -4434,8 +4457,11 @@
 				]
 			},
 			"sync_served": {
+				"__sync_served_key_environment_at_3kbjxk2orn": [
+					"__sync_served_key_environment_at_lckirwom6m"
+				],
 				"__sync_served_pk_ed5gkrpyzv": [
-					"__sync_served_pk_environment_at_igbvepwoca"
+					"__sync_served_pk_environment_deployment_6jb4eqsgod"
 				]
 			},
 			"sync_skipped": {
@@ -4800,8 +4826,11 @@
 				]
 			},
 			"writeback_served": {
+				"__writeback_served_key_environment_at_scdyousa7k": [
+					"__writeback_served_key_environment_at_jdsntjgsuu"
+				],
 				"__writeback_served_pk_pw2fwekjjm": [
-					"__writeback_served_pk_environment_at_dmezpz6uk4"
+					"__writeback_served_pk_environment_deployment_ausqwd7pth"
 				]
 			},
 			"writeback_skipped": {
@@ -7089,7 +7118,7 @@
 						},
 						{
 							"column": {
-								"field": "at",
+								"field": "deployment",
 								"kind": "field"
 							},
 							"dir": "asc",
@@ -7108,7 +7137,7 @@
 						"returns": true,
 						"stores": [
 							"environment",
-							"at"
+							"deployment"
 						]
 					},
 					"relation": "AssignServed",
@@ -8822,7 +8851,7 @@
 						},
 						{
 							"column": {
-								"field": "at",
+								"field": "deployment",
 								"kind": "field"
 							},
 							"dir": "asc",
@@ -8841,7 +8870,7 @@
 						"returns": true,
 						"stores": [
 							"environment",
-							"at"
+							"deployment"
 						]
 					},
 					"relation": "ChainServed",
@@ -10062,7 +10091,7 @@
 						},
 						{
 							"column": {
-								"field": "at",
+								"field": "deployment",
 								"kind": "field"
 							},
 							"dir": "asc",
@@ -10081,7 +10110,7 @@
 						"returns": true,
 						"stores": [
 							"environment",
-							"at"
+							"deployment"
 						]
 					},
 					"relation": "ClockServed",
@@ -11755,7 +11784,7 @@
 						},
 						{
 							"column": {
-								"field": "at",
+								"field": "deployment",
 								"kind": "field"
 							},
 							"dir": "asc",
@@ -11774,7 +11803,7 @@
 						"returns": true,
 						"stores": [
 							"environment",
-							"at"
+							"deployment"
 						]
 					},
 					"relation": "FanServed",
@@ -13530,7 +13559,7 @@
 						},
 						{
 							"column": {
-								"field": "at",
+								"field": "deployment",
 								"kind": "field"
 							},
 							"dir": "asc",
@@ -13549,7 +13578,7 @@
 						"returns": true,
 						"stores": [
 							"environment",
-							"at"
+							"deployment"
 						]
 					},
 					"relation": "RetryServed",
@@ -15340,7 +15369,7 @@
 						},
 						{
 							"column": {
-								"field": "at",
+								"field": "deployment",
 								"kind": "field"
 							},
 							"dir": "asc",
@@ -15359,7 +15388,7 @@
 						"returns": true,
 						"stores": [
 							"environment",
-							"at"
+							"deployment"
 						]
 					},
 					"relation": "ReviewServed",
@@ -16949,7 +16978,7 @@
 						},
 						{
 							"column": {
-								"field": "at",
+								"field": "deployment",
 								"kind": "field"
 							},
 							"dir": "asc",
@@ -16968,7 +16997,7 @@
 						"returns": true,
 						"stores": [
 							"environment",
-							"at"
+							"deployment"
 						]
 					},
 					"relation": "SyncServed",
@@ -18147,7 +18176,7 @@
 						},
 						{
 							"column": {
-								"field": "at",
+								"field": "deployment",
 								"kind": "field"
 							},
 							"dir": "asc",
@@ -18166,7 +18195,7 @@
 						"returns": true,
 						"stores": [
 							"environment",
-							"at"
+							"deployment"
 						]
 					},
 					"relation": "WritebackServed",
@@ -18442,6 +18471,48 @@
 					"keys": [
 						{
 							"column": {
+								"field": "environment",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						},
+						{
+							"column": {
+								"field": "at",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						}
+					],
+					"method": "btree",
+					"ref": {
+						"method": "btree",
+						"name": {
+							"name": "__writeback_served_key_environment_at_scdyousa7k",
+							"schema": "slice_den"
+						},
+						"returns": true,
+						"stores": [
+							"environment",
+							"at"
+						]
+					},
+					"relation": "WritebackServed",
+					"standing": {
+						"kind": "unique"
+					},
+					"unique": true
+				},
+				{
+					"keys": [
+						{
+							"column": {
 								"field": "root",
 								"kind": "field"
 							},
@@ -18588,6 +18659,90 @@
 					"keys": [
 						{
 							"column": {
+								"field": "environment",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						},
+						{
+							"column": {
+								"field": "at",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						}
+					],
+					"method": "btree",
+					"ref": {
+						"method": "btree",
+						"name": {
+							"name": "__retry_served_key_environment_at_zs4j33ki7m",
+							"schema": "slice_den"
+						},
+						"returns": true,
+						"stores": [
+							"environment",
+							"at"
+						]
+					},
+					"relation": "RetryServed",
+					"standing": {
+						"kind": "unique"
+					},
+					"unique": true
+				},
+				{
+					"keys": [
+						{
+							"column": {
+								"field": "environment",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						},
+						{
+							"column": {
+								"field": "at",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						}
+					],
+					"method": "btree",
+					"ref": {
+						"method": "btree",
+						"name": {
+							"name": "__fan_served_key_environment_at_vujtfmazkz",
+							"schema": "slice_den"
+						},
+						"returns": true,
+						"stores": [
+							"environment",
+							"at"
+						]
+					},
+					"relation": "FanServed",
+					"standing": {
+						"kind": "unique"
+					},
+					"unique": true
+				},
+				{
+					"keys": [
+						{
+							"column": {
 								"field": "scope",
 								"kind": "field"
 							},
@@ -18641,6 +18796,48 @@
 						]
 					},
 					"relation": "WritebackStep",
+					"standing": {
+						"kind": "unique"
+					},
+					"unique": true
+				},
+				{
+					"keys": [
+						{
+							"column": {
+								"field": "environment",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						},
+						{
+							"column": {
+								"field": "at",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						}
+					],
+					"method": "btree",
+					"ref": {
+						"method": "btree",
+						"name": {
+							"name": "__review_served_key_environment_at_j2urakxp5h",
+							"schema": "slice_den"
+						},
+						"returns": true,
+						"stores": [
+							"environment",
+							"at"
+						]
+					},
+					"relation": "ReviewServed",
 					"standing": {
 						"kind": "unique"
 					},
@@ -18913,6 +19110,48 @@
 						]
 					},
 					"relation": "WritebackFinish",
+					"standing": {
+						"kind": "unique"
+					},
+					"unique": true
+				},
+				{
+					"keys": [
+						{
+							"column": {
+								"field": "environment",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						},
+						{
+							"column": {
+								"field": "at",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						}
+					],
+					"method": "btree",
+					"ref": {
+						"method": "btree",
+						"name": {
+							"name": "__chain_served_key_environment_at_4w4zebp5cc",
+							"schema": "slice_den"
+						},
+						"returns": true,
+						"stores": [
+							"environment",
+							"at"
+						]
+					},
+					"relation": "ChainServed",
 					"standing": {
 						"kind": "unique"
 					},
@@ -19309,6 +19548,48 @@
 					"keys": [
 						{
 							"column": {
+								"field": "environment",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						},
+						{
+							"column": {
+								"field": "at",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						}
+					],
+					"method": "btree",
+					"ref": {
+						"method": "btree",
+						"name": {
+							"name": "__assign_served_key_environment_at_br2oglxiei",
+							"schema": "slice_den"
+						},
+						"returns": true,
+						"stores": [
+							"environment",
+							"at"
+						]
+					},
+					"relation": "AssignServed",
+					"standing": {
+						"kind": "unique"
+					},
+					"unique": true
+				},
+				{
+					"keys": [
+						{
+							"column": {
 								"field": "root",
 								"kind": "field"
 							},
@@ -19559,6 +19840,48 @@
 					"keys": [
 						{
 							"column": {
+								"field": "environment",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						},
+						{
+							"column": {
+								"field": "at",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						}
+					],
+					"method": "btree",
+					"ref": {
+						"method": "btree",
+						"name": {
+							"name": "__sync_served_key_environment_at_3kbjxk2orn",
+							"schema": "slice_den"
+						},
+						"returns": true,
+						"stores": [
+							"environment",
+							"at"
+						]
+					},
+					"relation": "SyncServed",
+					"standing": {
+						"kind": "unique"
+					},
+					"unique": true
+				},
+				{
+					"keys": [
+						{
+							"column": {
 								"field": "root",
 								"kind": "field"
 							},
@@ -19676,6 +19999,48 @@
 						]
 					},
 					"relation": "FanStartScope",
+					"standing": {
+						"kind": "unique"
+					},
+					"unique": true
+				},
+				{
+					"keys": [
+						{
+							"column": {
+								"field": "environment",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						},
+						{
+							"column": {
+								"field": "at",
+								"kind": "field"
+							},
+							"dir": "asc",
+							"opclass": {
+								"kind": "default"
+							}
+						}
+					],
+					"method": "btree",
+					"ref": {
+						"method": "btree",
+						"name": {
+							"name": "__clock_served_key_environment_at_hauem2zi7l",
+							"schema": "slice_den"
+						},
+						"returns": true,
+						"stores": [
+							"environment",
+							"at"
+						]
+					},
+					"relation": "ClockServed",
 					"standing": {
 						"kind": "unique"
 					},
@@ -20784,7 +21149,7 @@
 					},
 					"relation": "AssignAssignmentInput",
 					"standing": {
-						"at": 362,
+						"at": 370,
 						"kind": "created"
 					},
 					"unique": false
@@ -20838,7 +21203,7 @@
 					},
 					"relation": "AssignAssignmentInputExclude",
 					"standing": {
-						"at": 363,
+						"at": 371,
 						"kind": "created"
 					},
 					"unique": false
@@ -20892,7 +21257,7 @@
 					},
 					"relation": "AssignAssignmentInputNear",
 					"standing": {
-						"at": 364,
+						"at": 372,
 						"kind": "created"
 					},
 					"unique": false
@@ -20946,7 +21311,7 @@
 					},
 					"relation": "AssignClaim",
 					"standing": {
-						"at": 365,
+						"at": 373,
 						"kind": "created"
 					},
 					"unique": false
@@ -21000,7 +21365,7 @@
 					},
 					"relation": "AssignClaim",
 					"standing": {
-						"at": 366,
+						"at": 374,
 						"kind": "created"
 					},
 					"unique": false
@@ -21054,7 +21419,7 @@
 					},
 					"relation": "AssignDecideInputExclude",
 					"standing": {
-						"at": 367,
+						"at": 375,
 						"kind": "created"
 					},
 					"unique": false
@@ -21108,7 +21473,7 @@
 					},
 					"relation": "AssignDecideOutputWeighed",
 					"standing": {
-						"at": 368,
+						"at": 376,
 						"kind": "created"
 					},
 					"unique": false
@@ -21140,7 +21505,7 @@
 					},
 					"relation": "AssignDecideReadNearest",
 					"standing": {
-						"at": 369,
+						"at": 377,
 						"kind": "created"
 					},
 					"unique": false
@@ -21172,7 +21537,7 @@
 					},
 					"relation": "AssignDecideReadSeen",
 					"standing": {
-						"at": 370,
+						"at": 378,
 						"kind": "created"
 					},
 					"unique": false
@@ -21226,7 +21591,7 @@
 					},
 					"relation": "AssignEmbedInputExclude",
 					"standing": {
-						"at": 371,
+						"at": 379,
 						"kind": "created"
 					},
 					"unique": false
@@ -21280,7 +21645,7 @@
 					},
 					"relation": "AssignEmbedInputNear",
 					"standing": {
-						"at": 372,
+						"at": 380,
 						"kind": "created"
 					},
 					"unique": false
@@ -21323,7 +21688,7 @@
 					},
 					"relation": "AssignPaused",
 					"standing": {
-						"at": 373,
+						"at": 381,
 						"kind": "created"
 					},
 					"unique": false
@@ -21366,7 +21731,7 @@
 					},
 					"relation": "AssignResult",
 					"standing": {
-						"at": 374,
+						"at": 382,
 						"kind": "created"
 					},
 					"unique": false
@@ -21398,7 +21763,7 @@
 					},
 					"relation": "AssignSkipped",
 					"standing": {
-						"at": 375,
+						"at": 383,
 						"kind": "created"
 					},
 					"unique": false
@@ -21430,7 +21795,7 @@
 					},
 					"relation": "AssignSkipped",
 					"standing": {
-						"at": 376,
+						"at": 384,
 						"kind": "created"
 					},
 					"unique": false
@@ -21484,7 +21849,7 @@
 					},
 					"relation": "AssignStep",
 					"standing": {
-						"at": 377,
+						"at": 385,
 						"kind": "created"
 					},
 					"unique": false
@@ -21516,7 +21881,7 @@
 					},
 					"relation": "ChainChainRunInput",
 					"standing": {
-						"at": 378,
+						"at": 386,
 						"kind": "created"
 					},
 					"unique": false
@@ -21570,7 +21935,7 @@
 					},
 					"relation": "ChainClaim",
 					"standing": {
-						"at": 379,
+						"at": 387,
 						"kind": "created"
 					},
 					"unique": false
@@ -21624,7 +21989,7 @@
 					},
 					"relation": "ChainClaim",
 					"standing": {
-						"at": 380,
+						"at": 388,
 						"kind": "created"
 					},
 					"unique": false
@@ -21656,7 +22021,7 @@
 					},
 					"relation": "ChainOrderedInput",
 					"standing": {
-						"at": 381,
+						"at": 389,
 						"kind": "created"
 					},
 					"unique": false
@@ -21688,7 +22053,7 @@
 					},
 					"relation": "ChainPageReadEarlier",
 					"standing": {
-						"at": 382,
+						"at": 390,
 						"kind": "created"
 					},
 					"unique": false
@@ -21720,7 +22085,7 @@
 					},
 					"relation": "ChainPageReadTree",
 					"standing": {
-						"at": 383,
+						"at": 391,
 						"kind": "created"
 					},
 					"unique": false
@@ -21752,7 +22117,7 @@
 					},
 					"relation": "ChainPageReadWeights",
 					"standing": {
-						"at": 384,
+						"at": 392,
 						"kind": "created"
 					},
 					"unique": false
@@ -21795,7 +22160,7 @@
 					},
 					"relation": "ChainPaused",
 					"standing": {
-						"at": 385,
+						"at": 393,
 						"kind": "created"
 					},
 					"unique": false
@@ -21838,7 +22203,7 @@
 					},
 					"relation": "ChainResult",
 					"standing": {
-						"at": 386,
+						"at": 394,
 						"kind": "created"
 					},
 					"unique": false
@@ -21870,7 +22235,7 @@
 					},
 					"relation": "ChainResult",
 					"standing": {
-						"at": 387,
+						"at": 395,
 						"kind": "created"
 					},
 					"unique": false
@@ -21902,7 +22267,7 @@
 					},
 					"relation": "ChainSkipped",
 					"standing": {
-						"at": 388,
+						"at": 396,
 						"kind": "created"
 					},
 					"unique": false
@@ -21934,7 +22299,7 @@
 					},
 					"relation": "ChainSkipped",
 					"standing": {
-						"at": 389,
+						"at": 397,
 						"kind": "created"
 					},
 					"unique": false
@@ -21988,7 +22353,7 @@
 					},
 					"relation": "ChainStep",
 					"standing": {
-						"at": 390,
+						"at": 398,
 						"kind": "created"
 					},
 					"unique": false
@@ -22042,7 +22407,7 @@
 					},
 					"relation": "ClockClaim",
 					"standing": {
-						"at": 391,
+						"at": 399,
 						"kind": "created"
 					},
 					"unique": false
@@ -22096,7 +22461,7 @@
 					},
 					"relation": "ClockClaim",
 					"standing": {
-						"at": 392,
+						"at": 400,
 						"kind": "created"
 					},
 					"unique": false
@@ -22128,7 +22493,7 @@
 					},
 					"relation": "ClockHourlyInput",
 					"standing": {
-						"at": 393,
+						"at": 401,
 						"kind": "created"
 					},
 					"unique": false
@@ -22171,7 +22536,7 @@
 					},
 					"relation": "ClockPaused",
 					"standing": {
-						"at": 394,
+						"at": 402,
 						"kind": "created"
 					},
 					"unique": false
@@ -22203,7 +22568,7 @@
 					},
 					"relation": "ClockSittingInput",
 					"standing": {
-						"at": 395,
+						"at": 403,
 						"kind": "created"
 					},
 					"unique": false
@@ -22235,7 +22600,7 @@
 					},
 					"relation": "ClockSkipped",
 					"standing": {
-						"at": 396,
+						"at": 404,
 						"kind": "created"
 					},
 					"unique": false
@@ -22267,7 +22632,7 @@
 					},
 					"relation": "ClockSkipped",
 					"standing": {
-						"at": 397,
+						"at": 405,
 						"kind": "created"
 					},
 					"unique": false
@@ -22310,7 +22675,7 @@
 					},
 					"relation": "ClockStep",
 					"standing": {
-						"at": 398,
+						"at": 406,
 						"kind": "created"
 					},
 					"unique": false
@@ -22364,7 +22729,7 @@
 					},
 					"relation": "FanClaim",
 					"standing": {
-						"at": 399,
+						"at": 407,
 						"kind": "created"
 					},
 					"unique": false
@@ -22418,7 +22783,7 @@
 					},
 					"relation": "FanClaim",
 					"standing": {
-						"at": 400,
+						"at": 408,
 						"kind": "created"
 					},
 					"unique": false
@@ -22472,7 +22837,7 @@
 					},
 					"relation": "FanExclusive",
 					"standing": {
-						"at": 401,
+						"at": 409,
 						"kind": "created"
 					},
 					"unique": false
@@ -22526,7 +22891,7 @@
 					},
 					"relation": "FanExclusiveKey",
 					"standing": {
-						"at": 402,
+						"at": 410,
 						"kind": "created"
 					},
 					"unique": false
@@ -22558,7 +22923,7 @@
 					},
 					"relation": "FanFanRunInput",
 					"standing": {
-						"at": 403,
+						"at": 411,
 						"kind": "created"
 					},
 					"unique": false
@@ -22601,7 +22966,7 @@
 					},
 					"relation": "FanHold",
 					"standing": {
-						"at": 404,
+						"at": 412,
 						"kind": "created"
 					},
 					"unique": false
@@ -22644,7 +23009,7 @@
 					},
 					"relation": "FanPaused",
 					"standing": {
-						"at": 405,
+						"at": 413,
 						"kind": "created"
 					},
 					"unique": false
@@ -22687,7 +23052,7 @@
 					},
 					"relation": "FanResult",
 					"standing": {
-						"at": 406,
+						"at": 414,
 						"kind": "created"
 					},
 					"unique": false
@@ -22719,7 +23084,7 @@
 					},
 					"relation": "FanResult",
 					"standing": {
-						"at": 407,
+						"at": 415,
 						"kind": "created"
 					},
 					"unique": false
@@ -22751,7 +23116,7 @@
 					},
 					"relation": "FanSkipped",
 					"standing": {
-						"at": 408,
+						"at": 416,
 						"kind": "created"
 					},
 					"unique": false
@@ -22783,7 +23148,7 @@
 					},
 					"relation": "FanSkipped",
 					"standing": {
-						"at": 409,
+						"at": 417,
 						"kind": "created"
 					},
 					"unique": false
@@ -22837,7 +23202,7 @@
 					},
 					"relation": "FanStep",
 					"standing": {
-						"at": 410,
+						"at": 418,
 						"kind": "created"
 					},
 					"unique": false
@@ -22869,7 +23234,7 @@
 					},
 					"relation": "FanSweepInput",
 					"standing": {
-						"at": 411,
+						"at": 419,
 						"kind": "created"
 					},
 					"unique": false
@@ -22901,7 +23266,7 @@
 					},
 					"relation": "FanWantedInput",
 					"standing": {
-						"at": 412,
+						"at": 420,
 						"kind": "created"
 					},
 					"unique": false
@@ -22955,7 +23320,7 @@
 					},
 					"relation": "FanWithin",
 					"standing": {
-						"at": 413,
+						"at": 421,
 						"kind": "created"
 					},
 					"unique": false
@@ -22988,7 +23353,7 @@
 					},
 					"relation": "Passage",
 					"standing": {
-						"at": 414,
+						"at": 422,
 						"kind": "created"
 					},
 					"unique": false
@@ -23042,7 +23407,7 @@
 					},
 					"relation": "RetryClaim",
 					"standing": {
-						"at": 415,
+						"at": 423,
 						"kind": "created"
 					},
 					"unique": false
@@ -23096,7 +23461,7 @@
 					},
 					"relation": "RetryClaim",
 					"standing": {
-						"at": 416,
+						"at": 424,
 						"kind": "created"
 					},
 					"unique": false
@@ -23128,7 +23493,7 @@
 					},
 					"relation": "RetryLaddersInput",
 					"standing": {
-						"at": 417,
+						"at": 425,
 						"kind": "created"
 					},
 					"unique": false
@@ -23171,7 +23536,7 @@
 					},
 					"relation": "RetryPaused",
 					"standing": {
-						"at": 418,
+						"at": 426,
 						"kind": "created"
 					},
 					"unique": false
@@ -23214,7 +23579,7 @@
 					},
 					"relation": "RetryResult",
 					"standing": {
-						"at": 419,
+						"at": 427,
 						"kind": "created"
 					},
 					"unique": false
@@ -23246,7 +23611,7 @@
 					},
 					"relation": "RetrySkipped",
 					"standing": {
-						"at": 420,
+						"at": 428,
 						"kind": "created"
 					},
 					"unique": false
@@ -23278,7 +23643,7 @@
 					},
 					"relation": "RetrySkipped",
 					"standing": {
-						"at": 421,
+						"at": 429,
 						"kind": "created"
 					},
 					"unique": false
@@ -23332,7 +23697,7 @@
 					},
 					"relation": "RetryStep",
 					"standing": {
-						"at": 422,
+						"at": 430,
 						"kind": "created"
 					},
 					"unique": false
@@ -23364,7 +23729,7 @@
 					},
 					"relation": "RetryThrottledInput",
 					"standing": {
-						"at": 423,
+						"at": 431,
 						"kind": "created"
 					},
 					"unique": false
@@ -23396,7 +23761,7 @@
 					},
 					"relation": "RetryUnhurriedInput",
 					"standing": {
-						"at": 424,
+						"at": 432,
 						"kind": "created"
 					},
 					"unique": false
@@ -23450,7 +23815,7 @@
 					},
 					"relation": "ReviewClaim",
 					"standing": {
-						"at": 425,
+						"at": 433,
 						"kind": "created"
 					},
 					"unique": false
@@ -23504,7 +23869,7 @@
 					},
 					"relation": "ReviewClaim",
 					"standing": {
-						"at": 426,
+						"at": 434,
 						"kind": "created"
 					},
 					"unique": false
@@ -23558,7 +23923,7 @@
 					},
 					"relation": "ReviewGatherInputSizes",
 					"standing": {
-						"at": 427,
+						"at": 435,
 						"kind": "created"
 					},
 					"unique": false
@@ -23601,7 +23966,7 @@
 					},
 					"relation": "ReviewHold",
 					"standing": {
-						"at": 428,
+						"at": 436,
 						"kind": "created"
 					},
 					"unique": false
@@ -23644,7 +24009,7 @@
 					},
 					"relation": "ReviewPaused",
 					"standing": {
-						"at": 429,
+						"at": 437,
 						"kind": "created"
 					},
 					"unique": false
@@ -23687,7 +24052,7 @@
 					},
 					"relation": "ReviewResult",
 					"standing": {
-						"at": 430,
+						"at": 438,
 						"kind": "created"
 					},
 					"unique": false
@@ -23719,7 +24084,7 @@
 					},
 					"relation": "ReviewResult",
 					"standing": {
-						"at": 431,
+						"at": 439,
 						"kind": "created"
 					},
 					"unique": false
@@ -23751,7 +24116,7 @@
 					},
 					"relation": "ReviewReviewRunInput",
 					"standing": {
-						"at": 432,
+						"at": 440,
 						"kind": "created"
 					},
 					"unique": false
@@ -23805,7 +24170,7 @@
 					},
 					"relation": "ReviewReviewRunInputSizes",
 					"standing": {
-						"at": 433,
+						"at": 441,
 						"kind": "created"
 					},
 					"unique": false
@@ -23837,7 +24202,7 @@
 					},
 					"relation": "ReviewSkipped",
 					"standing": {
-						"at": 434,
+						"at": 442,
 						"kind": "created"
 					},
 					"unique": false
@@ -23869,7 +24234,7 @@
 					},
 					"relation": "ReviewSkipped",
 					"standing": {
-						"at": 435,
+						"at": 443,
 						"kind": "created"
 					},
 					"unique": false
@@ -23923,7 +24288,7 @@
 					},
 					"relation": "ReviewStep",
 					"standing": {
-						"at": 436,
+						"at": 444,
 						"kind": "created"
 					},
 					"unique": false
@@ -23977,7 +24342,7 @@
 					},
 					"relation": "ReviewWithin",
 					"standing": {
-						"at": 437,
+						"at": 445,
 						"kind": "created"
 					},
 					"unique": false
@@ -24031,7 +24396,7 @@
 					},
 					"relation": "SyncClaim",
 					"standing": {
-						"at": 438,
+						"at": 446,
 						"kind": "created"
 					},
 					"unique": false
@@ -24085,7 +24450,7 @@
 					},
 					"relation": "SyncClaim",
 					"standing": {
-						"at": 439,
+						"at": 447,
 						"kind": "created"
 					},
 					"unique": false
@@ -24139,7 +24504,7 @@
 					},
 					"relation": "SyncExclusive",
 					"standing": {
-						"at": 440,
+						"at": 448,
 						"kind": "created"
 					},
 					"unique": false
@@ -24193,7 +24558,7 @@
 					},
 					"relation": "SyncExclusiveKey",
 					"standing": {
-						"at": 441,
+						"at": 449,
 						"kind": "created"
 					},
 					"unique": false
@@ -24225,7 +24590,7 @@
 					},
 					"relation": "SyncGoldInput",
 					"standing": {
-						"at": 442,
+						"at": 450,
 						"kind": "created"
 					},
 					"unique": false
@@ -24268,7 +24633,7 @@
 					},
 					"relation": "SyncPaused",
 					"standing": {
-						"at": 443,
+						"at": 451,
 						"kind": "created"
 					},
 					"unique": false
@@ -24300,7 +24665,7 @@
 					},
 					"relation": "SyncResult",
 					"standing": {
-						"at": 444,
+						"at": 452,
 						"kind": "created"
 					},
 					"unique": false
@@ -24332,7 +24697,7 @@
 					},
 					"relation": "SyncSkipped",
 					"standing": {
-						"at": 445,
+						"at": 453,
 						"kind": "created"
 					},
 					"unique": false
@@ -24364,7 +24729,7 @@
 					},
 					"relation": "SyncSkipped",
 					"standing": {
-						"at": 446,
+						"at": 454,
 						"kind": "created"
 					},
 					"unique": false
@@ -24407,7 +24772,7 @@
 					},
 					"relation": "SyncStep",
 					"standing": {
-						"at": 447,
+						"at": 455,
 						"kind": "created"
 					},
 					"unique": false
@@ -24439,7 +24804,7 @@
 					},
 					"relation": "SyncSyncRunInput",
 					"standing": {
-						"at": 448,
+						"at": 456,
 						"kind": "created"
 					},
 					"unique": false
@@ -24493,7 +24858,7 @@
 					},
 					"relation": "WritebackClaim",
 					"standing": {
-						"at": 449,
+						"at": 457,
 						"kind": "created"
 					},
 					"unique": false
@@ -24547,7 +24912,7 @@
 					},
 					"relation": "WritebackClaim",
 					"standing": {
-						"at": 450,
+						"at": 458,
 						"kind": "created"
 					},
 					"unique": false
@@ -24590,7 +24955,7 @@
 					},
 					"relation": "WritebackPaused",
 					"standing": {
-						"at": 451,
+						"at": 459,
 						"kind": "created"
 					},
 					"unique": false
@@ -24622,7 +24987,7 @@
 					},
 					"relation": "WritebackSkipped",
 					"standing": {
-						"at": 452,
+						"at": 460,
 						"kind": "created"
 					},
 					"unique": false
@@ -24654,7 +25019,7 @@
 					},
 					"relation": "WritebackSkipped",
 					"standing": {
-						"at": 453,
+						"at": 461,
 						"kind": "created"
 					},
 					"unique": false
@@ -24697,7 +25062,7 @@
 					},
 					"relation": "WritebackStep",
 					"standing": {
-						"at": 454,
+						"at": 462,
 						"kind": "created"
 					},
 					"unique": false
@@ -24729,7 +25094,7 @@
 					},
 					"relation": "WritebackWritebackInput",
 					"standing": {
-						"at": 455,
+						"at": 463,
 						"kind": "created"
 					},
 					"unique": false
@@ -25902,6 +26267,11 @@
 							"bytes": 8,
 							"family": "int8"
 						},
+						"deployment": {
+							"align": 4,
+							"bytes": 68,
+							"family": "text"
+						},
 						"environment": {
 							"align": 4,
 							"bytes": 68,
@@ -27005,6 +27375,11 @@
 							"bytes": 8,
 							"family": "int8"
 						},
+						"deployment": {
+							"align": 4,
+							"bytes": 68,
+							"family": "text"
+						},
 						"environment": {
 							"align": 4,
 							"bytes": 68,
@@ -27732,6 +28107,11 @@
 							"align": 8,
 							"bytes": 8,
 							"family": "int8"
+						},
+						"deployment": {
+							"align": 4,
+							"bytes": 68,
+							"family": "text"
 						},
 						"environment": {
 							"align": 4,
@@ -28730,6 +29110,11 @@
 							"align": 8,
 							"bytes": 8,
 							"family": "int8"
+						},
+						"deployment": {
+							"align": 4,
+							"bytes": 68,
+							"family": "text"
 						},
 						"environment": {
 							"align": 4,
@@ -29741,6 +30126,11 @@
 							"align": 8,
 							"bytes": 8,
 							"family": "int8"
+						},
+						"deployment": {
+							"align": 4,
+							"bytes": 68,
+							"family": "text"
 						},
 						"environment": {
 							"align": 4,
@@ -30862,6 +31252,11 @@
 							"bytes": 8,
 							"family": "int8"
 						},
+						"deployment": {
+							"align": 4,
+							"bytes": 68,
+							"family": "text"
+						},
 						"environment": {
 							"align": 4,
 							"bytes": 68,
@@ -31822,6 +32217,11 @@
 							"bytes": 8,
 							"family": "int8"
 						},
+						"deployment": {
+							"align": 4,
+							"bytes": 68,
+							"family": "text"
+						},
 						"environment": {
 							"align": 4,
 							"bytes": 68,
@@ -32504,6 +32904,11 @@
 							"bytes": 8,
 							"family": "int8"
 						},
+						"deployment": {
+							"align": 4,
+							"bytes": 68,
+							"family": "text"
+						},
 						"environment": {
 							"align": 4,
 							"bytes": 68,
@@ -32924,6 +33329,7 @@
 			"domains": {
 				"\"slice\".\"__domain_5aweaxq4ni\"": "4cu4oi5kjb",
 				"\"slice\".\"__domain_azhscbpabj\"": "4cu4oi5kjb",
+				"\"slice\".\"__domain_ejq7cmialv\"": "4cu4oi5kjb",
 				"\"slice\".\"__domain_gb3yxhowih\"": "4cu4oi5kjb",
 				"\"slice\".\"__domain_kcvkiq2rj3\"": "4cu4oi5kjb",
 				"\"slice\".\"__domain_y5d2qkqlff\"": "4cu4oi5kjb",
@@ -35037,6 +35443,7 @@
 				"h6wdtpcxd7": {"calls":[],"queries":[3113,3691,4868],"raises":[[4557]],"reads":["\"slice_den\".\"__chain_page_output_ar56neu7kw\"","\"slice_den\".\"chain_done\""],"types":[],"writes":[]},
 				"h75aqu3jct": {"calls":["\"slice\".\"__writeback_retry_why_live_6vffrr6k2o\""],"queries":[],"raises":[],"reads":[],"types":[],"writes":[]},
 				"h7s5wvusll": {"calls":["\"slice\".\"__probe_sync_exhausted_in_sync_failed_2ul2mgd4wj\"","\"slice\".\"__probe_sync_failed_in_sync_result_qc3q4wbwfy\"","\"slice\".\"__probe_sync_failed_in_sync_step_4kc22a3u4z\"","\"slice\".\"__probe_sync_refusal_in_sync_failed_5dvtd2eczp\""],"queries":[187,895,2056,2060,2378,3487,3592,3672,4760],"raises":[],"reads":[],"types":["\"slice\".\"__delta_news_sync_failed_ktwjp7vbbg\"","\"slice\".\"__delta_olds_sync_failed_tgvpigjujj\""],"writes":[]},
+				"h7xnfygrgx": {"calls":[],"queries":[],"raises":[],"reads":[],"types":["\"slice\".\"__domain_ejq7cmialv\"","\"slice\".\"__domain_gb3yxhowih\"","\"slice\".\"__domain_y5d2qkqlff\""],"writes":[]},
 				"hak6mhwdx4": {"calls":["\"slice\".\"__probe_chain_next_in_chain_page_input_aue4z4xadt\"","\"slice\".\"__probe_chain_page_input_after_in_chain_page_input_jozde4a2ui\"","\"slice\".\"__probe_chain_page_input_in_chain_step_sddfop4e6u\"","\"slice\".\"__probe_chain_page_input_in_chain_step_uq6mokuyon\"","\"slice\".\"__probe_chain_page_output_in_chain_page_input_rqzj7qzidn\""],"queries":[178,1151,1340,1395,2347,2540,2762,4037,4080,4401],"raises":[],"reads":[],"types":["\"slice\".\"__delta_news_chain_page_input_asn3qao3vx\"","\"slice\".\"__delta_olds_chain_page_input_ee43nbljzz\""],"writes":[]},
 				"hancljbbvw": {"calls":["\"slice\".\"__probe_retry_ladders_finish_output_in_retry_done_ppkemqbtqk\"","\"slice\".\"__probe_retry_ladders_finish_output_in_retry_step_uwlg75nvvs\""],"queries":[331,805,1389,3780,3866],"raises":[],"reads":[],"types":["\"slice\".\"__delta_news_retry_ladders_finish_output_rz53oz6nnl\""],"writes":[]},
 				"hasd5m3bjq": {"calls":[],"queries":[1788,3699,4254],"raises":[[4557]],"reads":["\"slice_den\".\"chain_done\"","\"slice_den\".\"chain_result\""],"types":[],"writes":[]},
@@ -35341,7 +35748,6 @@
 				"lnwswjc7zo": {"calls":[],"queries":[2742,3039],"raises":[[4557]],"reads":["\"slice_den\".\"retry_retry\"","\"slice_den\".\"retry_step\""],"types":[],"writes":[]},
 				"lo76s3sjyd": {"calls":[],"queries":[],"raises":[],"reads":["\"slice_den\".\"clock_refusal\""],"types":[],"writes":[]},
 				"lopr7bsmsn": {"calls":["\"slice\".\"__probe_clock_exhausted_in_clock_failed_agkw3gkw7s\"","\"slice\".\"__probe_clock_failed_in_clock_result_k6wqo23dpk\"","\"slice\".\"__probe_clock_failed_in_clock_step_maz35qydqm\"","\"slice\".\"__probe_clock_refusal_in_clock_failed_zgl4rjnggd\""],"queries":[1182,1661,1689,1790,1819,2185,2567,3069,4000,4506,4518,4641],"raises":[],"reads":[],"types":["\"slice\".\"__delta_news_clock_failed_nmp5du74hb\"","\"slice\".\"__delta_olds_clock_failed_dkyuuyawx7\""],"writes":[]},
-				"lowb7krjcs": {"calls":[],"queries":[],"raises":[],"reads":[],"types":["\"slice\".\"__domain_gb3yxhowih\"","\"slice\".\"__domain_y5d2qkqlff\""],"writes":[]},
 				"loxqvgkvod": {"calls":[],"queries":[499,812],"raises":[[4557]],"reads":["\"slice_den\".\"assign_exhausted\"","\"slice_den\".\"assign_failed\""],"types":[],"writes":[]},
 				"lpajqgmy7t": {"calls":[],"queries":[],"raises":[],"reads":["\"slice_den\".\"__assign_embed_input_near_jmllazcmpe\""],"types":[],"writes":[]},
 				"lpgl2kkrwq": {"calls":[],"queries":[],"raises":[],"reads":["\"slice\".\"summary\""],"types":[],"writes":[]},
@@ -36781,7 +37187,7 @@
 				"\"slice_den\".\"assign_retry\"": {"read":"4cu4oi5kjb","row":"h56kqcbnfz","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"4ulrhobfbe"},{"columns":["attempt","root","step"],"event":"update","fires":"deferred","reach":"6mfufmue3b"}]},
 				"\"slice_den\".\"assign_root\"": {"read":"4cu4oi5kjb","row":"wusmfad4rs","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"5nxhj37gaf"},{"columns":[],"event":"insert","fires":"immediate","reach":"b3yw2625tn"},{"columns":[],"event":"update","fires":"immediate","reach":"3ol5sldx7y"},{"columns":[],"event":"update","fires":"immediate","reach":"6plfae6yxi"},{"columns":[],"event":"delete","fires":"immediate","reach":"gm5ga3a6ta"},{"columns":[],"event":"truncate","fires":"immediate","reach":"gm5ga3a6ta"},{"columns":[],"event":"delete","fires":"deferred","reach":"ftt7fmx4lo"},{"columns":["root"],"event":"update","fires":"deferred","reach":"ftt7fmx4lo"},{"columns":[],"event":"delete","fires":"deferred","reach":"xlqddbgqjv"},{"columns":["root"],"event":"update","fires":"deferred","reach":"xlqddbgqjv"},{"columns":[],"event":"delete","fires":"deferred","reach":"y3fnz6ttof"},{"columns":["root"],"event":"update","fires":"deferred","reach":"y3fnz6ttof"},{"columns":[],"event":"delete","fires":"deferred","reach":"4klozyhgxd"},{"columns":["root"],"event":"update","fires":"deferred","reach":"4klozyhgxd"},{"columns":[],"event":"delete","fires":"deferred","reach":"gva4kd7xwz"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"gva4kd7xwz"}]},
 				"\"slice_den\".\"assign_scope\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"6fxfmt62hh"},{"columns":[],"event":"delete","fires":"deferred","reach":"setkqappkh"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["root"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
-				"\"slice_den\".\"assign_served\"": {"read":"4cu4oi5kjb","row":"lowb7krjcs","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"35pjywbwhw"},{"columns":[],"event":"delete","fires":"immediate","reach":"odhryvono7"},{"columns":[],"event":"truncate","fires":"immediate","reach":"odhryvono7"}]},
+				"\"slice_den\".\"assign_served\"": {"read":"4cu4oi5kjb","row":"h7xnfygrgx","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"35pjywbwhw"},{"columns":[],"event":"delete","fires":"immediate","reach":"odhryvono7"},{"columns":[],"event":"truncate","fires":"immediate","reach":"odhryvono7"}]},
 				"\"slice_den\".\"assign_skipped\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"fbub2nvf4u"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"5ndmfuvonh"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["by"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["scope"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
 				"\"slice_den\".\"assign_start_step\"": {"read":"4cu4oi5kjb","row":"hnie2a52d6","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"d77oucqgz2"},{"columns":["ordinal","root","scope","step"],"event":"update","fires":"deferred","reach":"fzj3q3fhba"}]},
 				"\"slice_den\".\"assign_step\"": {"read":"4cu4oi5kjb","row":"revmekd7qv","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"hlswxrq2xj"},{"columns":["kind","root","scope","step"],"event":"update","fires":"deferred","reach":"2jsyveoxuw"},{"columns":[],"event":"delete","fires":"deferred","reach":"p4c6trmncs"}]},
@@ -36803,7 +37209,7 @@
 				"\"slice_den\".\"chain_retry\"": {"read":"4cu4oi5kjb","row":"esi4xhs77w","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"guy6f2vlea"},{"columns":["attempt","root","step"],"event":"update","fires":"deferred","reach":"35xoxsnq4f"}]},
 				"\"slice_den\".\"chain_root\"": {"read":"4cu4oi5kjb","row":"7qbgdavcda","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"3ycciwbquf"},{"columns":[],"event":"insert","fires":"immediate","reach":"tylcugaj4w"},{"columns":[],"event":"update","fires":"immediate","reach":"3ik4vqzlnn"},{"columns":[],"event":"update","fires":"immediate","reach":"plcvobnhya"},{"columns":[],"event":"delete","fires":"immediate","reach":"sa4jfayj5u"},{"columns":[],"event":"truncate","fires":"immediate","reach":"sa4jfayj5u"},{"columns":[],"event":"delete","fires":"deferred","reach":"phowdhoi2l"},{"columns":["root"],"event":"update","fires":"deferred","reach":"phowdhoi2l"},{"columns":[],"event":"delete","fires":"deferred","reach":"p3jzzxrwc3"},{"columns":["root"],"event":"update","fires":"deferred","reach":"p3jzzxrwc3"},{"columns":[],"event":"delete","fires":"deferred","reach":"coa2kyih4k"},{"columns":["root"],"event":"update","fires":"deferred","reach":"coa2kyih4k"},{"columns":[],"event":"delete","fires":"deferred","reach":"eqwrshsrnb"},{"columns":["root"],"event":"update","fires":"deferred","reach":"eqwrshsrnb"},{"columns":[],"event":"delete","fires":"deferred","reach":"jzl45v4kaa"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"jzl45v4kaa"},{"columns":[],"event":"delete","fires":"deferred","reach":"oocmgjo3ze"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"oocmgjo3ze"}]},
 				"\"slice_den\".\"chain_scope\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"r7ghvrfrzx"},{"columns":[],"event":"delete","fires":"deferred","reach":"h5dhkuzafp"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["root"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
-				"\"slice_den\".\"chain_served\"": {"read":"4cu4oi5kjb","row":"lowb7krjcs","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"wadgwiza75"},{"columns":[],"event":"delete","fires":"immediate","reach":"6bnzvvky4q"},{"columns":[],"event":"truncate","fires":"immediate","reach":"6bnzvvky4q"}]},
+				"\"slice_den\".\"chain_served\"": {"read":"4cu4oi5kjb","row":"h7xnfygrgx","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"wadgwiza75"},{"columns":[],"event":"delete","fires":"immediate","reach":"6bnzvvky4q"},{"columns":[],"event":"truncate","fires":"immediate","reach":"6bnzvvky4q"}]},
 				"\"slice_den\".\"chain_skipped\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"h5v3bxeo4x"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"a3k2nhvevc"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["by"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["scope"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
 				"\"slice_den\".\"chain_start_step\"": {"read":"4cu4oi5kjb","row":"hnie2a52d6","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"xuhpog6wcf"},{"columns":["ordinal","root","scope","step"],"event":"update","fires":"deferred","reach":"p6znbwtaqf"}]},
 				"\"slice_den\".\"chain_step\"": {"read":"4cu4oi5kjb","row":"xvhweyvkj2","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"ipmzyer5iu"},{"columns":["kind","root","scope","step"],"event":"update","fires":"deferred","reach":"xofj3avmvf"},{"columns":[],"event":"delete","fires":"deferred","reach":"7ir7mqxxe4"}]},
@@ -36824,7 +37230,7 @@
 				"\"slice_den\".\"clock_retry\"": {"read":"4cu4oi5kjb","row":"7nsjycmibe","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"ofqpwiezge"},{"columns":["attempt","root","step"],"event":"update","fires":"deferred","reach":"chrecv56ut"}]},
 				"\"slice_den\".\"clock_root\"": {"read":"4cu4oi5kjb","row":"a7qscq7w64","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"npmkvvfygj"},{"columns":[],"event":"insert","fires":"immediate","reach":"dcskbzkx67"},{"columns":[],"event":"update","fires":"immediate","reach":"cdxy6rp7nf"},{"columns":[],"event":"update","fires":"immediate","reach":"m7d6zqre4o"},{"columns":[],"event":"delete","fires":"immediate","reach":"yftvowkytd"},{"columns":[],"event":"truncate","fires":"immediate","reach":"yftvowkytd"},{"columns":[],"event":"delete","fires":"deferred","reach":"cpifpb4klk"},{"columns":["root"],"event":"update","fires":"deferred","reach":"cpifpb4klk"},{"columns":[],"event":"delete","fires":"deferred","reach":"ks4pmac6df"},{"columns":["root"],"event":"update","fires":"deferred","reach":"ks4pmac6df"},{"columns":[],"event":"delete","fires":"deferred","reach":"bzreqk7onw"},{"columns":["root"],"event":"update","fires":"deferred","reach":"bzreqk7onw"},{"columns":[],"event":"delete","fires":"deferred","reach":"oejpqg23mb"},{"columns":["root"],"event":"update","fires":"deferred","reach":"oejpqg23mb"},{"columns":[],"event":"delete","fires":"deferred","reach":"ojc7znibm7"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"ojc7znibm7"},{"columns":[],"event":"delete","fires":"deferred","reach":"g7mltk72nn"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"g7mltk72nn"}]},
 				"\"slice_den\".\"clock_scope\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"as3qksxkpu"},{"columns":[],"event":"delete","fires":"deferred","reach":"5jryodrjxx"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["root"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
-				"\"slice_den\".\"clock_served\"": {"read":"4cu4oi5kjb","row":"lowb7krjcs","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"qh7gbev7dw"},{"columns":[],"event":"delete","fires":"immediate","reach":"ltr2tlkosa"},{"columns":[],"event":"truncate","fires":"immediate","reach":"ltr2tlkosa"}]},
+				"\"slice_den\".\"clock_served\"": {"read":"4cu4oi5kjb","row":"h7xnfygrgx","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"qh7gbev7dw"},{"columns":[],"event":"delete","fires":"immediate","reach":"ltr2tlkosa"},{"columns":[],"event":"truncate","fires":"immediate","reach":"ltr2tlkosa"}]},
 				"\"slice_den\".\"clock_skipped\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"cj3f7qmyl6"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"rgdu2azg35"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["by"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["scope"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
 				"\"slice_den\".\"clock_start_step\"": {"read":"4cu4oi5kjb","row":"hnie2a52d6","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"l5ora5hp53"},{"columns":["ordinal","root","scope","step"],"event":"update","fires":"deferred","reach":"2mlz4fpr5u"}]},
 				"\"slice_den\".\"clock_step\"": {"read":"4cu4oi5kjb","row":"2veuo3uo3e","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"e33rb5e3co"},{"columns":["kind","root","scope","step"],"event":"update","fires":"deferred","reach":"wn3lu3767a"},{"columns":[],"event":"delete","fires":"deferred","reach":"cyogevs4bq"}]},
@@ -36849,7 +37255,7 @@
 				"\"slice_den\".\"fan_retry\"": {"read":"4cu4oi5kjb","row":"gwbojwy6pq","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"iw7vx7j55q"},{"columns":["attempt","root","step"],"event":"update","fires":"deferred","reach":"3lf6ni2fik"}]},
 				"\"slice_den\".\"fan_root\"": {"read":"4cu4oi5kjb","row":"3bkbrd5pea","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"f37r635nvb"},{"columns":[],"event":"insert","fires":"immediate","reach":"y2zplqanhl"},{"columns":[],"event":"update","fires":"immediate","reach":"poiwdeuvgp"},{"columns":[],"event":"update","fires":"immediate","reach":"ngfqhbuqid"},{"columns":[],"event":"delete","fires":"immediate","reach":"evzj6s7v7e"},{"columns":[],"event":"truncate","fires":"immediate","reach":"evzj6s7v7e"},{"columns":[],"event":"delete","fires":"deferred","reach":"4rvarukljc"},{"columns":["root"],"event":"update","fires":"deferred","reach":"4rvarukljc"},{"columns":[],"event":"delete","fires":"deferred","reach":"njqsdbl6yp"},{"columns":["root"],"event":"update","fires":"deferred","reach":"njqsdbl6yp"},{"columns":[],"event":"delete","fires":"deferred","reach":"6btz5mvmbj"},{"columns":["root"],"event":"update","fires":"deferred","reach":"6btz5mvmbj"},{"columns":[],"event":"delete","fires":"deferred","reach":"5utrfr7ly4"},{"columns":["root"],"event":"update","fires":"deferred","reach":"5utrfr7ly4"},{"columns":[],"event":"delete","fires":"deferred","reach":"uvhmpi62oi"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"uvhmpi62oi"},{"columns":[],"event":"delete","fires":"deferred","reach":"wlz3755j24"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"wlz3755j24"},{"columns":[],"event":"delete","fires":"deferred","reach":"jvstfppkpq"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"jvstfppkpq"}]},
 				"\"slice_den\".\"fan_scope\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"n2tlodnzip"},{"columns":[],"event":"delete","fires":"deferred","reach":"x3664cotl2"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["root"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
-				"\"slice_den\".\"fan_served\"": {"read":"4cu4oi5kjb","row":"lowb7krjcs","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"a6m4o32y5x"},{"columns":[],"event":"delete","fires":"immediate","reach":"phpmhvv5fq"},{"columns":[],"event":"truncate","fires":"immediate","reach":"phpmhvv5fq"}]},
+				"\"slice_den\".\"fan_served\"": {"read":"4cu4oi5kjb","row":"h7xnfygrgx","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"a6m4o32y5x"},{"columns":[],"event":"delete","fires":"immediate","reach":"phpmhvv5fq"},{"columns":[],"event":"truncate","fires":"immediate","reach":"phpmhvv5fq"}]},
 				"\"slice_den\".\"fan_skipped\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"stojwbwc7v"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"wrgloaaodj"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["by"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["scope"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
 				"\"slice_den\".\"fan_start_scope\"": {"read":"4cu4oi5kjb","row":"hnie2a52d6","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"5jhpbogwof"},{"columns":["child","ordinal","root","scope"],"event":"update","fires":"deferred","reach":"hog5jzw47g"}]},
 				"\"slice_den\".\"fan_start_step\"": {"read":"4cu4oi5kjb","row":"hnie2a52d6","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"nx2tmyvjre"},{"columns":["ordinal","root","scope","step"],"event":"update","fires":"deferred","reach":"k6dmyte5ih"}]},
@@ -36872,7 +37278,7 @@
 				"\"slice_den\".\"retry_retry\"": {"read":"4cu4oi5kjb","row":"dycd54vr5x","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"hc5y25626i"},{"columns":["attempt","root","step"],"event":"update","fires":"deferred","reach":"jhuml54y6c"}]},
 				"\"slice_den\".\"retry_root\"": {"read":"4cu4oi5kjb","row":"p7gyxapspb","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"g66e3w4iuu"},{"columns":[],"event":"insert","fires":"immediate","reach":"htvi772no2"},{"columns":[],"event":"update","fires":"immediate","reach":"7cdm7gr2xx"},{"columns":[],"event":"update","fires":"immediate","reach":"strcbmotpw"},{"columns":[],"event":"delete","fires":"immediate","reach":"ysq3pbphpm"},{"columns":[],"event":"truncate","fires":"immediate","reach":"ysq3pbphpm"},{"columns":[],"event":"delete","fires":"deferred","reach":"5hyywl6dpp"},{"columns":["root"],"event":"update","fires":"deferred","reach":"5hyywl6dpp"},{"columns":[],"event":"delete","fires":"deferred","reach":"ojtlqprgtr"},{"columns":["root"],"event":"update","fires":"deferred","reach":"ojtlqprgtr"},{"columns":[],"event":"delete","fires":"deferred","reach":"xajk3issn4"},{"columns":["root"],"event":"update","fires":"deferred","reach":"xajk3issn4"},{"columns":[],"event":"delete","fires":"deferred","reach":"6mvhran7om"},{"columns":["root"],"event":"update","fires":"deferred","reach":"6mvhran7om"},{"columns":[],"event":"delete","fires":"deferred","reach":"osnlis4gh6"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"osnlis4gh6"},{"columns":[],"event":"delete","fires":"deferred","reach":"b7yeqbukkc"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"b7yeqbukkc"},{"columns":[],"event":"delete","fires":"deferred","reach":"jtvb7o3dzh"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"jtvb7o3dzh"}]},
 				"\"slice_den\".\"retry_scope\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"jd74mlvwoh"},{"columns":[],"event":"delete","fires":"deferred","reach":"gskauiemfi"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["root"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
-				"\"slice_den\".\"retry_served\"": {"read":"4cu4oi5kjb","row":"lowb7krjcs","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"aztxwt3fdf"},{"columns":[],"event":"delete","fires":"immediate","reach":"oy5lea7ps4"},{"columns":[],"event":"truncate","fires":"immediate","reach":"oy5lea7ps4"}]},
+				"\"slice_den\".\"retry_served\"": {"read":"4cu4oi5kjb","row":"h7xnfygrgx","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"aztxwt3fdf"},{"columns":[],"event":"delete","fires":"immediate","reach":"oy5lea7ps4"},{"columns":[],"event":"truncate","fires":"immediate","reach":"oy5lea7ps4"}]},
 				"\"slice_den\".\"retry_skipped\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"jbhpmf3rx3"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"qa47liaraz"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["by"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["scope"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
 				"\"slice_den\".\"retry_start_step\"": {"read":"4cu4oi5kjb","row":"hnie2a52d6","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"xivi64gfyn"},{"columns":["ordinal","root","scope","step"],"event":"update","fires":"deferred","reach":"fvkqx7jryd"}]},
 				"\"slice_den\".\"retry_step\"": {"read":"4cu4oi5kjb","row":"g2uljcobb2","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"tf5avvnduu"},{"columns":["kind","root","scope","step"],"event":"update","fires":"deferred","reach":"rizcz576xd"},{"columns":[],"event":"delete","fires":"deferred","reach":"tmlfm6pdvf"}]},
@@ -36894,7 +37300,7 @@
 				"\"slice_den\".\"review_retry\"": {"read":"4cu4oi5kjb","row":"4tvs4mgfvi","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"uqlonj7z3i"},{"columns":["attempt","root","step"],"event":"update","fires":"deferred","reach":"bby5ttgbhf"}]},
 				"\"slice_den\".\"review_root\"": {"read":"4cu4oi5kjb","row":"skjktnx25m","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"d3wgzz4vlt"},{"columns":[],"event":"insert","fires":"immediate","reach":"6xw6qzveym"},{"columns":[],"event":"update","fires":"immediate","reach":"z33b7wgr72"},{"columns":[],"event":"update","fires":"immediate","reach":"3qoduqxmav"},{"columns":[],"event":"delete","fires":"immediate","reach":"az64e6nx3j"},{"columns":[],"event":"truncate","fires":"immediate","reach":"az64e6nx3j"},{"columns":[],"event":"delete","fires":"deferred","reach":"fdq67uukmj"},{"columns":["root"],"event":"update","fires":"deferred","reach":"fdq67uukmj"},{"columns":[],"event":"delete","fires":"deferred","reach":"h62jqlz3yt"},{"columns":["root"],"event":"update","fires":"deferred","reach":"h62jqlz3yt"},{"columns":[],"event":"delete","fires":"deferred","reach":"34ccf4tea5"},{"columns":["root"],"event":"update","fires":"deferred","reach":"34ccf4tea5"},{"columns":[],"event":"delete","fires":"deferred","reach":"a67nw2ygai"},{"columns":["root"],"event":"update","fires":"deferred","reach":"a67nw2ygai"},{"columns":[],"event":"delete","fires":"deferred","reach":"za624oxeb5"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"za624oxeb5"}]},
 				"\"slice_den\".\"review_scope\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"djdma3gjau"},{"columns":[],"event":"delete","fires":"deferred","reach":"5uoknkvml7"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["root"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
-				"\"slice_den\".\"review_served\"": {"read":"4cu4oi5kjb","row":"lowb7krjcs","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"fgyjgsrltb"},{"columns":[],"event":"delete","fires":"immediate","reach":"4ggckosurr"},{"columns":[],"event":"truncate","fires":"immediate","reach":"4ggckosurr"}]},
+				"\"slice_den\".\"review_served\"": {"read":"4cu4oi5kjb","row":"h7xnfygrgx","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"fgyjgsrltb"},{"columns":[],"event":"delete","fires":"immediate","reach":"4ggckosurr"},{"columns":[],"event":"truncate","fires":"immediate","reach":"4ggckosurr"}]},
 				"\"slice_den\".\"review_skipped\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"e5wuhgugs2"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"rkgxneliev"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["by"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["scope"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
 				"\"slice_den\".\"review_start_scope\"": {"read":"4cu4oi5kjb","row":"hnie2a52d6","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"d7ws7mepsj"},{"columns":["child","ordinal","root","scope"],"event":"update","fires":"deferred","reach":"urmr267mm5"}]},
 				"\"slice_den\".\"review_start_step\"": {"read":"4cu4oi5kjb","row":"hnie2a52d6","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"nc3vcjwnf7"},{"columns":["ordinal","root","scope","step"],"event":"update","fires":"deferred","reach":"nt57zshhrc"}]},
@@ -36920,7 +37326,7 @@
 				"\"slice_den\".\"sync_retry\"": {"read":"4cu4oi5kjb","row":"psrz5lwbt7","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"dhblkirsha"},{"columns":["attempt","root","step"],"event":"update","fires":"deferred","reach":"kddl2bx7af"}]},
 				"\"slice_den\".\"sync_root\"": {"read":"4cu4oi5kjb","row":"rozs7ie3uq","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"lbswqsugtj"},{"columns":[],"event":"insert","fires":"immediate","reach":"huajoeezwy"},{"columns":[],"event":"update","fires":"immediate","reach":"ctpkbqjmas"},{"columns":[],"event":"update","fires":"immediate","reach":"lgehni6upx"},{"columns":[],"event":"delete","fires":"immediate","reach":"quylutu4ib"},{"columns":[],"event":"truncate","fires":"immediate","reach":"quylutu4ib"},{"columns":[],"event":"delete","fires":"deferred","reach":"3fqyw2sz3n"},{"columns":["root"],"event":"update","fires":"deferred","reach":"3fqyw2sz3n"},{"columns":[],"event":"delete","fires":"deferred","reach":"dapslvumtf"},{"columns":["root"],"event":"update","fires":"deferred","reach":"dapslvumtf"},{"columns":[],"event":"delete","fires":"deferred","reach":"2jthtpeknk"},{"columns":["root"],"event":"update","fires":"deferred","reach":"2jthtpeknk"},{"columns":[],"event":"delete","fires":"deferred","reach":"vigqpzv5vm"},{"columns":["root"],"event":"update","fires":"deferred","reach":"vigqpzv5vm"},{"columns":[],"event":"delete","fires":"deferred","reach":"wvtganhbnr"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"wvtganhbnr"},{"columns":[],"event":"delete","fires":"deferred","reach":"khjxtridhs"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"khjxtridhs"}]},
 				"\"slice_den\".\"sync_scope\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"oautv2sxno"},{"columns":[],"event":"delete","fires":"deferred","reach":"t7xfrjgxu7"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["root"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
-				"\"slice_den\".\"sync_served\"": {"read":"4cu4oi5kjb","row":"lowb7krjcs","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"cmsaxzlcnr"},{"columns":[],"event":"delete","fires":"immediate","reach":"rmw23fkrbc"},{"columns":[],"event":"truncate","fires":"immediate","reach":"rmw23fkrbc"}]},
+				"\"slice_den\".\"sync_served\"": {"read":"4cu4oi5kjb","row":"h7xnfygrgx","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"cmsaxzlcnr"},{"columns":[],"event":"delete","fires":"immediate","reach":"rmw23fkrbc"},{"columns":[],"event":"truncate","fires":"immediate","reach":"rmw23fkrbc"}]},
 				"\"slice_den\".\"sync_skipped\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"quhyuuysho"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"awqi7tpiag"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["by"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["scope"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
 				"\"slice_den\".\"sync_start_step\"": {"read":"4cu4oi5kjb","row":"hnie2a52d6","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"uw5st5ywp7"},{"columns":["ordinal","root","scope","step"],"event":"update","fires":"deferred","reach":"7nlg4bzemo"}]},
 				"\"slice_den\".\"sync_step\"": {"read":"4cu4oi5kjb","row":"soa5etqw53","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"o3uiehucvk"},{"columns":["kind","root","scope","step"],"event":"update","fires":"deferred","reach":"i6wh3n44he"},{"columns":[],"event":"delete","fires":"deferred","reach":"vec3z7vifp"}]},
@@ -36941,7 +37347,7 @@
 				"\"slice_den\".\"writeback_retry\"": {"read":"4cu4oi5kjb","row":"3ej2zbbmhs","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"aiwgrpa7tb"},{"columns":["attempt","root","step"],"event":"update","fires":"deferred","reach":"dhlldqhfft"}]},
 				"\"slice_den\".\"writeback_root\"": {"read":"4cu4oi5kjb","row":"po3fg675od","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"7fzcgmjv7p"},{"columns":[],"event":"insert","fires":"immediate","reach":"tge7wncl72"},{"columns":[],"event":"update","fires":"immediate","reach":"rdmesvdh7j"},{"columns":[],"event":"update","fires":"immediate","reach":"dumzxhoqny"},{"columns":[],"event":"delete","fires":"immediate","reach":"oubus7jfv6"},{"columns":[],"event":"truncate","fires":"immediate","reach":"oubus7jfv6"},{"columns":[],"event":"delete","fires":"deferred","reach":"vpvsswpsad"},{"columns":["root"],"event":"update","fires":"deferred","reach":"vpvsswpsad"},{"columns":[],"event":"delete","fires":"deferred","reach":"fw3q4lnoah"},{"columns":["root"],"event":"update","fires":"deferred","reach":"fw3q4lnoah"},{"columns":[],"event":"delete","fires":"deferred","reach":"znns7xmjz4"},{"columns":["root"],"event":"update","fires":"deferred","reach":"znns7xmjz4"},{"columns":[],"event":"delete","fires":"deferred","reach":"i7xw6npu2j"},{"columns":["root"],"event":"update","fires":"deferred","reach":"i7xw6npu2j"},{"columns":[],"event":"delete","fires":"deferred","reach":"3msfuj62kq"},{"columns":["kind","root"],"event":"update","fires":"deferred","reach":"3msfuj62kq"}]},
 				"\"slice_den\".\"writeback_scope\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"oaxsqmspxs"},{"columns":[],"event":"delete","fires":"deferred","reach":"ldq2note6i"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["root"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
-				"\"slice_den\".\"writeback_served\"": {"read":"4cu4oi5kjb","row":"lowb7krjcs","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"72omlhdlm7"},{"columns":[],"event":"delete","fires":"immediate","reach":"zbaplg52n5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"zbaplg52n5"}]},
+				"\"slice_den\".\"writeback_served\"": {"read":"4cu4oi5kjb","row":"h7xnfygrgx","triggers":[{"columns":[],"event":"update","fires":"immediate","reach":"72omlhdlm7"},{"columns":[],"event":"delete","fires":"immediate","reach":"zbaplg52n5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"zbaplg52n5"}]},
 				"\"slice_den\".\"writeback_skipped\"": {"read":"4cu4oi5kjb","row":"z363jzb4ba","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"5mjijjemkw"},{"columns":["root","scope"],"event":"update","fires":"deferred","reach":"aniul3or2y"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["by"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":[],"event":"insert","fires":"deferred","reach":"4cu4oi5kjb"},{"columns":["scope"],"event":"update","fires":"deferred","reach":"4cu4oi5kjb"}]},
 				"\"slice_den\".\"writeback_start_step\"": {"read":"4cu4oi5kjb","row":"hnie2a52d6","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"owbsw73mdq"},{"columns":["ordinal","root","scope","step"],"event":"update","fires":"deferred","reach":"3r25mmdr4s"}]},
 				"\"slice_den\".\"writeback_step\"": {"read":"4cu4oi5kjb","row":"buvt2jbhnn","triggers":[{"columns":[],"event":"insert","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"update","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"delete","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"truncate","fires":"immediate","reach":"uosz4cn5p5"},{"columns":[],"event":"insert","fires":"deferred","reach":"r4g72pwpzx"},{"columns":["kind","root","scope","step"],"event":"update","fires":"deferred","reach":"c6754jjuuv"},{"columns":[],"event":"delete","fires":"deferred","reach":"qztr6w2ar4"}]},
@@ -43262,7 +43668,7 @@
 				},
 				"assign_served": {
 					"indexes": {
-						"__assign_served_pk_gahaxyiegw": {
+						"__assign_served_key_environment_at_br2oglxiei": {
 							"columns": [
 								{
 									"direction": "asc",
@@ -43278,7 +43684,30 @@
 							"reasons": [
 								{
 									"kind": "law",
-									"law": "__assign_served_pk_environment_at_jnwmqjcobx"
+									"law": "__assign_served_key_environment_at_xt3etifttg"
+								},
+								{
+									"kind": "access"
+								}
+							]
+						},
+						"__assign_served_pk_gahaxyiegw": {
+							"columns": [
+								{
+									"direction": "asc",
+									"field": "environment",
+									"kind": "field"
+								},
+								{
+									"direction": "asc",
+									"field": "deployment",
+									"kind": "field"
+								}
+							],
+							"reasons": [
+								{
+									"kind": "law",
+									"law": "__assign_served_pk_environment_deployment_jtvri4v2pr"
 								},
 								{
 									"kind": "access"
@@ -44541,7 +44970,7 @@
 				},
 				"chain_served": {
 					"indexes": {
-						"__chain_served_pk_wzbdafznld": {
+						"__chain_served_key_environment_at_4w4zebp5cc": {
 							"columns": [
 								{
 									"direction": "asc",
@@ -44557,7 +44986,30 @@
 							"reasons": [
 								{
 									"kind": "law",
-									"law": "__chain_served_pk_environment_at_scwedmshxk"
+									"law": "__chain_served_key_environment_at_2lgciej23l"
+								},
+								{
+									"kind": "access"
+								}
+							]
+						},
+						"__chain_served_pk_wzbdafznld": {
+							"columns": [
+								{
+									"direction": "asc",
+									"field": "environment",
+									"kind": "field"
+								},
+								{
+									"direction": "asc",
+									"field": "deployment",
+									"kind": "field"
+								}
+							],
+							"reasons": [
+								{
+									"kind": "law",
+									"law": "__chain_served_pk_environment_deployment_znhuk3nu47"
 								},
 								{
 									"kind": "access"
@@ -45712,7 +46164,7 @@
 				},
 				"clock_served": {
 					"indexes": {
-						"__clock_served_pk_t5lm3cvd5b": {
+						"__clock_served_key_environment_at_hauem2zi7l": {
 							"columns": [
 								{
 									"direction": "asc",
@@ -45728,7 +46180,30 @@
 							"reasons": [
 								{
 									"kind": "law",
-									"law": "__clock_served_pk_environment_at_awypt2z2hi"
+									"law": "__clock_served_key_environment_at_uhfs2vrbr5"
+								},
+								{
+									"kind": "access"
+								}
+							]
+						},
+						"__clock_served_pk_t5lm3cvd5b": {
+							"columns": [
+								{
+									"direction": "asc",
+									"field": "environment",
+									"kind": "field"
+								},
+								{
+									"direction": "asc",
+									"field": "deployment",
+									"kind": "field"
+								}
+							],
+							"reasons": [
+								{
+									"kind": "law",
+									"law": "__clock_served_pk_environment_deployment_2m7raurecl"
 								},
 								{
 									"kind": "access"
@@ -47315,7 +47790,7 @@
 				},
 				"fan_served": {
 					"indexes": {
-						"__fan_served_pk_hcfoxxhdsr": {
+						"__fan_served_key_environment_at_vujtfmazkz": {
 							"columns": [
 								{
 									"direction": "asc",
@@ -47331,7 +47806,30 @@
 							"reasons": [
 								{
 									"kind": "law",
-									"law": "__fan_served_pk_environment_at_v5ylsoqbdv"
+									"law": "__fan_served_key_environment_at_eyseuitnuo"
+								},
+								{
+									"kind": "access"
+								}
+							]
+						},
+						"__fan_served_pk_hcfoxxhdsr": {
+							"columns": [
+								{
+									"direction": "asc",
+									"field": "environment",
+									"kind": "field"
+								},
+								{
+									"direction": "asc",
+									"field": "deployment",
+									"kind": "field"
+								}
+							],
+							"reasons": [
+								{
+									"kind": "law",
+									"law": "__fan_served_pk_environment_deployment_bow47i73yj"
 								},
 								{
 									"kind": "access"
@@ -48669,7 +49167,7 @@
 				},
 				"retry_served": {
 					"indexes": {
-						"__retry_served_pk_wgxtug7z34": {
+						"__retry_served_key_environment_at_zs4j33ki7m": {
 							"columns": [
 								{
 									"direction": "asc",
@@ -48685,7 +49183,30 @@
 							"reasons": [
 								{
 									"kind": "law",
-									"law": "__retry_served_pk_environment_at_cdinmfhvgl"
+									"law": "__retry_served_key_environment_at_cafs7rksic"
+								},
+								{
+									"kind": "access"
+								}
+							]
+						},
+						"__retry_served_pk_wgxtug7z34": {
+							"columns": [
+								{
+									"direction": "asc",
+									"field": "environment",
+									"kind": "field"
+								},
+								{
+									"direction": "asc",
+									"field": "deployment",
+									"kind": "field"
+								}
+							],
+							"reasons": [
+								{
+									"kind": "law",
+									"law": "__retry_served_pk_environment_deployment_gnowsmdkti"
 								},
 								{
 									"kind": "access"
@@ -50116,7 +50637,7 @@
 				},
 				"review_served": {
 					"indexes": {
-						"__review_served_pk_bkbrtbk3k7": {
+						"__review_served_key_environment_at_j2urakxp5h": {
 							"columns": [
 								{
 									"direction": "asc",
@@ -50132,7 +50653,30 @@
 							"reasons": [
 								{
 									"kind": "law",
-									"law": "__review_served_pk_environment_at_qdetbaeiwi"
+									"law": "__review_served_key_environment_at_i7gsncyzdh"
+								},
+								{
+									"kind": "access"
+								}
+							]
+						},
+						"__review_served_pk_bkbrtbk3k7": {
+							"columns": [
+								{
+									"direction": "asc",
+									"field": "environment",
+									"kind": "field"
+								},
+								{
+									"direction": "asc",
+									"field": "deployment",
+									"kind": "field"
+								}
+							],
+							"reasons": [
+								{
+									"kind": "law",
+									"law": "__review_served_pk_environment_deployment_izw2siobfq"
 								},
 								{
 									"kind": "access"
@@ -51606,7 +52150,7 @@
 				},
 				"sync_served": {
 					"indexes": {
-						"__sync_served_pk_ed5gkrpyzv": {
+						"__sync_served_key_environment_at_3kbjxk2orn": {
 							"columns": [
 								{
 									"direction": "asc",
@@ -51622,7 +52166,30 @@
 							"reasons": [
 								{
 									"kind": "law",
-									"law": "__sync_served_pk_environment_at_igbvepwoca"
+									"law": "__sync_served_key_environment_at_lckirwom6m"
+								},
+								{
+									"kind": "access"
+								}
+							]
+						},
+						"__sync_served_pk_ed5gkrpyzv": {
+							"columns": [
+								{
+									"direction": "asc",
+									"field": "environment",
+									"kind": "field"
+								},
+								{
+									"direction": "asc",
+									"field": "deployment",
+									"kind": "field"
+								}
+							],
+							"reasons": [
+								{
+									"kind": "law",
+									"law": "__sync_served_pk_environment_deployment_6jb4eqsgod"
 								},
 								{
 									"kind": "access"
@@ -52740,7 +53307,7 @@
 				},
 				"writeback_served": {
 					"indexes": {
-						"__writeback_served_pk_pw2fwekjjm": {
+						"__writeback_served_key_environment_at_scdyousa7k": {
 							"columns": [
 								{
 									"direction": "asc",
@@ -52756,7 +53323,30 @@
 							"reasons": [
 								{
 									"kind": "law",
-									"law": "__writeback_served_pk_environment_at_dmezpz6uk4"
+									"law": "__writeback_served_key_environment_at_jdsntjgsuu"
+								},
+								{
+									"kind": "access"
+								}
+							]
+						},
+						"__writeback_served_pk_pw2fwekjjm": {
+							"columns": [
+								{
+									"direction": "asc",
+									"field": "environment",
+									"kind": "field"
+								},
+								{
+									"direction": "asc",
+									"field": "deployment",
+									"kind": "field"
+								}
+							],
+							"reasons": [
+								{
+									"kind": "law",
+									"law": "__writeback_served_pk_environment_deployment_ausqwd7pth"
 								},
 								{
 									"kind": "access"
@@ -53039,7 +53629,7 @@
 			"8ea3b3b3430988be5b15247b0255025a6d4f598f8485e1f1284e8d6a9bf1e15f": "6f5ba169462bdb47db4c56bb5fe21d5091867333e4952f2c20b18e8fa085befc"
 		}
 	},
-	"fingerprint": "52a656be0b7001997494c16ca52ec1dad9edcb0472a671c65deceffce8c27d82",
+	"fingerprint": "faa2a74bc34ca686f093312e303b5025c673dc3075728e55efcac07e1019c2c0",
 	"format": "10:7b24dc65ffe5d229b9ff25bf1de51472cb6902773810ae9cd3e54c4afc015a7c",
 	"levels": [
 		{
@@ -53071,7 +53661,7 @@
 			"schema": "slice"
 		},
 		{
-			"fingerprint": "ddf6f82e5c51b074ee29f37138b2c5c352449d4d3f7eb60c72e5095742441c5a",
+			"fingerprint": "6ba8dd79e829a368a81635f6fe23057f178d8f5da3b3df76d062397f560d9679",
 			"laws": [
 				{"described":{"from":{"relation":"AssignAdmitted","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"AssignScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]}},"law":"__assign_admitted_in_assign_scope_k674zmpvkp"},
 				{"described":{"fields":["root","scope"],"kind":"primaryKey","relation":"AssignAdmitted"},"law":"__assign_admitted_pk_root_scope_gdkqjkbw6t"},
@@ -53220,7 +53810,8 @@
 				{"described":{"from":{"relation":"AssignScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]},"kind":"contained","to":{"relation":"AssignRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__assign_scope_in_assign_root_abuydih27e"},
 				{"described":{"kind":"key","side":{"relation":"AssignScope","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]}},"law":"__assign_scope_key_scope_zixlxjnbbh"},
 				{"described":{"fields":["root","scope"],"kind":"primaryKey","relation":"AssignScope"},"law":"__assign_scope_pk_root_scope_jbajbf6ngq"},
-				{"described":{"fields":["environment","at"],"kind":"primaryKey","relation":"AssignServed"},"law":"__assign_served_pk_environment_at_jnwmqjcobx"},
+				{"described":{"kind":"key","side":{"relation":"AssignServed","selection":{"conjuncts":[]},"terms":[{"field":"environment","kind":"field"},{"field":"at","kind":"field"}]}},"law":"__assign_served_key_environment_at_xt3etifttg"},
+				{"described":{"fields":["environment","deployment"],"kind":"primaryKey","relation":"AssignServed"},"law":"__assign_served_pk_environment_deployment_jtvri4v2pr"},
 				{"described":{"from":{"relation":"AssignSkipped","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"AssignRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__assign_skipped_in_assign_root_sp6duj6plv"},
 				{"described":{"from":{"relation":"AssignSkipped","selection":{"conjuncts":[]},"terms":[{"field":"by","kind":"field"}]},"kind":"contained","to":{"relation":"AssignRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__assign_skipped_in_assign_root_sqby5qnsqk"},
 				{"described":{"from":{"relation":"AssignSkipped","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"AssignScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]}},"law":"__assign_skipped_in_assign_scope_ey2z4ww5il"},
@@ -53334,7 +53925,8 @@
 				{"described":{"from":{"relation":"ChainScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]},"kind":"contained","to":{"relation":"ChainRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__chain_scope_in_chain_root_safnwnpxzy"},
 				{"described":{"kind":"key","side":{"relation":"ChainScope","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]}},"law":"__chain_scope_key_scope_nrhjte7orx"},
 				{"described":{"fields":["root","scope"],"kind":"primaryKey","relation":"ChainScope"},"law":"__chain_scope_pk_root_scope_ae7q4wc7cj"},
-				{"described":{"fields":["environment","at"],"kind":"primaryKey","relation":"ChainServed"},"law":"__chain_served_pk_environment_at_scwedmshxk"},
+				{"described":{"kind":"key","side":{"relation":"ChainServed","selection":{"conjuncts":[]},"terms":[{"field":"environment","kind":"field"},{"field":"at","kind":"field"}]}},"law":"__chain_served_key_environment_at_2lgciej23l"},
+				{"described":{"fields":["environment","deployment"],"kind":"primaryKey","relation":"ChainServed"},"law":"__chain_served_pk_environment_deployment_znhuk3nu47"},
 				{"described":{"from":{"relation":"ChainSkipped","selection":{"conjuncts":[]},"terms":[{"field":"by","kind":"field"}]},"kind":"contained","to":{"relation":"ChainRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__chain_skipped_in_chain_root_ovrqd3os4k"},
 				{"described":{"from":{"relation":"ChainSkipped","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"ChainRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__chain_skipped_in_chain_root_twur4xahmu"},
 				{"described":{"from":{"relation":"ChainSkipped","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"ChainScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]}},"law":"__chain_skipped_in_chain_scope_yen25iyx2v"},
@@ -53420,7 +54012,8 @@
 				{"described":{"from":{"relation":"ClockScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]},"kind":"contained","to":{"relation":"ClockRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__clock_scope_in_clock_root_jxroiiu6m4"},
 				{"described":{"kind":"key","side":{"relation":"ClockScope","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]}},"law":"__clock_scope_key_scope_zdlx6vx626"},
 				{"described":{"fields":["root","scope"],"kind":"primaryKey","relation":"ClockScope"},"law":"__clock_scope_pk_root_scope_zjwpqffabu"},
-				{"described":{"fields":["environment","at"],"kind":"primaryKey","relation":"ClockServed"},"law":"__clock_served_pk_environment_at_awypt2z2hi"},
+				{"described":{"kind":"key","side":{"relation":"ClockServed","selection":{"conjuncts":[]},"terms":[{"field":"environment","kind":"field"},{"field":"at","kind":"field"}]}},"law":"__clock_served_key_environment_at_uhfs2vrbr5"},
+				{"described":{"fields":["environment","deployment"],"kind":"primaryKey","relation":"ClockServed"},"law":"__clock_served_pk_environment_deployment_2m7raurecl"},
 				{"described":{"from":{"relation":"ClockSittingFinishOutput","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"step","kind":"field"}]},"kind":"contained","to":{"relation":"ClockDone","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"step","kind":"field"}]}},"law":"__clock_sitting_finish_output_in_clock_done_rauj6ukhww"},
 				{"described":{"from":{"relation":"ClockSittingFinishOutput","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"step","kind":"field"}]},"kind":"contained","to":{"relation":"ClockStep","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"step","kind":"field"}]}},"law":"__clock_sitting_finish_output_in_clock_step_fng5terh4x"},
 				{"described":{"fields":["root","step"],"kind":"primaryKey","relation":"ClockSittingFinishOutput"},"law":"__clock_sitting_finish_output_pk_root_step_wakyuqhl3c"},
@@ -53440,6 +54033,7 @@
 				{"described":{"from":{"relation":"ClockStep","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"ClockScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]}},"law":"__clock_step_in_clock_scope_6ftf7tg35t"},
 				{"described":{"kind":"key","side":{"relation":"ClockStep","selection":{"conjuncts":[]},"terms":[{"field":"step","kind":"field"}]}},"law":"__clock_step_key_step_aownxne5nm"},
 				{"described":{"fields":["root","step"],"kind":"primaryKey","relation":"ClockStep"},"law":"__clock_step_pk_root_step_mxyzukm3vb"},
+				{"described":{"domain":"DenDeployment","kind":"domain"},"law":"__den_deployment_ywjmud3ctj"},
 				{"described":{"domain":"DenEnvironment","kind":"domain"},"law":"__den_environment_ddwzrraip3"},
 				{"described":{"domain":"DenInstant","kind":"domain"},"law":"__den_instant_xjevy6zrfn"},
 				{"described":{"from":{"relation":"FanAdmitted","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"FanScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]}},"law":"__fan_admitted_in_fan_scope_6wn5vxbq6t"},
@@ -53526,7 +54120,8 @@
 				{"described":{"from":{"relation":"FanScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]},"kind":"contained","to":{"relation":"FanRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__fan_scope_in_fan_root_n4nkb6kg2d"},
 				{"described":{"kind":"key","side":{"relation":"FanScope","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]}},"law":"__fan_scope_key_scope_sejztzt55v"},
 				{"described":{"fields":["root","scope"],"kind":"primaryKey","relation":"FanScope"},"law":"__fan_scope_pk_root_scope_ooucfycjkv"},
-				{"described":{"fields":["environment","at"],"kind":"primaryKey","relation":"FanServed"},"law":"__fan_served_pk_environment_at_v5ylsoqbdv"},
+				{"described":{"kind":"key","side":{"relation":"FanServed","selection":{"conjuncts":[]},"terms":[{"field":"environment","kind":"field"},{"field":"at","kind":"field"}]}},"law":"__fan_served_key_environment_at_eyseuitnuo"},
+				{"described":{"fields":["environment","deployment"],"kind":"primaryKey","relation":"FanServed"},"law":"__fan_served_pk_environment_deployment_bow47i73yj"},
 				{"described":{"from":{"relation":"FanSkipped","selection":{"conjuncts":[]},"terms":[{"field":"by","kind":"field"}]},"kind":"contained","to":{"relation":"FanRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__fan_skipped_in_fan_root_3bhjo36gxn"},
 				{"described":{"from":{"relation":"FanSkipped","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"FanRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__fan_skipped_in_fan_root_r5qos4qqwi"},
 				{"described":{"from":{"relation":"FanSkipped","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"FanScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]}},"law":"__fan_skipped_in_fan_scope_7xocscmb76"},
@@ -53647,7 +54242,8 @@
 				{"described":{"from":{"relation":"RetryScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]},"kind":"contained","to":{"relation":"RetryRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__retry_scope_in_retry_root_gtfvhlndiz"},
 				{"described":{"kind":"key","side":{"relation":"RetryScope","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]}},"law":"__retry_scope_key_scope_p3urvb3h64"},
 				{"described":{"fields":["root","scope"],"kind":"primaryKey","relation":"RetryScope"},"law":"__retry_scope_pk_root_scope_egzvqm4ohi"},
-				{"described":{"fields":["environment","at"],"kind":"primaryKey","relation":"RetryServed"},"law":"__retry_served_pk_environment_at_cdinmfhvgl"},
+				{"described":{"kind":"key","side":{"relation":"RetryServed","selection":{"conjuncts":[]},"terms":[{"field":"environment","kind":"field"},{"field":"at","kind":"field"}]}},"law":"__retry_served_key_environment_at_cafs7rksic"},
+				{"described":{"fields":["environment","deployment"],"kind":"primaryKey","relation":"RetryServed"},"law":"__retry_served_pk_environment_deployment_gnowsmdkti"},
 				{"described":{"from":{"relation":"RetrySkipped","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"RetryRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__retry_skipped_in_retry_root_6defhwtyn2"},
 				{"described":{"from":{"relation":"RetrySkipped","selection":{"conjuncts":[]},"terms":[{"field":"by","kind":"field"}]},"kind":"contained","to":{"relation":"RetryRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__retry_skipped_in_retry_root_s3klp2kwfw"},
 				{"described":{"from":{"relation":"RetrySkipped","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"RetryScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]}},"law":"__retry_skipped_in_retry_scope_jzjvg44jq7"},
@@ -53776,7 +54372,8 @@
 				{"described":{"from":{"relation":"ReviewScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]},"kind":"contained","to":{"relation":"ReviewRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__review_scope_in_review_root_7muh5o5xen"},
 				{"described":{"kind":"key","side":{"relation":"ReviewScope","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]}},"law":"__review_scope_key_scope_cfsxsv3qjy"},
 				{"described":{"fields":["root","scope"],"kind":"primaryKey","relation":"ReviewScope"},"law":"__review_scope_pk_root_scope_kp6usyfr4q"},
-				{"described":{"fields":["environment","at"],"kind":"primaryKey","relation":"ReviewServed"},"law":"__review_served_pk_environment_at_qdetbaeiwi"},
+				{"described":{"kind":"key","side":{"relation":"ReviewServed","selection":{"conjuncts":[]},"terms":[{"field":"environment","kind":"field"},{"field":"at","kind":"field"}]}},"law":"__review_served_key_environment_at_i7gsncyzdh"},
+				{"described":{"fields":["environment","deployment"],"kind":"primaryKey","relation":"ReviewServed"},"law":"__review_served_pk_environment_deployment_izw2siobfq"},
 				{"described":{"from":{"relation":"ReviewSkipped","selection":{"conjuncts":[]},"terms":[{"field":"by","kind":"field"}]},"kind":"contained","to":{"relation":"ReviewRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__review_skipped_in_review_root_crlm7spwzn"},
 				{"described":{"from":{"relation":"ReviewSkipped","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"ReviewRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__review_skipped_in_review_root_vhm56s54zf"},
 				{"described":{"from":{"relation":"ReviewSkipped","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"ReviewScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]}},"law":"__review_skipped_in_review_scope_as2vlnpnxz"},
@@ -53879,7 +54476,8 @@
 				{"described":{"from":{"relation":"SyncScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]},"kind":"contained","to":{"relation":"SyncRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__sync_scope_in_sync_root_rmnaiclhjz"},
 				{"described":{"kind":"key","side":{"relation":"SyncScope","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]}},"law":"__sync_scope_key_scope_qt3vwvstnu"},
 				{"described":{"fields":["root","scope"],"kind":"primaryKey","relation":"SyncScope"},"law":"__sync_scope_pk_root_scope_3yv6brwlmw"},
-				{"described":{"fields":["environment","at"],"kind":"primaryKey","relation":"SyncServed"},"law":"__sync_served_pk_environment_at_igbvepwoca"},
+				{"described":{"kind":"key","side":{"relation":"SyncServed","selection":{"conjuncts":[]},"terms":[{"field":"environment","kind":"field"},{"field":"at","kind":"field"}]}},"law":"__sync_served_key_environment_at_lckirwom6m"},
+				{"described":{"fields":["environment","deployment"],"kind":"primaryKey","relation":"SyncServed"},"law":"__sync_served_pk_environment_deployment_6jb4eqsgod"},
 				{"described":{"from":{"relation":"SyncSkipped","selection":{"conjuncts":[]},"terms":[{"field":"by","kind":"field"}]},"kind":"contained","to":{"relation":"SyncRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__sync_skipped_in_sync_root_67cspadklz"},
 				{"described":{"from":{"relation":"SyncSkipped","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"SyncRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__sync_skipped_in_sync_root_llmsb5fm3t"},
 				{"described":{"from":{"relation":"SyncSkipped","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"SyncScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]}},"law":"__sync_skipped_in_sync_scope_44goqoaaq6"},
@@ -53954,7 +54552,8 @@
 				{"described":{"from":{"relation":"WritebackScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]},"kind":"contained","to":{"relation":"WritebackRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__writeback_scope_in_writeback_root_hwwhl353so"},
 				{"described":{"kind":"key","side":{"relation":"WritebackScope","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]}},"law":"__writeback_scope_key_scope_ranc2vnd23"},
 				{"described":{"fields":["root","scope"],"kind":"primaryKey","relation":"WritebackScope"},"law":"__writeback_scope_pk_root_scope_qqzmp53rts"},
-				{"described":{"fields":["environment","at"],"kind":"primaryKey","relation":"WritebackServed"},"law":"__writeback_served_pk_environment_at_dmezpz6uk4"},
+				{"described":{"kind":"key","side":{"relation":"WritebackServed","selection":{"conjuncts":[]},"terms":[{"field":"environment","kind":"field"},{"field":"at","kind":"field"}]}},"law":"__writeback_served_key_environment_at_jdsntjgsuu"},
+				{"described":{"fields":["environment","deployment"],"kind":"primaryKey","relation":"WritebackServed"},"law":"__writeback_served_pk_environment_deployment_ausqwd7pth"},
 				{"described":{"from":{"relation":"WritebackSkipped","selection":{"conjuncts":[]},"terms":[{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"WritebackRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__writeback_skipped_in_writeback_root_t3hg6l43uf"},
 				{"described":{"from":{"relation":"WritebackSkipped","selection":{"conjuncts":[]},"terms":[{"field":"by","kind":"field"}]},"kind":"contained","to":{"relation":"WritebackRoot","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"}]}},"law":"__writeback_skipped_in_writeback_root_zmv2zkrj7r"},
 				{"described":{"from":{"relation":"WritebackSkipped","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]},"kind":"contained","to":{"relation":"WritebackScope","selection":{"conjuncts":[]},"terms":[{"field":"root","kind":"field"},{"field":"scope","kind":"field"}]}},"law":"__writeback_skipped_in_writeback_scope_lbpxokidqt"},
@@ -53979,7 +54578,7 @@
 			"schema": "slice_den"
 		},
 		{
-			"fingerprint": "41838ec4d4c5ccb6b999c0fa79ced943fdbc1fe35127fe7f2926a574ed54e839",
+			"fingerprint": "820562ea2bc335d3627b20a50ba283d5f4cd0ee455f087dec9718baff89262e2",
 			"laws": [
 				{"described":{"kind":"check","name":"FanSeatBelowCount","relation":"FanLive"},"law":"__fan_live_check_fan_seat_below_count_jcuojp5fnq"},
 				{"described":{"kind":"key","side":{"relation":"FanLive","selection":{"conjuncts":[]},"terms":[{"field":"resource","kind":"field"},{"field":"seat","kind":"field"}]}},"law":"__fan_live_key_resource_seat_wqkc2jfkpw"},

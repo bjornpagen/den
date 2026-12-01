@@ -1,7 +1,11 @@
-import { DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
+import { DenDeployment, DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
 /** The fragment den lowered the flow Review to; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
+import type { Flow } from "#integration/slice/generated/roster.ts"
 import { Delivered } from "#integration/slice/relations.ts"
+
+/** The flow's name, one of its app's roster: a fragment of a flow the roster omits fails to compile. */
+export const reviewRostered = "Review" satisfies Flow
 
 export const ReviewKind = g.closed.unordered("ReviewKind", [
 	"Analyze",
@@ -247,8 +251,8 @@ export const ReviewResumed = g.relation(
 )
 export const ReviewServed = g.relation(
 	"ReviewServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: Text },
-	["environment", "at"]
+	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+	["environment", "deployment"]
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -553,7 +557,11 @@ export const reviewCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(ReviewResumed, "target", "turn"), g.on(ReviewPaused, "target", "turn")),
-		g.contained(g.on(ReviewPaused, "target", g.pred("turn")), g.on(ReviewResumed, "target", "turn"))
+		g.contained(
+			g.on(ReviewPaused, "target", g.pred("turn")),
+			g.on(ReviewResumed, "target", "turn")
+		),
+		g.key(g.on(ReviewServed, "environment", "at"))
 	]
 )
 

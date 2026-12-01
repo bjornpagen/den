@@ -2,7 +2,7 @@ import { tick } from "@bjornpagen/den/runtime/census"
 import { drain } from "@bjornpagen/den/runtime/drive"
 import { delayOf, instantOf } from "@bjornpagen/den/runtime/identity"
 import { serve } from "@bjornpagen/den/runtime/turn"
-import { FlowName, InProcess } from "@bjornpagen/den/transport"
+import { InProcess } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
@@ -83,7 +83,7 @@ export const theCensusRingsEveryLostWakeAndReclaimsADeadHoldersStep = property.e
 							})
 							assert.ok(requested.fresh)
 							const ends = instantOf(Number(at) + longestLeaseMillis)
-							const flow = FlowName.make("Chain")
+							const flow = "Chain"
 							const first = loss.admitted
 								? yield* Effect.map(
 										serve(ledgers, { _tag: "Admit", flow, scope: requested.scope }, ends),

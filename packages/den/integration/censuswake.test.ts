@@ -110,7 +110,7 @@ export const aCensusWakeTicksEveryFlowAndRingsTheNextPeriods = property.explore(
 		{
 			file: "packages/den/src/runtime/turn.ts",
 			original:
-				"\t\t\t\t\t...Arr.map(done.due, (due): Onward => ({ wake: due, delay: Duration.zero })),\n",
+				"\t\t\t\t\t...Arr.map(done.due, (due): Onward<F> => ({ wake: due, delay: Duration.zero })),\n",
 			replacement: "",
 			why: "A census rings nothing it found due: the lost admission is never rung, and the chain never starts."
 		}

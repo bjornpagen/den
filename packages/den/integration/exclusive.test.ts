@@ -1,6 +1,5 @@
 import { instantOf } from "@bjornpagen/den/runtime/identity"
 import { serve } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
@@ -69,7 +68,7 @@ export const exclusivityAdmitsOneLiveSyncPerRelation = property.explore(runs, {
 						assert.ok(Arr.every([first, ...rest], (r) => r.fresh))
 						const ends = instantOf(Number(at) + longestLeaseMillis)
 						const admit = (scope: typeof first.scope) =>
-							serve(ledgers, { _tag: "Admit", flow: FlowName.make("Sync"), scope }, ends)
+							serve(ledgers, { _tag: "Admit", flow: "Sync", scope }, ends)
 						const winner = yield* admit(first.scope)
 						assert.equal(winner.ending.kind, "admitted")
 						const losers = yield* Effect.forEach(rest, (r) => admit(r.scope))

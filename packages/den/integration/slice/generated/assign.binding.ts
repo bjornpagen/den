@@ -1,4 +1,4 @@
-import { mintEnvironment } from "@bjornpagen/den/lower/keys"
+import { mintDeployment, mintEnvironment } from "@bjornpagen/den/lower/keys"
 import {
 	any,
 	committedFacts,
@@ -39,7 +39,6 @@ import { UnknownPauseTarget } from "@bjornpagen/den/runtime/ledger"
 import { type PauseChains, pauseIn, resumeIn } from "@bjornpagen/den/runtime/seats"
 import { settled } from "@bjornpagen/den/runtime/settled"
 import { runnerOf } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 /** The ledger port of the flow Assign over its served programs; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
@@ -47,6 +46,7 @@ import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option, pipe, Result, Stream } from "effect"
 import { assign } from "#integration/slice/flows.ts"
 import {
+	assignRostered,
 	AssignPausable,
 	AssignDecideReadNearestRecords,
 	AssignDecideReadSeenRecords,
@@ -168,7 +168,7 @@ const pausableOf = (
 ): Effect.Effect<(typeof AssignPausable)["handles"][number], UnknownPauseTarget> =>
 	Effect.mapError(
 		Effect.fromOption(Arr.findFirst(AssignPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: FlowName.make("Assign"), target })
+		() => new UnknownPauseTarget({ flow: assignRostered, target })
 	)
 
 /** The ledger of the flow Assign over its handles, with the requests of the roots den requests. */
@@ -439,7 +439,7 @@ export const assignLedger = (h: AssignHandles) => {
 			)
 		})
 	const pauseChains: PauseChains<(typeof AssignPausable)["handles"][number]> = {
-		flow: FlowName.make("Assign"),
+		flow: assignRostered,
 		turns: Effect.map(
 			settled(h.coordinator.assignPauseTurns.once({ params: {}, facts: {} })),
 			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
@@ -464,7 +464,7 @@ export const assignLedger = (h: AssignHandles) => {
 				)
 			)
 	}
-	const coordination: Ledger<never>["coordination"] = {
+	const coordination: Ledger<never, typeof assignRostered>["coordination"] = {
 		seatTurn: () => Effect.succeedNone,
 		released: () => Effect.succeed(false),
 		exclusives: Effect.succeed([]),
@@ -594,7 +594,7 @@ export const assignLedger = (h: AssignHandles) => {
 					}),
 					settled,
 					fresh,
-					Effect.map((accepted) => ({ flow: FlowName.make("Assign"), scope, fresh: accepted }))
+					Effect.map((accepted) => ({ flow: assignRostered, scope, fresh: accepted }))
 				)
 			)
 	}
@@ -1084,8 +1084,8 @@ export const assignLedger = (h: AssignHandles) => {
 				})
 		}
 	}
-	const ledger: Ledger<FlowNeeds<typeof assign>> = {
-		flow: FlowName.make("Assign"),
+	const ledger: Ledger<FlowNeeds<typeof assign>, typeof assignRostered> = {
+		flow: assignRostered,
 		now: Effect.flatMap(settled(h.den.assignNow.once({ params: {}, facts: {} })), readingOf),
 		reading: (environment) =>
 			Effect.flatMap(
@@ -1107,7 +1107,10 @@ export const assignLedger = (h: AssignHandles) => {
 			Effect.asVoid(
 				settled(
 					h.coordinator.assignPromote.once({
-						params: { environment: mintEnvironment(host.environment), deployment: host.deployment },
+						params: {
+							environment: mintEnvironment(host.environment),
+							deployment: mintDeployment(host.deployment)
+						},
 						facts: {}
 					})
 				)

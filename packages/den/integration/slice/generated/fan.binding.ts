@@ -1,4 +1,4 @@
-import { mintEnvironment } from "@bjornpagen/den/lower/keys"
+import { mintDeployment, mintEnvironment } from "@bjornpagen/den/lower/keys"
 import {
 	any,
 	committedFacts,
@@ -40,7 +40,6 @@ import { UnknownPauseTarget } from "@bjornpagen/den/runtime/ledger"
 import { type PauseChains, pauseIn, resumeIn } from "@bjornpagen/den/runtime/seats"
 import { settled } from "@bjornpagen/den/runtime/settled"
 import { runnerOf } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 /** The ledger port of the flow Fan over its served programs; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
@@ -48,6 +47,7 @@ import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option, pipe, Result, Stream } from "effect"
 import { fan } from "#integration/slice/flows.ts"
 import {
+	fanRostered,
 	FanRootKind,
 	FanPausable,
 	FanResource,
@@ -138,7 +138,7 @@ const pausableOf = (
 ): Effect.Effect<(typeof FanPausable)["handles"][number], UnknownPauseTarget> =>
 	Effect.mapError(
 		Effect.fromOption(Arr.findFirst(FanPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: FlowName.make("Fan"), target })
+		() => new UnknownPauseTarget({ flow: fanRostered, target })
 	)
 const resourceOf = (name: string): Option.Option<(typeof FanResource)["handles"][number]> =>
 	Arr.findFirst(FanResource.handles, (handle) => handle === name)
@@ -163,7 +163,7 @@ export const fanAppRequests = Object.freeze({
 		pipe(derivedKey(["batch"], key), (keyText) =>
 			pipe(rootScope("Fan", "Wanted", keyText), (scope) =>
 				pipe(exclusiveRows("Fan", "Wanted", fan.kinds[6].exclusive, key, scope), (keys) => ({
-					flow: FlowName.make("Fan"),
+					flow: fanRostered,
 					scope,
 					params: {
 						fanWantedScope: scope,
@@ -402,7 +402,7 @@ export const fanLedger = (h: FanHandles) => {
 			return Option.map(row, (found) => ({ batch: found.batch, size: found.size }))
 		})
 	const pauseChains: PauseChains<(typeof FanPausable)["handles"][number]> = {
-		flow: FlowName.make("Fan"),
+		flow: fanRostered,
 		turns: Effect.map(
 			settled(h.coordinator.fanPauseTurns.once({ params: {}, facts: {} })),
 			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
@@ -423,7 +423,7 @@ export const fanLedger = (h: FanHandles) => {
 				)
 			)
 	}
-	const coordination: Ledger<never>["coordination"] = {
+	const coordination: Ledger<never, typeof fanRostered>["coordination"] = {
 		seatTurn: (seat) =>
 			Option.match(rootKindOf(seat.kind), {
 				onNone: () => Effect.succeedNone,
@@ -529,7 +529,7 @@ export const fanLedger = (h: FanHandles) => {
 					}),
 					settled,
 					fresh,
-					Effect.map((accepted) => ({ flow: FlowName.make("Fan"), scope, fresh: accepted }))
+					Effect.map((accepted) => ({ flow: fanRostered, scope, fresh: accepted }))
 				)
 			),
 		Sweep: (key: string, input: Parameters<(typeof fan.kinds)[5]["start"]>[0]) =>
@@ -564,7 +564,7 @@ export const fanLedger = (h: FanHandles) => {
 					}),
 					settled,
 					fresh,
-					Effect.map((accepted) => ({ flow: FlowName.make("Fan"), scope, fresh: accepted }))
+					Effect.map((accepted) => ({ flow: fanRostered, scope, fresh: accepted }))
 				)
 			)
 	}
@@ -1148,8 +1148,8 @@ export const fanLedger = (h: FanHandles) => {
 				})
 		}
 	}
-	const ledger: Ledger<FlowNeeds<typeof fan>> = {
-		flow: FlowName.make("Fan"),
+	const ledger: Ledger<FlowNeeds<typeof fan>, typeof fanRostered> = {
+		flow: fanRostered,
 		now: Effect.flatMap(settled(h.den.fanNow.once({ params: {}, facts: {} })), readingOf),
 		reading: (environment) =>
 			Effect.flatMap(
@@ -1171,7 +1171,10 @@ export const fanLedger = (h: FanHandles) => {
 			Effect.asVoid(
 				settled(
 					h.coordinator.fanPromote.once({
-						params: { environment: mintEnvironment(host.environment), deployment: host.deployment },
+						params: {
+							environment: mintEnvironment(host.environment),
+							deployment: mintDeployment(host.deployment)
+						},
 						facts: {}
 					})
 				)

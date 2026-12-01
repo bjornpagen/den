@@ -1,7 +1,6 @@
 import { drain } from "@bjornpagen/den/runtime/drive"
 import { finishStep, instantOf } from "@bjornpagen/den/runtime/identity"
 import { type Ending, type Served, serve } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
@@ -95,7 +94,7 @@ export const aWaitingSeatAdmitsItsQueueOneAtATimeInRequestOrder = property.exhau
 							const behind = yield* request(3n)
 							assert.ok(Arr.every([holder, ahead, behind], (r) => r.fresh))
 							const admit = (scope: g.Sha256) =>
-								serve(ledgers, { _tag: "Admit", flow: FlowName.make("Sync"), scope }, ends)
+								serve(ledgers, { _tag: "Admit", flow: "Sync", scope }, ends)
 							const held = yield* admit(holder.scope)
 							assert.equal(held.ending.kind, "admitted")
 							const servedInOrder = () => {
@@ -115,7 +114,7 @@ export const aWaitingSeatAdmitsItsQueueOneAtATimeInRequestOrder = property.exhau
 									([b, a]) => [a, b] as const
 								)
 							}
-							const waiting: ReadonlyArray<Served> = yield* servedInOrder()
+							const waiting: ReadonlyArray<Served<string>> = yield* servedInOrder()
 							assert.deepEqual(
 								Arr.map(waiting, (w) =>
 									w.ending.kind === "waiting" ? [w.ending.why, w.onward.length] : [w.ending.kind]
@@ -147,7 +146,7 @@ export const aWaitingSeatAdmitsItsQueueOneAtATimeInRequestOrder = property.exhau
 							const endings = yield* ringOnAndDrain(ledgers, held)
 							const isBuild = (scope: g.Sha256) =>
 								Arr.some([holder, ahead, behind], (r) => g.Sha256.equals(r.scope, scope))
-							const events = Arr.flatMap(endings, (e: Ending): ReadonlyArray<Event> => {
+							const events = Arr.flatMap(endings, (e: Ending<string>): ReadonlyArray<Event> => {
 								const wake = e.wake
 								if (e.kind === "admitted" && wake._tag === "Admit" && isBuild(wake.scope)) {
 									return [{ admitted: g.Sha256.toHex(wake.scope) }]
@@ -254,7 +253,7 @@ export const aQueueHeadReadsTheSeatsKeyRowsFromItsLatestHolderOnAlone = property
 							yield* request(history + 3)
 							const held = yield* serve(
 								ledgers,
-								{ _tag: "Admit", flow: FlowName.make("Sync"), scope: holder.scope },
+								{ _tag: "Admit", flow: "Sync", scope: holder.scope },
 								ends
 							)
 							assert.equal(held.ending.kind, "admitted")
@@ -340,7 +339,7 @@ export const aFinishGivesBackItsOwnSeatByProbesOfThatSeatAlone = property.exhaus
 							const at = yield* sync.ledger.now
 							const ends = instantOf(Number(at) + longestLeaseMillis)
 							const admit = (scope: g.Sha256) =>
-								serve(ledgers, { _tag: "Admit", flow: FlowName.make("Sync"), scope }, ends)
+								serve(ledgers, { _tag: "Admit", flow: "Sync", scope }, ends)
 							const requestOf = (n: number) =>
 								sync.request.SyncRun(`rel-${n}`, { relation: `rel-${n}`, run: BigInt(n) })
 							yield* Effect.forEach(
@@ -366,9 +365,10 @@ export const aFinishGivesBackItsOwnSeatByProbesOfThatSeatAlone = property.exhaus
 										Ref.update(seatTurns, (n) => n + 1)
 									)
 							}
-							const countedLedgers = Arr.map(ledgers, (ledger) =>
-								ledger.flow === sync.ledger.flow ? { ...ledger, coordination: counted } : ledger
-							)
+							const countedLedgers = {
+								...ledgers,
+								of: { ...ledgers.of, Sync: { ...ledgers.of.Sync, coordination: counted } }
+							}
 							yield* ringOnAndDrain(countedLedgers, held)
 							const readAllSeats = yield* Ref.get(allSeats)
 							const readSeatTurns = yield* Ref.get(seatTurns)

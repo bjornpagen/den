@@ -12,7 +12,7 @@ import {
 	Result,
 	Schema
 } from "effect"
-import { environmentPattern } from "#lower/keys.ts"
+import { deploymentPattern, environmentPattern } from "#lower/keys.ts"
 
 /**
  * The wake contract every transport meets. A wake is a doorbell: the ledger is the only authority, so a lost,
@@ -20,10 +20,6 @@ import { environmentPattern } from "#lower/keys.ts"
  * race). It names its flow, so one consumer serves every flow an app runs, and what it rings: a step's attempt, or a
  * scope's admission.
  */
-
-/** A flow's declared name, the prefix of everything it lowers to, as a wake carries it. */
-export const FlowName = Schema.String.pipe(Schema.brand("den/FlowName"))
-export type FlowName = typeof FlowName.Type
 
 /** The claim attempt a wake rings for: its place among the step's claims, from 0. */
 export const AttemptNumber = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).pipe(
@@ -44,8 +40,10 @@ export type CensusInstant = typeof CensusInstant.Type
  */
 export const CensusWake = Schema.TaggedStruct("Census", { at: CensusInstant })
 
-/** A deployment's id, as its host names it (Vercel's `VERCEL_DEPLOYMENT_ID`): the code a consumer runs. */
-export const DeploymentId = Schema.NonEmptyString.pipe(Schema.brand("den/DeploymentId"))
+/** A deployment's id, as its host names it (Vercel's `VERCEL_DEPLOYMENT_ID`): the code a consumer runs, and the ledger's DenDeployment, parsed here once. */
+export const DeploymentId = Schema.String.check(
+	Schema.isPattern(regex(deploymentPattern, "u"))
+).pipe(Schema.brand("DenDeployment"))
 export type DeploymentId = typeof DeploymentId.Type
 
 /**
@@ -69,43 +67,65 @@ export class Host extends Context.Service<
 >()("@bjornpagen/den/transport/Host") {}
 
 /**
- * A wake as the wire carries it: a step's attempt beside its root, a root's admission, or a period's census, each key
- * its digest's hex (Sha256.toHex). Every read of a step's rows binds its root, the unit's key; a root's scope is its
- * own root.
- * A transport that sends wakes over a wire encodes this schema (wireOf) and decodes it once at its consumer's boundary,
- * then parses its keys (wakeOf).
+ * A wake as the wire carries it, its flow as `flow` reads it: a step's attempt beside its root, a root's admission, or a
+ * period's census, each key its digest's hex (Sha256.toHex). Every read of a step's rows binds its root, the unit's key;
+ * a root's scope is its own root.
  */
-export const WireWakeSchema = Schema.Union([
-	Schema.TaggedStruct("Step", {
-		flow: FlowName,
-		root: Schema.String,
-		step: Schema.String,
-		attempt: AttemptNumber
-	}),
-	Schema.TaggedStruct("Admit", { flow: FlowName, scope: Schema.String }),
-	CensusWake
-])
-export type WireWake = typeof WireWakeSchema.Type
+const wireWakeOf = <S extends Schema.Top>(flow: S) =>
+	Schema.Union([
+		Schema.TaggedStruct("Step", {
+			flow,
+			root: Schema.String,
+			step: Schema.String,
+			attempt: AttemptNumber
+		}),
+		Schema.TaggedStruct("Admit", { flow, scope: Schema.String }),
+		CensusWake
+	])
+
+/** A wake as a transport sends it over a wire (wireOf): of whichever flow rang it. */
+export const WireWakeSchema = wireWakeOf(Schema.String)
 
 /**
- * A wake: a step's attempt beside its root, a root's admission, or a period's census, each key the digest den derived.
+ * A wake as a consumer of the app whose roster is `flows` decodes it, once, at its boundary: its flow one of the
+ * roster's, so a delivery naming any other flow is no wake of the app; the consumer then parses its keys (wakeOf).
  */
-export type Wake =
+export const rosterWakeSchema = <const F extends string>(flows: Arr.NonEmptyReadonlyArray<F>) =>
+	wireWakeOf(Schema.Literals(flows))
+
+/** A wake as the wire carries it, of a flow of `F`. */
+export type WireWake<F extends string> =
 	| {
 			readonly _tag: "Step"
-			readonly flow: FlowName
+			readonly flow: F
+			readonly root: string
+			readonly step: string
+			readonly attempt: AttemptNumber
+	  }
+	| { readonly _tag: "Admit"; readonly flow: F; readonly scope: string }
+	| typeof CensusWake.Type
+
+/**
+ * A wake of an app whose roster is `F`: a step's attempt beside its root, a root's admission, each of a flow of the
+ * roster, or a period's census, each key the digest den derived. A wake of a flow off the roster is no wake of the app,
+ * so a ledger is found for every wake it serves (runtime/turn.ts serve).
+ */
+export type Wake<F extends string> =
+	| {
+			readonly _tag: "Step"
+			readonly flow: F
 			readonly root: g.Sha256
 			readonly step: g.Sha256
 			readonly attempt: AttemptNumber
 	  }
-	| { readonly _tag: "Admit"; readonly flow: FlowName; readonly scope: g.Sha256 }
+	| { readonly _tag: "Admit"; readonly flow: F; readonly scope: g.Sha256 }
 	| typeof CensusWake.Type
 
-/** A wake of one flow: a step's attempt or a scope's admission, which that flow's ledger serves. */
-export type FlowWake = Extract<Wake, { readonly flow: FlowName }>
+/** A wake of one flow of `F`: a step's attempt or a scope's admission, which that flow's ledger serves. */
+export type FlowWake<F extends string> = Extract<Wake<F>, { readonly flow: F }>
 
 /** A wake as the wire carries it, each key as its digest's hex. */
-export const wireOf = (wake: Wake): WireWake => {
+export const wireOf = <F extends string>(wake: Wake<F>): WireWake<F> => {
 	switch (wake._tag) {
 		case "Step":
 			return { ...wake, root: g.Sha256.toHex(wake.root), step: g.Sha256.toHex(wake.step) }
@@ -130,7 +150,7 @@ const keyOf = (text: string): Result.Result<g.Sha256, NotAKey> => {
 }
 
 /** A wire wake's wake: each key parsed from its hex, once, at the consumer's boundary. */
-export const wakeOf = (wire: WireWake): Result.Result<Wake, NotAKey> => {
+export const wakeOf = <F extends string>(wire: WireWake<F>): Result.Result<Wake<F>, NotAKey> => {
 	switch (wire._tag) {
 		case "Step":
 			return Result.flatMap(keyOf(wire.root), (root) =>
@@ -144,7 +164,7 @@ export const wakeOf = (wire: WireWake): Result.Result<Wake, NotAKey> => {
 }
 
 /** What a wake names, as text: its flow, and the step's attempt or the scope it rings; or its census's period. */
-export const wakeText = (wake: Wake): string => {
+export const wakeText = (wake: Wake<string>): string => {
 	switch (wake._tag) {
 		case "Step":
 			return `${wake.flow}:step:${g.Sha256.toHex(wake.step)}:${wake.attempt}`
@@ -163,7 +183,7 @@ export const wakeText = (wake: Wake): string => {
  * committed (runtime/request.ts), the wake naming the root, so a root requested again is one message.
  */
 export type Cause =
-	| { readonly _tag: "Turn"; readonly by: Wake; readonly at: number }
+	| { readonly _tag: "Turn"; readonly by: Wake<string>; readonly at: number }
 	| { readonly _tag: "Relay"; readonly position: string }
 	| { readonly _tag: "Census"; readonly at: number }
 	| { readonly _tag: "Request" }
@@ -183,7 +203,7 @@ const causeText = (cause: Cause): string => {
 
 /** A wake to send, why it was rung, and how long the transport holds it before delivering it: an exact timer rides the delay. */
 export interface Ring {
-	readonly wake: Wake
+	readonly wake: Wake<string>
 	readonly delay: Duration.Duration
 	readonly cause: Cause
 }
@@ -216,7 +236,7 @@ export class Transport extends Context.Service<
 
 /** A wake the in-process transport holds, with the instant of the caller's clock from which it may be delivered. */
 export interface Held {
-	readonly wake: Wake
+	readonly wake: Wake<string>
 	readonly at: number
 }
 

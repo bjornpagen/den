@@ -1,4 +1,4 @@
-import { mintEnvironment, mintInstant } from "@bjornpagen/den/lower/keys"
+import { mintDeployment, mintEnvironment, mintInstant } from "@bjornpagen/den/lower/keys"
 import {
 	any,
 	committedFacts,
@@ -36,14 +36,17 @@ import { UnknownPauseTarget } from "@bjornpagen/den/runtime/ledger"
 import { type PauseChains, pauseIn, resumeIn } from "@bjornpagen/den/runtime/seats"
 import { settled } from "@bjornpagen/den/runtime/settled"
 import { runnerOf } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 /** The ledger port of the flow Clock over its served programs; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
 import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Brand, Effect, Option, pipe, Result, Stream } from "effect"
 import { clock } from "#integration/slice/flows.ts"
-import { ClockPausable, ClockSittingInput } from "#integration/slice/generated/clock.fragment.ts"
+import {
+	clockRostered,
+	ClockPausable,
+	ClockSittingInput
+} from "#integration/slice/generated/clock.fragment.ts"
 import type {
 	ClockScope,
 	ClockAdmitted,
@@ -115,7 +118,7 @@ const pausableOf = (
 ): Effect.Effect<(typeof ClockPausable)["handles"][number], UnknownPauseTarget> =>
 	Effect.mapError(
 		Effect.fromOption(Arr.findFirst(ClockPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: FlowName.make("Clock"), target })
+		() => new UnknownPauseTarget({ flow: clockRostered, target })
 	)
 
 /** The ledger of the flow Clock over its handles, with the requests of the roots den requests. */
@@ -244,7 +247,7 @@ export const clockLedger = (h: ClockHandles) => {
 			}))
 		})
 	const pauseChains: PauseChains<(typeof ClockPausable)["handles"][number]> = {
-		flow: FlowName.make("Clock"),
+		flow: clockRostered,
 		turns: Effect.map(
 			settled(h.coordinator.clockPauseTurns.once({ params: {}, facts: {} })),
 			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
@@ -266,7 +269,7 @@ export const clockLedger = (h: ClockHandles) => {
 				)
 			)
 	}
-	const coordination: Ledger<never>["coordination"] = {
+	const coordination: Ledger<never, typeof clockRostered>["coordination"] = {
 		seatTurn: () => Effect.succeedNone,
 		released: () => Effect.succeed(false),
 		exclusives: Effect.succeed([]),
@@ -295,7 +298,7 @@ export const clockLedger = (h: ClockHandles) => {
 						}),
 						settled,
 						fresh,
-						Effect.map((accepted) => ({ flow: FlowName.make("Clock"), scope, fresh: accepted }))
+						Effect.map((accepted) => ({ flow: clockRostered, scope, fresh: accepted }))
 					)
 				)
 			),
@@ -346,7 +349,7 @@ export const clockLedger = (h: ClockHandles) => {
 					}),
 					settled,
 					fresh,
-					Effect.map((accepted) => ({ flow: FlowName.make("Clock"), scope, fresh: accepted }))
+					Effect.map((accepted) => ({ flow: clockRostered, scope, fresh: accepted }))
 				)
 			)
 	}
@@ -635,8 +638,8 @@ export const clockLedger = (h: ClockHandles) => {
 				})
 		}
 	}
-	const ledger: Ledger<FlowNeeds<typeof clock>> = {
-		flow: FlowName.make("Clock"),
+	const ledger: Ledger<FlowNeeds<typeof clock>, typeof clockRostered> = {
+		flow: clockRostered,
 		now: Effect.flatMap(settled(h.den.clockNow.once({ params: {}, facts: {} })), readingOf),
 		reading: (environment) =>
 			Effect.flatMap(
@@ -658,7 +661,10 @@ export const clockLedger = (h: ClockHandles) => {
 			Effect.asVoid(
 				settled(
 					h.coordinator.clockPromote.once({
-						params: { environment: mintEnvironment(host.environment), deployment: host.deployment },
+						params: {
+							environment: mintEnvironment(host.environment),
+							deployment: mintDeployment(host.deployment)
+						},
 						facts: {}
 					})
 				)

@@ -1,4 +1,4 @@
-import { mintEnvironment } from "@bjornpagen/den/lower/keys"
+import { mintDeployment, mintEnvironment } from "@bjornpagen/den/lower/keys"
 import {
 	any,
 	committedFacts,
@@ -38,7 +38,6 @@ import { UnknownPauseTarget } from "@bjornpagen/den/runtime/ledger"
 import { type PauseChains, pauseIn, resumeIn } from "@bjornpagen/den/runtime/seats"
 import { settled } from "@bjornpagen/den/runtime/settled"
 import { runnerOf } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 /** The ledger port of the flow Chain over its served programs; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
@@ -46,6 +45,7 @@ import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Brand, Effect, Option, pipe, Result, Stream } from "effect"
 import { chain } from "#integration/slice/flows.ts"
 import {
+	chainRostered,
 	seqMint,
 	ChainPausable,
 	ChainPageReadWeightsRecords,
@@ -143,14 +143,14 @@ const pausableOf = (
 ): Effect.Effect<(typeof ChainPausable)["handles"][number], UnknownPauseTarget> =>
 	Effect.mapError(
 		Effect.fromOption(Arr.findFirst(ChainPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: FlowName.make("Chain"), target })
+		() => new UnknownPauseTarget({ flow: chainRostered, target })
 	)
 
 /** Each app root's request as a host names it, by the root: the flow, the root's scope, and the parameters of its printed request (`chainRequests`), which the app's write commits beside its own and rings once committed, with no ledger opened. */
 export const chainAppRequests = Object.freeze({
 	Ordered: (key: string, input: Parameters<(typeof chain.kinds)[2]["start"]>[0]) =>
 		pipe(rootScope("Chain", "Ordered", key), (scope) => ({
-			flow: FlowName.make("Chain"),
+			flow: chainRostered,
 			scope,
 			params: {
 				chainOrderedScope: scope,
@@ -318,7 +318,7 @@ export const chainLedger = (h: ChainHandles) => {
 			return Option.map(row, (found) => ({ feed: found.feed, pages: found.pages }))
 		})
 	const pauseChains: PauseChains<(typeof ChainPausable)["handles"][number]> = {
-		flow: FlowName.make("Chain"),
+		flow: chainRostered,
 		turns: Effect.map(
 			settled(h.coordinator.chainPauseTurns.once({ params: {}, facts: {} })),
 			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
@@ -340,7 +340,7 @@ export const chainLedger = (h: ChainHandles) => {
 				)
 			)
 	}
-	const coordination: Ledger<never>["coordination"] = {
+	const coordination: Ledger<never, typeof chainRostered>["coordination"] = {
 		seatTurn: () => Effect.succeedNone,
 		released: () => Effect.succeed(false),
 		exclusives: Effect.succeed([]),
@@ -386,7 +386,7 @@ export const chainLedger = (h: ChainHandles) => {
 					}),
 					settled,
 					fresh,
-					Effect.map((accepted) => ({ flow: FlowName.make("Chain"), scope, fresh: accepted }))
+					Effect.map((accepted) => ({ flow: chainRostered, scope, fresh: accepted }))
 				)
 			)
 	}
@@ -911,8 +911,8 @@ export const chainLedger = (h: ChainHandles) => {
 				})
 		}
 	}
-	const ledger: Ledger<FlowNeeds<typeof chain>> = {
-		flow: FlowName.make("Chain"),
+	const ledger: Ledger<FlowNeeds<typeof chain>, typeof chainRostered> = {
+		flow: chainRostered,
 		now: Effect.flatMap(settled(h.den.chainNow.once({ params: {}, facts: {} })), readingOf),
 		reading: (environment) =>
 			Effect.flatMap(
@@ -934,7 +934,10 @@ export const chainLedger = (h: ChainHandles) => {
 			Effect.asVoid(
 				settled(
 					h.coordinator.chainPromote.once({
-						params: { environment: mintEnvironment(host.environment), deployment: host.deployment },
+						params: {
+							environment: mintEnvironment(host.environment),
+							deployment: mintDeployment(host.deployment)
+						},
 						facts: {}
 					})
 				)

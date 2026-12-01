@@ -71,9 +71,9 @@ export const opensAt = (window: Window, at: Instant): Instant => {
  * credential, which wait on the deployment rather than on time, so only the census rings them, once the commits' login
  * is let in; and the exclusivity seats of finished scopes to give back.
  */
-export interface Eligible {
-	readonly wakes: ReadonlyArray<Wake>
-	readonly fenced: ReadonlyArray<Wake>
+export interface Eligible<F extends string> {
+	readonly wakes: ReadonlyArray<Wake<F>>
+	readonly fenced: ReadonlyArray<Wake<F>>
 	readonly release: ReadonlyArray<ExclusiveRow>
 }
 
@@ -173,7 +173,11 @@ export const lapsedAttempt = (
 	)
 
 /** The wakes due at `now` in a snapshot, and the exclusivity seats to give back. */
-export const eligible = <R>(ledger: Ledger<R>, snapshot: Snapshot<R>, now: Instant): Eligible => {
+export const eligible = <R, F extends string>(
+	ledger: Ledger<R, F>,
+	snapshot: Snapshot<R>,
+	now: Instant
+): Eligible<F> => {
 	/** Each scope's view, keyed by its key's hex (Sha256.toHex). */
 	const scopes = HashMap.fromIterable(
 		Arr.map(snapshot.scopes, (s) => [g.Sha256.toHex(s.scope), s] as const)
@@ -288,7 +292,7 @@ export const eligible = <R>(ledger: Ledger<R>, snapshot: Snapshot<R>, now: Insta
 	)
 
 	const live = (scope: g.Sha256) => Option.isSome(view(scope))
-	const wakeOf = (c: Candidate): Wake => ({
+	const wakeOf = (c: Candidate): Wake<F> => ({
 		_tag: "Step",
 		flow: ledger.flow,
 		root: c.root,
@@ -302,7 +306,11 @@ export const eligible = <R>(ledger: Ledger<R>, snapshot: Snapshot<R>, now: Insta
 		)
 	return {
 		wakes: [
-			...Arr.map(admissions, (s): Wake => ({ _tag: "Admit", flow: ledger.flow, scope: s.scope })),
+			...Arr.map(admissions, (s): Wake<F> => ({
+				_tag: "Admit",
+				flow: ledger.flow,
+				scope: s.scope
+			})),
 			...waitedOn("time")
 		],
 		fenced: waitedOn("deployment"),

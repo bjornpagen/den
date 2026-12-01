@@ -1,7 +1,6 @@
 import { lower } from "@bjornpagen/den/lower/fragment"
 import { atOnce, delayOf, instantOf } from "@bjornpagen/den/runtime/identity"
 import { serve } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { boolean, finite, type Gen } from "@bjornpagen/testing/gen"
@@ -88,7 +87,7 @@ export const admitsLoweringASeatCountExactlyWhenNoLiveHoldSitsAtOrAboveTheNewCou
 							})
 							const admitted = yield* serve(
 								all,
-								{ _tag: "Admit", flow: FlowName.make("Fan"), scope: requested.scope },
+								{ _tag: "Admit", flow: "Fan", scope: requested.scope },
 								ends
 							)
 							const squares =

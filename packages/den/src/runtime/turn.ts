@@ -44,7 +44,7 @@ import {
 	seatTaken
 } from "#runtime/seats.ts"
 import type { Settled } from "#runtime/settled.ts"
-import { AttemptNumber, type FlowName, Host, type Ring, Transport, type Wake } from "#transport.ts"
+import { AttemptNumber, Host, type Ring, Transport, type Wake } from "#transport.ts"
 
 /**
  * How long a PostgreSQL server lets a client take to authenticate before it closes the connection, by default: no
@@ -162,8 +162,8 @@ export const backoffFirstMillis = censusPeriodSeconds * 1000
 export const backoffLastMillis = longestLeaseMillis
 
 /** A wake a turn rings on, and its delay: `invoke` names the turn as its cause. */
-export interface Onward {
-	readonly wake: Wake
+export interface Onward<F extends string> {
+	readonly wake: Wake<F>
 	readonly delay: Duration.Duration
 }
 
@@ -208,27 +208,27 @@ export type Wait =
  * its key; `fenced`, a call met the deployment's fault, named, on which it acknowledges its wake and exits;
  * `censused`, a period's census, with how many due wakes it rang.
  */
-export type Ending =
-	| { readonly kind: "done"; readonly wake: Wake; readonly spawned: Spawned }
-	| { readonly kind: "admitted"; readonly wake: Wake; readonly spawned: Spawned }
-	| { readonly kind: "skipped"; readonly wake: Wake; readonly by: g.Sha256 }
+export type Ending<F extends string> =
+	| { readonly kind: "done"; readonly wake: Wake<F>; readonly spawned: Spawned }
+	| { readonly kind: "admitted"; readonly wake: Wake<F>; readonly spawned: Spawned }
+	| { readonly kind: "skipped"; readonly wake: Wake<F>; readonly by: g.Sha256 }
 	| {
 			readonly kind: "failed"
-			readonly wake: Wake
+			readonly wake: Wake<F>
 			readonly why: "error" | "law" | "attempts" | "waits"
 	  }
-	| { readonly kind: "retry"; readonly wake: Wake; readonly delay: Duration.Duration }
+	| { readonly kind: "retry"; readonly wake: Wake<F>; readonly delay: Duration.Duration }
 	| {
 			readonly kind: "waiting"
-			readonly wake: Wake
+			readonly wake: Wake<F>
 			readonly why: Wait
 			readonly until: Option.Option<Instant>
 	  }
-	| { readonly kind: "lost"; readonly wake: Wake }
-	| { readonly kind: "fenced"; readonly wake: Wake; readonly fault: Fault }
-	| { readonly kind: "censused"; readonly wake: Wake; readonly rung: number }
-	| { readonly kind: "unserved"; readonly wake: Wake }
-	| { readonly kind: "replaced"; readonly wake: Wake; readonly by: string }
+	| { readonly kind: "lost"; readonly wake: Wake<F> }
+	| { readonly kind: "fenced"; readonly wake: Wake<F>; readonly fault: Fault }
+	| { readonly kind: "censused"; readonly wake: Wake<F>; readonly rung: number }
+	| { readonly kind: "unserved"; readonly wake: Wake<F> }
+	| { readonly kind: "replaced"; readonly wake: Wake<F>; readonly by: string }
 
 /**
  * The deployment's faults: `stale`, the database holds another snapshot than this deployment's, and
@@ -245,26 +245,30 @@ const faultOf = (error: Settled): Option.Option<Fault> =>
 	error._tag === "stale" || error._tag === "credentialRefused" ? Option.some(error) : Option.none()
 
 /** The ending of a call's failure: fenced on the deployment's fault, `otherwise` on any other. */
-const fencedOr = (error: Settled, wake: Wake, otherwise: Ending): Ending =>
+const fencedOr = <F extends string>(
+	error: Settled,
+	wake: Wake<F>,
+	otherwise: Ending<F>
+): Ending<F> =>
 	Option.match(faultOf(error), {
-		onSome: (fault): Ending => ({ kind: "fenced", wake, fault }),
+		onSome: (fault): Ending<F> => ({ kind: "fenced", wake, fault }),
 		onNone: () => otherwise
 	})
 
 /** A turn's ending and the wakes it rings on. */
-export interface Served {
-	readonly ending: Ending
-	readonly onward: ReadonlyArray<Onward>
+export interface Served<F extends string> {
+	readonly ending: Ending<F>
+	readonly onward: ReadonlyArray<Onward<F>>
 }
 
-const served = (ending: Ending): Served => ({ ending, onward: [] })
+const served = <F extends string>(ending: Ending<F>): Served<F> => ({ ending, onward: [] })
 
 /** A delay from `at` to `until`, none once `until` has passed. */
 const delayTo = (at: Instant, until: Instant): Duration.Duration =>
 	Duration.millis(Math.max(0, Number(until) - Number(at)))
 
 /** A step's wake at an attempt, beside its root. */
-const stepWake = (flow: FlowName, at: StepKey, attempt: bigint): Wake => ({
+const stepWake = <F extends string>(flow: F, at: StepKey, attempt: bigint): Wake<F> => ({
 	_tag: "Step",
 	flow,
 	root: at.root,
@@ -443,7 +447,10 @@ export const runnerOf = <I, Rows, D, E, R>(
 })
 
 /** The reads a turn needs, any failure but the deployment's fault a wait with no attempt spent. */
-const readOr = <A>(read: Effect.Effect<A, Settled>, wake: Wake): Effect.Effect<A, Ending> =>
+const readOr = <A, F extends string>(
+	read: Effect.Effect<A, Settled>,
+	wake: Wake<F>
+): Effect.Effect<A, Ending<F>> =>
 	Effect.mapError(read, (error) =>
 		fencedOr(error, wake, { kind: "waiting", wake, why: "unread", until: Option.none() })
 	)
@@ -452,7 +459,7 @@ const readOr = <A>(read: Effect.Effect<A, Settled>, wake: Wake): Effect.Effect<A
  * The ending of a write that failed: fenced on the deployment's fault, lost when another fact already holds its key,
  * and otherwise a wait with no attempt spent.
  */
-const unwritten = (flow: string, error: Settled, wake: Wake): Ending =>
+const unwritten = <F extends string>(flow: string, error: Settled, wake: Wake<F>): Ending<F> =>
 	fencedOr(
 		error,
 		wake,
@@ -462,8 +469,8 @@ const unwritten = (flow: string, error: Settled, wake: Wake): Ending =>
 	)
 
 /** The root `root` of a graph, by its own scope: none once it is gone. */
-const rootOf = <R>(
-	ledger: Ledger<R>,
+const rootOf = <R, F extends string>(
+	ledger: Ledger<R, F>,
 	root: g.Sha256
 ): Effect.Effect<Option.Option<RootView>, Settled> =>
 	Effect.map(
@@ -475,8 +482,8 @@ const rootOf = <R>(
  * Why work under `root` keeps waiting at `at`: its root kind's window shut, or its root kind or something it uses (a
  * resource or a pause handle) paused.
  */
-const gate = <R>(
-	ledger: Ledger<R>,
+const gate = <R, F extends string>(
+	ledger: Ledger<R, F>,
 	root: Option.Option<RootView>,
 	uses: ReadonlyArray<Use>,
 	at: Instant
@@ -509,10 +516,10 @@ const gate = <R>(
 	})
 
 /** The wake for a step's next attempt, as its claims, retries and fences stand (Standing): none while a claim holds it. */
-const nextWake = <R>(
-	ledger: Ledger<R>,
+const nextWake = <R, F extends string>(
+	ledger: Ledger<R, F>,
 	step: StepKey
-): Effect.Effect<Option.Option<Onward>, Settled> =>
+): Effect.Effect<Option.Option<Onward<F>>, Settled> =>
 	Effect.gen(function* () {
 		const at = yield* ledger.now
 		const result = yield* ledger.resultOf(step)
@@ -555,16 +562,16 @@ const spawnDelay = (due: SpawnDue, now: Option.Option<Instant>): Duration.Durati
  * timed), and each ready finish at once. A timed step whose reading fails is rung at once: its wake finds it not yet due
  * and rings itself again at its instant, and the census is the net.
  */
-const spawnedRings = <R>(
-	ledger: Ledger<R>,
+const spawnedRings = <R, F extends string>(
+	ledger: Ledger<R, F>,
 	root: g.Sha256,
 	spawned: Spawned
-): Effect.Effect<ReadonlyArray<Onward>> =>
+): Effect.Effect<ReadonlyArray<Onward<F>>> =>
 	Effect.map(
 		Arr.some(spawned.steps, (s) => s.due.kind === "at")
 			? Effect.option(ledger.now)
 			: Effect.succeedNone,
-		(now): ReadonlyArray<Onward> => [
+		(now): ReadonlyArray<Onward<F>> => [
 			...Arr.map(spawned.steps, (s) => ({
 				wake: stepWake(ledger.flow, { root, step: s.step }, 0n),
 				delay: spawnDelay(s.due, now)
@@ -581,12 +588,12 @@ const spawnedRings = <R>(
  * root's exclusivity seat given back, the roots waiting on it (queuedOn), and its parent's finish once that scope was
  * the parent's last open child.
  */
-const settled = <R>(
-	ledger: Ledger<R>,
+const settled = <R, F extends string>(
+	ledger: Ledger<R, F>,
 	runner: StepRunner<R>,
 	{ root, scope }: ScopeKey,
 	spawned: Spawned
-): Effect.Effect<ReadonlyArray<Onward>> =>
+): Effect.Effect<ReadonlyArray<Onward<F>>> =>
 	Effect.gen(function* () {
 		const children = yield* spawnedRings(ledger, root, spawned)
 		const ready = (s: g.Sha256) =>
@@ -606,7 +613,7 @@ const settled = <R>(
 		const upward = Option.isSome(parent) ? yield* ready(parent.value) : Option.none()
 		const queued = yield* queuedOn(ledger, freed)
 		return [...children, ...Option.toArray(upward), ...queued]
-	}).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward> => []))
+	}).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward<F>> => []))
 
 /**
  * How a claimed attempt ended without a result: `spent`, its attempt spent; `waited`, a wait that spends nothing, due
@@ -628,14 +635,14 @@ type Unfinished =
  * its step only once the commits' login is let in again, so no body runs while the deployment stays broken and the
  * step never fails of it.
  */
-const ended = <R>(
-	ledger: Ledger<R>,
+const ended = <R, F extends string>(
+	ledger: Ledger<R, F>,
 	runner: StepRunner<R>,
 	turn: Turn,
 	used: Used,
 	how: Unfinished,
-	wake: Wake
-): Effect.Effect<Ending> =>
+	wake: Wake<F>
+): Effect.Effect<Ending<F>> =>
 	Effect.gen(function* () {
 		const at = yield* readOr(ledger.now, wake)
 		const next = stepWake(ledger.flow, turn, turn.attempt + 1n)
@@ -696,29 +703,29 @@ const ended = <R>(
 					{ kind: "fenced", wake, fault: how.fault }
 				)
 		}
-	}).pipe(Effect.catch((ending: Ending) => Effect.succeed(ending)))
+	}).pipe(Effect.catch((ending: Ending<F>) => Effect.succeed(ending)))
 
 /** The ending a write's outcome gives: `ok` once written, lost when another fact holds its key, else a wait. */
-const recorded = <R>(
-	ledger: Ledger<R>,
+const recorded = <R, F extends string>(
+	ledger: Ledger<R, F>,
 	write: Effect.Effect<gRuntime.WriteOutcome<unknown>, Settled>,
-	wake: Wake,
-	ok: Ending
-): Effect.Effect<Ending> =>
+	wake: Wake<F>,
+	ok: Ending<F>
+): Effect.Effect<Ending<F>> =>
 	Effect.match(write, {
 		onFailure: (error) => unwritten(ledger.flow, error, wake),
-		onSuccess: (): Ending => ok
+		onSuccess: (): Ending<F> => ok
 	})
 
 /** The ending of what a runner did: a refusal recorded, a commit whose answer never came read back. */
-const endingOf = <R>(
-	ledger: Ledger<R>,
+const endingOf = <R, F extends string>(
+	ledger: Ledger<R, F>,
 	runner: StepRunner<R>,
 	turn: Turn,
 	ran: Ran,
 	used: Used,
-	wake: Wake
-): Effect.Effect<Ending> => {
+	wake: Wake<F>
+): Effect.Effect<Ending<F>> => {
 	switch (ran.kind) {
 		case "committed":
 			return Effect.succeed({ kind: "done", wake, spawned: ran.committed.spawned })
@@ -748,7 +755,11 @@ const endingOf = <R>(
 				case "commitUnknown":
 					return Effect.flatMap(Effect.option(ledger.heldOf(turn)), (held) =>
 						Option.contains(Option.flatten(held), turn.attempt)
-							? Effect.succeed<Ending>({ kind: "done", wake, spawned: { steps: [], finishes: [] } })
+							? Effect.succeed<Ending<F>>({
+									kind: "done",
+									wake,
+									spawned: { steps: [], finishes: [] }
+								})
 							: ended(ledger, runner, turn, used, { kind: "spent" }, wake)
 					)
 				case "unavailable":
@@ -773,9 +784,9 @@ const endingOf = <R>(
  * A claim's end: the attempt the database stamped with the seats its write holds, or the ending of a claim that found no
  * seat, lost or failed.
  */
-type Claimed =
+type Claimed<F extends string> =
 	| { readonly kind: "claimed"; readonly attempt: bigint; readonly seats: ReadonlyArray<SeatAt> }
-	| { readonly kind: "ended"; readonly ending: Ending }
+	| { readonly kind: "ended"; readonly ending: Ending<F> }
 
 /**
  * Claims a step's next attempt for `budget` with one seat of each of `seated`, the resources it uses, in one write:
@@ -784,13 +795,13 @@ type Claimed =
  * and the claim refuses the claim whole on the live holds' key, and the seats are picked again from a fresh read, so it
  * ends once it claims or finds no seat free.
  */
-const claimSeated = <R>(
-	ledger: Ledger<R>,
+const claimSeated = <R, F extends string>(
+	ledger: Ledger<R, F>,
 	at: Instant,
-	wake: Wake,
+	wake: Wake<F>,
 	claim: Rooted<Omit<ClaimOf, "seats">>,
 	seated: ReadonlyArray<Resource>
-): Effect.Effect<Claimed, Ending> =>
+): Effect.Effect<Claimed<F>, Ending<F>> =>
 	Effect.gen(function* () {
 		const live = Arr.isReadonlyArrayEmpty(seated) ? [] : yield* readOr(ledger.holds, wake)
 		const taken = seatsFor(seated, live, at)
@@ -798,7 +809,7 @@ const claimSeated = <R>(
 			return {
 				kind: "ended",
 				ending: { kind: "waiting", wake, why: "seats", until: Option.none() }
-			} satisfies Claimed
+			} satisfies Claimed<F>
 		}
 		const lapsed = [
 			...claim.lapsed,
@@ -812,7 +823,7 @@ const claimSeated = <R>(
 				kind: "claimed",
 				attempt: outcome.success,
 				seats: taken.value.seats
-			} satisfies Claimed
+			} satisfies Claimed<F>
 		}
 		if (seatTaken(ledger.flow, outcome.failure)) {
 			return yield* claimSeated(ledger, at, wake, claim, seated)
@@ -820,7 +831,7 @@ const claimSeated = <R>(
 		return {
 			kind: "ended",
 			ending: unwritten(ledger.flow, outcome.failure, wake)
-		} satisfies Claimed
+		} satisfies Claimed<F>
 	})
 
 /**
@@ -831,12 +842,12 @@ const claimSeated = <R>(
  * instant, so the lease ends at `ends` (its invocation's end) read from the claim's own clock, runs its kind's turn, whose end gives its
  * seats back, and rings on what its end made eligible.
  */
-const serveStep = <R>(
-	ledgers: Ledgers<R>,
-	ledger: Ledger<R>,
-	wake: Extract<Wake, { readonly _tag: "Step" }>,
+const serveStep = <R, F extends string>(
+	ledgers: Ledgers<R, F>,
+	ledger: Ledger<R, F>,
+	wake: Extract<Wake<F>, { readonly _tag: "Step" }>,
 	ends: Instant
-): Effect.Effect<Served, Ending, R> =>
+): Effect.Effect<Served<F>, Ending<F>, R> =>
 	Effect.gen(function* () {
 		const { step, root } = wake
 		const at = yield* readOr(ledger.now, wake)
@@ -865,7 +876,7 @@ const serveStep = <R>(
 			return {
 				ending: { kind: "waiting", wake, why: "due", until: Option.some(due) },
 				onward: [{ wake, delay: delayTo(at, due) }]
-			} satisfies Served
+			} satisfies Served<F>
 		}
 		const graph = yield* readOr(rootOf(ledger, root), wake)
 		const shut = yield* readOr(gate(ledger, graph, runner.uses, at), wake)
@@ -876,7 +887,7 @@ const serveStep = <R>(
 					wake,
 					delay: delayTo(at, until)
 				}))
-			} satisfies Served
+			} satisfies Served<F>
 		}
 		if (Option.isSome(runner.finishes)) {
 			const busy = yield* readOr(ledger.unended({ root, scope }), wake)
@@ -949,20 +960,22 @@ const writtenBy = (outcome: gRuntime.WriteOutcome<unknown>): ReadonlyArray<strin
  * those relations: the commit completed the pair of a step spawned before its fact, so it rings that step, as a spawn
  * rings a step whose fact came first. A read that fails rings nothing: the census heals it.
  */
-const readiedBy = <R>(
-	ledgers: Ledgers<R>,
+const readiedBy = <R, F extends string>(
+	ledgers: Ledgers<R, F>,
 	wrote: ReadonlyArray<string>
-): Effect.Effect<ReadonlyArray<Onward>> =>
+): Effect.Effect<ReadonlyArray<Onward<F>>> =>
 	Effect.map(
 		Effect.forEach(
-			Arr.filter(ledgers, (l) => Arr.some(l.awaits, (relation) => Arr.contains(wrote, relation))),
+			Arr.filter(ledgersIn(ledgers), (l) =>
+				Arr.some(l.awaits, (relation) => Arr.contains(wrote, relation))
+			),
 			(l) =>
 				Effect.map(l.ready, (steps) =>
-					Arr.map(steps, (step): Onward => ({
+					Arr.map(steps, (step): Onward<F> => ({
 						wake: stepWake(l.flow, step, 0n),
 						delay: Duration.zero
 					}))
-				).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward> => []))
+				).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward<F>> => []))
 		),
 		Arr.flatten
 	)
@@ -975,14 +988,14 @@ const readiedBy = <R>(
  * run S at each census tick. An attempt that held no seat reads nothing. A read that fails rings nothing: the census
  * heals it.
  */
-const waitersOf = <R>(
-	ledger: Ledger<R>,
+const waitersOf = <R, F extends string>(
+	ledger: Ledger<R, F>,
 	freed: ReadonlyArray<SeatAt>
-): Effect.Effect<ReadonlyArray<Onward>> =>
+): Effect.Effect<ReadonlyArray<Onward<F>>> =>
 	Arr.isReadonlyArrayEmpty(freed)
 		? Effect.succeed([])
 		: Effect.zipWith(ledger.snapshot, ledger.now, (snapshot, at) => {
-				const waits = (wake: Wake): boolean =>
+				const waits = (wake: Wake<F>): boolean =>
 					wake._tag === "Step" &&
 					Arr.some(
 						snapshot.steps,
@@ -992,11 +1005,14 @@ const waitersOf = <R>(
 								Arr.some(freed, (seat) => seat.resource === r.name)
 							)
 					)
-				return Arr.map(Arr.filter(eligible(ledger, snapshot, at).wakes, waits), (wake): Onward => ({
-					wake,
-					delay: Duration.zero
-				}))
-			}).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward> => []))
+				return Arr.map(
+					Arr.filter(eligible(ledger, snapshot, at).wakes, waits),
+					(wake): Onward<F> => ({
+						wake,
+						delay: Duration.zero
+					})
+				)
+			}).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward<F>> => []))
 
 /**
  * The roots a finish's end rings, once it gave back the exclusivity seats `freed`: each seat's queue head from its
@@ -1004,18 +1020,18 @@ const waitersOf = <R>(
  * so the end of the holder rings the next, as that end made it eligible; without it, a queue would admit one root per
  * census tick. A read that fails rings nothing: the census heals it.
  */
-const queuedOn = <R>(
-	ledger: Ledger<R>,
+const queuedOn = <R, F extends string>(
+	ledger: Ledger<R, F>,
 	freed: ReadonlyArray<ExclusiveRow>
-): Effect.Effect<ReadonlyArray<Onward>> =>
+): Effect.Effect<ReadonlyArray<Onward<F>>> =>
 	Effect.map(
 		Effect.forEach(freed, (f) =>
-			Effect.map(ledger.queueHead({ key: f.key, from: f.at }), (head): ReadonlyArray<Onward> =>
+			Effect.map(ledger.queueHead({ key: f.key, from: f.at }), (head): ReadonlyArray<Onward<F>> =>
 				Arr.map(Option.toArray(head), (h) => ({
 					wake: { _tag: "Admit", flow: ledger.flow, scope: h.scope },
 					delay: Duration.zero
 				}))
-			).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward> => []))
+			).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward<F>> => []))
 		),
 		Arr.flatten
 	)
@@ -1024,19 +1040,19 @@ const queuedOn = <R>(
  * What an ending rings on: a step's end settles its scope; a retry or a timed wait rings its own next attempt; and an
  * attempt that held seats, `freed`, rings the waiters its end made eligible (waitersOf), whatever its ending.
  */
-const settledOn = <R>(
-	ledger: Ledger<R>,
+const settledOn = <R, F extends string>(
+	ledger: Ledger<R, F>,
 	runner: StepRunner<R>,
 	scope: ScopeKey,
-	ending: Ending,
+	ending: Ending<F>,
 	freed: ReadonlyArray<SeatAt>
-): Effect.Effect<ReadonlyArray<Onward>> => {
-	const ringAt = (wake: Wake, until: Instant): Effect.Effect<ReadonlyArray<Onward>> =>
+): Effect.Effect<ReadonlyArray<Onward<F>>> => {
+	const ringAt = (wake: Wake<F>, until: Instant): Effect.Effect<ReadonlyArray<Onward<F>>> =>
 		Effect.match(ledger.now, {
-			onFailure: (): ReadonlyArray<Onward> => [],
+			onFailure: (): ReadonlyArray<Onward<F>> => [],
 			onSuccess: (at) => [{ wake, delay: delayTo(at, until) }]
 		})
-	const own = ((): Effect.Effect<ReadonlyArray<Onward>> => {
+	const own = ((): Effect.Effect<ReadonlyArray<Onward<F>>> => {
 		switch (ending.kind) {
 			case "done":
 				return settled(ledger, runner, scope, ending.spawned)
@@ -1069,10 +1085,10 @@ const settledOn = <R>(
  * head read by two probes, queueHeadOf); the seat's turn key lets one taker in. Otherwise it writes its start's children at every depth and every finish, and rings them on, or its
  * finish at once when it started nothing.
  */
-const serveAdmit = <R>(
-	ledger: Ledger<R>,
-	wake: Extract<Wake, { readonly _tag: "Admit" }>
-): Effect.Effect<Served, Ending> =>
+const serveAdmit = <R, F extends string>(
+	ledger: Ledger<R, F>,
+	wake: Extract<Wake<F>, { readonly _tag: "Admit" }>
+): Effect.Effect<Served<F>, Ending<F>> =>
 	Effect.gen(function* () {
 		const scope = wake.scope
 		const at = yield* readOr(ledger.now, wake)
@@ -1094,7 +1110,7 @@ const serveAdmit = <R>(
 					wake,
 					delay: delayTo(at, until)
 				}))
-			} satisfies Served
+			} satisfies Served<F>
 		}
 		const precondition = root.precondition
 		if (precondition.kind === "idle") {
@@ -1145,30 +1161,37 @@ const serveAdmit = <R>(
 	})
 
 /**
- * The flows an app runs, each its ledger: at least one, an app's whole set, which a census ticks and whose first's
- * clock, the database's, it reads.
+ * An app's flows: each its ledger by its name, one for every flow of the app's roster F and for no other, and the roster
+ * in its order, which a census ticks and whose first flow's clock, the database's, it reads. The app's generated roster
+ * module builds it (its `ledgersOf`, which takes a ledger of every flow it names), and each flow's fragment names its
+ * flow in that roster, so every flow whose fragment the app's schema holds is served and every wake of the app, whose
+ * flow is one of the roster's, finds its ledger.
  */
-export type Ledgers<R> = Arr.NonEmptyReadonlyArray<Ledger<R>>
+export interface Ledgers<R, F extends string> {
+	readonly roster: Arr.NonEmptyReadonlyArray<F>
+	readonly of: { readonly [K in F]: Ledger<R, K> }
+}
 
-/** The ledger of the flow a wake names, none for a flow the app does not run. */
-const ledgerOf = <R>(ledgers: Ledgers<R>, flow: FlowName): Option.Option<Ledger<R>> =>
-	Arr.findFirst(ledgers, (ledger) => ledger.flow === flow)
+/** An app's ledgers, in its roster's order. */
+export const ledgersIn = <R, F extends string>(
+	ledgers: Ledgers<R, F>
+): Arr.NonEmptyReadonlyArray<Ledger<R, F>> => Arr.map(ledgers.roster, (flow) => ledgers.of[flow])
 
 /**
  * Serves a period's census (runtime/census.ts): every flow's due wakes rung at once and the next period's census when
  * it starts. A census that read nothing still rings the next.
  */
-const serveCensus = <R>(
-	ledgers: Ledgers<R>,
-	wake: Extract<Wake, { readonly _tag: "Census" }>
-): Effect.Effect<Served> =>
-	census(ledgers).pipe(
+const serveCensus = <R, F extends string>(
+	ledgers: Ledgers<R, F>,
+	wake: Extract<Wake<F>, { readonly _tag: "Census" }>
+): Effect.Effect<Served<F>> =>
+	census(ledgersIn(ledgers)).pipe(
 		Effect.match({
-			onFailure: (): Served => ({ ending: { kind: "censused", wake, rung: 0 }, onward: [] }),
-			onSuccess: (done): Served => ({
+			onFailure: (): Served<F> => ({ ending: { kind: "censused", wake, rung: 0 }, onward: [] }),
+			onSuccess: (done): Served<F> => ({
 				ending: { kind: "censused", wake, rung: done.due.length },
 				onward: [
-					...Arr.map(done.due, (due): Onward => ({ wake: due, delay: Duration.zero })),
+					...Arr.map(done.due, (due): Onward<F> => ({ wake: due, delay: Duration.zero })),
 					done.next
 				]
 			})
@@ -1179,35 +1202,65 @@ const serveCensus = <R>(
  * Serves one wake under the invocation that ends at `ends`. It never fails: every failure is an ending, and the runtime
  * acknowledges every wake.
  */
-export const serve = <R>(
-	ledgers: Ledgers<R>,
-	wake: Wake,
+export const serve = <R, F extends string>(
+	ledgers: Ledgers<R, F>,
+	wake: Wake<F>,
 	ends: Instant
-): Effect.Effect<Served, never, R> => {
+): Effect.Effect<Served<F>, never, R> => {
 	switch (wake._tag) {
 		case "Census":
 			return serveCensus(ledgers, wake)
 		case "Step":
+			return serveStep(ledgers, ledgers.of[wake.flow], wake, ends).pipe(
+				Effect.catch((ending: Ending<F>) => Effect.succeed(served(ending)))
+			)
 		case "Admit":
-			return Option.match(ledgerOf(ledgers, wake.flow), {
-				onNone: () => Effect.succeed(served({ kind: "lost", wake })),
-				onSome: (ledger) =>
-					(wake._tag === "Step"
-						? serveStep(ledgers, ledger, wake, ends)
-						: serveAdmit(ledger, wake)
-					).pipe(Effect.catch((ending: Ending) => Effect.succeed(served(ending))))
-			})
+			return serveAdmit(ledgers.of[wake.flow], wake).pipe(
+				Effect.catch((ending: Ending<F>) => Effect.succeed(served(ending)))
+			)
 	}
 }
 
 /**
+ * Whether a promotion was refused on a key of its row, `<P>Served`'s: its deployment holds its row already, served or
+ * replaced, or another promotion took its instant. Neither wrote anything, and neither is a failure of the promotion:
+ * the first is the promotion it asked for standing, and the second is a promotion of another deployment at the same
+ * instant, its order between the two arbitrary, after which this deployment's next tick promotes it if it is new.
+ */
+const promotionStands = (flow: string, error: Settled): boolean =>
+	error._tag === "refused" &&
+	Arr.some(
+		refusedLaws(error.refused),
+		({ law }) =>
+			(law.kind === "primaryKey" && law.relation === `${flow}Served`) ||
+			(law.kind === "key" && law.side.relation === `${flow}Served`)
+	)
+
+/**
  * The deploy step's promotion of the deployment `Host` names to serve its environment, in every flow the app runs: from
  * then on a turn on any other deployment of the environment ends `replaced`, writing nothing and ringing nothing, so a
- * replaced deployment's chains, its census's among them, end at their next ring.
+ * replaced deployment's chains, its census's among them, end at their next ring. A deployment is promoted once, and its
+ * promotion's instant is its generation: a promotion of a deployment the environment already holds is refused on the
+ * key of its row and changes nothing (promotionStands), so a late tick on an old deployment after a newer one replaced
+ * it never takes the environment back. Its order is Vercel's: a deployment's cron calls it only once Vercel has pointed
+ * the crons at that deployment, after it pointed them at every deployment it promoted before, so a deployment's first
+ * promotion follows its predecessors'. A rollback to a deployment the environment held is a new deployment's promotion
+ * (a redeploy), never the old one's again.
  */
-export const promote = <R>(ledgers: Ledgers<R>): Effect.Effect<void, Settled, Host> =>
+export const promote = <R, F extends string>(
+	ledgers: Ledgers<R, F>
+): Effect.Effect<void, Settled, Host> =>
 	Effect.flatMap(Host, (host) =>
-		Effect.forEach(ledgers, (ledger) => ledger.promote(host), { discard: true })
+		Effect.forEach(
+			ledgersIn(ledgers),
+			(ledger) =>
+				Effect.catchIf(
+					ledger.promote(host),
+					(error) => promotionStands(ledger.flow, error),
+					() => Effect.void
+				),
+			{ discard: true }
+		)
 	)
 
 /**
@@ -1216,48 +1269,45 @@ export const promote = <R>(ledgers: Ledgers<R>): Effect.Effect<void, Settled, Ho
  * ends, so no step waits for a delivery its invocation could have run itself. Its end is its first reading of the
  * database's instant plus its budget, and each turn's fit is judged at a reading of its own.
  */
-export const invoke = <R>(
-	ledgers: Ledgers<R>,
-	wake: Wake,
+export const invoke = <R, F extends string>(
+	ledgers: Ledgers<R, F>,
+	wake: Wake<F>,
 	budget: Duration.Duration
-): Effect.Effect<ReadonlyArray<Ending>, never, R | Transport | Host> =>
+): Effect.Effect<ReadonlyArray<Ending<F>>, never, R | Transport | Host> =>
 	Effect.gen(function* () {
 		const transport = yield* Transport
 		const host = yield* Host
 		/**
 		 * A turn's first reading, by the ledger a wake names, or by the first flow's for a census: the database's instant
-		 * where the environment serves this deployment; the ending of a wake no ledger serves, of one whose environment
-		 * serves no deployment yet, and of one whose environment serves another deployment, which ends this deployment's
-		 * chain there, writing nothing and ringing nothing.
+		 * where the environment serves this deployment; the ending of a wake whose environment serves no deployment yet, and
+		 * of one whose environment serves another deployment, which ends this deployment's chain there, writing nothing and
+		 * ringing nothing.
 		 */
-		const judged = (ledger: Ledger<R>, serving: Wake): Effect.Effect<Instant, Ending> =>
+		const judged = (ledger: Ledger<R, F>, serving: Wake<F>): Effect.Effect<Instant, Ending<F>> =>
 			Effect.flatMap(readOr(ledger.reading(host.environment), serving), (reading) =>
 				Option.match(reading.serving, {
-					onNone: () => Effect.fail<Ending>({ kind: "unserved", wake: serving }),
+					onNone: () => Effect.fail<Ending<F>>({ kind: "unserved", wake: serving }),
 					onSome: (deployment) =>
 						deployment === host.deployment
 							? Effect.succeed(reading.now)
-							: Effect.fail<Ending>({ kind: "replaced", wake: serving, by: deployment })
+							: Effect.fail<Ending<F>>({ kind: "replaced", wake: serving, by: deployment })
 				})
 			)
-		const readingOf = (serving: Wake): Effect.Effect<Instant, Ending> => {
+		const readingOf = (serving: Wake<F>): Effect.Effect<Instant, Ending<F>> => {
 			switch (serving._tag) {
 				case "Census":
-					return judged(Arr.headNonEmpty(ledgers), serving)
+					return judged(Arr.headNonEmpty(ledgersIn(ledgers)), serving)
 				case "Step":
 				case "Admit":
-					return Option.match(ledgerOf(ledgers, serving.flow), {
-						onNone: () => Effect.fail<Ending>({ kind: "lost", wake: serving }),
-						onSome: (ledger) => judged(ledger, serving)
-					})
+					return judged(ledgers.of[serving.flow], serving)
 			}
 		}
 		const loop = (
-			serving: Wake,
+			serving: Wake<F>,
 			at: Instant,
 			end: Instant,
-			endings: ReadonlyArray<Ending>
-		): Effect.Effect<ReadonlyArray<Ending>, never, R | Transport> =>
+			endings: ReadonlyArray<Ending<F>>
+		): Effect.Effect<ReadonlyArray<Ending<F>>, never, R | Transport> =>
 			Effect.gen(function* () {
 				const cause = { _tag: "Turn", by: serving, at: Number(at) } as const
 				if (Number(at) + leaseMarginMillis >= Number(end)) {
@@ -1265,14 +1315,15 @@ export const invoke = <R>(
 					return endings
 				}
 				const turn = yield* serve(ledgers, serving, end)
-				const rung = Arr.map(turn.onward, (o): Ring => ({ ...o, cause }))
-				const [first, ...rest] = rung
+				const [first, ...rest] = turn.onward
 				const sofar = [...endings, turn.ending]
+				const rung = (onward: ReadonlyArray<Onward<F>>) =>
+					transport.send(Arr.map(onward, (o): Ring => ({ ...o, cause })))
 				if (first === undefined || !Duration.isZero(first.delay)) {
-					yield* transport.send(rung)
+					yield* rung(turn.onward)
 					return sofar
 				}
-				yield* transport.send(rest)
+				yield* rung(rest)
 				const next = yield* Effect.result(readingOf(first.wake))
 				return next._tag === "Failure"
 					? [...sofar, next.failure]

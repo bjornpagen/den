@@ -1,7 +1,7 @@
 import * as g from "@bjornpagen/grizzle"
 
 /**
- * den's own contracts, every flow's alike: an instant, a delay and an environment's name. A step's key, a scope's key, an exclusivity seat's
+ * den's own contracts, every flow's alike: an instant, a delay, an environment's name and a deployment's id. A step's key, a scope's key, an exclusivity seat's
  * key (the digest of its kind and the key text its scope's input names, so any text keys a seat) and a recorded row's
  * key (the digest of what a read found of it) are each a SHA-256 digest of what identifies it (runtime/identity.ts),
  * grizzle's `sha256` field itself, its 32 bytes: a digest's one predicate is its length, which grizzle's digest domain
@@ -41,6 +41,32 @@ export const DenEnvironment = g.domain<typeof denEnvironmentKey>()(
 
 /** The mint of DenEnvironment's host type: den's one conversion of a parsed environment's name. */
 export const mintEnvironment = g.mintOf(denEnvironmentKey)
+
+/**
+ * A deployment's id, as a host names the code an invocation runs (Vercel's `VERCEL_DEPLOYMENT_ID`, `dpl_` and its
+ * letters and digits): letters, digits, `_` and `-`, at most 64 of them.
+ *
+ * @limitKind provisional
+ * @owner den's contracts (packages/den/src/lower/keys.ts)
+ * @unit characters
+ * @scope a deployment's id, a key of the deployments an environment served (`<P>Served`), each promoted once
+ * @guards grizzle keys a text only under a pattern that bounds its bytes, so an unbounded id cannot key a promotion
+ * @measure read the longest deployment id Vercel issues (its ids are `dpl_` and 24 to 28 base62 characters) and make it
+ *   the bound
+ * @origin written with no evidence by lane DENFIX for the promotion's key (2026-12-01)
+ * @recorded 2026-12-01
+ */
+export const deploymentPattern = "^[A-Za-z0-9_-]{1,64}$"
+
+/** DenDeployment's key: the capability to mint its host type. */
+export const denDeploymentKey = Symbol("DenDeployment")
+export const DenDeployment = g.domain<typeof denDeploymentKey>()(
+	"DenDeployment",
+	g.str.regex(deploymentPattern, "u")
+)
+
+/** The mint of DenDeployment's host type: den's one conversion of a parsed deployment's id. */
+export const mintDeployment = g.mintOf(denDeploymentKey)
 
 /**
  * The most milliseconds a den delay holds: a due instant, a retry's or a lease's end is the database's clock reading plus

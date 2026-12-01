@@ -2087,6 +2087,40 @@
 			"use": "key lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "at"
+				}
+			],
+			"method": "btree",
+			"relation": "AssignServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "deployment"
+				}
+			],
+			"method": "btree",
+			"relation": "AssignServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 1,
 			"keys": [
 				{
@@ -3917,6 +3951,40 @@
 			"use": "key lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "at"
+				}
+			],
+			"method": "btree",
+			"relation": "ChainServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "deployment"
+				}
+			],
+			"method": "btree",
+			"relation": "ChainServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 1,
 			"keys": [
 				{
@@ -5276,6 +5344,40 @@
 				{
 					"dir": "asc",
 					"expr": "environment"
+				}
+			],
+			"method": "btree",
+			"relation": "ClockServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "at"
+				}
+			],
+			"method": "btree",
+			"relation": "ClockServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "deployment"
 				}
 			],
 			"method": "btree",
@@ -7008,6 +7110,40 @@
 				{
 					"dir": "asc",
 					"expr": "environment"
+				}
+			],
+			"method": "btree",
+			"relation": "FanServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "at"
+				}
+			],
+			"method": "btree",
+			"relation": "FanServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "deployment"
 				}
 			],
 			"method": "btree",
@@ -8993,6 +9129,40 @@
 				{
 					"dir": "asc",
 					"expr": "environment"
+				}
+			],
+			"method": "btree",
+			"relation": "RetryServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "at"
+				}
+			],
+			"method": "btree",
+			"relation": "RetryServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "deployment"
 				}
 			],
 			"method": "btree",
@@ -11151,6 +11321,40 @@
 			"use": "key lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "at"
+				}
+			],
+			"method": "btree",
+			"relation": "ReviewServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "deployment"
+				}
+			],
+			"method": "btree",
+			"relation": "ReviewServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 1,
 			"keys": [
 				{
@@ -12908,6 +13112,40 @@
 			"use": "key lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "at"
+				}
+			],
+			"method": "btree",
+			"relation": "SyncServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "deployment"
+				}
+			],
+			"method": "btree",
+			"relation": "SyncServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 1,
 			"keys": [
 				{
@@ -14124,6 +14362,40 @@
 			"use": "key lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "at"
+				}
+			],
+			"method": "btree",
+			"relation": "WritebackServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "environment"
+				},
+				{
+					"dir": "asc",
+					"expr": "deployment"
+				}
+			],
+			"method": "btree",
+			"relation": "WritebackServed",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 1,
 			"keys": [
 				{
@@ -14555,6 +14827,7 @@
 			{"kind":"comment","on":{"kind":"FUNCTION","name":{"args":[],"name":"__writeback_pausable_live_rwjxemvunq","schema":"slice"}},"text":"live codes of roster WritebackPausable (d7a5edc3955cc1a7992fa761c9cc9bd7d80a48366065a6306e8b39e1ca3932ab)"},
 			{"kind":"comment","on":{"kind":"FUNCTION","name":{"args":[],"name":"__writeback_retry_why_live_6vffrr6k2o","schema":"slice"}},"text":"live codes of roster WritebackRetryWhy (172efd8b2eef24193d3dce248edca3d8416daad89c20bd6348c3a5d0e86d4d5b)"},
 			{"kind":"comment","on":{"kind":"FUNCTION","name":{"args":[],"name":"__writeback_root_kind_live_ifibfl2f7i","schema":"slice"}},"text":"live codes of roster WritebackRootKind (d7a5edc3955cc1a7992fa761c9cc9bd7d80a48366065a6306e8b39e1ca3932ab)"},
+			{"kind":"comment","on":{"kind":"DOMAIN","name":{"name":"__domain_ejq7cmialv","schema":"slice"}},"text":"domain of definition 1d1f23c1b0524c3889d3b95f1a3f77781608e2fc7fa14e07789b0e784d9128db"},
 			{"kind":"comment","on":{"kind":"DOMAIN","name":{"name":"__domain_azhscbpabj","schema":"slice"}},"text":"domain of definition 39922592cedecf769d6df372d6df99e0b82206b0bf6dacd9722d0490f83cc782"},
 			{"kind":"comment","on":{"kind":"DOMAIN","name":{"name":"__domain_kcvkiq2rj3","schema":"slice"}},"text":"domain of definition b7e6a41b905683ae72f05343cf86edd6137b0b8332abda470a8627b1bc472b58"},
 			{"kind":"comment","on":{"kind":"DOMAIN","name":{"name":"__domain_gb3yxhowih","schema":"slice"}},"text":"domain of definition be4e1f34160619e14c4a8009e96d1ced7b683a1e169a9e4d0e9e10640701b8aa"},
@@ -14948,6 +15221,7 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_scope_pk_xytntbncid","on":{"name":"assign_scope","schema":"slice_den"}},"text":"primary key of AssignScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_scope_key_scope_6ayivwnr6w","on":{"name":"assign_scope","schema":"slice_den"}},"text":"key AssignScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_served_pk_gahaxyiegw","on":{"name":"assign_served","schema":"slice_den"}},"text":"primary key of AssignServed"},
+			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_served_key_environment_at_br2oglxiei","on":{"name":"assign_served","schema":"slice_den"}},"text":"key AssignServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_skipped_pk_5qhgbueof7","on":{"name":"assign_skipped","schema":"slice_den"}},"text":"primary key of AssignSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_start_step_pk_jjcfkvptmp","on":{"name":"assign_start_step","schema":"slice_den"}},"text":"primary key of AssignStartStep"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__assign_start_step_key_root_step_n7nc3rlewh","on":{"name":"assign_start_step","schema":"slice_den"}},"text":"key AssignStartStep(root, step)"},
@@ -14975,6 +15249,7 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_scope_pk_fxzt444lf6","on":{"name":"chain_scope","schema":"slice_den"}},"text":"primary key of ChainScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_scope_key_scope_w373uqpwyq","on":{"name":"chain_scope","schema":"slice_den"}},"text":"key ChainScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_served_pk_wzbdafznld","on":{"name":"chain_served","schema":"slice_den"}},"text":"primary key of ChainServed"},
+			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_served_key_environment_at_4w4zebp5cc","on":{"name":"chain_served","schema":"slice_den"}},"text":"key ChainServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_skipped_pk_cjdtdttlyx","on":{"name":"chain_skipped","schema":"slice_den"}},"text":"primary key of ChainSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_start_step_pk_dgda7shxb4","on":{"name":"chain_start_step","schema":"slice_den"}},"text":"primary key of ChainStartStep"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__chain_start_step_key_root_step_ncsd5g5nar","on":{"name":"chain_start_step","schema":"slice_den"}},"text":"key ChainStartStep(root, step)"},
@@ -15001,6 +15276,7 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_scope_pk_dux445xz6c","on":{"name":"clock_scope","schema":"slice_den"}},"text":"primary key of ClockScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_scope_key_scope_ikor7cy7lf","on":{"name":"clock_scope","schema":"slice_den"}},"text":"key ClockScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_served_pk_t5lm3cvd5b","on":{"name":"clock_served","schema":"slice_den"}},"text":"primary key of ClockServed"},
+			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_served_key_environment_at_hauem2zi7l","on":{"name":"clock_served","schema":"slice_den"}},"text":"key ClockServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_skipped_pk_2whj2jo6zo","on":{"name":"clock_skipped","schema":"slice_den"}},"text":"primary key of ClockSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_start_step_pk_qgw6bnuo54","on":{"name":"clock_start_step","schema":"slice_den"}},"text":"primary key of ClockStartStep"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__clock_start_step_key_root_step_pknqcsg3yv","on":{"name":"clock_start_step","schema":"slice_den"}},"text":"key ClockStartStep(root, step)"},
@@ -15032,6 +15308,7 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_scope_pk_7bvjfihnef","on":{"name":"fan_scope","schema":"slice_den"}},"text":"primary key of FanScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_scope_key_scope_ehh72plhww","on":{"name":"fan_scope","schema":"slice_den"}},"text":"key FanScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_served_pk_hcfoxxhdsr","on":{"name":"fan_served","schema":"slice_den"}},"text":"primary key of FanServed"},
+			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_served_key_environment_at_vujtfmazkz","on":{"name":"fan_served","schema":"slice_den"}},"text":"key FanServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_skipped_pk_22erbmfzer","on":{"name":"fan_skipped","schema":"slice_den"}},"text":"primary key of FanSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_start_scope_pk_nnms2gjwyi","on":{"name":"fan_start_scope","schema":"slice_den"}},"text":"primary key of FanStartScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__fan_start_scope_key_root_child_7zmuuriysl","on":{"name":"fan_start_scope","schema":"slice_den"}},"text":"key FanStartScope(root, child)"},
@@ -15061,6 +15338,7 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_scope_pk_fgji2phvxy","on":{"name":"retry_scope","schema":"slice_den"}},"text":"primary key of RetryScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_scope_key_scope_cxzylhyf64","on":{"name":"retry_scope","schema":"slice_den"}},"text":"key RetryScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_served_pk_wgxtug7z34","on":{"name":"retry_served","schema":"slice_den"}},"text":"primary key of RetryServed"},
+			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_served_key_environment_at_zs4j33ki7m","on":{"name":"retry_served","schema":"slice_den"}},"text":"key RetryServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_skipped_pk_au5z33ql7a","on":{"name":"retry_skipped","schema":"slice_den"}},"text":"primary key of RetrySkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_start_step_pk_mp77csmi26","on":{"name":"retry_start_step","schema":"slice_den"}},"text":"primary key of RetryStartStep"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__retry_start_step_key_root_step_zrielh73lq","on":{"name":"retry_start_step","schema":"slice_den"}},"text":"key RetryStartStep(root, step)"},
@@ -15089,6 +15367,7 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_scope_pk_grsivyyp7b","on":{"name":"review_scope","schema":"slice_den"}},"text":"primary key of ReviewScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_scope_key_scope_zikoayu732","on":{"name":"review_scope","schema":"slice_den"}},"text":"key ReviewScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_served_pk_bkbrtbk3k7","on":{"name":"review_served","schema":"slice_den"}},"text":"primary key of ReviewServed"},
+			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_served_key_environment_at_j2urakxp5h","on":{"name":"review_served","schema":"slice_den"}},"text":"key ReviewServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_skipped_pk_ymsn25w74u","on":{"name":"review_skipped","schema":"slice_den"}},"text":"primary key of ReviewSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_start_scope_pk_qlm2r5uhqp","on":{"name":"review_start_scope","schema":"slice_den"}},"text":"primary key of ReviewStartScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__review_start_scope_key_root_child_cz7ajv7kqf","on":{"name":"review_start_scope","schema":"slice_den"}},"text":"key ReviewStartScope(root, child)"},
@@ -15121,6 +15400,7 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_scope_pk_bg72sm6p4z","on":{"name":"sync_scope","schema":"slice_den"}},"text":"primary key of SyncScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_scope_key_scope_wd7ijpypy3","on":{"name":"sync_scope","schema":"slice_den"}},"text":"key SyncScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_served_pk_ed5gkrpyzv","on":{"name":"sync_served","schema":"slice_den"}},"text":"primary key of SyncServed"},
+			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_served_key_environment_at_3kbjxk2orn","on":{"name":"sync_served","schema":"slice_den"}},"text":"key SyncServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_skipped_pk_yutjqacvws","on":{"name":"sync_skipped","schema":"slice_den"}},"text":"primary key of SyncSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_start_step_pk_4dv7h6kuu3","on":{"name":"sync_start_step","schema":"slice_den"}},"text":"primary key of SyncStartStep"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__sync_start_step_key_root_step_otrdmdbrol","on":{"name":"sync_start_step","schema":"slice_den"}},"text":"key SyncStartStep(root, step)"},
@@ -15147,6 +15427,7 @@
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_scope_pk_aywjorzcsy","on":{"name":"writeback_scope","schema":"slice_den"}},"text":"primary key of WritebackScope"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_scope_key_scope_lessf5blgh","on":{"name":"writeback_scope","schema":"slice_den"}},"text":"key WritebackScope(scope)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_served_pk_pw2fwekjjm","on":{"name":"writeback_served","schema":"slice_den"}},"text":"primary key of WritebackServed"},
+			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_served_key_environment_at_scdyousa7k","on":{"name":"writeback_served","schema":"slice_den"}},"text":"key WritebackServed(environment, at)"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_skipped_pk_3pijvusl26","on":{"name":"writeback_skipped","schema":"slice_den"}},"text":"primary key of WritebackSkipped"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_start_step_pk_sp7hkcjz7m","on":{"name":"writeback_start_step","schema":"slice_den"}},"text":"primary key of WritebackStartStep"},
 			{"kind":"comment","on":{"kind":"CONSTRAINT","name":"__writeback_start_step_key_root_step_td6hftw5pk","on":{"name":"writeback_start_step","schema":"slice_den"}},"text":"key WritebackStartStep(root, step)"},
@@ -18295,6 +18576,16 @@
 					{"base":{"array":false,"kind":"builtin","name":"smallint"},"constraints":[{"name":"check","predicate":{"else":{"kind":"literal","type":{"array":false,"kind":"builtin","name":"boolean"},"value":{"kind":"bool","value":false}},"kind":"case","whens":[{"result":{"kind":"binary","left":{"args":[{"args":[],"distinct":false,"fn":{"kind":"qualified","name":"__feed_live_pfwkvulieq","schema":"slice","volatility":"IMMUTABLE"},"kind":"call","orderBy":[],"star":false,"withinGroup":[]},{"expr":{"kind":"domainValue"},"kind":"cast","type":{"array":false,"kind":"builtin","name":"integer"}}],"distinct":false,"fn":{"kind":"builtin","name":"get_bit"},"kind":"call","orderBy":[],"star":false,"withinGroup":[]},"op":"=","right":{"kind":"literal","type":{"array":false,"kind":"builtin","name":"integer"},"value":{"kind":"int","value":"~n:1"}}},"when":{"args":[{"kind":"binary","left":{"kind":"domainValue"},"op":">=","right":{"kind":"literal","type":{"array":false,"kind":"builtin","name":"integer"},"value":{"kind":"int","value":"~n:0"}}},{"kind":"binary","left":{"kind":"domainValue"},"op":"<","right":{"kind":"literal","type":{"array":false,"kind":"builtin","name":"integer"},"value":{"kind":"int","value":"~n:8"}}}],"kind":"and"}}]}}],"kind":"createDomain","name":{"name":"feed","schema":"slice"}}
 				],
 				"ident": "domain:slice.feed",
+				"kind": "domain"
+			},
+			{
+				"after": [
+					"schema:slice"
+				],
+				"ddl": [
+					{"base":{"array":false,"kind":"builtin","name":"text"},"collation":{"name":"pg_c_utf8","schema":"pg_catalog"},"constraints":[{"name":"check","predicate":{"kind":"binary","left":{"kind":"domainValue"},"op":"~~","right":{"kind":"literal","type":{"array":false,"kind":"builtin","name":"text"},"value":{"kind":"text","value":"\\A[\\-0-9A-Z\\_a-z]{1,64}\\Z"}}}}],"kind":"createDomain","name":{"name":"__domain_ejq7cmialv","schema":"slice"}}
+				],
+				"ident": "domain:slice.__domain_ejq7cmialv",
 				"kind": "domain"
 			},
 			{
@@ -23252,13 +23543,14 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:slice",
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"collation":{"name":"pg_c_utf8","schema":"pg_catalog"},"name":"deployment","type":{"array":false,"kind":"builtin","name":"text"}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__assign_served_pk_gahaxyiegw"},"secondary":[],"table":{"name":"assign_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__assign_served_pk_gahaxyiegw"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__assign_served_key_environment_at_br2oglxiei"}],"table":{"name":"assign_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.assign_served",
 				"kind": "table"
@@ -23533,13 +23825,14 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:slice",
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"collation":{"name":"pg_c_utf8","schema":"pg_catalog"},"name":"deployment","type":{"array":false,"kind":"builtin","name":"text"}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__chain_served_pk_wzbdafznld"},"secondary":[],"table":{"name":"chain_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__chain_served_pk_wzbdafznld"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__chain_served_key_environment_at_4w4zebp5cc"}],"table":{"name":"chain_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.chain_served",
 				"kind": "table"
@@ -23802,13 +24095,14 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:slice",
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"collation":{"name":"pg_c_utf8","schema":"pg_catalog"},"name":"deployment","type":{"array":false,"kind":"builtin","name":"text"}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__clock_served_pk_t5lm3cvd5b"},"secondary":[],"table":{"name":"clock_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__clock_served_pk_t5lm3cvd5b"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__clock_served_key_environment_at_hauem2zi7l"}],"table":{"name":"clock_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.clock_served",
 				"kind": "table"
@@ -24127,13 +24421,14 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:slice",
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"collation":{"name":"pg_c_utf8","schema":"pg_catalog"},"name":"deployment","type":{"array":false,"kind":"builtin","name":"text"}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__fan_served_pk_hcfoxxhdsr"},"secondary":[],"table":{"name":"fan_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__fan_served_pk_hcfoxxhdsr"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__fan_served_key_environment_at_vujtfmazkz"}],"table":{"name":"fan_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.fan_served",
 				"kind": "table"
@@ -24422,13 +24717,14 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:slice",
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"collation":{"name":"pg_c_utf8","schema":"pg_catalog"},"name":"deployment","type":{"array":false,"kind":"builtin","name":"text"}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__retry_served_pk_wgxtug7z34"},"secondary":[],"table":{"name":"retry_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__retry_served_pk_wgxtug7z34"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__retry_served_key_environment_at_zs4j33ki7m"}],"table":{"name":"retry_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.retry_served",
 				"kind": "table"
@@ -24705,13 +25001,14 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:slice",
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"collation":{"name":"pg_c_utf8","schema":"pg_catalog"},"name":"deployment","type":{"array":false,"kind":"builtin","name":"text"}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__review_served_pk_bkbrtbk3k7"},"secondary":[],"table":{"name":"review_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__review_served_pk_bkbrtbk3k7"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__review_served_key_environment_at_j2urakxp5h"}],"table":{"name":"review_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.review_served",
 				"kind": "table"
@@ -25042,13 +25339,14 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:slice",
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"collation":{"name":"pg_c_utf8","schema":"pg_catalog"},"name":"deployment","type":{"array":false,"kind":"builtin","name":"text"}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__sync_served_pk_ed5gkrpyzv"},"secondary":[],"table":{"name":"sync_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__sync_served_pk_ed5gkrpyzv"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__sync_served_key_environment_at_3kbjxk2orn"}],"table":{"name":"sync_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.sync_served",
 				"kind": "table"
@@ -25311,13 +25609,14 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:slice",
 					"schema:slice_den"
 				],
 				"ddl": [
-					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"collation":{"name":"pg_c_utf8","schema":"pg_catalog"},"name":"deployment","type":{"array":false,"kind":"builtin","name":"text"}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"primaryKey","name":"__writeback_served_pk_pw2fwekjjm"},"secondary":[],"table":{"name":"writeback_served","schema":"slice_den"}}
+					{"columns":[{"name":"environment","type":{"array":false,"kind":"named","name":"__domain_y5d2qkqlff","schema":"slice","typmod":[]}},{"name":"at","type":{"array":false,"kind":"named","name":"__domain_gb3yxhowih","schema":"slice","typmod":[]}},{"name":"deployment","type":{"array":false,"kind":"named","name":"__domain_ejq7cmialv","schema":"slice","typmod":[]}}],"kind":"createTable","primaryKey":{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"deployment","withoutOverlaps":false}],"kind":"primaryKey","name":"__writeback_served_pk_pw2fwekjjm"},"secondary":[{"columns":[{"column":"environment","withoutOverlaps":false},{"column":"at","withoutOverlaps":false}],"kind":"unique","name":"__writeback_served_key_environment_at_scdyousa7k"}],"table":{"name":"writeback_served","schema":"slice_den"}}
 				],
 				"ident": "table:slice_den.writeback_served",
 				"kind": "table"
@@ -29906,6 +30205,14 @@
 			},
 			{
 				"after": [
+					"table:slice_den.assign_served"
+				],
+				"ddl": [],
+				"ident": "constraint:slice_den.assign_served.__assign_served_key_environment_at_br2oglxiei",
+				"kind": "unique"
+			},
+			{
+				"after": [
 					"table:slice_den.assign_start_step"
 				],
 				"ddl": [],
@@ -29946,6 +30253,14 @@
 			},
 			{
 				"after": [
+					"table:slice_den.chain_served"
+				],
+				"ddl": [],
+				"ident": "constraint:slice_den.chain_served.__chain_served_key_environment_at_4w4zebp5cc",
+				"kind": "unique"
+			},
+			{
+				"after": [
 					"table:slice_den.chain_start_step"
 				],
 				"ddl": [],
@@ -29982,6 +30297,14 @@
 				],
 				"ddl": [],
 				"ident": "constraint:slice_den.clock_scope.__clock_scope_key_scope_ikor7cy7lf",
+				"kind": "unique"
+			},
+			{
+				"after": [
+					"table:slice_den.clock_served"
+				],
+				"ddl": [],
+				"ident": "constraint:slice_den.clock_served.__clock_served_key_environment_at_hauem2zi7l",
 				"kind": "unique"
 			},
 			{
@@ -30058,6 +30381,14 @@
 			},
 			{
 				"after": [
+					"table:slice_den.fan_served"
+				],
+				"ddl": [],
+				"ident": "constraint:slice_den.fan_served.__fan_served_key_environment_at_vujtfmazkz",
+				"kind": "unique"
+			},
+			{
+				"after": [
 					"table:slice_den.fan_start_scope"
 				],
 				"ddl": [],
@@ -30102,6 +30433,14 @@
 				],
 				"ddl": [],
 				"ident": "constraint:slice_den.retry_scope.__retry_scope_key_scope_cxzylhyf64",
+				"kind": "unique"
+			},
+			{
+				"after": [
+					"table:slice_den.retry_served"
+				],
+				"ddl": [],
+				"ident": "constraint:slice_den.retry_served.__retry_served_key_environment_at_zs4j33ki7m",
 				"kind": "unique"
 			},
 			{
@@ -30178,6 +30517,14 @@
 			},
 			{
 				"after": [
+					"table:slice_den.review_served"
+				],
+				"ddl": [],
+				"ident": "constraint:slice_den.review_served.__review_served_key_environment_at_j2urakxp5h",
+				"kind": "unique"
+			},
+			{
+				"after": [
 					"table:slice_den.review_start_scope"
 				],
 				"ddl": [],
@@ -30226,6 +30573,14 @@
 			},
 			{
 				"after": [
+					"table:slice_den.sync_served"
+				],
+				"ddl": [],
+				"ident": "constraint:slice_den.sync_served.__sync_served_key_environment_at_3kbjxk2orn",
+				"kind": "unique"
+			},
+			{
+				"after": [
 					"table:slice_den.sync_start_step"
 				],
 				"ddl": [],
@@ -30262,6 +30617,14 @@
 				],
 				"ddl": [],
 				"ident": "constraint:slice_den.writeback_scope.__writeback_scope_key_scope_lessf5blgh",
+				"kind": "unique"
+			},
+			{
+				"after": [
+					"table:slice_den.writeback_served"
+				],
+				"ddl": [],
+				"ident": "constraint:slice_den.writeback_served.__writeback_served_key_environment_at_scdyousa7k",
 				"kind": "unique"
 			},
 			{
@@ -62042,6 +62405,7 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:__slice_den",
@@ -62357,6 +62721,7 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:__slice_den",
@@ -62659,6 +63024,7 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:__slice_den",
@@ -63027,6 +63393,7 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:__slice_den",
@@ -63359,6 +63726,7 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:__slice_den",
@@ -63678,6 +64046,7 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:__slice_den",
@@ -64059,6 +64428,7 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:__slice_den",
@@ -64361,6 +64731,7 @@
 			},
 			{
 				"after": [
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"schema:__slice_den",
@@ -66148,6 +66519,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice_den.__assign_assignment_input_mode_qgsuyzj2rf",
@@ -66203,6 +66575,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice.__sha256",
@@ -66756,6 +67129,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice_den.__chain_chain_run_input_feed_tu7p4zezp4",
@@ -66809,6 +67183,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice.__sha256",
@@ -67116,6 +67491,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice_den.clock_kind",
@@ -67163,6 +67539,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_kcvkiq2rj3",
 					"domain:slice.__domain_y5d2qkqlff",
@@ -67433,6 +67810,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_kcvkiq2rj3",
 					"domain:slice.__domain_y5d2qkqlff",
@@ -67993,6 +68371,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice.__sha256",
@@ -68052,6 +68431,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice.__sha256",
@@ -68371,6 +68751,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_kcvkiq2rj3",
 					"domain:slice.__domain_y5d2qkqlff",
@@ -69140,6 +69521,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice_den.retry_kind",
@@ -69187,6 +69569,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice.__sha256",
@@ -69460,6 +69843,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice_den.review_child_kind",
@@ -69511,6 +69895,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice.__sha256",
@@ -69818,6 +70203,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice.__sha256",
@@ -69873,6 +70259,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_kcvkiq2rj3",
 					"domain:slice.__domain_y5d2qkqlff",
@@ -70145,6 +70532,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice_den.writeback_kind",
@@ -70192,6 +70580,7 @@
 			{
 				"after": [
 					"domain:slice.__domain_azhscbpabj",
+					"domain:slice.__domain_ejq7cmialv",
 					"domain:slice.__domain_gb3yxhowih",
 					"domain:slice.__domain_y5d2qkqlff",
 					"domain:slice.__sha256",
@@ -70436,7 +70825,7 @@
 		"publicRevokes": [
 			{"from":[{"kind":"PUBLIC"}],"kind":"revoke","on":{"kind":"SCHEMA","names":["slice","slice_den","slice_seats","__slice_den","__slice","slice_seats__fan_den","slice_seats__review_den"]},"privileges":["ALL"]},
 			{"from":[{"kind":"PUBLIC"}],"kind":"revoke","on":{"kind":"TABLE","names":[{"name":"assign_admitted","schema":"slice_den"},{"name":"__assign_asked_ydsj2i3eaz","schema":"slice_den"},{"name":"__assign_assignment_finish_output_tgx2l6dcwa","schema":"slice_den"},{"name":"__assign_assignment_input_jkityquzjz","schema":"slice_den"},{"name":"__assign_assignment_input_exclude_wqrktw62ew","schema":"slice_den"},{"name":"__assign_assignment_input_mode_nearest_rphbo3zi77","schema":"slice_den"},{"name":"__assign_assignment_input_mode_within_ct54emb5dy","schema":"slice_den"},{"name":"__assign_assignment_input_near_6teditkssg","schema":"slice_den"},{"name":"assign_claim","schema":"slice_den"},{"name":"__assign_decide_input_x2ivfl6dr6","schema":"slice_den"},{"name":"__assign_decide_input_exclude_hsjt7zirht","schema":"slice_den"},{"name":"__assign_decide_input_mode_nearest_cl7wnjtnl6","schema":"slice_den"},{"name":"__assign_decide_input_mode_within_wyrtyk7xxz","schema":"slice_den"},{"name":"__assign_decide_output_lzpgzlkjyw","schema":"slice_den"},{"name":"__assign_decide_output_stage_rest_zhvgamofet","schema":"slice_den"},{"name":"__assign_decide_output_stage_serve_t5rc4e7rkh","schema":"slice_den"},{"name":"__assign_decide_output_weighed_3owmsgm56c","schema":"slice_den"},{"name":"__assign_decide_read_nearest_rpgjzn2izt","schema":"slice_den"},{"name":"__assign_decide_read_nearest_rgphb72gov","schema":"slice_den"},{"name":"__assign_decide_read_seen_imbphpples","schema":"slice_den"},{"name":"__assign_decide_read_seen_74cjs74p4e","schema":"slice_den"},{"name":"assign_done","schema":"slice_den"},{"name":"__assign_embed_input_plsl5oyfme","schema":"slice_den"},{"name":"__assign_embed_input_exclude_jck2tra3om","schema":"slice_den"},{"name":"__assign_embed_input_mode_nearest_arzebnvbjm","schema":"slice_den"},{"name":"__assign_embed_input_mode_within_ngfsonab43","schema":"slice_den"},{"name":"__assign_embed_input_near_jmllazcmpe","schema":"slice_den"},{"name":"__assign_embed_output_outjkqxuwn","schema":"slice_den"},{"name":"assign_ended","schema":"slice_den"},{"name":"assign_exhausted","schema":"slice_den"},{"name":"assign_failed","schema":"slice_den"},{"name":"assign_fenced","schema":"slice_den"},{"name":"assign_finish","schema":"slice_den"},{"name":"assign_held","schema":"slice_den"},{"name":"assign_paused","schema":"slice_den"},{"name":"assign_refusal","schema":"slice_den"},{"name":"assign_requested_with","schema":"slice_den"},{"name":"assign_result","schema":"slice_den"},{"name":"assign_resumed","schema":"slice_den"},{"name":"assign_retry","schema":"slice_den"},{"name":"assign_root","schema":"slice_den"},{"name":"assign_scope","schema":"slice_den"},{"name":"assign_served","schema":"slice_den"},{"name":"assign_skipped","schema":"slice_den"},{"name":"assign_start_step","schema":"slice_den"},{"name":"assign_step","schema":"slice_den"},{"name":"assigned","schema":"slice"},{"name":"audit","schema":"slice_den"},{"name":"built","schema":"slice"},{"name":"chain_admitted","schema":"slice_den"},{"name":"__chain_chain_run_finish_output_c5x6npov3q","schema":"slice_den"},{"name":"__chain_chain_run_input_bmdsmqbrk2","schema":"slice_den"},{"name":"chain_claim","schema":"slice_den"},{"name":"chain_done","schema":"slice_den"},{"name":"chain_ended","schema":"slice_den"},{"name":"chain_exhausted","schema":"slice_den"},{"name":"chain_failed","schema":"slice_den"},{"name":"chain_fenced","schema":"slice_den"},{"name":"chain_finish","schema":"slice_den"},{"name":"chain_held","schema":"slice_den"},{"name":"__chain_next_hix6yqf25z","schema":"slice_den"},{"name":"__chain_ordered_finish_output_v4b6b7jaop","schema":"slice_den"},{"name":"__chain_ordered_input_tlj4ihbubo","schema":"slice_den"},{"name":"__chain_page_input_kbmuk2fo2o","schema":"slice_den"},{"name":"__chain_page_input_after_lml64urvyw","schema":"slice_den"},{"name":"__chain_page_output_ar56neu7kw","schema":"slice_den"},{"name":"__chain_page_output_next_ettneiluga","schema":"slice_den"},{"name":"__chain_page_read_earlier_33grnly7mg","schema":"slice_den"},{"name":"__chain_page_read_earlier_z5dqatdfnb","schema":"slice_den"},{"name":"__chain_page_read_tree_mt76djloc5","schema":"slice_den"},{"name":"__chain_page_read_tree_items_first_noxho2nj7m","schema":"slice_den"},{"name":"__chain_page_read_tree_items_57d6r2rrdd","schema":"slice_den"},{"name":"__chain_page_read_tree_nd6esoa3d3","schema":"slice_den"},{"name":"__chain_page_read_weights_fcely5x3ye","schema":"slice_den"},{"name":"__chain_page_read_weights_as4vhffas4","schema":"slice_den"},{"name":"chain_paused","schema":"slice_den"},{"name":"chain_refusal","schema":"slice_den"},{"name":"chain_requested_with","schema":"slice_den"},{"name":"chain_result","schema":"slice_den"},{"name":"chain_resumed","schema":"slice_den"},{"name":"chain_retry","schema":"slice_den"},{"name":"chain_root","schema":"slice_den"},{"name":"chain_scope","schema":"slice_den"},{"name":"chain_served","schema":"slice_den"},{"name":"chain_skipped","schema":"slice_den"},{"name":"chain_start_step","schema":"slice_den"},{"name":"chain_step","schema":"slice_den"},{"name":"chimed","schema":"slice"},{"name":"clock_admitted","schema":"slice_den"},{"name":"__clock_chime_input_nc7szz5fdz","schema":"slice_den"},{"name":"__clock_chime_output_yk3jszl3nz","schema":"slice_den"},{"name":"clock_claim","schema":"slice_den"},{"name":"__clock_close_input_h75u27cqtv","schema":"slice_den"},{"name":"__clock_close_output_eburj7fb27","schema":"slice_den"},{"name":"clock_done","schema":"slice_den"},{"name":"clock_ended","schema":"slice_den"},{"name":"clock_exhausted","schema":"slice_den"},{"name":"clock_failed","schema":"slice_den"},{"name":"clock_fenced","schema":"slice_den"},{"name":"clock_finish","schema":"slice_den"},{"name":"clock_held","schema":"slice_den"},{"name":"__clock_hourly_finish_output_4z7ppwlpey","schema":"slice_den"},{"name":"__clock_hourly_input_nq4knj5mda","schema":"slice_den"},{"name":"__clock_hourly_key_ntq5bjzb5f","schema":"slice_den"},{"name":"clock_paused","schema":"slice_den"},{"name":"clock_refusal","schema":"slice_den"},{"name":"clock_requested_with","schema":"slice_den"},{"name":"clock_result","schema":"slice_den"},{"name":"clock_resumed","schema":"slice_den"},{"name":"clock_retry","schema":"slice_den"},{"name":"clock_root","schema":"slice_den"},{"name":"clock_scope","schema":"slice_den"},{"name":"clock_served","schema":"slice_den"},{"name":"__clock_sitting_finish_output_fwh455o2k3","schema":"slice_den"},{"name":"__clock_sitting_input_rjgg4hnzuz","schema":"slice_den"},{"name":"clock_skipped","schema":"slice_den"},{"name":"clock_start_step","schema":"slice_den"},{"name":"clock_step","schema":"slice_den"},{"name":"concluded","schema":"slice"},{"name":"copied","schema":"slice"},{"name":"cursor","schema":"slice"},{"name":"delivered","schema":"slice"},{"name":"fan_admitted","schema":"slice_den"},{"name":"__fan_batch_finish_output_w3ybhcpn32","schema":"slice_den"},{"name":"__fan_batch_input_g7ltcwxihg","schema":"slice_den"},{"name":"fan_claim","schema":"slice_den"},{"name":"fan_done","schema":"slice_den"},{"name":"__fan_dust_input_nl5ryyxwda","schema":"slice_den"},{"name":"__fan_dust_output_g3a5zvfwyn","schema":"slice_den"},{"name":"fan_ended","schema":"slice_den"},{"name":"fan_exclusive","schema":"slice_den"},{"name":"fan_exclusive_key","schema":"slice_den"},{"name":"fan_exhausted","schema":"slice_den"},{"name":"fan_failed","schema":"slice_den"},{"name":"__fan_fan_run_finish_output_tihwjhg4ga","schema":"slice_den"},{"name":"__fan_fan_run_input_lbk743wucv","schema":"slice_den"},{"name":"fan_fenced","schema":"slice_den"},{"name":"fan_finish","schema":"slice_den"},{"name":"fan_held","schema":"slice_den"},{"name":"fan_hold","schema":"slice_den"},{"name":"__fan_mop_input_dygkjxsbxg","schema":"slice_den"},{"name":"__fan_mop_output_tpbr6xzihr","schema":"slice_den"},{"name":"fan_paused","schema":"slice_den"},{"name":"fan_refusal","schema":"slice_den"},{"name":"fan_released","schema":"slice_den"},{"name":"fan_requested_with","schema":"slice_den"},{"name":"fan_result","schema":"slice_den"},{"name":"fan_resumed","schema":"slice_den"},{"name":"fan_retry","schema":"slice_den"},{"name":"fan_root","schema":"slice_den"},{"name":"fan_scope","schema":"slice_den"},{"name":"fan_served","schema":"slice_den"},{"name":"fan_skipped","schema":"slice_den"},{"name":"__fan_square_input_nrma7ymfpq","schema":"slice_den"},{"name":"__fan_square_output_gjyqmfzpg4","schema":"slice_den"},{"name":"fan_start_scope","schema":"slice_den"},{"name":"fan_start_step","schema":"slice_den"},{"name":"fan_step","schema":"slice_den"},{"name":"__fan_sweep_finish_output_x6kmrogoe4","schema":"slice_den"},{"name":"__fan_sweep_input_zh2fwcaxpj","schema":"slice_den"},{"name":"__fan_wanted_finish_output_fbbbpc7sk2","schema":"slice_den"},{"name":"__fan_wanted_input_chczog66p4","schema":"slice_den"},{"name":"__fan_wanted_key_zqopchzdok","schema":"slice_den"},{"name":"fan_within","schema":"slice_den"},{"name":"heard","schema":"slice"},{"name":"item","schema":"slice"},{"name":"order","schema":"slice"},{"name":"passage","schema":"slice"},{"name":"retry_admitted","schema":"slice_den"},{"name":"__retry_brittle_input_zxa27dfpcf","schema":"slice_den"},{"name":"__retry_brittle_output_bvdj5xglgr","schema":"slice_den"},{"name":"retry_claim","schema":"slice_den"},{"name":"retry_done","schema":"slice_den"},{"name":"retry_ended","schema":"slice_den"},{"name":"retry_exhausted","schema":"slice_den"},{"name":"retry_failed","schema":"slice_den"},{"name":"retry_fenced","schema":"slice_den"},{"name":"retry_finish","schema":"slice_den"},{"name":"retry_held","schema":"slice_den"},{"name":"__retry_ladders_finish_output_lamvpr56cy","schema":"slice_den"},{"name":"__retry_ladders_input_kwlnpvmkji","schema":"slice_den"},{"name":"__retry_patient_input_jgz2ypwo6h","schema":"slice_den"},{"name":"__retry_patient_output_4efhqtb55s","schema":"slice_den"},{"name":"retry_paused","schema":"slice_den"},{"name":"__retry_polite_input_i6nfplmbrq","schema":"slice_den"},{"name":"__retry_polite_output_5gkkilaesu","schema":"slice_den"},{"name":"retry_refusal","schema":"slice_den"},{"name":"retry_requested_with","schema":"slice_den"},{"name":"retry_result","schema":"slice_den"},{"name":"retry_resumed","schema":"slice_den"},{"name":"retry_retry","schema":"slice_den"},{"name":"retry_root","schema":"slice_den"},{"name":"retry_scope","schema":"slice_den"},{"name":"retry_served","schema":"slice_den"},{"name":"retry_skipped","schema":"slice_den"},{"name":"retry_start_step","schema":"slice_den"},{"name":"__retry_steadfast_input_ktw6jkjsgs","schema":"slice_den"},{"name":"__retry_steadfast_output_mluqjs7euo","schema":"slice_den"},{"name":"retry_step","schema":"slice_den"},{"name":"__retry_throttled_finish_output_km4aldifvp","schema":"slice_den"},{"name":"__retry_throttled_input_khzxxl3wcp","schema":"slice_den"},{"name":"__retry_unhurried_finish_output_tvybo25flf","schema":"slice_den"},{"name":"__retry_unhurried_input_2o2io4czfn","schema":"slice_den"},{"name":"review_admitted","schema":"slice_den"},{"name":"__review_analyze_input_ihh24uynlq","schema":"slice_den"},{"name":"__review_analyze_output_q7frt4d7gx","schema":"slice_den"},{"name":"review_claim","schema":"slice_den"},{"name":"review_done","schema":"slice_den"},{"name":"review_ended","schema":"slice_den"},{"name":"review_exhausted","schema":"slice_den"},{"name":"review_failed","schema":"slice_den"},{"name":"review_fenced","schema":"slice_den"},{"name":"review_finish","schema":"slice_den"},{"name":"__review_gather_input_ctew4fh6k4","schema":"slice_den"},{"name":"__review_gather_input_sizes_bcltwv6ebr","schema":"slice_den"},{"name":"__review_gather_output_wu55xueycd","schema":"slice_den"},{"name":"review_held","schema":"slice_den"},{"name":"review_hold","schema":"slice_den"},{"name":"review_paused","schema":"slice_den"},{"name":"__review_questions_finish_output_fzoucv66df","schema":"slice_den"},{"name":"__review_questions_input_mdxrdossfi","schema":"slice_den"},{"name":"review_refusal","schema":"slice_den"},{"name":"review_requested_with","schema":"slice_den"},{"name":"review_result","schema":"slice_den"},{"name":"review_resumed","schema":"slice_den"},{"name":"review_retry","schema":"slice_den"},{"name":"__review_review_run_finish_output_t6i22fh3a6","schema":"slice_den"},{"name":"__review_review_run_input_jzp47telwo","schema":"slice_den"},{"name":"__review_review_run_input_sizes_cuh2lwogrl","schema":"slice_den"},{"name":"review_root","schema":"slice_den"},{"name":"__review_save_input_co47sfi2mr","schema":"slice_den"},{"name":"__review_save_output_lyuy6h4srf","schema":"slice_den"},{"name":"__review_saved_5iq7m2fmyr","schema":"slice_den"},{"name":"review_scope","schema":"slice_den"},{"name":"review_served","schema":"slice_den"},{"name":"review_skipped","schema":"slice_den"},{"name":"__review_split_ggs6ku5tr5","schema":"slice_den"},{"name":"review_start_scope","schema":"slice_den"},{"name":"review_start_step","schema":"slice_den"},{"name":"review_step","schema":"slice_den"},{"name":"review_within","schema":"slice_den"},{"name":"reviewed","schema":"slice"},{"name":"seen","schema":"slice"},{"name":"settled","schema":"slice"},{"name":"summary","schema":"slice"},{"name":"sync_admitted","schema":"slice_den"},{"name":"__sync_build_input_2ax6pwgsaz","schema":"slice_den"},{"name":"__sync_build_output_q4gdmteauj","schema":"slice_den"},{"name":"sync_claim","schema":"slice_den"},{"name":"__sync_copy_input_wrlz7dd6wx","schema":"slice_den"},{"name":"__sync_copy_output_bgyc3dxoz3","schema":"slice_den"},{"name":"sync_done","schema":"slice_den"},{"name":"sync_ended","schema":"slice_den"},{"name":"sync_exclusive","schema":"slice_den"},{"name":"sync_exclusive_key","schema":"slice_den"},{"name":"sync_exhausted","schema":"slice_den"},{"name":"sync_failed","schema":"slice_den"},{"name":"sync_fenced","schema":"slice_den"},{"name":"sync_finish","schema":"slice_den"},{"name":"__sync_gold_finish_output_bli5mgqtdu","schema":"slice_den"},{"name":"__sync_gold_input_3odt2l5j2i","schema":"slice_den"},{"name":"sync_held","schema":"slice_den"},{"name":"sync_paused","schema":"slice_den"},{"name":"sync_refusal","schema":"slice_den"},{"name":"sync_released","schema":"slice_den"},{"name":"sync_requested_with","schema":"slice_den"},{"name":"sync_result","schema":"slice_den"},{"name":"sync_resumed","schema":"slice_den"},{"name":"sync_retry","schema":"slice_den"},{"name":"sync_root","schema":"slice_den"},{"name":"sync_scope","schema":"slice_den"},{"name":"sync_served","schema":"slice_den"},{"name":"sync_skipped","schema":"slice_den"},{"name":"sync_start_step","schema":"slice_den"},{"name":"sync_step","schema":"slice_den"},{"name":"__sync_sync_run_finish_output_h7vi6bsoxq","schema":"slice_den"},{"name":"__sync_sync_run_input_qo4lf3kyiy","schema":"slice_den"},{"name":"tally","schema":"slice"},{"name":"want","schema":"slice"},{"name":"weight","schema":"slice"},{"name":"writeback_admitted","schema":"slice_den"},{"name":"writeback_claim","schema":"slice_den"},{"name":"__writeback_deliver_input_ka7ox24nbt","schema":"slice_den"},{"name":"__writeback_deliver_output_qjzukfor3j","schema":"slice_den"},{"name":"writeback_done","schema":"slice_den"},{"name":"writeback_ended","schema":"slice_den"},{"name":"writeback_exhausted","schema":"slice_den"},{"name":"writeback_failed","schema":"slice_den"},{"name":"writeback_fenced","schema":"slice_den"},{"name":"writeback_finish","schema":"slice_den"},{"name":"writeback_held","schema":"slice_den"},{"name":"writeback_paused","schema":"slice_den"},{"name":"writeback_refusal","schema":"slice_den"},{"name":"writeback_requested_with","schema":"slice_den"},{"name":"writeback_result","schema":"slice_den"},{"name":"writeback_resumed","schema":"slice_den"},{"name":"writeback_retry","schema":"slice_den"},{"name":"writeback_root","schema":"slice_den"},{"name":"writeback_scope","schema":"slice_den"},{"name":"writeback_served","schema":"slice_den"},{"name":"writeback_skipped","schema":"slice_den"},{"name":"writeback_start_step","schema":"slice_den"},{"name":"writeback_step","schema":"slice_den"},{"name":"__writeback_writeback_finish_output_ckitnszwtc","schema":"slice_den"},{"name":"__writeback_writeback_input_zalrrn5ggs","schema":"slice_den"},{"name":"assign_admitted","schema":"__slice_den"},{"name":"__assign_asked_5rexkaff4y","schema":"__slice_den"},{"name":"__assign_assignment_finish_output_vmzznq64gj","schema":"__slice_den"},{"name":"__assign_assignment_input_lsywk53wce","schema":"__slice_den"},{"name":"__assign_assignment_input_exclude_s73dwlchwf","schema":"__slice_den"},{"name":"__assign_assignment_input_mode_nearest_fsoxous4jk","schema":"__slice_den"},{"name":"__assign_assignment_input_mode_within_p65z522bja","schema":"__slice_den"},{"name":"__assign_assignment_input_near_pur3ox4six","schema":"__slice_den"},{"name":"assign_claim","schema":"__slice_den"},{"name":"__assign_decide_input_mq7tjlhiqm","schema":"__slice_den"},{"name":"__assign_decide_input_exclude_dekejeu7t3","schema":"__slice_den"},{"name":"__assign_decide_input_mode_nearest_mrjuvdz7yq","schema":"__slice_den"},{"name":"__assign_decide_input_mode_within_pn6egu3bcm","schema":"__slice_den"},{"name":"__assign_decide_output_ei23llh76f","schema":"__slice_den"},{"name":"__assign_decide_output_stage_rest_z7marmyooe","schema":"__slice_den"},{"name":"__assign_decide_output_stage_serve_j6zhqrh3tf","schema":"__slice_den"},{"name":"__assign_decide_output_weighed_jegbamf4xg","schema":"__slice_den"},{"name":"__assign_decide_read_nearest_4wlfurrjbr","schema":"__slice_den"},{"name":"__assign_decide_read_nearest_7p37srsy2d","schema":"__slice_den"},{"name":"__assign_decide_read_seen_464rzyvk6z","schema":"__slice_den"},{"name":"__assign_decide_read_seen_ihtnxvvg3s","schema":"__slice_den"},{"name":"assign_done","schema":"__slice_den"},{"name":"__assign_embed_input_qe7bmwbzgk","schema":"__slice_den"},{"name":"__assign_embed_input_exclude_htjy3bnieo","schema":"__slice_den"},{"name":"__assign_embed_input_mode_nearest_l473yulorz","schema":"__slice_den"},{"name":"__assign_embed_input_mode_within_rogyqvnnve","schema":"__slice_den"},{"name":"__assign_embed_input_near_rqmgp5hkof","schema":"__slice_den"},{"name":"__assign_embed_output_wwf3grsclj","schema":"__slice_den"},{"name":"assign_ended","schema":"__slice_den"},{"name":"assign_exhausted","schema":"__slice_den"},{"name":"assign_failed","schema":"__slice_den"},{"name":"assign_fenced","schema":"__slice_den"},{"name":"assign_finish","schema":"__slice_den"},{"name":"assign_held","schema":"__slice_den"},{"name":"assign_paused","schema":"__slice_den"},{"name":"assign_refusal","schema":"__slice_den"},{"name":"assign_requested_with","schema":"__slice_den"},{"name":"assign_result","schema":"__slice_den"},{"name":"assign_resumed","schema":"__slice_den"},{"name":"assign_retry","schema":"__slice_den"},{"name":"assign_root","schema":"__slice_den"},{"name":"assign_scope","schema":"__slice_den"},{"name":"assign_served","schema":"__slice_den"},{"name":"assign_skipped","schema":"__slice_den"},{"name":"assign_start_step","schema":"__slice_den"},{"name":"assign_step","schema":"__slice_den"},{"name":"assigned","schema":"__slice"},{"name":"audit","schema":"__slice_den"},{"name":"built","schema":"__slice"},{"name":"chain_admitted","schema":"__slice_den"},{"name":"__chain_chain_run_finish_output_3qht6gjsqg","schema":"__slice_den"},{"name":"__chain_chain_run_input_n4m5mx3ehn","schema":"__slice_den"},{"name":"chain_claim","schema":"__slice_den"},{"name":"chain_done","schema":"__slice_den"},{"name":"chain_ended","schema":"__slice_den"},{"name":"chain_exhausted","schema":"__slice_den"},{"name":"chain_failed","schema":"__slice_den"},{"name":"chain_fenced","schema":"__slice_den"},{"name":"chain_finish","schema":"__slice_den"},{"name":"chain_held","schema":"__slice_den"},{"name":"__chain_next_gvzpsk3aog","schema":"__slice_den"},{"name":"__chain_ordered_finish_output_xcg23roq7b","schema":"__slice_den"},{"name":"__chain_ordered_input_zjofndphkd","schema":"__slice_den"},{"name":"__chain_page_input_n2wxdimvu4","schema":"__slice_den"},{"name":"__chain_page_input_after_4jftkrqy47","schema":"__slice_den"},{"name":"__chain_page_output_ycutffmuhv","schema":"__slice_den"},{"name":"__chain_page_output_next_y33dlfjyiy","schema":"__slice_den"},{"name":"__chain_page_read_earlier_taatxm7clo","schema":"__slice_den"},{"name":"__chain_page_read_earlier_wgak3f3vm6","schema":"__slice_den"},{"name":"__chain_page_read_tree_aufzv2ynay","schema":"__slice_den"},{"name":"__chain_page_read_tree_items_first_lwzoraiyj7","schema":"__slice_den"},{"name":"__chain_page_read_tree_items_pv2o2o45iv","schema":"__slice_den"},{"name":"__chain_page_read_tree_bx5wgrzj3z","schema":"__slice_den"},{"name":"__chain_page_read_weights_ksi3s6acwt","schema":"__slice_den"},{"name":"__chain_page_read_weights_64rnqhgibn","schema":"__slice_den"},{"name":"chain_paused","schema":"__slice_den"},{"name":"chain_refusal","schema":"__slice_den"},{"name":"chain_requested_with","schema":"__slice_den"},{"name":"chain_result","schema":"__slice_den"},{"name":"chain_resumed","schema":"__slice_den"},{"name":"chain_retry","schema":"__slice_den"},{"name":"chain_root","schema":"__slice_den"},{"name":"chain_scope","schema":"__slice_den"},{"name":"chain_served","schema":"__slice_den"},{"name":"chain_skipped","schema":"__slice_den"},{"name":"chain_start_step","schema":"__slice_den"},{"name":"chain_step","schema":"__slice_den"},{"name":"chimed","schema":"__slice"},{"name":"clock_admitted","schema":"__slice_den"},{"name":"__clock_chime_input_3tugabwvwi","schema":"__slice_den"},{"name":"__clock_chime_output_2q332rujr2","schema":"__slice_den"},{"name":"clock_claim","schema":"__slice_den"},{"name":"__clock_close_input_uv2ngtkxa4","schema":"__slice_den"},{"name":"__clock_close_output_z6e74ccuzv","schema":"__slice_den"},{"name":"clock_done","schema":"__slice_den"},{"name":"clock_ended","schema":"__slice_den"},{"name":"clock_exhausted","schema":"__slice_den"},{"name":"clock_failed","schema":"__slice_den"},{"name":"clock_fenced","schema":"__slice_den"},{"name":"clock_finish","schema":"__slice_den"},{"name":"clock_held","schema":"__slice_den"},{"name":"__clock_hourly_finish_output_6vu5kthqnc","schema":"__slice_den"},{"name":"__clock_hourly_input_dxuojkrov4","schema":"__slice_den"},{"name":"__clock_hourly_key_pckzljbr76","schema":"__slice_den"},{"name":"clock_paused","schema":"__slice_den"},{"name":"clock_refusal","schema":"__slice_den"},{"name":"clock_requested_with","schema":"__slice_den"},{"name":"clock_result","schema":"__slice_den"},{"name":"clock_resumed","schema":"__slice_den"},{"name":"clock_retry","schema":"__slice_den"},{"name":"clock_root","schema":"__slice_den"},{"name":"clock_scope","schema":"__slice_den"},{"name":"clock_served","schema":"__slice_den"},{"name":"__clock_sitting_finish_output_eiwzambgu5","schema":"__slice_den"},{"name":"__clock_sitting_input_zxsc72qv3v","schema":"__slice_den"},{"name":"clock_skipped","schema":"__slice_den"},{"name":"clock_start_step","schema":"__slice_den"},{"name":"clock_step","schema":"__slice_den"},{"name":"concluded","schema":"__slice"},{"name":"copied","schema":"__slice"},{"name":"cursor","schema":"__slice"},{"name":"delivered","schema":"__slice"},{"name":"fan_admitted","schema":"__slice_den"},{"name":"__fan_batch_finish_output_apuis6scdp","schema":"__slice_den"},{"name":"__fan_batch_input_allg6ywyyj","schema":"__slice_den"},{"name":"fan_claim","schema":"__slice_den"},{"name":"fan_done","schema":"__slice_den"},{"name":"__fan_dust_input_jfqmrbvwme","schema":"__slice_den"},{"name":"__fan_dust_output_3prgvh5vl6","schema":"__slice_den"},{"name":"fan_ended","schema":"__slice_den"},{"name":"fan_exclusive","schema":"__slice_den"},{"name":"fan_exclusive_key","schema":"__slice_den"},{"name":"fan_exhausted","schema":"__slice_den"},{"name":"fan_failed","schema":"__slice_den"},{"name":"__fan_fan_run_finish_output_qeanoktsa2","schema":"__slice_den"},{"name":"__fan_fan_run_input_o65lvvtgcm","schema":"__slice_den"},{"name":"fan_fenced","schema":"__slice_den"},{"name":"fan_finish","schema":"__slice_den"},{"name":"fan_held","schema":"__slice_den"},{"name":"fan_hold","schema":"__slice_den"},{"name":"__fan_mop_input_g4kp4gv2eh","schema":"__slice_den"},{"name":"__fan_mop_output_tkiq3rfveq","schema":"__slice_den"},{"name":"fan_paused","schema":"__slice_den"},{"name":"fan_refusal","schema":"__slice_den"},{"name":"fan_released","schema":"__slice_den"},{"name":"fan_requested_with","schema":"__slice_den"},{"name":"fan_result","schema":"__slice_den"},{"name":"fan_resumed","schema":"__slice_den"},{"name":"fan_retry","schema":"__slice_den"},{"name":"fan_root","schema":"__slice_den"},{"name":"fan_scope","schema":"__slice_den"},{"name":"fan_served","schema":"__slice_den"},{"name":"fan_skipped","schema":"__slice_den"},{"name":"__fan_square_input_fsqulmyzya","schema":"__slice_den"},{"name":"__fan_square_output_odg2wd327a","schema":"__slice_den"},{"name":"fan_start_scope","schema":"__slice_den"},{"name":"fan_start_step","schema":"__slice_den"},{"name":"fan_step","schema":"__slice_den"},{"name":"__fan_sweep_finish_output_pmvs3dyjdc","schema":"__slice_den"},{"name":"__fan_sweep_input_zjpy346jix","schema":"__slice_den"},{"name":"__fan_wanted_finish_output_lpsyic5hpa","schema":"__slice_den"},{"name":"__fan_wanted_input_yvtwle23oh","schema":"__slice_den"},{"name":"__fan_wanted_key_ma4fqkasze","schema":"__slice_den"},{"name":"fan_within","schema":"__slice_den"},{"name":"heard","schema":"__slice"},{"name":"item","schema":"__slice"},{"name":"order","schema":"__slice"},{"name":"passage","schema":"__slice"},{"name":"retry_admitted","schema":"__slice_den"},{"name":"__retry_brittle_input_nude4kqvsy","schema":"__slice_den"},{"name":"__retry_brittle_output_bsjmrx3bjd","schema":"__slice_den"},{"name":"retry_claim","schema":"__slice_den"},{"name":"retry_done","schema":"__slice_den"},{"name":"retry_ended","schema":"__slice_den"},{"name":"retry_exhausted","schema":"__slice_den"},{"name":"retry_failed","schema":"__slice_den"},{"name":"retry_fenced","schema":"__slice_den"},{"name":"retry_finish","schema":"__slice_den"},{"name":"retry_held","schema":"__slice_den"},{"name":"__retry_ladders_finish_output_izfhhwcjf7","schema":"__slice_den"},{"name":"__retry_ladders_input_7jhwg2fejv","schema":"__slice_den"},{"name":"__retry_patient_input_lamo36zgms","schema":"__slice_den"},{"name":"__retry_patient_output_7l2gwafmdt","schema":"__slice_den"},{"name":"retry_paused","schema":"__slice_den"},{"name":"__retry_polite_input_pvo53f6zv3","schema":"__slice_den"},{"name":"__retry_polite_output_xnmxlnasop","schema":"__slice_den"},{"name":"retry_refusal","schema":"__slice_den"},{"name":"retry_requested_with","schema":"__slice_den"},{"name":"retry_result","schema":"__slice_den"},{"name":"retry_resumed","schema":"__slice_den"},{"name":"retry_retry","schema":"__slice_den"},{"name":"retry_root","schema":"__slice_den"},{"name":"retry_scope","schema":"__slice_den"},{"name":"retry_served","schema":"__slice_den"},{"name":"retry_skipped","schema":"__slice_den"},{"name":"retry_start_step","schema":"__slice_den"},{"name":"__retry_steadfast_input_7zu6kymb2m","schema":"__slice_den"},{"name":"__retry_steadfast_output_2b3thawsw3","schema":"__slice_den"},{"name":"retry_step","schema":"__slice_den"},{"name":"__retry_throttled_finish_output_oh6nf7svvh","schema":"__slice_den"},{"name":"__retry_throttled_input_ohn3datahq","schema":"__slice_den"},{"name":"__retry_unhurried_finish_output_emakxf3ts2","schema":"__slice_den"},{"name":"__retry_unhurried_input_m7vmne5cca","schema":"__slice_den"},{"name":"review_admitted","schema":"__slice_den"},{"name":"__review_analyze_input_3or5on7gjq","schema":"__slice_den"},{"name":"__review_analyze_output_rrlfcr6frk","schema":"__slice_den"},{"name":"review_claim","schema":"__slice_den"},{"name":"review_done","schema":"__slice_den"},{"name":"review_ended","schema":"__slice_den"},{"name":"review_exhausted","schema":"__slice_den"},{"name":"review_failed","schema":"__slice_den"},{"name":"review_fenced","schema":"__slice_den"},{"name":"review_finish","schema":"__slice_den"},{"name":"__review_gather_input_pckicpaipu","schema":"__slice_den"},{"name":"__review_gather_input_sizes_avc5skrpcw","schema":"__slice_den"},{"name":"__review_gather_output_wvatxq36da","schema":"__slice_den"},{"name":"review_held","schema":"__slice_den"},{"name":"review_hold","schema":"__slice_den"},{"name":"review_paused","schema":"__slice_den"},{"name":"__review_questions_finish_output_m7lqqwz4rj","schema":"__slice_den"},{"name":"__review_questions_input_qzyahsamtt","schema":"__slice_den"},{"name":"review_refusal","schema":"__slice_den"},{"name":"review_requested_with","schema":"__slice_den"},{"name":"review_result","schema":"__slice_den"},{"name":"review_resumed","schema":"__slice_den"},{"name":"review_retry","schema":"__slice_den"},{"name":"__review_review_run_finish_output_abx4i3b4gi","schema":"__slice_den"},{"name":"__review_review_run_input_f2n4ohz4dh","schema":"__slice_den"},{"name":"__review_review_run_input_sizes_ohz5lwk6iy","schema":"__slice_den"},{"name":"review_root","schema":"__slice_den"},{"name":"__review_save_input_y7djhj264v","schema":"__slice_den"},{"name":"__review_save_output_ylyfyellhe","schema":"__slice_den"},{"name":"__review_saved_kzovhjis3k","schema":"__slice_den"},{"name":"review_scope","schema":"__slice_den"},{"name":"review_served","schema":"__slice_den"},{"name":"review_skipped","schema":"__slice_den"},{"name":"__review_split_dainnyfuqc","schema":"__slice_den"},{"name":"review_start_scope","schema":"__slice_den"},{"name":"review_start_step","schema":"__slice_den"},{"name":"review_step","schema":"__slice_den"},{"name":"review_within","schema":"__slice_den"},{"name":"reviewed","schema":"__slice"},{"name":"seen","schema":"__slice"},{"name":"settled","schema":"__slice"},{"name":"summary","schema":"__slice"},{"name":"sync_admitted","schema":"__slice_den"},{"name":"__sync_build_input_a6ls3kzrrv","schema":"__slice_den"},{"name":"__sync_build_output_t7krmj62gx","schema":"__slice_den"},{"name":"sync_claim","schema":"__slice_den"},{"name":"__sync_copy_input_ryjqwf7tlk","schema":"__slice_den"},{"name":"__sync_copy_output_tlzppzk36t","schema":"__slice_den"},{"name":"sync_done","schema":"__slice_den"},{"name":"sync_ended","schema":"__slice_den"},{"name":"sync_exclusive","schema":"__slice_den"},{"name":"sync_exclusive_key","schema":"__slice_den"},{"name":"sync_exhausted","schema":"__slice_den"},{"name":"sync_failed","schema":"__slice_den"},{"name":"sync_fenced","schema":"__slice_den"},{"name":"sync_finish","schema":"__slice_den"},{"name":"__sync_gold_finish_output_xumzee64lc","schema":"__slice_den"},{"name":"__sync_gold_input_qnguek3ynf","schema":"__slice_den"},{"name":"sync_held","schema":"__slice_den"},{"name":"sync_paused","schema":"__slice_den"},{"name":"sync_refusal","schema":"__slice_den"},{"name":"sync_released","schema":"__slice_den"},{"name":"sync_requested_with","schema":"__slice_den"},{"name":"sync_result","schema":"__slice_den"},{"name":"sync_resumed","schema":"__slice_den"},{"name":"sync_retry","schema":"__slice_den"},{"name":"sync_root","schema":"__slice_den"},{"name":"sync_scope","schema":"__slice_den"},{"name":"sync_served","schema":"__slice_den"},{"name":"sync_skipped","schema":"__slice_den"},{"name":"sync_start_step","schema":"__slice_den"},{"name":"sync_step","schema":"__slice_den"},{"name":"__sync_sync_run_finish_output_uei45snd7k","schema":"__slice_den"},{"name":"__sync_sync_run_input_tb7xtbitmc","schema":"__slice_den"},{"name":"tally","schema":"__slice"},{"name":"want","schema":"__slice"},{"name":"weight","schema":"__slice"},{"name":"writeback_admitted","schema":"__slice_den"},{"name":"writeback_claim","schema":"__slice_den"},{"name":"__writeback_deliver_input_lin3i5xcbh","schema":"__slice_den"},{"name":"__writeback_deliver_output_5jp5hfnsdl","schema":"__slice_den"},{"name":"writeback_done","schema":"__slice_den"},{"name":"writeback_ended","schema":"__slice_den"},{"name":"writeback_exhausted","schema":"__slice_den"},{"name":"writeback_failed","schema":"__slice_den"},{"name":"writeback_fenced","schema":"__slice_den"},{"name":"writeback_finish","schema":"__slice_den"},{"name":"writeback_held","schema":"__slice_den"},{"name":"writeback_paused","schema":"__slice_den"},{"name":"writeback_refusal","schema":"__slice_den"},{"name":"writeback_requested_with","schema":"__slice_den"},{"name":"writeback_result","schema":"__slice_den"},{"name":"writeback_resumed","schema":"__slice_den"},{"name":"writeback_retry","schema":"__slice_den"},{"name":"writeback_root","schema":"__slice_den"},{"name":"writeback_scope","schema":"__slice_den"},{"name":"writeback_served","schema":"__slice_den"},{"name":"writeback_skipped","schema":"__slice_den"},{"name":"writeback_start_step","schema":"__slice_den"},{"name":"writeback_step","schema":"__slice_den"},{"name":"__writeback_writeback_finish_output_nlkgrju4r7","schema":"__slice_den"},{"name":"__writeback_writeback_input_dq6ignhwtw","schema":"__slice_den"},{"name":"fan_live","schema":"slice_seats__fan_den"},{"name":"review_live","schema":"slice_seats__review_den"}]},"privileges":["ALL"]},
-			{"from":[{"kind":"PUBLIC"}],"kind":"revoke","on":{"kind":"DOMAIN","names":[{"name":"__sha256","schema":"slice"},{"name":"__assign_assignment_input_mode_qgsuyzj2rf","schema":"slice_den"},{"name":"__assign_decide_input_mode_uc225m6nfx","schema":"slice_den"},{"name":"__assign_decide_output_stage_h6m76hjspn","schema":"slice_den"},{"name":"__assign_embed_input_mode_kmqv2n54cy","schema":"slice_den"},{"name":"assign_kind","schema":"slice_den"},{"name":"assign_outcome","schema":"slice_den"},{"name":"assign_pausable","schema":"slice_den"},{"name":"assign_retry_why","schema":"slice_den"},{"name":"assign_root_kind","schema":"slice_den"},{"name":"__chain_chain_run_input_feed_tu7p4zezp4","schema":"slice_den"},{"name":"chain_kind","schema":"slice_den"},{"name":"__chain_ordered_input_feed_mnwz7hkicc","schema":"slice_den"},{"name":"chain_outcome","schema":"slice_den"},{"name":"__chain_page_input_feed_3lfpnabckm","schema":"slice_den"},{"name":"chain_pausable","schema":"slice_den"},{"name":"chain_retry_why","schema":"slice_den"},{"name":"chain_root_kind","schema":"slice_den"},{"name":"clock_kind","schema":"slice_den"},{"name":"clock_outcome","schema":"slice_den"},{"name":"clock_pausable","schema":"slice_den"},{"name":"clock_retry_why","schema":"slice_den"},{"name":"clock_root_kind","schema":"slice_den"},{"name":"fan_child_kind","schema":"slice_den"},{"name":"fan_kind","schema":"slice_den"},{"name":"fan_outcome","schema":"slice_den"},{"name":"fan_pausable","schema":"slice_den"},{"name":"fan_resource","schema":"slice_den"},{"name":"fan_retry_why","schema":"slice_den"},{"name":"fan_root_kind","schema":"slice_den"},{"name":"feed","schema":"slice"},{"name":"retry_kind","schema":"slice_den"},{"name":"retry_outcome","schema":"slice_den"},{"name":"retry_pausable","schema":"slice_den"},{"name":"retry_retry_why","schema":"slice_den"},{"name":"retry_root_kind","schema":"slice_den"},{"name":"review_child_kind","schema":"slice_den"},{"name":"review_kind","schema":"slice_den"},{"name":"review_outcome","schema":"slice_den"},{"name":"review_pausable","schema":"slice_den"},{"name":"review_resource","schema":"slice_den"},{"name":"review_retry_why","schema":"slice_den"},{"name":"review_root_kind","schema":"slice_den"},{"name":"sync_kind","schema":"slice_den"},{"name":"sync_outcome","schema":"slice_den"},{"name":"sync_pausable","schema":"slice_den"},{"name":"sync_retry_why","schema":"slice_den"},{"name":"sync_root_kind","schema":"slice_den"},{"name":"writeback_kind","schema":"slice_den"},{"name":"writeback_outcome","schema":"slice_den"},{"name":"writeback_pausable","schema":"slice_den"},{"name":"writeback_retry_why","schema":"slice_den"},{"name":"writeback_root_kind","schema":"slice_den"},{"name":"__text_t4rwovzmqj","schema":"slice"},{"name":"__domain_kcvkiq2rj3","schema":"slice"},{"name":"__domain_gb3yxhowih","schema":"slice"},{"name":"__domain_y5d2qkqlff","schema":"slice"},{"name":"__domain_gb3yxhowih","schema":"slice"},{"name":"__domain_gb3yxhowih","schema":"slice"},{"name":"__domain_azhscbpabj","schema":"slice"},{"name":"__domain_5aweaxq4ni","schema":"slice"},{"name":"__param_nearest_topic_4eruqlfauv","schema":"slice"},{"name":"__param_seen_learner_exdgowkpja","schema":"slice"}]},"privileges":["ALL"]},
+			{"from":[{"kind":"PUBLIC"}],"kind":"revoke","on":{"kind":"DOMAIN","names":[{"name":"__sha256","schema":"slice"},{"name":"__assign_assignment_input_mode_qgsuyzj2rf","schema":"slice_den"},{"name":"__assign_decide_input_mode_uc225m6nfx","schema":"slice_den"},{"name":"__assign_decide_output_stage_h6m76hjspn","schema":"slice_den"},{"name":"__assign_embed_input_mode_kmqv2n54cy","schema":"slice_den"},{"name":"assign_kind","schema":"slice_den"},{"name":"assign_outcome","schema":"slice_den"},{"name":"assign_pausable","schema":"slice_den"},{"name":"assign_retry_why","schema":"slice_den"},{"name":"assign_root_kind","schema":"slice_den"},{"name":"__chain_chain_run_input_feed_tu7p4zezp4","schema":"slice_den"},{"name":"chain_kind","schema":"slice_den"},{"name":"__chain_ordered_input_feed_mnwz7hkicc","schema":"slice_den"},{"name":"chain_outcome","schema":"slice_den"},{"name":"__chain_page_input_feed_3lfpnabckm","schema":"slice_den"},{"name":"chain_pausable","schema":"slice_den"},{"name":"chain_retry_why","schema":"slice_den"},{"name":"chain_root_kind","schema":"slice_den"},{"name":"clock_kind","schema":"slice_den"},{"name":"clock_outcome","schema":"slice_den"},{"name":"clock_pausable","schema":"slice_den"},{"name":"clock_retry_why","schema":"slice_den"},{"name":"clock_root_kind","schema":"slice_den"},{"name":"fan_child_kind","schema":"slice_den"},{"name":"fan_kind","schema":"slice_den"},{"name":"fan_outcome","schema":"slice_den"},{"name":"fan_pausable","schema":"slice_den"},{"name":"fan_resource","schema":"slice_den"},{"name":"fan_retry_why","schema":"slice_den"},{"name":"fan_root_kind","schema":"slice_den"},{"name":"feed","schema":"slice"},{"name":"retry_kind","schema":"slice_den"},{"name":"retry_outcome","schema":"slice_den"},{"name":"retry_pausable","schema":"slice_den"},{"name":"retry_retry_why","schema":"slice_den"},{"name":"retry_root_kind","schema":"slice_den"},{"name":"review_child_kind","schema":"slice_den"},{"name":"review_kind","schema":"slice_den"},{"name":"review_outcome","schema":"slice_den"},{"name":"review_pausable","schema":"slice_den"},{"name":"review_resource","schema":"slice_den"},{"name":"review_retry_why","schema":"slice_den"},{"name":"review_root_kind","schema":"slice_den"},{"name":"sync_kind","schema":"slice_den"},{"name":"sync_outcome","schema":"slice_den"},{"name":"sync_pausable","schema":"slice_den"},{"name":"sync_retry_why","schema":"slice_den"},{"name":"sync_root_kind","schema":"slice_den"},{"name":"writeback_kind","schema":"slice_den"},{"name":"writeback_outcome","schema":"slice_den"},{"name":"writeback_pausable","schema":"slice_den"},{"name":"writeback_retry_why","schema":"slice_den"},{"name":"writeback_root_kind","schema":"slice_den"},{"name":"__text_t4rwovzmqj","schema":"slice"},{"name":"__domain_kcvkiq2rj3","schema":"slice"},{"name":"__domain_gb3yxhowih","schema":"slice"},{"name":"__domain_ejq7cmialv","schema":"slice"},{"name":"__domain_y5d2qkqlff","schema":"slice"},{"name":"__domain_gb3yxhowih","schema":"slice"},{"name":"__domain_gb3yxhowih","schema":"slice"},{"name":"__domain_azhscbpabj","schema":"slice"},{"name":"__domain_5aweaxq4ni","schema":"slice"},{"name":"__param_nearest_topic_4eruqlfauv","schema":"slice"},{"name":"__param_seen_learner_exdgowkpja","schema":"slice"}]},"privileges":["ALL"]},
 			{"from":[{"kind":"PUBLIC"}],"inSchema":"slice","kind":"alterDefaultPrivileges","on":"TABLES","privileges":["ALL"]},
 			{"from":[{"kind":"PUBLIC"}],"inSchema":"slice","kind":"alterDefaultPrivileges","on":"SEQUENCES","privileges":["ALL"]},
 			{"from":[{"kind":"PUBLIC"}],"inSchema":"slice_den","kind":"alterDefaultPrivileges","on":"TABLES","privileges":["ALL"]},
@@ -70482,7 +70871,7 @@
 	},
 	"schema": "slice",
 	"schemaName": "Slice",
-	"seal": "19a3faa0f18ec75130f4255ea681281a585d70ed7ae114f563cb290dcdda35bb",
+	"seal": "3326270b3187e66f8411577fef4bd77af2e702bd0dd92f24a575157fcab95f9d",
 	"theory": {
 		"laws": {
 			"__assign_admitted_in_assign_scope_k674zmpvkp": {
@@ -71153,7 +71542,11 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__assign_served_pk_environment_at_jnwmqjcobx": {
+			"__assign_served_key_environment_at_xt3etifttg": {
+				"kind": "native",
+				"shape": "key"
+			},
+			"__assign_served_pk_environment_deployment_jtvri4v2pr": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -71681,7 +72074,11 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__chain_served_pk_environment_at_scwedmshxk": {
+			"__chain_served_key_environment_at_2lgciej23l": {
+				"kind": "native",
+				"shape": "key"
+			},
+			"__chain_served_pk_environment_deployment_znhuk3nu47": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -72074,7 +72471,11 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__clock_served_pk_environment_at_awypt2z2hi": {
+			"__clock_served_key_environment_at_uhfs2vrbr5": {
+				"kind": "native",
+				"shape": "key"
+			},
+			"__clock_served_pk_environment_deployment_2m7raurecl": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -72178,6 +72579,10 @@
 			"__delivered_pk_attempt_eyv55f77gq": {
 				"kind": "native",
 				"shape": "pk"
+			},
+			"__den_deployment_ywjmud3ctj": {
+				"kind": "native",
+				"shape": "domain"
 			},
 			"__den_environment_ddwzrraip3": {
 				"kind": "native",
@@ -72578,7 +72983,11 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__fan_served_pk_environment_at_v5ylsoqbdv": {
+			"__fan_served_key_environment_at_eyseuitnuo": {
+				"kind": "native",
+				"shape": "key"
+			},
+			"__fan_served_pk_environment_deployment_bow47i73yj": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -73149,7 +73558,11 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__retry_served_pk_environment_at_cdinmfhvgl": {
+			"__retry_served_key_environment_at_cafs7rksic": {
+				"kind": "native",
+				"shape": "key"
+			},
+			"__retry_served_pk_environment_deployment_gnowsmdkti": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -73746,7 +74159,11 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__review_served_pk_environment_at_qdetbaeiwi": {
+			"__review_served_key_environment_at_i7gsncyzdh": {
+				"kind": "native",
+				"shape": "key"
+			},
+			"__review_served_pk_environment_deployment_izw2siobfq": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -74227,7 +74644,11 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__sync_served_pk_environment_at_igbvepwoca": {
+			"__sync_served_key_environment_at_lckirwom6m": {
+				"kind": "native",
+				"shape": "key"
+			},
+			"__sync_served_pk_environment_deployment_6jb4eqsgod": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -74577,7 +74998,11 @@
 				"kind": "native",
 				"shape": "pk"
 			},
-			"__writeback_served_pk_environment_at_dmezpz6uk4": {
+			"__writeback_served_key_environment_at_jdsntjgsuu": {
+				"kind": "native",
+				"shape": "key"
+			},
+			"__writeback_served_pk_environment_deployment_ausqwd7pth": {
 				"kind": "native",
 				"shape": "pk"
 			},
@@ -76411,7 +76836,7 @@
 					{
 						"column": "deployment",
 						"name": "deployment",
-						"type": "1c29ab8b570670c953d1576023e8e3c6e6d01b0d20f3eb7791f2f59fe31da13d",
+						"type": "fe43ba354ad8a8bda700b8148c14ce50931d5525ce2414ab125dabdd04cffa00",
 						"writing": {
 							"kind": "caller"
 						}
@@ -76423,7 +76848,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"at"
+					"deployment"
 				]
 			},
 			"AssignSkipped": {
@@ -78051,7 +78476,7 @@
 					{
 						"column": "deployment",
 						"name": "deployment",
-						"type": "1c29ab8b570670c953d1576023e8e3c6e6d01b0d20f3eb7791f2f59fe31da13d",
+						"type": "fe43ba354ad8a8bda700b8148c14ce50931d5525ce2414ab125dabdd04cffa00",
 						"writing": {
 							"kind": "caller"
 						}
@@ -78063,7 +78488,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"at"
+					"deployment"
 				]
 			},
 			"ChainSkipped": {
@@ -79189,7 +79614,7 @@
 					{
 						"column": "deployment",
 						"name": "deployment",
-						"type": "1c29ab8b570670c953d1576023e8e3c6e6d01b0d20f3eb7791f2f59fe31da13d",
+						"type": "fe43ba354ad8a8bda700b8148c14ce50931d5525ce2414ab125dabdd04cffa00",
 						"writing": {
 							"kind": "caller"
 						}
@@ -79201,7 +79626,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"at"
+					"deployment"
 				]
 			},
 			"ClockSittingFinishOutput": {
@@ -80713,7 +81138,7 @@
 					{
 						"column": "deployment",
 						"name": "deployment",
-						"type": "1c29ab8b570670c953d1576023e8e3c6e6d01b0d20f3eb7791f2f59fe31da13d",
+						"type": "fe43ba354ad8a8bda700b8148c14ce50931d5525ce2414ab125dabdd04cffa00",
 						"writing": {
 							"kind": "caller"
 						}
@@ -80725,7 +81150,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"at"
+					"deployment"
 				]
 			},
 			"FanSkipped": {
@@ -82305,7 +82730,7 @@
 					{
 						"column": "deployment",
 						"name": "deployment",
-						"type": "1c29ab8b570670c953d1576023e8e3c6e6d01b0d20f3eb7791f2f59fe31da13d",
+						"type": "fe43ba354ad8a8bda700b8148c14ce50931d5525ce2414ab125dabdd04cffa00",
 						"writing": {
 							"kind": "caller"
 						}
@@ -82317,7 +82742,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"at"
+					"deployment"
 				]
 			},
 			"RetrySkipped": {
@@ -83970,7 +84395,7 @@
 					{
 						"column": "deployment",
 						"name": "deployment",
-						"type": "1c29ab8b570670c953d1576023e8e3c6e6d01b0d20f3eb7791f2f59fe31da13d",
+						"type": "fe43ba354ad8a8bda700b8148c14ce50931d5525ce2414ab125dabdd04cffa00",
 						"writing": {
 							"kind": "caller"
 						}
@@ -83982,7 +84407,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"at"
+					"deployment"
 				]
 			},
 			"ReviewSkipped": {
@@ -85414,7 +85839,7 @@
 					{
 						"column": "deployment",
 						"name": "deployment",
-						"type": "1c29ab8b570670c953d1576023e8e3c6e6d01b0d20f3eb7791f2f59fe31da13d",
+						"type": "fe43ba354ad8a8bda700b8148c14ce50931d5525ce2414ab125dabdd04cffa00",
 						"writing": {
 							"kind": "caller"
 						}
@@ -85426,7 +85851,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"at"
+					"deployment"
 				]
 			},
 			"SyncSkipped": {
@@ -86466,7 +86891,7 @@
 					{
 						"column": "deployment",
 						"name": "deployment",
-						"type": "1c29ab8b570670c953d1576023e8e3c6e6d01b0d20f3eb7791f2f59fe31da13d",
+						"type": "fe43ba354ad8a8bda700b8148c14ce50931d5525ce2414ab125dabdd04cffa00",
 						"writing": {
 							"kind": "caller"
 						}
@@ -86478,7 +86903,7 @@
 				"mutable": false,
 				"primaryKey": [
 					"environment",
-					"at"
+					"deployment"
 				]
 			},
 			"WritebackSkipped": {
@@ -86684,7 +87109,7 @@
 				]
 			}
 		},
-		"schema": "41838ec4d4c5ccb6b999c0fa79ced943fdbc1fe35127fe7f2926a574ed54e839",
+		"schema": "820562ea2bc335d3627b20a50ba283d5f4cd0ee455f087dec9718baff89262e2",
 		"spellings": {}
 	},
 	"workload": {
@@ -93321,7 +93746,42 @@
 				]
 			},
 			"assignPromote": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "at"
+							}
+						],
+						"method": "btree",
+						"relation": "AssignServed",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "deployment"
+							}
+						],
+						"method": "btree",
+						"relation": "AssignServed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"assignReadAssignAssignmentInput": {
 				"paths": [
@@ -96656,7 +97116,42 @@
 				]
 			},
 			"chainPromote": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "at"
+							}
+						],
+						"method": "btree",
+						"relation": "ChainServed",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "deployment"
+							}
+						],
+						"method": "btree",
+						"relation": "ChainServed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"chainReadChainChainRunInput": {
 				"paths": [
@@ -98875,7 +99370,42 @@
 				]
 			},
 			"clockPromote": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "at"
+							}
+						],
+						"method": "btree",
+						"relation": "ClockServed",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "deployment"
+							}
+						],
+						"method": "btree",
+						"relation": "ClockServed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"clockReadClockChimeInput": {
 				"paths": [
@@ -101838,7 +102368,42 @@
 				]
 			},
 			"fanPromote": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "at"
+							}
+						],
+						"method": "btree",
+						"relation": "FanServed",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "deployment"
+							}
+						],
+						"method": "btree",
+						"relation": "FanServed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"fanQueueHead": {
 				"paths": [
@@ -105160,7 +105725,42 @@
 				]
 			},
 			"retryPromote": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "at"
+							}
+						],
+						"method": "btree",
+						"relation": "RetryServed",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "deployment"
+							}
+						],
+						"method": "btree",
+						"relation": "RetryServed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"retryReadRetryBrittleInput": {
 				"paths": [
@@ -108432,7 +109032,42 @@
 				]
 			},
 			"reviewPromote": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "at"
+							}
+						],
+						"method": "btree",
+						"relation": "ReviewServed",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "deployment"
+							}
+						],
+						"method": "btree",
+						"relation": "ReviewServed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"reviewReadReviewAnalyzeInput": {
 				"paths": [
@@ -111151,7 +111786,42 @@
 				]
 			},
 			"syncPromote": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "at"
+							}
+						],
+						"method": "btree",
+						"relation": "SyncServed",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "deployment"
+							}
+						],
+						"method": "btree",
+						"relation": "SyncServed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"syncQueueHead": {
 				"paths": [
@@ -113505,7 +114175,42 @@
 				]
 			},
 			"writebackPromote": {
-				"paths": []
+				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "at"
+							}
+						],
+						"method": "btree",
+						"relation": "WritebackServed",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "environment"
+							},
+							{
+								"dir": "asc",
+								"field": "deployment"
+							}
+						],
+						"method": "btree",
+						"relation": "WritebackServed",
+						"use": "key lookup"
+					}
+				]
 			},
 			"writebackReadWritebackDeliverInput": {
 				"paths": [

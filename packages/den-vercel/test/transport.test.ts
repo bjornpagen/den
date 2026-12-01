@@ -39,7 +39,8 @@ import {
 	type EncodedRing,
 	encodedWake,
 	ringOf,
-	rings
+	rings,
+	roster
 } from "#test/wakes.ts"
 
 /**
@@ -49,7 +50,7 @@ import {
  */
 
 /** A drawn wake as a consumer decodes it: its wire form, then its keys parsed from their hex. */
-const decodedWake = (encoded: Encoded): Effect.Effect<Wake> =>
+const decodedWake = (encoded: Encoded): Effect.Effect<Wake<string>> =>
 	Effect.orDie(
 		Effect.flatMap(Schema.decodeEffect(WireWakeSchema)(encoded), (wire) =>
 			Effect.fromResult(wakeOf(wire))
@@ -100,8 +101,8 @@ const harness = (queue: Fake) => ({
 		Effect.flatMap(Effect.provideService(sender, VercelQueue, queue.queue), (transport) =>
 			transport.send(sent)
 		),
-	route: <A>(serve: (wake: Wake) => Effect.Effect<A>) =>
-		consumer(serve).pipe(Effect.provideService(VercelQueue, queue.queue))
+	route: <A>(serve: (wake: Wake<string>) => Effect.Effect<A>) =>
+		consumer(roster, serve).pipe(Effect.provideService(VercelQueue, queue.queue))
 })
 
 type Healing =
@@ -216,7 +217,7 @@ it.effect("every wake a ring sends is delivered at least once or healed by a cen
 					 * period's census was, which supersedes it, since a census wake's key is its period's and a lost one is never
 					 * rung again under it.
 					 */
-					const heardOf = (wake: Wake): boolean => {
+					const heardOf = (wake: Wake<string>): boolean => {
 						switch (wake._tag) {
 							case "Census":
 								return Arr.some(censuses, (at) => at >= wake.at)
@@ -386,7 +387,7 @@ it.effect(
 							Arr.map(sent, (ring) => ring.wake),
 							Equal.equals
 						)
-						const causesOf = (wake: Wake) =>
+						const causesOf = (wake: Wake<string>) =>
 							Arr.filter(distinct, (ring) => Equal.equals(ring.wake, wake)).length
 						if (distinct.length < sent.length) {
 							c.note("a ring its cause sent again")
@@ -456,8 +457,8 @@ it.effect(
 						const ring = yield* ringFrom(drawnTimer.ring, Duration.millis(drawnTimer.delayMillis))
 						const wake = ring.wake
 						const queue = fake({ topic: TOPIC, maxDeliveries: maxDeliveries }, faultless)
-						const heard: Array<Wake> = []
-						const route = yield* consumer((delivered: Wake) =>
+						const heard: Array<Wake<string>> = []
+						const route = yield* consumer(roster, (delivered: Wake<string>) =>
 							Effect.sync(() => heard.push(delivered))
 						).pipe(Effect.provideService(VercelQueue, queue.queue))
 						const { send } = yield* Effect.provideService(sender, VercelQueue, queue.queue)

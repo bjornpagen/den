@@ -6,7 +6,14 @@ import type { Ledger } from "#runtime/ledger.ts"
 import { retire } from "#runtime/retire.ts"
 import { releaseExclusive } from "#runtime/seats.ts"
 import type { Settled } from "#runtime/settled.ts"
-import { CensusInstant, idempotencyKey, type Ring, Transport, type Wake } from "#transport.ts"
+import {
+	CensusInstant,
+	type CensusWake,
+	idempotencyKey,
+	type Ring,
+	Transport,
+	type Wake
+} from "#transport.ts"
 
 /**
  * The census: a tick, once a census period, that rings what time made eligible (due instants passed, windows opened,
@@ -34,9 +41,9 @@ export interface Tick {
  * fenced on a refused credential once the commits' login is let in; requesting each scheduled root's latest instant and
  * releasing the exclusivity seats of finished scopes on the way.
  */
-const dueOf = <R>(
-	ledger: Ledger<R>
-): Effect.Effect<{ readonly at: Instant; readonly wakes: ReadonlyArray<Wake> }, Settled> =>
+const dueOf = <R, F extends string>(
+	ledger: Ledger<R, F>
+): Effect.Effect<{ readonly at: Instant; readonly wakes: ReadonlyArray<Wake<F>> }, Settled> =>
 	Effect.gen(function* () {
 		const at = yield* ledger.now
 		yield* Effect.forEach(ledger.scheduled, (s) =>
@@ -52,7 +59,7 @@ const dueOf = <R>(
 	})
 
 /** One census tick of one flow, at a reading of the database's instant: its due wakes rung at once. */
-export const tick = <R>(ledger: Ledger<R>): Effect.Effect<Tick, Settled, Transport> =>
+export const tick = <R>(ledger: Ledger<R, string>): Effect.Effect<Tick, Settled, Transport> =>
 	Effect.gen(function* () {
 		const { at, wakes } = yield* dueOf(ledger)
 		const rings = Arr.map(wakes, (wake): Ring => ({
@@ -67,18 +74,21 @@ export const tick = <R>(ledger: Ledger<R>): Effect.Effect<Tick, Settled, Transpo
 
 /** The census's rings of several flows, each ticked at a reading of its own, in their order. */
 export const tickAll = <R>(
-	ledgers: ReadonlyArray<Ledger<R>>
+	ledgers: ReadonlyArray<Ledger<R, string>>
 ): Effect.Effect<ReadonlyArray<Ring>, Settled, Transport> =>
 	Effect.map(
 		Effect.forEach(ledgers, (ledger) => tick(ledger)),
 		(ticks) => Arr.flatMap(ticks, (t) => t.rings)
 	)
 
+/** A period's census wake. */
+type CensusOf = typeof CensusWake.Type
+
 /** A census period in milliseconds: the census's period. */
 const periodMillis = censusPeriodSeconds * 1000
 
 /** The census wake of the period that starts at `start`, a multiple of the period. */
-const censusOf = (start: number): Extract<Wake, { readonly _tag: "Census" }> => ({
+const censusOf = (start: number): CensusOf => ({
 	_tag: "Census",
 	at: CensusInstant.make(start)
 })
@@ -92,7 +102,7 @@ const censusOf = (start: number): Extract<Wake, { readonly _tag: "Census" }> => 
 export const nextCensus = (
 	millis: number
 ): {
-	readonly wake: Extract<Wake, { readonly _tag: "Census" }>
+	readonly wake: CensusOf
 	readonly delay: Duration.Duration
 } => {
 	const next = (Math.floor(millis / periodMillis) + 1) * periodMillis
@@ -104,9 +114,7 @@ export const nextCensus = (
  * cron's call, a write's revival), which is one message with the chain's own where the chain runs, and the census now
  * where it stopped.
  */
-export const censusRing = (
-	millis: number
-): Ring & { readonly wake: Extract<Wake, { readonly _tag: "Census" }> } => {
+export const censusRing = (millis: number): Ring & { readonly wake: CensusOf } => {
 	const wake = censusOf(Math.floor(millis / periodMillis) * periodMillis)
 	return { wake, delay: Duration.zero, cause: { _tag: "Census", at: wake.at } }
 }
@@ -134,8 +142,8 @@ export const ringCensus: Effect.Effect<CensusRung, never, Transport> = Effect.ge
 })
 
 /** What one period's census did: the wakes it found due in every flow, and the wake of the period after it. */
-export interface Censused {
-	readonly due: ReadonlyArray<Wake>
+export interface Censused<F extends string> {
+	readonly due: ReadonlyArray<Wake<F>>
 	readonly next: ReturnType<typeof nextCensus>
 }
 
@@ -145,15 +153,15 @@ export interface Censused {
  * period, its failure in the span, and the next period's census is rung whatever failed, so the chain never stops on a
  * refusal.
  */
-export const census = <R>(
-	ledgers: Arr.NonEmptyReadonlyArray<Ledger<R>>
-): Effect.Effect<Censused, Settled> =>
+export const census = <R, F extends string>(
+	ledgers: Arr.NonEmptyReadonlyArray<Ledger<R, F>>
+): Effect.Effect<Censused<F>, Settled> =>
 	Effect.gen(function* () {
 		const due = yield* Effect.forEach(ledgers, (ledger) =>
 			Effect.tap(dueOf(ledger), () => Effect.ignore(retire(ledger))).pipe(
 				Effect.map((found) => found.wakes),
 				Effect.tapError((error) => Effect.annotateCurrentSpan("den.census", error.message)),
-				Effect.orElseSucceed((): ReadonlyArray<Wake> => [])
+				Effect.orElseSucceed((): ReadonlyArray<Wake<F>> => [])
 			)
 		)
 		const at = yield* Arr.headNonEmpty(ledgers).now

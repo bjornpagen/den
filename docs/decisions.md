@@ -315,7 +315,7 @@
   partitions a topic by deployment, so a wake rung from a deployment lands on it again, and the census re-rings itself
   from wherever it ran: every deployment that ever rang kept its own census chain, and before a migration fenced it
   `stale`, a replaced deployment's old code ran beside the new one's. So an environment's serving deployment is a fact
-  of each flow's coordination group, `<P>Served(environment, at, deployment)`, written by the deploy step's `promote`
+  of each flow's coordination group, `<P>Served(environment, deployment, at)`, written by the deploy step's `promote`
   at the database's clock, the environment serving its latest; a host names where it runs once at its boundary (`Host`,
   Vercel's `VERCEL_ENV` and `VERCEL_DEPLOYMENT_ID`), and a turn's first reading, one clocked read, reads the deployment
   its environment serves beside the database's instant. A wake on a deployment its environment no longer serves ends
@@ -323,6 +323,22 @@
   the replaced deployment's chains, its census's among them, end at their next ring, and the serving deployment's
   census heals what they left.
   - Rejected: a Vercel API call on a turn's path; the environment's variables alone, which name no replacement.
+- **A deployment is promoted once, and never takes its environment back (grizzle main's ruling, 2026-12-01, on metis's
+  R54).** Vercel moves an environment's domains before it points the crons at the new deployment, so an old
+  deployment's late cron tick lands after the new one's. `<P>Served` is keyed by environment and deployment, and by
+  environment and instant: a deployment's first promotion's instant is its generation, and a promotion of a deployment
+  the environment holds, or at an instant another promotion took, is refused on that key in its one statement and
+  changes nothing. The order of first promotions is Vercel's: a deployment's cron calls it only after Vercel pointed the
+  crons at it, after every deployment it promoted before. A rollback is a redeploy, a new deployment.
+  - Rejected: comparing hosts' clocks or Vercel's creation times, which no deployment reads; probing the production
+    alias on each tick, a network call the census route would wait on.
+- **An app's flows are one roster, generated with them (grizzle main's ruling, 2026-12-01, on metis's R55).** `den
+  generate` takes the app's whole set of flows and writes, beside each flow's modules, the app's roster module: `Flow`,
+  the union of their names, and `ledgersOf`, the one constructor of the app's `Ledgers`, a ledger of every flow it
+  names. Each fragment names its flow in the roster (`satisfies Flow`), so a schema holding the fragment of a flow the
+  roster omits fails to compile, and so does an app that binds no ledger of a rostered flow. A wake carries a flow of the
+  roster, which a consumer's decode holds it to (`rosterWakeSchema`), so every wake a turn serves finds its ledger.
+  - Rejected: a ledger looked up by name at each wake, which acknowledged a wake of an unserved flow as lost.
 - **A root's request is one fact identified by its root, and its key names one input (grizzle main's ruling, 2026-11-25,
   on metis's webhook redeliveries).** A request of a key already requested with the same input, its graph standing or
   retired, adds nothing and refuses nothing, so an app's write that unions it with its own commits its own facts: every

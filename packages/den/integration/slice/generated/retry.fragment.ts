@@ -1,6 +1,10 @@
-import { DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
+import { DenDeployment, DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
 /** The fragment den lowered the flow Retry to; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
+import type { Flow } from "#integration/slice/generated/roster.ts"
+
+/** The flow's name, one of its app's roster: a fragment of a flow the roster omits fails to compile. */
+export const retryRostered = "Retry" satisfies Flow
 
 export const RetryKind = g.closed.unordered("RetryKind", [
 	"Steadfast",
@@ -179,8 +183,8 @@ export const RetryResumed = g.relation(
 )
 export const RetryServed = g.relation(
 	"RetryServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: Text },
-	["environment", "at"]
+	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+	["environment", "deployment"]
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -447,7 +451,8 @@ export const retryCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(RetryResumed, "target", "turn"), g.on(RetryPaused, "target", "turn")),
-		g.contained(g.on(RetryPaused, "target", g.pred("turn")), g.on(RetryResumed, "target", "turn"))
+		g.contained(g.on(RetryPaused, "target", g.pred("turn")), g.on(RetryResumed, "target", "turn")),
+		g.key(g.on(RetryServed, "environment", "at"))
 	]
 )
 

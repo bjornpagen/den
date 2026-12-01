@@ -1,4 +1,4 @@
-import { mintEnvironment } from "@bjornpagen/den/lower/keys"
+import { mintDeployment, mintEnvironment } from "@bjornpagen/den/lower/keys"
 import {
 	any,
 	committedFacts,
@@ -36,7 +36,6 @@ import { UnknownPauseTarget } from "@bjornpagen/den/runtime/ledger"
 import { type PauseChains, pauseIn, resumeIn } from "@bjornpagen/den/runtime/seats"
 import { settled } from "@bjornpagen/den/runtime/settled"
 import { runnerOf } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 /** The ledger port of the flow Sync over its served programs; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
@@ -44,6 +43,7 @@ import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option, pipe, Result, Stream } from "effect"
 import { sync } from "#integration/slice/flows.ts"
 import {
+	syncRostered,
 	SyncRootKind,
 	SyncPausable,
 	SyncSyncRunInput,
@@ -125,7 +125,7 @@ const pausableOf = (
 ): Effect.Effect<(typeof SyncPausable)["handles"][number], UnknownPauseTarget> =>
 	Effect.mapError(
 		Effect.fromOption(Arr.findFirst(SyncPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: FlowName.make("Sync"), target })
+		() => new UnknownPauseTarget({ flow: syncRostered, target })
 	)
 const exclusiveTurnsOf = (turns: ReadonlyArray<ExclusiveTurn>) =>
 	Arr.flatMap(turns, (turn) =>
@@ -247,7 +247,7 @@ export const syncLedger = (h: SyncHandles) => {
 			return Option.map(row, (found) => ({ build: found.build }))
 		})
 	const pauseChains: PauseChains<(typeof SyncPausable)["handles"][number]> = {
-		flow: FlowName.make("Sync"),
+		flow: syncRostered,
 		turns: Effect.map(
 			settled(h.coordinator.syncPauseTurns.once({ params: {}, facts: {} })),
 			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
@@ -268,7 +268,7 @@ export const syncLedger = (h: SyncHandles) => {
 				)
 			)
 	}
-	const coordination: Ledger<never>["coordination"] = {
+	const coordination: Ledger<never, typeof syncRostered>["coordination"] = {
 		seatTurn: (seat) =>
 			Option.match(rootKindOf(seat.kind), {
 				onNone: () => Effect.succeedNone,
@@ -380,7 +380,7 @@ export const syncLedger = (h: SyncHandles) => {
 						}),
 						settled,
 						fresh,
-						Effect.map((accepted) => ({ flow: FlowName.make("Sync"), scope, fresh: accepted }))
+						Effect.map((accepted) => ({ flow: syncRostered, scope, fresh: accepted }))
 					)
 				)
 			),
@@ -418,7 +418,7 @@ export const syncLedger = (h: SyncHandles) => {
 						}),
 						settled,
 						fresh,
-						Effect.map((accepted) => ({ flow: FlowName.make("Sync"), scope, fresh: accepted }))
+						Effect.map((accepted) => ({ flow: syncRostered, scope, fresh: accepted }))
 					)
 				)
 			)
@@ -699,8 +699,8 @@ export const syncLedger = (h: SyncHandles) => {
 				})
 		}
 	}
-	const ledger: Ledger<FlowNeeds<typeof sync>> = {
-		flow: FlowName.make("Sync"),
+	const ledger: Ledger<FlowNeeds<typeof sync>, typeof syncRostered> = {
+		flow: syncRostered,
 		now: Effect.flatMap(settled(h.den.syncNow.once({ params: {}, facts: {} })), readingOf),
 		reading: (environment) =>
 			Effect.flatMap(
@@ -722,7 +722,10 @@ export const syncLedger = (h: SyncHandles) => {
 			Effect.asVoid(
 				settled(
 					h.coordinator.syncPromote.once({
-						params: { environment: mintEnvironment(host.environment), deployment: host.deployment },
+						params: {
+							environment: mintEnvironment(host.environment),
+							deployment: mintDeployment(host.deployment)
+						},
 						facts: {}
 					})
 				)

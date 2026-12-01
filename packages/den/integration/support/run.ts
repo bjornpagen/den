@@ -11,14 +11,17 @@ import { Array as Arr, Effect } from "effect"
  * committed (runtime/request.ts), and drains the in-process transport until no wake is due. The census that write
  * rings beside them is left out: a suite's census is its own, rung where it means to tick.
  */
-export const ringAndDrain = <R>(ledgers: Ledgers<R>, requested: ReadonlyArray<Requested>) =>
+export const ringAndDrain = <R, F extends string>(
+	ledgers: Ledgers<R, F>,
+	requested: ReadonlyArray<Requested<F>>
+) =>
 	Effect.andThen(
 		Effect.flatMap(Transport, (transport) => transport.send(Arr.map(requested, admissionOf))),
 		drain(ledgers)
 	) satisfies Effect.Effect<unknown, never, R | Transport | InProcess | Host>
 
 /** Rings what a turn served by hand would have rung on, as its own continuation would, then drains. */
-export const ringOnAndDrain = <R>(ledgers: Ledgers<R>, served: Served) =>
+export const ringOnAndDrain = <R, F extends string>(ledgers: Ledgers<R, F>, served: Served<F>) =>
 	Effect.gen(function* () {
 		const transport = yield* Transport
 		const at = yield* now

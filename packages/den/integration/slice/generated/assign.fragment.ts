@@ -1,8 +1,12 @@
-import { DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
+import { DenDeployment, DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
 /** The fragment den lowered the flow Assign to; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
 import { Array as Arr } from "effect"
+import type { Flow } from "#integration/slice/generated/roster.ts"
 import { DecideReads } from "#integration/slice/reads.ts"
+
+/** The flow's name, one of its app's roster: a fragment of a flow the roster omits fails to compile. */
+export const assignRostered = "Assign" satisfies Flow
 
 export const AssignKind = g.closed.unordered("AssignKind", ["Embed", "Decide", "AssignmentFinish"])
 export const AssignRootKind = g.closed.unordered("AssignRootKind", ["Assignment"])
@@ -299,8 +303,8 @@ export const AssignResumed = g.relation(
 )
 export const AssignServed = g.relation(
 	"AssignServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: Text },
-	["environment", "at"]
+	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+	["environment", "deployment"]
 )
 
 /** The records of the rows step Decide's read `nearest` found, grizzle's of its query: each column the query's own field, each attachment a relation under its owner, its name grizzle's, keyed by a row's digest alone, so every root that found a row shares it. */
@@ -825,7 +829,11 @@ export const assignCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(AssignResumed, "target", "turn"), g.on(AssignPaused, "target", "turn")),
-		g.contained(g.on(AssignPaused, "target", g.pred("turn")), g.on(AssignResumed, "target", "turn"))
+		g.contained(
+			g.on(AssignPaused, "target", g.pred("turn")),
+			g.on(AssignResumed, "target", "turn")
+		),
+		g.key(g.on(AssignServed, "environment", "at"))
 	]
 )
 

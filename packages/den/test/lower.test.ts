@@ -850,6 +850,7 @@ it.effect(
 
 /** Where a fragment's printing is placed; the fragment module reads only its app relations' module. */
 const placement: Placement = {
+	roster: "#roster.ts",
 	fragment: "#fragment.ts",
 	programs: "#programs.ts",
 	relations: "#relations.ts",

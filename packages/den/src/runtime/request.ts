@@ -1,7 +1,7 @@
 import type * as g from "@bjornpagen/grizzle"
 import { Array as Arr, Clock, Duration, Effect } from "effect"
 import { censusRing } from "#runtime/census.ts"
-import { type FlowName, type Ring, Transport } from "#transport.ts"
+import { type Ring, Transport } from "#transport.ts"
 
 /**
  * Ringing after a request: a root's graph starts at its admission, and nothing else rings an admission a write requested
@@ -12,9 +12,13 @@ import { type FlowName, type Ring, Transport } from "#transport.ts"
  * a ring that is lost is healed by the census.
  */
 
-/** A root a write requested: its flow and its scope, whose admission the write rings once it has committed. */
-export interface Requested {
-	readonly flow: FlowName
+/**
+ * A root a write requested: its flow, one of the app's roster `F`, and its scope, whose admission the write rings once it
+ * has committed. Only a flow's generated binding builds one, and only of its own flow, which its fragment names in the
+ * roster, so no write rings a flow the app does not serve.
+ */
+export interface Requested<F extends string> {
+	readonly flow: F
 	readonly scope: g.Sha256
 }
 
@@ -23,7 +27,7 @@ export interface Requested {
  * alone, and a root requested again, by a write run again or by another request of its key, which starts nothing, is
  * one message.
  */
-export const admissionOf = (requested: Requested): Ring => ({
+export const admissionOf = <F extends string>(requested: Requested<F>): Ring => ({
 	wake: { _tag: "Admit", flow: requested.flow, scope: requested.scope },
 	delay: Duration.zero,
 	cause: { _tag: "Request" }
@@ -34,8 +38,8 @@ export const admissionOf = (requested: Requested): Ring => ({
  * revives a census chain that stopped (runtime/census.ts) and is one message with the chain's own where it runs. Its
  * period is read off the host's clock: it names the census, and judges nothing.
  */
-export const ringRequested = (
-	requested: ReadonlyArray<Requested>
+export const ringRequested = <F extends string>(
+	requested: ReadonlyArray<Requested<F>>
 ): Effect.Effect<void, never, Transport> =>
 	Effect.gen(function* () {
 		const transport = yield* Transport
@@ -49,8 +53,8 @@ export const ringRequested = (
  * names of what it answered, so its graph starts within one delivery. A write that fails committed nothing and rings
  * nothing; one whose commit's answer was lost rings nothing either, and the census starts what it committed.
  */
-export const afterCommit = <A, E, R>(
+export const afterCommit = <A, E, R, F extends string>(
 	write: Effect.Effect<A, E, R>,
-	requested: (committed: A) => ReadonlyArray<Requested>
+	requested: (committed: A) => ReadonlyArray<Requested<F>>
 ): Effect.Effect<A, E, R | Transport> =>
 	Effect.tap(write, (committed) => ringRequested(requested(committed)))

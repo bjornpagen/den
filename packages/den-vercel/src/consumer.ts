@@ -1,7 +1,7 @@
-import { type Wake, wakeOf } from "@bjornpagen/den/transport"
+import { type NotAKey, rosterWakeSchema, type Wake, wakeOf } from "@bjornpagen/den/transport"
 import type { MessageMetadata, RetryHandler } from "@vercel/queue"
-import { Effect, Schema } from "effect"
-import { VercelQueue, WakeJson } from "#queue.ts"
+import { type Array as Arr, Effect, Schema } from "effect"
+import { VercelQueue } from "#queue.ts"
 import { visibilityTimeoutSeconds } from "#send.ts"
 
 /**
@@ -13,17 +13,20 @@ import { visibilityTimeoutSeconds } from "#send.ts"
 /** A route handler, as Vercel runs a function's route: a request in, a response out. */
 export type Route = (request: Request) => Promise<Response>
 
-/** What a delivered wake is handed to: den's runtime, which serves it, never fails, and says how it ended. */
-export type Serve<A, R> = (wake: Wake) => Effect.Effect<A, never, R>
+/**
+ * What a delivered wake of the app whose roster is F is handed to: den's runtime, which serves it, never fails, and says
+ * how it ended.
+ */
+export type Serve<A, R, F extends string> = (wake: Wake<F>) => Effect.Effect<A, never, R>
 
-/** One delivery served: decoded once, handed to the runtime, and logged, whatever it held. */
-const delivered = <A, R>(
-	serve: Serve<A, R>,
+/** One delivery served: decoded once by `decode`, handed to the runtime, and logged, whatever it held. */
+const delivered = <A, R, F extends string>(
+	decode: (payload: string) => Effect.Effect<Wake<F>, Schema.SchemaError | NotAKey>,
+	serve: Serve<A, R, F>,
 	payload: string,
 	metadata: MessageMetadata
 ): Effect.Effect<void, never, R> =>
-	Schema.decodeEffect(WakeJson)(payload).pipe(
-		Effect.flatMap((wire) => Effect.fromResult(wakeOf(wire))),
+	decode(payload).pipe(
 		Effect.matchEffect({
 			onFailure: (issue) =>
 				Effect.logWarning("a delivery that is no den wake, acknowledged", {
@@ -51,18 +54,28 @@ const delivered = <A, R>(
 const acknowledge: RetryHandler = () => ({ acknowledge: true })
 
 /**
- * The consumer's route: each delivery decoded once with the wake contract's schema and served by `serve`, then
- * acknowledged, a `fenced` ending (the deployment's fault, `stale` or `credentialRefused`) as much as any other. Its
- * lease is the function's lifetime, so the queue delivers a wake again only once the invocation that held it can no
- * longer be running.
+ * The consumer's route of the app whose roster is `flows`: each delivery decoded once with the wake contract's schema
+ * over that roster (den's rosterWakeSchema), so a delivery naming a flow the app does not serve is no wake and reaches
+ * no turn, and served by `serve`, then acknowledged, a `fenced` ending (the deployment's fault, `stale` or
+ * `credentialRefused`) as much as any other. Its lease is the function's lifetime, so the queue delivers a wake again
+ * only once the invocation that held it can no longer be running.
  */
-export const consumer = <A, R>(serve: Serve<A, R>): Effect.Effect<Route, never, R | VercelQueue> =>
+export const consumer = <A, R, const F extends string>(
+	flows: Arr.NonEmptyReadonlyArray<F>,
+	serve: Serve<A, R, F>
+): Effect.Effect<Route, never, R | VercelQueue> =>
 	Effect.gen(function* () {
 		const queue = yield* VercelQueue
 		const context = yield* Effect.context<R>()
 		const run = Effect.runPromiseWith(context)
-		return queue.handleCallback((payload, metadata) => run(delivered(serve, payload, metadata)), {
-			visibilityTimeoutSeconds: visibilityTimeoutSeconds,
-			retry: acknowledge
-		})
+		const wire = Schema.decodeEffect(Schema.fromJsonString(rosterWakeSchema(flows)))
+		const decode = (payload: string) =>
+			Effect.flatMap(wire(payload), (parsed) => Effect.fromResult(wakeOf(parsed)))
+		return queue.handleCallback(
+			(payload, metadata) => run(delivered(decode, serve, payload, metadata)),
+			{
+				visibilityTimeoutSeconds: visibilityTimeoutSeconds,
+				retry: acknowledge
+			}
+		)
 	})

@@ -1,4 +1,4 @@
-import { mintEnvironment } from "@bjornpagen/den/lower/keys"
+import { mintDeployment, mintEnvironment } from "@bjornpagen/den/lower/keys"
 import {
 	any,
 	committedFacts,
@@ -39,7 +39,6 @@ import { UnknownPauseTarget } from "@bjornpagen/den/runtime/ledger"
 import { type PauseChains, pauseIn, resumeIn } from "@bjornpagen/den/runtime/seats"
 import { settled } from "@bjornpagen/den/runtime/settled"
 import { runnerOf } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 /** The ledger port of the flow Review over its served programs; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
@@ -47,6 +46,7 @@ import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option, pipe, Result, Stream } from "effect"
 import { review } from "#integration/slice/flows.ts"
 import {
+	reviewRostered,
 	ReviewPausable,
 	ReviewResource,
 	ReviewReviewRunInput,
@@ -141,7 +141,7 @@ const pausableOf = (
 ): Effect.Effect<(typeof ReviewPausable)["handles"][number], UnknownPauseTarget> =>
 	Effect.mapError(
 		Effect.fromOption(Arr.findFirst(ReviewPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: FlowName.make("Review"), target })
+		() => new UnknownPauseTarget({ flow: reviewRostered, target })
 	)
 const resourceOf = (name: string): Option.Option<(typeof ReviewResource)["handles"][number]> =>
 	Arr.findFirst(ReviewResource.handles, (handle) => handle === name)
@@ -329,7 +329,7 @@ export const reviewLedger = (h: ReviewHandles) => {
 			}))
 		})
 	const pauseChains: PauseChains<(typeof ReviewPausable)["handles"][number]> = {
-		flow: FlowName.make("Review"),
+		flow: reviewRostered,
 		turns: Effect.map(
 			settled(h.coordinator.reviewPauseTurns.once({ params: {}, facts: {} })),
 			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
@@ -354,7 +354,7 @@ export const reviewLedger = (h: ReviewHandles) => {
 				)
 			)
 	}
-	const coordination: Ledger<never>["coordination"] = {
+	const coordination: Ledger<never, typeof reviewRostered>["coordination"] = {
 		seatTurn: () => Effect.succeedNone,
 		released: () => Effect.succeed(false),
 		exclusives: Effect.succeed([]),
@@ -418,7 +418,7 @@ export const reviewLedger = (h: ReviewHandles) => {
 					}),
 					settled,
 					fresh,
-					Effect.map((accepted) => ({ flow: FlowName.make("Review"), scope, fresh: accepted }))
+					Effect.map((accepted) => ({ flow: reviewRostered, scope, fresh: accepted }))
 				)
 			)
 	}
@@ -938,8 +938,8 @@ export const reviewLedger = (h: ReviewHandles) => {
 				})
 		}
 	}
-	const ledger: Ledger<FlowNeeds<typeof review>> = {
-		flow: FlowName.make("Review"),
+	const ledger: Ledger<FlowNeeds<typeof review>, typeof reviewRostered> = {
+		flow: reviewRostered,
 		now: Effect.flatMap(settled(h.den.reviewNow.once({ params: {}, facts: {} })), readingOf),
 		reading: (environment) =>
 			Effect.flatMap(
@@ -961,7 +961,10 @@ export const reviewLedger = (h: ReviewHandles) => {
 			Effect.asVoid(
 				settled(
 					h.coordinator.reviewPromote.once({
-						params: { environment: mintEnvironment(host.environment), deployment: host.deployment },
+						params: {
+							environment: mintEnvironment(host.environment),
+							deployment: mintDeployment(host.deployment)
+						},
 						facts: {}
 					})
 				)

@@ -1,6 +1,6 @@
 import { retire } from "@bjornpagen/den/runtime/retire"
 import { serve } from "@bjornpagen/den/runtime/turn"
-import { AttemptNumber, FlowName } from "@bjornpagen/den/transport"
+import { AttemptNumber } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
@@ -160,7 +160,7 @@ export const aRetirementTakesEveryFinishedGraphNoAppRowPins = property.explore(r
 												ledgers,
 												{
 													_tag: "Step",
-													flow: FlowName.make("Chain"),
+													flow: "Chain",
 													root: r.scope,
 													step: page.step,
 													attempt: AttemptNumber.make(0)

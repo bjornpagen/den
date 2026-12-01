@@ -1,7 +1,6 @@
 import { tick } from "@bjornpagen/den/runtime/census"
 import { drain } from "@bjornpagen/den/runtime/drive"
 import { UnknownPauseTarget } from "@bjornpagen/den/runtime/ledger"
-import { FlowName } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
@@ -182,12 +181,12 @@ export const refusesAPauseOrAResumeOfANameNoTargetHolds = property.exhaust(finit
 						const refused = yield* (
 							move === 0 ? coordination.pause(unknown) : coordination.resume(unknown)
 						).pipe(
-							Effect.as(Option.none<{ readonly flow: FlowName; readonly target: string }>()),
+							Effect.as(Option.none<{ readonly flow: string; readonly target: string }>()),
 							Effect.catchTag("UnknownPauseTarget", (refusal: UnknownPauseTarget) =>
 								Effect.succeedSome({ flow: refusal.flow, target: refusal.target })
 							)
 						)
-						assert.deepEqual(refused, Option.some({ flow: FlowName.make("Fan"), target: unknown }))
+						assert.deepEqual(refused, Option.some({ flow: "Fan", target: unknown }))
 						const live = yield* coordination.paused
 						assert.deepEqual(live, [])
 					}).pipe(Effect.orDie),

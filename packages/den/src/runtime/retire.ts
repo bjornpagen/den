@@ -29,7 +29,9 @@ export type Retirement =
 	| { readonly kind: "kept"; readonly root: g.Sha256; readonly error: Settled }
 
 /** Retires every ended root of one flow nothing still needs, each by a call of its own. */
-export const retire = <R>(ledger: Ledger<R>): Effect.Effect<ReadonlyArray<Retirement>, Settled> =>
+export const retire = <R>(
+	ledger: Ledger<R, string>
+): Effect.Effect<ReadonlyArray<Retirement>, Settled> =>
 	Effect.gen(function* () {
 		const finished = yield* ledger.finishedRoots
 		const holding = yield* ledger.coordination.exclusives
@@ -50,6 +52,6 @@ export const retire = <R>(ledger: Ledger<R>): Effect.Effect<ReadonlyArray<Retire
 
 /** The retirements of several flows, in their order. */
 export const retireAll = <R>(
-	ledgers: ReadonlyArray<Ledger<R>>
+	ledgers: ReadonlyArray<Ledger<R, string>>
 ): Effect.Effect<ReadonlyArray<Retirement>, Settled> =>
 	Effect.map(Effect.forEach(ledgers, retire), Arr.flatten)

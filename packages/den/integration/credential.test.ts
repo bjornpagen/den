@@ -11,6 +11,7 @@ import { type Case, property } from "@bjornpagen/testing/property"
 import { Array as Arr, Duration, Effect, HashMap, Option, Ref } from "effect"
 import { TestClock } from "effect/testing"
 import type { Faults } from "#integration/slice/flows.ts"
+import type { Flow } from "#integration/slice/generated/roster.ts"
 import { ringAndDrain } from "#integration/support/run.ts"
 import { openAuditor, openLedgers, Planted, rows, sliceCase } from "#integration/support/slice.ts"
 import { backoffLastMillis } from "#runtime/turn.ts"
@@ -59,7 +60,7 @@ interface Planned {
 }
 
 /** One round: the suite's clock a longest rung on, a census tick of every flow, the transport drained. */
-const round = (all: ReadonlyArray<Ledger<Faults>>, ledgers: Ledgers<Faults>) =>
+const round = (all: ReadonlyArray<Ledger<Faults, Flow>>, ledgers: Ledgers<Faults, Flow>) =>
 	Effect.gen(function* () {
 		yield* TestClock.adjust(Duration.millis(backoffLastMillis))
 		yield* tickAll(all)
@@ -67,7 +68,7 @@ const round = (all: ReadonlyArray<Ledger<Faults>>, ledgers: Ledgers<Faults>) =>
 	})
 
 /** Whether an ending is a fence of `step`'s on a refused credential. */
-const refusedAt = (step: g.Sha256, ending: Ending): boolean =>
+const refusedAt = (step: g.Sha256, ending: Ending<string>): boolean =>
 	ending.kind === "fenced" &&
 	ending.wake._tag === "Step" &&
 	g.Sha256.equals(ending.wake.step, step) &&

@@ -9,6 +9,7 @@ import {
 	printBinding,
 	printFragment,
 	printPrograms,
+	printRoster,
 	readsExport
 } from "#lower/print.ts"
 
@@ -105,30 +106,61 @@ const formatted = (
 		return yield* settle([], text)
 	})
 
+/** A flow of an app as `den generate` writes it: the flow, its placement, and the directory and file names of its modules. */
+export interface AppFlow {
+	readonly flow: AnyFlow
+	readonly place: Placement
+	readonly directory: string
+	readonly files: { readonly fragment: string; readonly programs: string; readonly binding: string }
+}
+
 /**
- * `den generate`: writes a flow's three modules into `directory` under the file names `files` gives, each as the
- * repository's formatter leaves it (formatted), so a run reproduces the committed text byte for byte.
+ * The app's roster: its flows' names in their order, each once. Two flows of one name would lower to the same relations
+ * and be one roster entry, so they are refused.
  */
-export const generate = (
-	flow: AnyFlow,
-	directory: string,
-	place: Placement,
-	files: { readonly fragment: string; readonly programs: string; readonly binding: string }
-) =>
+const rosterOf = (flows: Arr.NonEmptyReadonlyArray<AppFlow>): Arr.NonEmptyReadonlyArray<string> => {
+	const names = Arr.map(flows, (f) => f.flow.name)
+	Arr.forEach(names, (name, index) => {
+		if (Arr.contains(Arr.take(names, index), name)) {
+			throw new Refused({
+				declaration: `flow ${name}`,
+				why: "the app's roster names it twice, and two flows of one name lower to the same relations"
+			})
+		}
+	})
+	return names
+}
+
+/**
+ * `den generate`: writes an app's whole set of flows at once, so nothing but this one roster names which flows the app
+ * serves. Each flow's three modules go into its directory under the file names its `files` gives, and the app's roster
+ * module (printRoster) into the file `roster`, which each flow's placement names as `roster`; each module as the
+ * repository's formatter leaves it (formatted), so a run reproduces the committed text byte for byte. Every fragment
+ * names its flow in the roster and the app's ledgers take one of every flow the roster names, so a flow whose fragment
+ * the app's schema holds and whose ledger the app does not serve fails to compile.
+ */
+export const generate = (flows: Arr.NonEmptyReadonlyArray<AppFlow>, roster: string) =>
 	Effect.gen(function* () {
 		const fs = yield* FileSystem.FileSystem
 		const path = yield* Path.Path
-		const modules = printed(flow, place)
+		const written = (file: string, text: string) =>
+			Effect.flatMap(formatted(file, text), (code) => fs.writeFileString(file, code))
+		const names = rosterOf(flows)
 		yield* Effect.forEach(
-			[
-				[files.fragment, modules.fragment],
-				[files.programs, modules.programs],
-				[files.binding, modules.binding]
-			] as const,
-			([name, text]) => {
-				const file = path.join(directory, name)
-				return Effect.flatMap(formatted(file, text), (code) => fs.writeFileString(file, code))
+			flows,
+			({ flow, place, directory, files }) => {
+				const modules = printed(flow, place)
+				return Effect.forEach(
+					[
+						[files.fragment, modules.fragment],
+						[files.programs, modules.programs],
+						[files.binding, modules.binding]
+					] as const,
+					([name, text]) => written(path.join(directory, name), text),
+					{ discard: true }
+				)
 			},
 			{ discard: true }
 		)
+		yield* written(roster, printRoster(names))
 	})

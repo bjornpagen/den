@@ -186,6 +186,7 @@ const named = (word: Word) => {
 
 /** Where the modules are placed; no module is loaded, so the places are names alone. */
 const placement: Placement = {
+	roster: "#roster.ts",
 	fragment: "#fragment.ts",
 	programs: "#programs.ts",
 	relations: "#relations.ts",

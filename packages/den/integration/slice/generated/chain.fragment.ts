@@ -1,8 +1,12 @@
-import { DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
+import { DenDeployment, DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
 /** The fragment den lowered the flow Chain to; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
 import { Array as Arr } from "effect"
+import type { Flow } from "#integration/slice/generated/roster.ts"
 import { PageReads } from "#integration/slice/reads.ts"
+
+/** The flow's name, one of its app's roster: a fragment of a flow the roster omits fails to compile. */
+export const chainRostered = "Chain" satisfies Flow
 
 const seqKey = Symbol("Seq")
 const Seq = g.domain<typeof seqKey>()("Seq", g.int8)
@@ -209,8 +213,8 @@ export const ChainResumed = g.relation(
 )
 export const ChainServed = g.relation(
 	"ChainServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: Text },
-	["environment", "at"]
+	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+	["environment", "deployment"]
 )
 
 /** The records of the rows step Page's read `weights` found, grizzle's of its query: each column the query's own field, each attachment a relation under its owner, its name grizzle's, keyed by a row's digest alone, so every root that found a row shares it. */
@@ -473,7 +477,8 @@ export const chainCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(ChainResumed, "target", "turn"), g.on(ChainPaused, "target", "turn")),
-		g.contained(g.on(ChainPaused, "target", g.pred("turn")), g.on(ChainResumed, "target", "turn"))
+		g.contained(g.on(ChainPaused, "target", g.pred("turn")), g.on(ChainResumed, "target", "turn")),
+		g.key(g.on(ChainServed, "environment", "at"))
 	]
 )
 

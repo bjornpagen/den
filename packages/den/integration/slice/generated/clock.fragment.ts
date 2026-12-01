@@ -1,6 +1,10 @@
-import { DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
+import { DenDeployment, DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
 /** The fragment den lowered the flow Clock to; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
+import type { Flow } from "#integration/slice/generated/roster.ts"
+
+/** The flow's name, one of its app's roster: a fragment of a flow the roster omits fails to compile. */
+export const clockRostered = "Clock" satisfies Flow
 
 export const ClockKind = g.closed.unordered("ClockKind", [
 	"Chime",
@@ -166,8 +170,8 @@ export const ClockResumed = g.relation(
 )
 export const ClockServed = g.relation(
 	"ClockServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: Text },
-	["environment", "at"]
+	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+	["environment", "deployment"]
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -387,7 +391,8 @@ export const clockCoordination = g.fragment(
 	],
 	[
 		g.contained(g.on(ClockResumed, "target", "turn"), g.on(ClockPaused, "target", "turn")),
-		g.contained(g.on(ClockPaused, "target", g.pred("turn")), g.on(ClockResumed, "target", "turn"))
+		g.contained(g.on(ClockPaused, "target", g.pred("turn")), g.on(ClockResumed, "target", "turn")),
+		g.key(g.on(ClockServed, "environment", "at"))
 	]
 )
 

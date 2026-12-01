@@ -1,7 +1,7 @@
 import { atOnce, delayOf, instantOf } from "@bjornpagen/den/runtime/identity"
 import { seatsFor } from "@bjornpagen/den/runtime/seats"
 import { serve } from "@bjornpagen/den/runtime/turn"
-import { AttemptNumber, FlowName } from "@bjornpagen/den/transport"
+import { AttemptNumber } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
@@ -59,7 +59,7 @@ export const aSeatGivenBackRingsTheStepsWaitingOnIt = property.explore(runs, {
 						const { fan, ledgers } = yield* openLedgers
 						const app = yield* openAuditor
 						const ledger = fan.ledger
-						const flow = FlowName.make("Fan")
+						const flow = "Fan"
 						const batch = `waited-${run.size}`
 						const requested = yield* fan.request.FanRun(batch, { batch, size: BigInt(run.size) })
 						const at = yield* ledger.now

@@ -1,6 +1,6 @@
 import { instantOf } from "@bjornpagen/den/runtime/identity"
 import { serve } from "@bjornpagen/den/runtime/turn"
-import { AttemptNumber, FlowName, type Wake } from "@bjornpagen/den/transport"
+import { AttemptNumber, type Wake } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
@@ -138,7 +138,7 @@ export const aSourcesNamedDelayIsAWaitThatSpendsNothingUntilItSettles = property
 						}
 						const { retry, ledgers } = yield* openLedgers
 						const ledger = retry.ledger
-						const flow = FlowName.make("Retry")
+						const flow = "Retry"
 						const { refusals: planted } = yield* Planted
 						const key = run.patient ? "patient" : "polite"
 						const responses: ReadonlyArray<Headers> = Arr.map(planned, responseOf)
@@ -159,7 +159,7 @@ export const aSourcesNamedDelayIsAWaitThatSpendsNothingUntilItSettles = property
 						assert.equal(spawned.length, 1)
 						const step: g.Sha256 = Option.getOrThrow(Arr.head(spawned)).step
 						const stepAt = { root: requested.scope, step }
-						const wakeOf = (attempt: number): Wake => ({
+						const wakeOf = (attempt: number): Wake<typeof flow> => ({
 							_tag: "Step",
 							flow,
 							root: requested.scope,

@@ -5,7 +5,7 @@ import {
 	printFragment,
 	printPrograms
 } from "@bjornpagen/den/lower/print"
-import { type Ledgers, promote } from "@bjornpagen/den/runtime/turn"
+import { promote } from "@bjornpagen/den/runtime/turn"
 import { DeploymentId, EnvironmentName, Host, inProcess } from "@bjornpagen/den/transport"
 import * as gCompile from "@bjornpagen/grizzle/compile"
 import * as gRuntime from "@bjornpagen/grizzle/runtime"
@@ -44,6 +44,7 @@ import { clockLedger } from "#integration/slice/generated/clock.binding.ts"
 import { fanLedger } from "#integration/slice/generated/fan.binding.ts"
 import { retryLedger } from "#integration/slice/generated/retry.binding.ts"
 import { reviewLedger } from "#integration/slice/generated/review.binding.ts"
+import { ledgersOf } from "#integration/slice/generated/roster.ts"
 import { syncLedger } from "#integration/slice/generated/sync.binding.ts"
 import { writebackLedger } from "#integration/slice/generated/writeback.binding.ts"
 import { AppLogin, Worker } from "#integration/slice/logins.ts"
@@ -710,6 +711,7 @@ const sliceCopyOf = (flow: string, lowered: Lowered, drops: ReadonlyArray<string
 			)
 		)
 		const placement: Placement = {
+			roster: `${specifier}generated/roster.ts`,
 			fragment: `${specifier}generated/${flow}.fragment.ts`,
 			programs: `${specifier}generated/${flow}.programs.ts`,
 			relations: `${specifier}relations.ts`,
@@ -955,7 +957,7 @@ export const openLedgers = Effect.gen(function* () {
 	const review = reviewLedger({ ...roles.review, commits })
 	const writeback = writebackLedger({ ...roles.writeback, commits })
 	const clock = clockLedger({ ...roles.clock, commits })
-	const all: Ledgers<Faults> = [
+	const all = [
 		chain.ledger,
 		fan.ledger,
 		sync.ledger,
@@ -963,17 +965,28 @@ export const openLedgers = Effect.gen(function* () {
 		assign.ledger,
 		review.ledger,
 		writeback.ledger
-	]
-	const refused: Ledgers<Faults> = [
-		chainLedger({ ...roles.chain, commits: refusing }).ledger,
-		fanLedger({ ...roles.fan, commits: refusing }).ledger,
-		syncLedger({ ...roles.sync, commits: refusing }).ledger,
-		retryLedger({ ...roles.retry, commits: refusing }).ledger,
-		assignLedger({ ...roles.assign, commits: refusing }).ledger,
-		reviewLedger({ ...roles.review, commits: refusing }).ledger,
-		writebackLedger({ ...roles.writeback, commits: refusing }).ledger
-	]
-	yield* promote(Arr.append(all, clock.ledger))
+	] as const
+	const refused = {
+		Chain: chainLedger({ ...roles.chain, commits: refusing }).ledger,
+		Fan: fanLedger({ ...roles.fan, commits: refusing }).ledger,
+		Sync: syncLedger({ ...roles.sync, commits: refusing }).ledger,
+		Retry: retryLedger({ ...roles.retry, commits: refusing }).ledger,
+		Assign: assignLedger({ ...roles.assign, commits: refusing }).ledger,
+		Review: reviewLedger({ ...roles.review, commits: refusing }).ledger,
+		Writeback: writebackLedger({ ...roles.writeback, commits: refusing }).ledger,
+		Clock: clockLedger({ ...roles.clock, commits: refusing }).ledger
+	}
+	const ledgers = ledgersOf<Faults>({
+		Chain: chain.ledger,
+		Fan: fan.ledger,
+		Sync: sync.ledger,
+		Retry: retry.ledger,
+		Assign: assign.ledger,
+		Review: review.ledger,
+		Writeback: writeback.ledger,
+		Clock: clock.ledger
+	})
+	yield* promote(ledgers)
 	return {
 		chain,
 		fan,
@@ -984,8 +997,19 @@ export const openLedgers = Effect.gen(function* () {
 		writeback,
 		clock,
 		all,
-		ledgers: Arr.append(all, clock.ledger),
-		misconfigured: { all: refused, ledgers: refused },
+		ledgers,
+		misconfigured: {
+			all: [
+				refused.Chain,
+				refused.Fan,
+				refused.Sync,
+				refused.Retry,
+				refused.Assign,
+				refused.Review,
+				refused.Writeback
+			],
+			ledgers: ledgersOf<Faults>(refused)
+		},
 		loader
 	}
 })

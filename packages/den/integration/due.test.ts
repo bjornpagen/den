@@ -3,7 +3,7 @@ import { tick } from "@bjornpagen/den/runtime/census"
 import { drain } from "@bjornpagen/den/runtime/drive"
 import { instantOf } from "@bjornpagen/den/runtime/identity"
 import { serve } from "@bjornpagen/den/runtime/turn"
-import { AttemptNumber, FlowName, type Wake } from "@bjornpagen/den/transport"
+import { AttemptNumber, type Wake } from "@bjornpagen/den/transport"
 import type * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
@@ -68,7 +68,7 @@ export const aStepDueAtItsInputsInstantRunsAtItAndNotBefore = property.explore(s
 					Effect.gen(function* () {
 						const { clock, ledgers } = yield* openLedgers
 						const ledger = clock.ledger
-						const flow = FlowName.make("Clock")
+						const flow = "Clock"
 						const endsFrom = Effect.map(ledger.now, (at) =>
 							instantOf(Number(at) + longestLeaseMillis)
 						)
@@ -110,7 +110,7 @@ export const aStepDueAtItsInputsInstantRunsAtItAndNotBefore = property.explore(s
 						)
 						/** A planned sitting's close step, by its key: its root, the sitting's own scope, then the step. */
 						const keyOf = (p: (typeof planned)[number]) => ({ root: p.scope, step: p.step })
-						const wakeOf = (p: (typeof planned)[number]): Wake => ({
+						const wakeOf = (p: (typeof planned)[number]): Wake<typeof flow> => ({
 							_tag: "Step",
 							flow,
 							...keyOf(p),

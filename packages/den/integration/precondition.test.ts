@@ -2,7 +2,6 @@ import { tick } from "@bjornpagen/den/runtime/census"
 import { drain } from "@bjornpagen/den/runtime/drive"
 import { instantOf } from "@bjornpagen/den/runtime/identity"
 import { serve } from "@bjornpagen/den/runtime/turn"
-import { FlowName } from "@bjornpagen/den/transport"
 import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
@@ -69,13 +68,13 @@ export const aPreconditionRootAdmitsTheGoldBuildOnlyOnceTheChainHasNothingPendin
 							assert.ok(gold.fresh)
 							const chainAdmitted = yield* serve(
 								ledgers,
-								{ _tag: "Admit", flow: FlowName.make("Chain"), scope: chained.scope },
+								{ _tag: "Admit", flow: "Chain", scope: chained.scope },
 								ends
 							)
 							assert.equal(chainAdmitted.ending.kind, "admitted")
 							const held = yield* serve(
 								ledgers,
-								{ _tag: "Admit", flow: FlowName.make("Sync"), scope: gold.scope },
+								{ _tag: "Admit", flow: "Sync", scope: gold.scope },
 								ends
 							)
 							assert.deepEqual(
