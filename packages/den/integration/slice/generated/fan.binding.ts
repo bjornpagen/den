@@ -967,6 +967,7 @@ export const fanLedger = (h: FanHandles) => {
 		FanRun: {
 			window: fan.kinds[2].window,
 			precondition: fan.kinds[2].precondition,
+			exclusive: fan.kinds[2].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readFanFanRunInput(scope, scope)
@@ -1018,6 +1019,7 @@ export const fanLedger = (h: FanHandles) => {
 		Sweep: {
 			window: fan.kinds[5].window,
 			precondition: fan.kinds[5].precondition,
+			exclusive: fan.kinds[5].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readFanSweepInput(scope, scope)
@@ -1069,6 +1071,7 @@ export const fanLedger = (h: FanHandles) => {
 		Wanted: {
 			window: fan.kinds[6].window,
 			precondition: fan.kinds[6].precondition,
+			exclusive: fan.kinds[6].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readFanWantedInput(scope, scope)

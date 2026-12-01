@@ -356,7 +356,7 @@ const Wanted = root("Wanted", {
 	input: FanInput,
 	children: [Batch],
 	start: (run) => [Batch.of({ batch: run.batch, size: run.size })],
-	exclusive: exclusiveBy((key: { readonly batch: string }) => key.batch),
+	exclusive: exclusiveBy((key: { readonly batch: string }) => key.batch, { contended: "skip" }),
 	window: always,
 	precondition: unconditional,
 	finish: settle
@@ -474,7 +474,7 @@ const SyncRun = root("SyncRun", {
 	input: SyncInput,
 	children: [Copy],
 	start: (input) => [Copy.of(input)],
-	exclusive: exclusiveBy((input: typeof SyncInput.Type) => input.relation),
+	exclusive: exclusiveBy((input: typeof SyncInput.Type) => input.relation, { contended: "skip" }),
 	window: always,
 	precondition: unconditional,
 	finish: {
@@ -527,14 +527,17 @@ const Build = step(
 		})
 )
 
-/** The Gold build, admitted only while the chain has no step pending (W4: no Timeback or QTI step pending). */
+/**
+ * The Gold build, admitted only while the chain has no step pending (W4: no Timeback or QTI step pending), one at a
+ * time: a build requested while another lives waits in the seat's queue and runs in its turn, in request order.
+ */
 const Gold = root("Gold", {
 	trigger: operator,
 	from: given,
 	input: BuildInput,
 	children: [Build],
 	start: (input) => [Build.of(input)],
-	exclusive: shared,
+	exclusive: exclusiveBy(() => "gold", { contended: "wait" }),
 	window: always,
 	precondition: idle(chain),
 	finish: {

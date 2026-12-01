@@ -310,7 +310,7 @@ const Scheduled = root("Scheduled", {
 	input: Wanted.input,
 	children: [],
 	start: () => [],
-	exclusive: exclusiveBy((key: { readonly member: string }) => key.member),
+	exclusive: exclusiveBy((key: { readonly member: string }) => key.member, { contended: "skip" }),
 	window: always,
 	precondition: unconditional,
 	finish: finished
@@ -323,7 +323,7 @@ const Given = root("Given", {
 	input: Wanted.input,
 	children: [],
 	start: () => [],
-	exclusive: exclusiveBy((run: { readonly batch: string }) => run.batch),
+	exclusive: exclusiveBy((run: { readonly batch: string }) => run.batch, { contended: "skip" }),
 	window: always,
 	precondition: unconditional,
 	finish: finished
@@ -430,7 +430,7 @@ const Seated = root("Seated", {
 	input: Wanted.input,
 	children: [],
 	start: () => [],
-	exclusive: exclusiveBy((key: { readonly batch: string }) => key.batch),
+	exclusive: exclusiveBy((key: { readonly batch: string }) => key.batch, { contended: "skip" }),
 	window: always,
 	precondition: unconditional,
 	finish: finished

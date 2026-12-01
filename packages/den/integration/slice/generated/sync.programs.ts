@@ -628,6 +628,22 @@ export const syncDenPrograms = Object.freeze({
 				})
 			)
 			.insert(
+				SyncExclusiveKey,
+				g.query(syncGraph).rule((r) => {
+					const requested = r.relation("syncGoldSyncExclusiveKey", {
+						root: SyncExclusiveKey.fields.root,
+						scope: SyncExclusiveKey.fields.scope,
+						key: SyncExclusiveKey.fields.key,
+						id: SyncExclusiveKey.fields.id
+					})
+					const { root, scope, key, id } = g.v(requested, "requested")
+					return r
+						.match(requested, { root, scope, key, id })
+						.where(r.not(SyncRoot, { root }))
+						.find({ root, scope, key, id })
+				})
+			)
+			.insert(
 				SyncGoldInput,
 				g.query(syncGraph).rule((r) => {
 					const requested = r.relation("syncGoldSyncGoldInput", {

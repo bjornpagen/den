@@ -1,7 +1,7 @@
 import type * as g from "@bjornpagen/grizzle"
 import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, type Cron, Data, type Effect, Option, type Stream } from "effect"
-import type { Again, Precondition, Use, Window } from "#algebra/kinds.ts"
+import type { Again, Exclusive, Precondition, Use, Window } from "#algebra/kinds.ts"
 import type { Delay, Instant } from "#runtime/identity.ts"
 import type { Settled } from "#runtime/settled.ts"
 import type { DeploymentId, EnvironmentName, FlowName } from "#transport.ts"
@@ -203,10 +203,11 @@ export interface StepRunner<R> {
 	) => Effect.Effect<Ran, never, R>
 }
 
-/** A root kind's gates and admission. */
+/** A root kind's gates, its exclusivity seat's declaration, and its admission. */
 export interface RootRunner {
 	readonly window: Window
 	readonly precondition: Precondition
+	readonly exclusive: Exclusive<never>
 	/**
 	 * Writes the root's admission: its start's children at every depth and every finish, each step due its delay after
 	 * the admission's own reading of the database's clock.

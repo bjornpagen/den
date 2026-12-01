@@ -540,6 +540,7 @@ export const clockLedger = (h: ClockHandles) => {
 		Hourly: {
 			window: clock.kinds[1].window,
 			precondition: clock.kinds[1].precondition,
+			exclusive: clock.kinds[1].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readClockHourlyInput(scope, scope)
@@ -587,6 +588,7 @@ export const clockLedger = (h: ClockHandles) => {
 		Sitting: {
 			window: clock.kinds[3].window,
 			precondition: clock.kinds[3].precondition,
+			exclusive: clock.kinds[3].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readClockSittingInput(scope, scope)

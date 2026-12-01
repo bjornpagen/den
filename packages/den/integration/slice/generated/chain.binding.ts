@@ -816,6 +816,7 @@ export const chainLedger = (h: ChainHandles) => {
 		ChainRun: {
 			window: chain.kinds[1].window,
 			precondition: chain.kinds[1].precondition,
+			exclusive: chain.kinds[1].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readChainChainRunInput(scope, scope)
@@ -863,6 +864,7 @@ export const chainLedger = (h: ChainHandles) => {
 		Ordered: {
 			window: chain.kinds[2].window,
 			precondition: chain.kinds[2].precondition,
+			exclusive: chain.kinds[2].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readChainOrderedInput(scope, scope)

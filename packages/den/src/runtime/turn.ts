@@ -18,6 +18,7 @@ import type {
 	ClaimOf,
 	ClaimRow,
 	Committed,
+	ExclusiveRow,
 	FencedRow,
 	Ledger,
 	Ran,
@@ -26,6 +27,7 @@ import type {
 	RootView,
 	ScopeKey,
 	SeatAt,
+	Snapshot,
 	SpawnDue,
 	Spawned,
 	StepKey,
@@ -34,8 +36,10 @@ import type {
 } from "#runtime/ledger.ts"
 import { parentOf, refusedLaws, refusedOnKey } from "#runtime/ledger.ts"
 import {
+	contendedSeat,
 	exclusiveOf,
 	holdExclusive,
+	queuedBehind,
 	releaseExclusive,
 	seatsFor,
 	seatTaken
@@ -575,7 +579,8 @@ const spawnedRings = <R>(
 
 /**
  * What a step's end rings on: what it spawned, its scope's finish once its last child ended, and, for a finish, its
- * root's exclusivity seat given back and its parent's finish once that scope was the parent's last open child.
+ * root's exclusivity seat given back, the roots waiting on it (queuedOn), and its parent's finish once that scope was
+ * the parent's last open child.
  */
 const settled = <R>(
 	ledger: Ledger<R>,
@@ -596,10 +601,12 @@ const settled = <R>(
 					: Option.none()
 			return [...children, ...Option.toArray(finish)]
 		}
-		yield* Effect.flatMap(exclusiveOf(ledger, scope), (rows) => releaseExclusive(ledger, rows))
+		const freed = yield* exclusiveOf(ledger, scope)
+		yield* releaseExclusive(ledger, freed)
 		const parent = yield* Effect.map(ledger.scopeOf({ root, scope }), Option.flatMap(parentOf))
 		const upward = Option.isSome(parent) ? yield* ready(parent.value) : Option.none()
-		return [...children, ...Option.toArray(upward)]
+		const queued = yield* queuedOn(ledger, freed)
+		return [...children, ...Option.toArray(upward), ...queued]
 	}).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward> => []))
 
 /**
@@ -975,8 +982,9 @@ const waitersOf = <R>(
 ): Effect.Effect<ReadonlyArray<Onward>> =>
 	Arr.isReadonlyArrayEmpty(freed)
 		? Effect.succeed([])
-		: Effect.zipWith(ledger.snapshot, ledger.now, (snapshot, at) => {
-				const waits = (wake: Wake): boolean =>
+		: eligibleOf(
+				ledger,
+				(snapshot) => (wake) =>
 					wake._tag === "Step" &&
 					Arr.some(
 						snapshot.steps,
@@ -986,11 +994,47 @@ const waitersOf = <R>(
 								Arr.some(freed, (seat) => seat.resource === r.name)
 							)
 					)
-				return Arr.map(Arr.filter(eligible(ledger, snapshot, at).wakes, waits), (wake): Onward => ({
-					wake,
-					delay: Duration.zero
-				}))
-			}).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward> => []))
+			)
+
+/**
+ * The roots a finish's end rings, once it gave back the exclusivity seats `freed`: the admissions eligibility finds due
+ * at a fresh reading of the scheduler's snapshot whose root contends for one of them, which for a waiting seat is its
+ * queue's head. A root that met its seat held ended waiting and rang nothing, so the end of the holder rings the next,
+ * as that end made it eligible; without it, a queue would admit one root per census tick. A read that fails rings
+ * nothing: the census heals it.
+ */
+const queuedOn = <R>(
+	ledger: Ledger<R>,
+	freed: ReadonlyArray<ExclusiveRow>
+): Effect.Effect<ReadonlyArray<Onward>> =>
+	Arr.isReadonlyArrayEmpty(freed)
+		? Effect.succeed([])
+		: eligibleOf(
+				ledger,
+				(snapshot) => (wake) =>
+					wake._tag === "Admit" &&
+					Arr.some(
+						snapshot.scopes,
+						(s) =>
+							s.place === "root" &&
+							g.Sha256.equals(s.scope, wake.scope) &&
+							Option.exists(s.exclusive, (key) =>
+								Arr.some(freed, (f) => f.kind === s.kind && g.Sha256.equals(f.key, key))
+							)
+					)
+			)
+
+/** The wakes eligibility finds due at a fresh reading of the scheduler's snapshot that `picks` keeps, each rung at once. */
+const eligibleOf = <R>(
+	ledger: Ledger<R>,
+	picks: (snapshot: Snapshot<R>) => (wake: Wake) => boolean
+): Effect.Effect<ReadonlyArray<Onward>> =>
+	Effect.zipWith(ledger.snapshot, ledger.now, (snapshot, at) =>
+		Arr.map(Arr.filter(eligible(ledger, snapshot, at).wakes, picks(snapshot)), (wake): Onward => ({
+			wake,
+			delay: Duration.zero
+		}))
+	).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward> => []))
 
 /**
  * What an ending rings on: a step's end settles its scope; a retry or a timed wait rings its own next attempt; and an
@@ -1036,8 +1080,9 @@ const settledOn = <R>(
 
 /**
  * Serves one wake of a root's admission: refuses a root already admitted or skipped, waits for its window, its pause and
- * its precondition (the flows it names idle), records it skipped when another live root of its kind holds its
- * exclusivity seat, and otherwise writes its start's children at every depth and every finish, and rings them on, or its
+ * its precondition (the flows it names idle), and, when another live root of its kind holds its exclusivity seat,
+ * records it skipped, or, for a seat it waits for, waits, as it does behind an earlier root of the seat's queue
+ * (queuedBehind over one reading of the scheduler's snapshot); the seat's turn key lets one taker in. Otherwise it writes its start's children at every depth and every finish, and rings them on, or its
  * finish at once when it started nothing.
  */
 const serveAdmit = <R>(
@@ -1074,9 +1119,25 @@ const serveAdmit = <R>(
 				return served({ kind: "waiting", wake, why: "precondition", until: Option.none() })
 			}
 		}
-		if (Option.isSome(view.exclusive)) {
-			const key = view.exclusive.value
+		const seat = contendedSeat(view)
+		if (Option.isSome(seat)) {
+			const { key, contended } = seat.value
+			const queued = (): Ending => ({
+				kind: "waiting",
+				wake,
+				why: "exclusive",
+				until: Option.none()
+			})
+			if (contended === "wait") {
+				const snapshot = yield* readOr(ledger.snapshot, wake)
+				if (queuedBehind(view, key, snapshot.scopes)) {
+					return served(queued())
+				}
+			}
 			const held = yield* readOr(holdExclusive(ledger, { kind: view.kind, key, scope }), wake)
+			if (!held && contended === "wait") {
+				return served(queued())
+			}
 			if (!held) {
 				const holders = yield* readOr(ledger.coordination.exclusives, wake)
 				const by = Arr.findFirst(

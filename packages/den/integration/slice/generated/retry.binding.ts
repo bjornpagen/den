@@ -939,6 +939,7 @@ export const retryLedger = (h: RetryHandles) => {
 		Ladders: {
 			window: retry.kinds[2].window,
 			precondition: retry.kinds[2].precondition,
+			exclusive: retry.kinds[2].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readRetryLaddersInput(scope, scope)
@@ -988,6 +989,7 @@ export const retryLedger = (h: RetryHandles) => {
 		Throttled: {
 			window: retry.kinds[4].window,
 			precondition: retry.kinds[4].precondition,
+			exclusive: retry.kinds[4].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readRetryThrottledInput(scope, scope)
@@ -1037,6 +1039,7 @@ export const retryLedger = (h: RetryHandles) => {
 		Unhurried: {
 			window: retry.kinds[6].window,
 			precondition: retry.kinds[6].precondition,
+			exclusive: retry.kinds[6].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readRetryUnhurriedInput(scope, scope)

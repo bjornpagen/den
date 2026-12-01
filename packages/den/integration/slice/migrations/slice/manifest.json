@@ -70358,7 +70358,7 @@
 	},
 	"schema": "slice",
 	"schemaName": "Slice",
-	"seal": "b865c874e7b09970002e8128a47d6c134f3217868273f53d8fb2c20d76e249df",
+	"seal": "fd5e84d95160ee023df98b5fd47d8dbc404c37c6f33bfd2e7f948cfe70f131a6",
 	"theory": {
 		"laws": {
 			"__assign_admitted_in_assign_scope_k674zmpvkp": {
@@ -111085,6 +111085,23 @@
 			},
 			"syncRequestGold": {
 				"paths": [
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "scope"
+							}
+						],
+						"method": "btree",
+						"relation": "SyncExclusiveKey",
+						"use": "key lookup"
+					},
 					{
 						"derived": false,
 						"fixed": 2,

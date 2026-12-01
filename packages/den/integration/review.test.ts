@@ -162,8 +162,8 @@ export const aScopesFinishSpawnsTheNextStageInItsParent = property.explore(runs,
 	kills: [
 		{
 			file: "packages/den/src/runtime/turn.ts",
-			original: "return [...children, ...Option.toArray(upward)]",
-			replacement: "return [...Option.toArray(upward)]",
+			original: "return [...children, ...Option.toArray(upward), ...queued]",
+			replacement: "return [...Option.toArray(upward), ...queued]",
 			why: "A finish rings nothing of what its commit spawned in its scope's parent: every group's save waits for the census, and with no tick the review never finishes."
 		},
 		{

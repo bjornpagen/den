@@ -276,7 +276,7 @@ const built = (sketch: Sketch): AnyFlow => {
 		input: Schema.Struct({}),
 		children: sketch.scoped ? [...steps, Inner] : steps,
 		start: () => [],
-		exclusive: sketch.exclusive ? exclusiveBy(() => "k") : shared,
+		exclusive: sketch.exclusive ? exclusiveBy(() => "k", { contended: "skip" }) : shared,
 		window: always,
 		precondition: unconditional,
 		finish: finishing

@@ -1,6 +1,6 @@
 import * as g from "@bjornpagen/grizzle"
 import { Array as Arr, Effect, Option } from "effect"
-import type { Resource } from "#algebra/kinds.ts"
+import type { Contended, Resource } from "#algebra/kinds.ts"
 import type { Instant } from "#runtime/identity.ts"
 import type {
 	ExclusiveAt,
@@ -8,6 +8,8 @@ import type {
 	ExclusiveTurn,
 	HoldRow,
 	Ledger,
+	RootView,
+	ScopeView,
 	SeatAt
 } from "#runtime/ledger.ts"
 import { refusedLaws, refusedOnKey } from "#runtime/ledger.ts"
@@ -129,6 +131,55 @@ export const holdExclusive = <R>(
 				)
 			)
 	})
+
+/** A root's exclusivity seat as its admission meets it: the key its scopes share and how it meets the seat held. */
+export interface ContendedSeat {
+	readonly key: g.Sha256
+	readonly contended: Contended
+}
+
+/** The seat a root contends for, none for a root of a shared kind. */
+export const contendedSeat = (view: RootView): Option.Option<ContendedSeat> => {
+	const declared = view.runner.exclusive
+	return declared.kind === "exclusive"
+		? Option.map(view.exclusive, (key) => ({ key, contended: declared.contended }))
+		: Option.none()
+}
+
+/**
+ * Whether another requested root of `view`'s kind stands ahead of it in the queue of the seat `key`: requested at an
+ * earlier instant, or at the same instant under a lower scope key, so every reader of one set of scopes picks the same
+ * head.
+ */
+export const queuedBehind = (
+	view: RootView,
+	key: g.Sha256,
+	scopes: ReadonlyArray<ScopeView>
+): boolean =>
+	Arr.some(
+		scopes,
+		(s) =>
+			s.place === "root" &&
+			s.admission === "requested" &&
+			s.kind === view.kind &&
+			Option.exists(s.exclusive, (k) => g.Sha256.equals(k, key)) &&
+			(s.at < view.at || (s.at === view.at && g.Sha256.toHex(s.scope) < g.Sha256.toHex(view.scope)))
+	)
+
+/** Whether a live scope other than `scope` holds the exclusivity seat `(kind, key)` among `exclusives`. */
+export const heldByAnother = (
+	exclusives: ReadonlyArray<ExclusiveRow>,
+	seat: { readonly kind: string; readonly key: g.Sha256; readonly scope: g.Sha256 },
+	live: (scope: g.Sha256) => boolean
+): boolean =>
+	Arr.some(
+		exclusives,
+		(e) =>
+			e.kind === seat.kind &&
+			g.Sha256.equals(e.key, seat.key) &&
+			!g.Sha256.equals(e.scope, seat.scope) &&
+			live(e.scope)
+	)
 
 /** Releases the live turns of exclusivity seats whose scopes finished. */
 export const releaseExclusive = <R>(

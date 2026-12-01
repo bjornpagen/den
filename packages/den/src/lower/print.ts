@@ -2643,7 +2643,7 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		...Arr.map(
 			roots,
 			(j) =>
-				`\t\t${j.name}: { window: ${kindAt(j.index)}.window, precondition: ${kindAt(j.index)}.precondition, admit: ${indented("\t\t")(admitOf(j))} },`
+				`\t\t${j.name}: { window: ${kindAt(j.index)}.window, precondition: ${kindAt(j.index)}.precondition, exclusive: ${kindAt(j.index)}.exclusive, admit: ${indented("\t\t")(admitOf(j))} },`
 		),
 		"\t}",
 		`\tconst ledger: Ledger<FlowNeeds<typeof ${F}>> = {`,

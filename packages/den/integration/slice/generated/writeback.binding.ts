@@ -365,6 +365,7 @@ export const writebackLedger = (h: WritebackHandles) => {
 		Writeback: {
 			window: writeback.kinds[1].window,
 			precondition: writeback.kinds[1].precondition,
+			exclusive: writeback.kinds[1].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readWritebackWritebackInput(scope, scope)

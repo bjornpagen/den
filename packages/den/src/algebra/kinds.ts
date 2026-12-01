@@ -801,21 +801,40 @@ export interface AnyFinish {
 /**
  * Whether a root holds a seat for its whole life: no, or one per key taken from what its request names (one live run
  * per relation, W1; per collection, W3; per request kind, W2; one Gold build, W4): its input, or a derived root's key,
- * the one value its request holds before its read (`SeatOf`). A root whose seat another live root of its kind holds
- * is not admitted and is recorded skipped, as edullm's relation skips the night; no child scope holds a seat, so none
- * waits on one and none deadlocks.
+ * the one value its request holds before its read (`SeatOf`). A root whose seat another live root of its kind holds is
+ * not admitted then: it is recorded skipped, as edullm's relation skips the night, or it waits in the seat's queue
+ * (`Contended`). No child scope holds a seat, so none waits on one and none deadlocks.
  */
 export type Exclusive<I> =
 	| { readonly kind: "shared" }
-	| { readonly kind: "exclusive"; readonly key: (input: I) => string }
+	| {
+			readonly kind: "exclusive"
+			readonly key: (input: I) => string
+			readonly contended: Contended
+	  }
+
+/**
+ * How a root meets its seat held by another live root of its kind: `skip`, recorded skipped and never admitted; or
+ * `wait`, kept requested in the seat's queue and admitted in its turn, the queue ordered by request instant (then by
+ * scope key), so a key's roots run one at a time in the order they were requested. A request not yet committed when
+ * a later one is admitted is not in the queue it would have led.
+ */
+export type Contended = "skip" | "wait"
 
 /** No exclusivity seat. */
 export const shared: { readonly kind: "shared" } = { kind: "shared" }
 
-/** One live scope of the kind per key `key` takes from what its request names: its input, or a derived root's key. */
-export const exclusiveBy = <I>(key: (input: I) => string): Exclusive<I> => ({
+/**
+ * One live scope of the kind per key `key` takes from what its request names: its input, or a derived root's key; a
+ * root that meets its seat held is skipped or waits, as `contended` says.
+ */
+export const exclusiveBy = <I>(
+	key: (input: I) => string,
+	options: { readonly contended: Contended }
+): Exclusive<I> => ({
 	kind: "exclusive",
-	key
+	key,
+	contended: options.contended
 })
 
 /**

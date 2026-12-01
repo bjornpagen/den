@@ -1030,6 +1030,7 @@ export const assignLedger = (h: AssignHandles) => {
 		Assignment: {
 			window: assign.kinds[2].window,
 			precondition: assign.kinds[2].precondition,
+			exclusive: assign.kinds[2].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readAssignAssignmentInput(scope, scope)

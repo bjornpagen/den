@@ -21,6 +21,8 @@ import {
 import { flow } from "#algebra/flow.ts"
 import {
 	always,
+	type Exclusive,
+	exclusiveBy,
 	given,
 	idle,
 	none,
@@ -130,9 +132,14 @@ const runnerOf = (
 	run: unread
 })
 
-const rootOf = (window: Window, precondition: Precondition): RootRunner => ({
+const rootOf = (
+	window: Window,
+	precondition: Precondition,
+	exclusive: Exclusive<never>
+): RootRunner => ({
 	window,
 	precondition,
+	exclusive,
 	admit: unread
 })
 
@@ -324,8 +331,12 @@ const built = (w: World): Built => {
 		onNone: () => always,
 		onSome: (s) => utcHours(s.opens, Math.min(24, s.opens + s.length))
 	})
-	const runRoot = rootOf(window, unconditional)
-	const syncRoot = rootOf(always, idle(other))
+	const runRoot = rootOf(window, unconditional, shared)
+	const syncRoot = rootOf(
+		always,
+		idle(other),
+		exclusiveBy(() => "k", { contended: "skip" })
+	)
 	const runners = runnersOf(w.seats)
 	const scopes: Array<ScopeView> = []
 	const steps: Array<Snapshot<never>["steps"][number]> = []

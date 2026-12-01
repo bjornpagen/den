@@ -10,6 +10,7 @@ import {
 	type ScopeView,
 	type Snapshot
 } from "#runtime/ledger.ts"
+import { contendedSeat, heldByAnother, queuedBehind } from "#runtime/seats.ts"
 import { AttemptNumber, type Wake } from "#transport.ts"
 
 /**
@@ -18,8 +19,9 @@ import { AttemptNumber, type Wake } from "#transport.ts"
  * has; a finish waits for every child of its scope), every fact it awaits exists, its due instant passed (or, its latest
  * attempt fenced on a refused credential, the deployment let in again, which the census asks), its root's window is open, nothing it
  * touches is paused (its root kind, its resources and pause handles), and a seat of every resource it uses is
- * free. A root is rung for its admission once its window is open, its kind is not paused and its precondition holds;
- * its admission takes its exclusivity seat or records it skipped. When seats are contended, the oldest root goes first,
+ * free. A root is rung for its admission once its window is open, its kind is not paused and its precondition holds,
+ * and a root that waits for its seat only while no other live scope holds it and it heads the seat's queue; its
+ * admission takes its exclusivity seat, or records it skipped or waiting. When seats are contended, the oldest root goes first,
  * then the earliest due, so nothing starves; there is no priority or fairness key.
  */
 
@@ -187,9 +189,22 @@ export const eligible = <R>(ledger: Ledger<R>, snapshot: Snapshot<R>, now: Insta
 			return false
 		}
 		const precondition = s.runner.precondition
-		return !(
+		if (
 			precondition.kind === "idle" &&
 			Arr.some(precondition.flows, (f) => Arr.contains(snapshot.busy, f.name))
+		) {
+			return false
+		}
+		return !Option.exists(
+			contendedSeat(s),
+			(seat) =>
+				seat.contended === "wait" &&
+				(heldByAnother(
+					snapshot.exclusives,
+					{ kind: s.kind, key: seat.key, scope: s.scope },
+					(scope) => Option.isSome(view(scope))
+				) ||
+					queuedBehind(s, seat.key, snapshot.scopes))
 		)
 	})
 

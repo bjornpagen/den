@@ -357,37 +357,40 @@ export const syncLedger = (h: SyncHandles) => {
 			),
 		Gold: (key: string, input: Parameters<(typeof sync.kinds)[3]["start"]>[0]) =>
 			pipe(rootScope("Sync", "Gold", key), (scope) =>
-				pipe(
-					h.den.syncRequestGold.once({
-						params: {
-							syncGoldScope: scope,
-							syncGoldKey: key,
-							syncGoldSyncScope: [{ scope, root: scope }],
-							syncGoldSyncGoldInput: [{ scope: scope, root: scope, build: input.build }],
-							syncGoldSyncRequestedWith: Option.toArray(
-								Option.map(
-									codecTextsOf([
-										...pipe(
-											[{ scope: scope, root: scope, build: input.build }],
-											Arr.flatMap((row) => [
-												Result.succeed("SyncGoldInput"),
-												syncGoldInputTexts.build(row.build)
-											])
-										)
-									]),
-									(texts) => ({
-										root: scope,
-										fingerprint: syncGoldHeading,
-										input: inputDigest("Sync", "Gold", texts)
-									})
+				pipe(exclusiveRows("Sync", "Gold", sync.kinds[3].exclusive, input, scope), (keys) =>
+					pipe(
+						h.den.syncRequestGold.once({
+							params: {
+								syncGoldScope: scope,
+								syncGoldKey: key,
+								syncGoldSyncScope: [{ scope, root: scope }],
+								syncGoldSyncExclusiveKey: Arr.map(keys, (k) => ({ ...k, root: scope })),
+								syncGoldSyncGoldInput: [{ scope: scope, root: scope, build: input.build }],
+								syncGoldSyncRequestedWith: Option.toArray(
+									Option.map(
+										codecTextsOf([
+											...pipe(
+												[{ scope: scope, root: scope, build: input.build }],
+												Arr.flatMap((row) => [
+													Result.succeed("SyncGoldInput"),
+													syncGoldInputTexts.build(row.build)
+												])
+											)
+										]),
+										(texts) => ({
+											root: scope,
+											fingerprint: syncGoldHeading,
+											input: inputDigest("Sync", "Gold", texts)
+										})
+									)
 								)
-							)
-						},
-						facts: {}
-					}),
-					settled,
-					fresh,
-					Effect.map((accepted) => ({ flow: FlowName.make("Sync"), scope, fresh: accepted }))
+							},
+							facts: {}
+						}),
+						settled,
+						fresh,
+						Effect.map((accepted) => ({ flow: FlowName.make("Sync"), scope, fresh: accepted }))
+					)
 				)
 			)
 	}
@@ -573,6 +576,7 @@ export const syncLedger = (h: SyncHandles) => {
 		SyncRun: {
 			window: sync.kinds[1].window,
 			precondition: sync.kinds[1].precondition,
+			exclusive: sync.kinds[1].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readSyncSyncRunInput(scope, scope)
@@ -620,6 +624,7 @@ export const syncLedger = (h: SyncHandles) => {
 		Gold: {
 			window: sync.kinds[3].window,
 			precondition: sync.kinds[3].precondition,
+			exclusive: sync.kinds[3].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readSyncGoldInput(scope, scope)

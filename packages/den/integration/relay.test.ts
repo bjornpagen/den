@@ -118,8 +118,8 @@ export const theRelayRingsARootTheAppRequestedInItsOwnTransaction = property.exp
 	kills: [
 		{
 			file: "packages/den/src/runtime/eligible.ts",
-			original: '\t\treturn !(\n\t\t\tprecondition.kind === "idle" &&\n',
-			replacement: '\t\treturn (\n\t\t\tprecondition.kind === "idle" &&\n',
+			original: '\t\t\tprecondition.kind === "idle" &&\n\t\t\tArr.some(precondition.flows',
+			replacement: '\t\t\tprecondition.kind !== "idle" ||\n\t\t\t!Arr.some(precondition.flows',
 			why: "A root is admitted only while a flow its precondition names is busy, where it waits for them all idle (lane CATCH's negation of den 9cffaba, where eligible.ts reads a root's precondition off its runner)."
 		}
 	]

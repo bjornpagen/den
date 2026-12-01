@@ -886,6 +886,7 @@ export const reviewLedger = (h: ReviewHandles) => {
 		ReviewRun: {
 			window: review.kinds[4].window,
 			precondition: review.kinds[4].precondition,
+			exclusive: review.kinds[4].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readReviewReviewRunInput(scope, scope)
