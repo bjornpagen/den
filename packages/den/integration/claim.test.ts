@@ -6,6 +6,7 @@ import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { finite, int } from "@bjornpagen/testing/gen"
 import { interleave, type Interleaving } from "@bjornpagen/testing/interleave"
+import { assertThat, multisetOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { Array as Arr, Effect, Option, Ref } from "effect"
 import { openLedgers, sliceCase } from "#integration/support/slice.ts"
@@ -97,10 +98,7 @@ export const admitsOneClaimerOfAnAttemptInEveryInterleaving = property.exhaust(f
 										)
 									)
 								)
-								assert.deepEqual(
-									Arr.sort(outcomes, (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)),
-									["claimed", "lost"]
-								)
+								assertThat(outcomes, multisetOf<Outcome>(["claimed", "lost"]))
 								const held = yield* Ref.get(current)
 								const claims = yield* chain.ledger.claimsOf(Option.getOrThrow(held))
 								assert.equal(claims.length, 1)

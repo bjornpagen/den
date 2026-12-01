@@ -2,6 +2,7 @@ import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { array, element, type Gen, int, subset } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { Array as Arr, Effect, Option, Order } from "effect"
 import { assignedAmong } from "#integration/slice/reads.ts"
@@ -217,15 +218,12 @@ export const anAssignmentDecidesFromTheNearestPassagesAndRecordsItsAnswer = prop
 							Order.Number
 						)
 						assert.ok(Arr.every(Arr.zip(found, smallest), ([a, b]) => close(a, b)))
-						assert.deepEqual(
-							Arr.sort(
-								Arr.map(
-									Arr.filter(recordedSeen, (r) => g.Sha256.equals(r.step, step)),
-									(r) => r.passage
-								),
-								Order.String
+						assertThat(
+							Arr.map(
+								Arr.filter(recordedSeen, (r) => g.Sha256.equals(r.step, step)),
+								(r) => r.passage
 							),
-							Arr.sort(seenNames, Order.String)
+							setOf(seenNames)
 						)
 
 						const passed = new Set([...seenNames, ...excluded])

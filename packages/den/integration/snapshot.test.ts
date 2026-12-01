@@ -2,12 +2,12 @@ import { tick } from "@bjornpagen/den/runtime/census"
 import { instantOf } from "@bjornpagen/den/runtime/identity"
 import { serve } from "@bjornpagen/den/runtime/turn"
 import { FlowName } from "@bjornpagen/den/transport"
-import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { finite, int } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
-import { Array as Arr, Effect, Order } from "effect"
+import { Array as Arr, Effect } from "effect"
 import { openLedgers, readAcrossWrite, sliceCase } from "#integration/support/slice.ts"
 import { longestLeaseMillis } from "#runtime/turn.ts"
 
@@ -77,9 +77,10 @@ export const theCensusKeepsTheSeatOfEveryRootAdmittedWhileItReads = property.exh
 							)
 							const [, scopes] = yield* readAcrossWrite(chainSteps, tick(sync.ledger), admitted)
 							const held = yield* sync.ledger.coordination.exclusives
-							const sorted = (all: ReadonlyArray<g.Sha256>) =>
-								Arr.sort(all, Order.mapInput(Order.String, g.Sha256.toHex))
-							assert.deepEqual(sorted(Arr.map(held, (seat) => seat.scope)), sorted(scopes))
+							assertThat(
+								Arr.map(held, (seat) => seat.scope),
+								setOf(scopes)
+							)
 						}).pipe(Effect.orDie),
 						services
 					)

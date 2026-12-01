@@ -194,6 +194,14 @@ export const aWaitingSeatAdmitsItsQueueOneAtATimeInRequestOrder = property.exhau
 	}
 )
 
+/** The relation a plan node reads, as a table or through an index of it, where it reads one. */
+const relationOf = (
+	on:
+		| { readonly kind: "none" | "function" }
+		| { readonly kind: "relation" | "index"; readonly relation: string }
+): Option.Option<string> =>
+	on.kind === "relation" || on.kind === "index" ? Option.some(on.relation) : Option.none()
+
 /** Every node of an executed plan, the root first. */
 const nodesOf = <N extends { readonly children: ReadonlyArray<N> }>(plan: N): ReadonlyArray<N> => [
 	plan,
@@ -264,7 +272,7 @@ export const aQueueHeadReadsTheSeatsKeyRowsFromItsLatestHolderOnAlone = property
 							const executed = yield* den.workload.syncQueueHead.explainAnalyze(input)
 							const nodes = Arr.flatMap(executed, (st) => nodesOf(st.plan))
 							const visited = Arr.reduce(
-								Arr.filter(nodes, (n) => n.on.kind !== "none" && n.on.relation === "SyncAdmitted"),
+								Arr.filter(nodes, (n) => Option.contains(relationOf(n.on), "SyncAdmitted")),
 								0,
 								(sum, n) => sum + n.actual.loops
 							)
@@ -275,7 +283,7 @@ export const aQueueHeadReadsTheSeatsKeyRowsFromItsLatestHolderOnAlone = property
 									Arr.map(
 										nodes,
 										(n) =>
-											`${n.node}${n.on.kind === "none" ? "" : ` of ${n.on.relation}`} x${n.actual.loops}`
+											`${n.node}${Option.match(relationOf(n.on), { onNone: () => "", onSome: (relation) => ` of ${relation}` })} x${n.actual.loops}`
 									),
 									", "
 								)}`
@@ -388,8 +396,7 @@ export const aFinishGivesBackItsOwnSeatByProbesOfThatSeatAlone = property.exhaus
 								Arr.filter(
 									Arr.flatMap(executed, (st) => nodesOf(st.plan)),
 									(n) =>
-										n.on.kind !== "none" &&
-										n.on.relation === "SyncExclusive" &&
+										Option.contains(relationOf(n.on), "SyncExclusive") &&
 										n.node !== "Bitmap Index Scan"
 								),
 								0,

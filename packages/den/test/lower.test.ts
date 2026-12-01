@@ -2,11 +2,12 @@ import * as g from "@bjornpagen/grizzle"
 import { drawn, explore } from "@bjornpagen/testing/explore"
 import { required } from "@bjornpagen/testing/features"
 import { boolean, element, type Gen, int } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { notesOnly } from "@bjornpagen/testing/sense"
 import { boundedShrink } from "@bjornpagen/testing/shrink"
 import { searched } from "@bjornpagen/testing/vitest"
 import { assert, it } from "@effect/vitest"
-import { Array as Arr, Effect, Formatter, Option, Order, Schema, String as Str } from "effect"
+import { Array as Arr, Effect, Formatter, Option, Schema, String as Str } from "effect"
 import { type AnyFlow, flow } from "#algebra/flow.ts"
 import {
 	type AnyEdge,
@@ -746,18 +747,12 @@ it.effect(
 							[["DenRoot", "root"], ...Arr.map(held, () => [`${P}Seat`, "resource"])],
 							"one root unit, and a seat unit exactly where the flow seats"
 						)
-						assert.deepStrictEqual(
-							Arr.sort(
-								Arr.flatMap(lowered.laws, (law) => (law.kind === "mutable" ? [law.relation] : [])),
-								Order.String
-							),
-							Arr.sort([...bodies, ...held], Order.String),
+						assertThat(
+							Arr.flatMap(lowered.laws, (law) => (law.kind === "mutable" ? [law.relation] : [])),
+							setOf([...bodies, ...held]),
 							"every graph relation but the root's record and what it was requested with is mutable, cleared under its root"
 						)
-						assert.deepStrictEqual(
-							Arr.sort(lowered.cleared, Order.String),
-							Arr.sort(bodies, Order.String)
-						)
+						assertThat(lowered.cleared, setOf(bodies))
 						assert.deepStrictEqual(
 							Arr.flatMap(lowered.laws, (law) =>
 								law.kind === "key" &&

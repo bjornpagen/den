@@ -8,8 +8,9 @@ import { InProcess } from "@bjornpagen/den/transport"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { aimed, array, boolean, element, type Gen, int } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
-import { Array as Arr, Effect, Order, Ref } from "effect"
+import { Array as Arr, Effect, Ref } from "effect"
 import { chainAppRequests } from "#integration/slice/generated/chain.binding.ts"
 import { openAuditor, openLedgers, rows, sliceCase } from "#integration/support/slice.ts"
 
@@ -313,12 +314,9 @@ export const aRepeatedRequestIsTheSameFact = property.explore(repeats, {
 									: "a repeat while the graph stands"
 						)
 						const committed = yield* rows(app.workload.orders.once({ params: {}, facts: {} }))
-						assert.deepEqual(
-							Arr.sort(
-								Arr.map(committed, (row) => row.order),
-								Order.String
-							),
-							["first", "second"],
+						assertThat(
+							Arr.map(committed, (row) => row.order),
+							setOf(["first", "second"]),
 							"each write's own order committed"
 						)
 						const headers = yield* rows(app.workload.chainHeaders.once({ params: {}, facts: {} }))
@@ -523,12 +521,9 @@ export const aKeyRequestedAgainAcrossDeploysIsTheSameAct = property.explore(depl
 							}
 						)
 						const committed = yield* rows(app.workload.orders.once({ params: {}, facts: {} }))
-						assert.deepEqual(
-							Arr.sort(
-								Arr.map(committed, (row) => row.order),
-								Order.String
-							),
-							Arr.sort(outcome.orders, Order.String),
+						assertThat(
+							Arr.map(committed, (row) => row.order),
+							setOf(outcome.orders),
 							"every redelivery's own order committed"
 						)
 						const recorded = yield* rows(

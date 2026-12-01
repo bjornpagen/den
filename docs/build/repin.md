@@ -246,4 +246,10 @@ for the coordination group, and DBCLOCK:
   what a backend plans. The slice's init migration is drafted anew: 72 stand-up functions (`__stand_…`) and the delta
   readers' `ROWS 1` in `04-validate.sql` and `05-publish.sql`.
 
+- **A Function Scan names its function (grizzle 75b57fc5), and foreign-key validation runs as a hash anti-join
+  (12b40c6d).** A plan node's target has a fourth arm, `{ kind: "function", function }`, so `queue.test.ts` reads the
+  relation a node reads only where it reads one, a table or an index of it (`relationOf`). The slice's init migration
+  is drafted anew: `02-structure.sql`'s validating step records its advice in `meta.json`, and the snapshot records how
+  PostgreSQL validates each foreign key; its SQL is unchanged.
+
 Still to come from the grizzle session: GUARD and SCHEMAMAP.

@@ -3,8 +3,9 @@ import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { type Gen, int } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
-import { Array as Arr, Duration, Effect, HashMap, Order, Ref } from "effect"
+import { Array as Arr, Duration, Effect, HashMap, Ref } from "effect"
 import { TestClock } from "effect/testing"
 import { ringAndDrain } from "#integration/support/run.ts"
 import { openAuditor, openLedgers, Planted, rows, sliceCase } from "#integration/support/slice.ts"
@@ -114,12 +115,9 @@ export const aLadderRetriesUntilItSucceedsAndFailsOnePastItsAttempts = property.
 							["done"]
 						)
 						const heard = yield* rows(app.workload.heard.once({ params: {}, facts: {} }))
-						assert.deepEqual(
-							Arr.sort(
-								Arr.map(heard, (h) => `${h.key}:${String(h.answered)}`),
-								Order.String
-							),
-							[`brittle:${String(run.brittle === 0)}`, "steadfast:true"]
+						assertThat(
+							Arr.map(heard, (h) => `${h.key}:${String(h.answered)}`),
+							setOf([`brittle:${String(run.brittle === 0)}`, "steadfast:true"])
 						)
 					}),
 					services

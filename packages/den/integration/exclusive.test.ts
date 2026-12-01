@@ -5,6 +5,7 @@ import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { type Gen, int } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { Array as Arr, Effect } from "effect"
 import { ringAndDrain, ringOnAndDrain } from "#integration/support/run.ts"
@@ -102,15 +103,12 @@ export const exclusivityAdmitsOneLiveSyncPerRelation = property.explore(runs, {
 						assert.ok(Arr.some(admitted, (a) => g.Sha256.equals(a.scope, later.scope)))
 						c.note("admitted after the seat was given back")
 						const copied = yield* rows(app.workload.copied.once({ params: {}, facts: {} }))
-						assert.deepEqual(
-							Arr.sort(
-								Arr.map(
-									Arr.filter(copied, (row) => row.relation === relation),
-									(row) => Number(row.run)
-								),
-								(a: number, b: number) => (a < b ? -1 : a > b ? 1 : 0)
+						assertThat(
+							Arr.map(
+								Arr.filter(copied, (row) => row.relation === relation),
+								(row) => row.run
 							),
-							[0, 1]
+							setOf([0n, 1n])
 						)
 					}),
 					services

@@ -20,6 +20,7 @@ import {
 	int,
 	oneOf
 } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, type CheckContext, property, ReplayToken } from "@bjornpagen/testing/property"
 import {
 	Array as Arr,
@@ -28,7 +29,6 @@ import {
 	HashMap,
 	Number as Num,
 	Option,
-	Order,
 	type PlatformError,
 	Result
 } from "effect"
@@ -289,18 +289,12 @@ export const aDerivedRootsInputIsItsReadAtItsRequest = property.explore(events, 
 						)
 						yield* Effect.forEach(admitted, (served) => ringOnAndDrain(ledgers, served))
 						const tallies = yield* rows(app.workload.tallies.once(none))
-						assert.deepEqual(
-							Arr.sort(
-								Arr.map(
-									Arr.filter(tallies, (t) => Arr.contains(batches, t.batch)),
-									(t) => `${t.batch} ${String(t.count)}`
-								),
-								Order.String
+						assertThat(
+							Arr.map(
+								Arr.filter(tallies, (t) => Arr.contains(batches, t.batch)),
+								(t) => `${t.batch} ${String(t.count)}`
 							),
-							Arr.sort(
-								Arr.map(started, (run) => `${run.batch} ${String(run.size)}`),
-								Order.String
-							),
+							setOf(Arr.map(started, (run) => `${run.batch} ${String(run.size)}`)),
 							"each run squares its own batch's derived size"
 						)
 					}),

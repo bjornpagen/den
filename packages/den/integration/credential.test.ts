@@ -6,8 +6,9 @@ import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { finite, type Gen, int } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
-import { Array as Arr, Duration, Effect, HashMap, Option, Order, Ref } from "effect"
+import { Array as Arr, Duration, Effect, HashMap, Option, Ref } from "effect"
 import { TestClock } from "effect/testing"
 import type { Faults } from "#integration/slice/flows.ts"
 import { ringAndDrain } from "#integration/support/run.ts"
@@ -64,8 +65,6 @@ const round = (all: ReadonlyArray<Ledger<Faults>>, ledgers: Ledgers<Faults>) =>
 		yield* tickAll(all)
 		return yield* drain(ledgers)
 	})
-
-const byAttempt = Order.mapInput(Order.BigInt, (row: { readonly attempt: bigint }) => row.attempt)
 
 /** Whether an ending is a fence of `step`'s on a refused credential. */
 const refusedAt = (step: g.Sha256, ending: Ending): boolean =>
@@ -155,13 +154,18 @@ export const aRefusedCredentialFencesSpendsNothingAndRunsNoBodyWhileItStands = p
 									const retried = yield* retry.ledger.retriesOf(at)
 									const fenced = yield* retry.ledger.fencedOf(at)
 									const fence = BigInt(planned.deaths)
-									assert.deepEqual(
-										Arr.map(Arr.sort(claimed, byAttempt), (cl) => cl.attempt),
-										Array.from({ length: planned.deaths + 2 }, (_, i) => BigInt(i))
+									assertThat(
+										Arr.map(claimed, (cl) => cl.attempt),
+										setOf(Array.from({ length: planned.deaths + 2 }, (_, i) => BigInt(i)))
 									)
-									assert.deepEqual(
-										Arr.map(Arr.sort(retried, byAttempt), (r) => [r.attempt, r.why] as const),
-										Array.from({ length: planned.deaths }, (_, i) => [BigInt(i), "spent"] as const)
+									assertThat(
+										Arr.map(retried, (r): readonly [bigint, string] => [r.attempt, r.why]),
+										setOf<readonly [bigint, string]>(
+											Array.from(
+												{ length: planned.deaths },
+												(_, i) => [BigInt(i), "spent"] as const
+											)
+										)
 									)
 									assert.deepEqual(
 										Arr.map(fenced, (f) => f.attempt),

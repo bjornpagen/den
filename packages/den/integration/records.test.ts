@@ -2,6 +2,7 @@ import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { array, element, type Gen, int, oneOf, subset } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { Array as Arr, Effect, Order } from "effect"
 import { assignedAmong } from "#integration/slice/reads.ts"
@@ -365,12 +366,9 @@ export const aReadsRowsAreStoredOnceAndEachRootReadsBackWhatItFound = property.e
 								),
 								"a root's rows are the nearest of the passages as they stood"
 							)
-							assert.deepEqual(
-								Arr.sort(
-									Arr.map(read.seen, (r) => r.passage),
-									Order.String
-								),
-								Arr.sort(Arr.map(Arr.getUnsafe(sources.seen, root), nameOf), Order.String),
+							assertThat(
+								Arr.map(read.seen, (r) => r.passage),
+								setOf(Arr.map(Arr.getUnsafe(sources.seen, root), nameOf)),
 								"a root's seen rows are its learner's seen passages as they stood"
 							)
 						})

@@ -4,8 +4,9 @@ import { retire } from "@bjornpagen/den/runtime/retire"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { type Gen, int } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
-import { Array as Arr, Effect, Order } from "effect"
+import { Array as Arr, Effect } from "effect"
 import { openAuditor, openLedgers, rows, sliceCase } from "#integration/support/slice.ts"
 
 /**
@@ -60,12 +61,9 @@ export const aRetiredScheduledRootsKeyRequestedAgainStartsNothing = property.exp
 						assert.equal(admits.length, bells.length)
 						yield* drain(ledgers)
 						const chimes = yield* rows(app.workload.chimes.once({ params: {}, facts: {} }))
-						assert.deepEqual(
-							Arr.sort(
-								Arr.map(chimes, (chime): string => chime.bell),
-								Order.String
-							),
-							[...bells]
+						assertThat(
+							Arr.map(chimes, (chime): string => chime.bell),
+							setOf<string>(bells)
 						)
 						const at = Arr.map(first.rings, (ring) => ring.cause)
 						assert.deepEqual(

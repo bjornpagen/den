@@ -4,6 +4,7 @@ import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { element, type Gen, int } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { Array as Arr, Effect, Option, Order } from "effect"
 import { ringAndDrain } from "#integration/support/run.ts"
@@ -95,12 +96,9 @@ export const theChainFlowRunsAFeedsPagesToItsCursor = property.explore(runs, {
 						const scope = requested.scope
 						const read = yield* rows(app.workload.pages.once({ params: {}, facts: {} }))
 						const pages = Arr.filter(read, (page) => g.Sha256.equals(page.scope, scope))
-						assert.deepEqual(
-							Arr.sort(
-								Arr.map(pages, (page): bigint => page.seq),
-								Order.BigInt
-							),
-							Array.from({ length: run.pages }, (_, seq) => BigInt(seq))
+						assertThat(
+							Arr.map(pages, (page): bigint => page.seq),
+							setOf(Array.from({ length: run.pages }, (_, seq) => BigInt(seq)))
 						)
 						const reads = yield* rows(app.workload.pageReads.once({ params: {}, facts: {} }))
 						const items = yield* rows(app.workload.items.once({ params: {}, facts: {} }))

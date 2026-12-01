@@ -3,8 +3,9 @@ import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { boolean, type Gen, int } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
-import { Array as Arr, Duration, Effect, HashMap, Order, Ref } from "effect"
+import { Array as Arr, Duration, Effect, HashMap, Ref } from "effect"
 import { TestClock } from "effect/testing"
 import { ringAndDrain } from "#integration/support/run.ts"
 import { openAuditor, openLedgers, Planted, rows, sliceCase } from "#integration/support/slice.ts"
@@ -76,19 +77,16 @@ export const aRefusalOfAStepsChangeSetRefusesItsResultWithIt = property.explore(
 							(r) => g.Sha256.equals(r.scope, requested.scope) && r.kind === "LaddersFinish"
 						)
 						const heard = yield* rows(app.workload.heard.once({ params: {}, facts: {} }))
-						const heardText = Arr.sort(
-							Arr.map(heard, (h) => `${h.key}:${String(h.answered)}`),
-							Order.String
-						)
+						const heardText = Arr.map(heard, (h) => `${h.key}:${String(h.answered)}`)
 						if (run.heardBefore) {
 							assert.deepEqual(
 								Arr.map(finish, (r) => r.outcome),
 								["failed"],
 								"the refused ChangeSet fails the finish by its law"
 							)
-							assert.deepEqual(
+							assertThat(
 								heardText,
-								["steadfast:false"],
+								setOf(["steadfast:false"]),
 								"nothing the finish would have heard stands"
 							)
 						} else {
@@ -96,10 +94,10 @@ export const aRefusalOfAStepsChangeSetRefusesItsResultWithIt = property.explore(
 								Arr.map(finish, (r) => r.outcome),
 								["done"]
 							)
-							assert.deepEqual(heardText, [
-								`brittle:${String(run.brittle === 0)}`,
-								"steadfast:true"
-							])
+							assertThat(
+								heardText,
+								setOf([`brittle:${String(run.brittle === 0)}`, "steadfast:true"])
+							)
 						}
 					}),
 					services

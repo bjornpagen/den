@@ -3914,7 +3914,7 @@
 				]
 			},
 			{
-				"advice": "",
+				"advice": "JOIN_ORDER(fk pk) HASH_JOIN(pk) SEQ_SCAN(fk) SEQ_SCAN(pk) NO_GATHER(fk) NO_GATHER(pk)",
 				"locks": 2139,
 				"name": "02-structure.sql",
 				"steps": [
@@ -41523,5 +41523,5 @@
 		"source": "c05d81c6e77da49c56afb338cd23714f4001a82047304cab6c20b4bd05ef5165",
 		"target": "52a656be0b7001997494c16ca52ec1dad9edcb0472a671c65deceffce8c27d82"
 	},
-	"seal": "6d52c0e4abe1b7f948f0a7ab41c0c463f46df6c6d08849960a1b1d71bd072479"
+	"seal": "50f08d665a5a9e91697c1b355e84677096a4b8fd8ace8dee78185fa83e3d9125"
 }

@@ -2,8 +2,9 @@ import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { array, type Gen, int } from "@bjornpagen/testing/gen"
+import { assertThat, multisetOf, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
-import { Array as Arr, Effect, Order } from "effect"
+import { Array as Arr, Effect } from "effect"
 import { ringAndDrain } from "#integration/support/run.ts"
 import { openAuditor, openLedgers, rows, sliceCase } from "#integration/support/slice.ts"
 
@@ -78,18 +79,17 @@ export const aScopesFinishSpawnsTheNextStageInItsParent = property.explore(runs,
 						yield* ringAndDrain(ledgers, [delivered, requested])
 						const root = requested.scope
 						const reviewed = yield* rows(app.workload.reviewed.once({ params: {}, facts: {} }))
-						assert.deepEqual(
-							Arr.sort(
-								Arr.map(
-									Arr.filter(reviewed, (r) => r.review === key),
-									(r) => [r.group, r.count, r.total] as const
-								),
-								Order.mapInput(Order.BigInt, (row: readonly [bigint, bigint, bigint]) => row[0])
+						assertThat(
+							Arr.map(
+								Arr.filter(reviewed, (r) => r.review === key),
+								(r) => [r.group, r.count, r.total] as const
 							),
-							Arr.map(run.sizes, (size, group) => {
-								const n = BigInt(size)
-								return [BigInt(group), n, squares(n)] as const
-							})
+							setOf(
+								Arr.map(run.sizes, (size, group) => {
+									const n = BigInt(size)
+									return [BigInt(group), n, squares(n)] as const
+								})
+							)
 						)
 						const summaries = yield* rows(app.workload.summaries.once({ params: {}, facts: {} }))
 						assert.deepEqual(
@@ -115,12 +115,9 @@ export const aScopesFinishSpawnsTheNextStageInItsParent = property.explore(runs,
 							steps,
 							(s) => g.Sha256.equals(s.scope, root) && s.kind !== "ReviewRunFinish"
 						)
-						assert.deepEqual(
-							Arr.sort(
-								Arr.map(inRoot, (s) => `${s.kind} ${s.outcome}`),
-								Order.String
-							),
-							["Gather done", ...Arr.map(run.sizes, () => "Save done")]
+						assertThat(
+							Arr.map(inRoot, (s) => `${s.kind} ${s.outcome}`),
+							multisetOf(["Gather done", ...Arr.map(run.sizes, () => "Save done")])
 						)
 						const holds = yield* rows(app.workload.reviewHolds.once({ params: {}, facts: {} }))
 						const clusterSteps = Arr.filter(steps, (s) => s.kind === "QuestionsFinish")

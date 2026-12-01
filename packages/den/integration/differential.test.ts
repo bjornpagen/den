@@ -6,6 +6,7 @@ import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { aimed, array, element, type Gen, int, oneOf } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
 import type { Datum } from "@den/model/datum"
 import type { Fact } from "@den/model/facts"
@@ -804,12 +805,9 @@ export const theDifferentialHarnessCommitsTheFactsTheReferenceModelCommits = pro
 								"a request again is refused exactly where the model refuses it"
 							)
 							const orders = yield* rows(app.workload.orders.once({ params: {}, facts: {} }))
-							assert.deepEqual<ReadonlyArray<string>>(
-								Arr.sort(
-									Arr.map(orders, (row) => row.order),
-									Order.String
-								),
-								started.model.orders,
+							assertThat<ReadonlyArray<string>>(
+								Arr.map(orders, (row) => row.order),
+								setOf(started.model.orders),
 								"the app commits the orders the model commits"
 							)
 							const w = app.workload

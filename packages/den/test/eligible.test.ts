@@ -2,6 +2,7 @@ import * as g from "@bjornpagen/grizzle"
 import { drawn, explore } from "@bjornpagen/testing/explore"
 import { required } from "@bjornpagen/testing/features"
 import { array, boolean, element, type Gen, int, oneOf, option } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { notesOnly } from "@bjornpagen/testing/sense"
 import { boundedShrink } from "@bjornpagen/testing/shrink"
 import { searched } from "@bjornpagen/testing/vitest"
@@ -676,14 +677,8 @@ describe("eligibility", () => {
 							const { snapshot, now } = b
 							const found = eligible(b.ledger, snapshot, now)
 							const spec = specified(b)
-							assert.deepStrictEqual(
-								Arr.sort(Arr.map(found.wakes, textOf), Order.String),
-								Arr.sort(spec.wakes, Order.String)
-							)
-							assert.deepStrictEqual(
-								Arr.sort(Arr.map(found.fenced, textOf), Order.String),
-								Arr.sort(spec.fenced, Order.String)
-							)
+							assertThat(Arr.map(found.wakes, textOf), setOf(spec.wakes))
+							assertThat(Arr.map(found.fenced, textOf), setOf(spec.fenced))
 							const every = [...found.wakes, ...found.fenced]
 							assert.strictEqual(
 								HashSet.size(HashSet.fromIterable(Arr.map(every, wakeText))),

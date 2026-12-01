@@ -5,8 +5,9 @@ import * as g from "@bjornpagen/grizzle"
 import { assert } from "@bjornpagen/testing/assert"
 import type { Reached } from "@bjornpagen/testing/features"
 import { array, boolean, type Gen, int } from "@bjornpagen/testing/gen"
+import { assertThat, setOf } from "@bjornpagen/testing/matcher"
 import { type Case, property } from "@bjornpagen/testing/property"
-import { Array as Arr, Effect, Order } from "effect"
+import { Array as Arr, Effect } from "effect"
 import { ringAndDrain } from "#integration/support/run.ts"
 import { openAuditor, openLedgers, rows, sliceCase } from "#integration/support/slice.ts"
 
@@ -40,16 +41,6 @@ const runs: Gen<ReadonlyArray<Planned>> = array(
 	}),
 	{ min: 1, max: 4 }
 )
-
-/** Scopes in one order, their digests' hex (Sha256.toHex). */
-const byScope = Order.mapInput(Order.String, g.Sha256.toHex)
-
-/** A graph's rows as texts, each key its digest's hex, in one order, so two reads of them compare as sets. */
-const graphTexts = (graph: ReadonlyArray<{ readonly step: g.Sha256; readonly root: g.Sha256 }>) =>
-	Arr.sort(
-		Arr.map(graph, (row) => `${g.Sha256.toHex(row.root)} ${g.Sha256.toHex(row.step)}`),
-		Order.String
-	)
 
 /**
  * Retires every finished chain no app row pins, whole, and keeps the rest.
@@ -113,21 +104,15 @@ export const aRetirementTakesEveryFinishedGraphNoAppRowPins = property.explore(r
 						}
 
 						const retirements = yield* retire(chain.ledger)
-						assert.deepEqual(
-							Arr.sort(
-								Arr.flatMap(retirements, (r) => (r.kind === "retired" ? [r.root] : [])),
-								byScope
-							),
-							Arr.sort(retiredScopes, byScope)
+						assertThat(
+							Arr.flatMap(retirements, (r) => (r.kind === "retired" ? [r.root] : [])),
+							setOf(retiredScopes)
 						)
-						assert.deepEqual(
-							Arr.sort(
-								Arr.flatMap(retirements, (r) =>
-									r.kind === "kept" && r.error._tag === "refused" ? [r.root] : []
-								),
-								byScope
+						assertThat(
+							Arr.flatMap(retirements, (r) =>
+								r.kind === "kept" && r.error._tag === "refused" ? [r.root] : []
 							),
-							Arr.sort(keptScopes, byScope)
+							setOf(keptScopes)
 						)
 						assert.equal(retirements.length, retiredScopes.length + keptScopes.length)
 
@@ -144,15 +129,9 @@ export const aRetirementTakesEveryFinishedGraphNoAppRowPins = property.explore(r
 							)
 						)
 						const headers = yield* rows(app.workload.chainHeaders.once({ params: {}, facts: {} }))
-						assert.deepEqual(
-							Arr.sort(
-								Arr.map(headers, (h) => h.scope),
-								byScope
-							),
-							Arr.sort(
-								Arr.map(requested, (r) => r.scope),
-								byScope
-							)
+						assertThat(
+							Arr.map(headers, (h) => h.scope),
+							setOf(Arr.map(requested, (r) => r.scope))
 						)
 
 						yield* Effect.forEach(requested, (r) =>
@@ -165,7 +144,7 @@ export const aRetirementTakesEveryFinishedGraphNoAppRowPins = property.explore(r
 							)
 						)
 						const after = yield* rows(app.workload.chainGraphRows.once({ params: {}, facts: {} }))
-						assert.deepEqual(graphTexts(after), graphTexts(left))
+						assertThat(after, setOf(left))
 
 						yield* Effect.forEach(
 							Arr.filter(requested, (r) =>
