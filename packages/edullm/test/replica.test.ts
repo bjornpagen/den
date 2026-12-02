@@ -12,6 +12,7 @@ import type { Reached } from "@bjornpagen/testing/features"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { Effect } from "effect"
 import { Digest } from "effect/crypto"
+import { natureOf } from "#nature.ts"
 import { makeReplica, TimebackReplica } from "#replica.ts"
 import {
 	changesOf,
@@ -53,7 +54,9 @@ export const dailyRead = property.explore(scenarioGen, {
 				}).pipe(
 					Effect.provideServiceEffect(
 						TimebackReplica,
-						makeReplica(scenario.world, c).pipe(Effect.provideService(Digest.Digest, digest))
+						makeReplica(scenario.world, natureOf(scenario.decisions)).pipe(
+							Effect.provideService(Digest.Digest, digest)
+						)
 					)
 				)
 			}),

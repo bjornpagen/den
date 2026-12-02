@@ -6,17 +6,20 @@ import { HashMap, Option } from "effect"
 import { throttleRequestsLeast, throttleRequestsMost } from "#alphatest.ts"
 import type { Knee, Request, Weather, World } from "#alphatest.ts"
 import { CONSTANTS, windowOf } from "#flow-control.ts"
+import { decisionsGen } from "#nature.ts"
 import type { Transition } from "#test/support/batch.ts"
 
 /**
  * One batch of one kind: its knee, a whole-millisecond service time so a saturated kind's completions are evenly
- * spaced, the flow it starts from, how many requests it holds, and whether the gateway and the weather can congest it.
+ * spaced, the flow it starts from, how many requests it holds, whether the gateway and the weather can congest it, and
+ * the decisions its weather and its probe waits are drawn from.
  */
 export type Scenario = Readonly<{
 	knee: Knee
 	start: number
 	requests: number
 	congestion: Option.Option<Readonly<{ requests: number; weather: Gen<Weather> }>>
+	decisions: ReadonlyArray<number>
 }>
 
 export type Seen =
@@ -67,7 +70,8 @@ export const scenarioGen: Gen<Scenario> = (source) => {
 						})
 				]
 			])
-		)
+		),
+		decisions: source.draw(decisionsGen)
 	}
 }
 

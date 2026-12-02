@@ -26,12 +26,14 @@ import {
 	type Weather,
 	type World
 } from "#alphatest.ts"
+import { decisionsGen } from "#nature.ts"
 import { law } from "#test/support/law.ts"
 
-/** A world and a schedule of reads sent at increasing instants. */
+/** A world, a schedule of reads sent at increasing instants, and the decisions its fake's weather is drawn from. */
 export type Scenario = Readonly<{
 	world: World
 	reads: ReadonlyArray<Readonly<{ request: Request; gap: number }>>
+	decisions: ReadonlyArray<number>
 }>
 
 export type Seen =
@@ -120,7 +122,8 @@ export const scenarioGen: Gen<Scenario> = (source) => {
 					max: 80
 				}
 			)
-		)
+		),
+		decisions: source.draw(decisionsGen)
 	}
 }
 

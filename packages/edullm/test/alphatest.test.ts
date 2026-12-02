@@ -8,10 +8,11 @@
  * trailing-second throttle, a listing of 200-row pages, each target's one final status.
  */
 import type { Reached } from "@bjornpagen/testing/features"
-import { constant, element, int, production } from "@bjornpagen/testing/gen"
+import { constant, element, finite, int, production } from "@bjornpagen/testing/gen"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { Array as Arr, Effect, HashMap, Option } from "effect"
 import { AlphaTestApi, makeAlphaTest, MEASURED_KNEES } from "#alphatest.ts"
+import { natureOf } from "#nature.ts"
 import {
 	closedLoop,
 	judged,
@@ -23,14 +24,9 @@ import {
 } from "#test/alphatest.fixtures.ts"
 import { law } from "#test/support/law.ts"
 
-/**
- * The AlphaTest fake delivers each kind at a rate that grows with the window up to its knee and is flat above it.
- *
- * Budget: its suite's count before the conversion (alphatest: knees: 120 independent cases and 60 steered, Vitest at
- * den dc5bd11).
- */
-export const knees = property.explore(
-	(source): Loop => {
+/** The AlphaTest fake delivers each kind at a rate that grows with the window up to its knee and is flat above it. */
+export const knees = property.exhaust(
+	finite((source): Loop => {
 		const kind = source.draw(
 			element(["gap-by-report", "gap-by-assignment", "assignment-record", "review"] as const)
 		)
@@ -45,8 +41,9 @@ export const knees = property.explore(
 				retryAfter: Option.none()
 			}
 		}
-	},
+	}),
 	{
+		box: "each read kind at every window from 1 to twice its knee's, behind a gateway's throttle of a 1000 or a 500 ms window",
 		needs: {},
 		situations: ["below-knee", "at-knee", "above-knee"] satisfies ReadonlyArray<Reached<LoopSeen>>,
 		check: (_, c: Case<LoopSeen>) => (loop: Loop) =>
@@ -84,7 +81,7 @@ export const knees = property.explore(
 							finals: HashMap.empty(),
 							weather: constant({ _tag: "Clear", slowdown: 1 })
 						},
-						c
+						natureOf([])
 					)
 				)
 			),
@@ -92,7 +89,6 @@ export const knees = property.explore(
 			kind: "specification",
 			name: "a bottleneck of the measured rate whose latency at the knee is window ÷ rate: min(window, knee) ÷ knee of the rate"
 		},
-		budget: { floor: 30, steered: 60 },
 		kept: [],
 		kills: [
 			{
@@ -135,7 +131,12 @@ export const gateway = property.explore(scenarioGen, {
 			}
 			const log = yield* api.log
 			yield* judged(scenario, log, c)
-		}).pipe(Effect.provideServiceEffect(AlphaTestApi, makeAlphaTest(scenario.world, c))),
+		}).pipe(
+			Effect.provideServiceEffect(
+				AlphaTestApi,
+				makeAlphaTest(scenario.world, natureOf(scenario.decisions))
+			)
+		),
 	oracle: {
 		kind: "specification",
 		name: "API Gateway's trailing-second throttle, a listing of 200-row pages, each target's one final status"

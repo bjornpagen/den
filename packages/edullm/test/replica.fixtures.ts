@@ -22,6 +22,7 @@ import {
 	printOf,
 	settledOf
 } from "#fingerprint.ts"
+import { decisionsGen } from "#nature.ts"
 import { halvesOf, type Range, rootPagesOf, widthOf } from "#ranges.ts"
 import {
 	type Bastion,
@@ -41,7 +42,10 @@ import { law } from "#test/support/law.ts"
 
 const RELATION = "assessment_results"
 
-/** A replica, a night's read of it, and what the source changes before the prune. */
+/**
+ * A replica, a night's read of it, what the source changes before the prune, and the decisions its weather and its
+ * pages' pieces are drawn from.
+ */
 export type Scenario = Readonly<{
 	world: World
 	sessions: number
@@ -51,6 +55,7 @@ export type Scenario = Readonly<{
 	deleted: ReadonlyArray<string>
 	inserted: ReadonlyArray<Row>
 	fetchKeys: number
+	decisions: ReadonlyArray<number>
 }>
 
 export type Seen =
@@ -113,7 +118,8 @@ export const scenarioGen: Gen<Scenario> = (source) => {
 		inserted: Array.from({ length: source.draw(int(1, 3)) }, (_, at) =>
 			source.draw(rowGen(`new${String(at + 1)}`))
 		),
-		fetchKeys: source.draw(int(1, 6))
+		fetchKeys: source.draw(int(1, 6)),
+		decisions: source.draw(decisionsGen)
 	}
 }
 

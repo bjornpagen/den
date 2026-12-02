@@ -4,6 +4,7 @@ import { array, constant, type Gen, int, weighted } from "@bjornpagen/testing/ge
 import type { Driver } from "@bjornpagen/testing/interleave"
 import type { Case } from "@bjornpagen/testing/property"
 import { Array as Arr, Effect, HashMap, HashSet, Option } from "effect"
+import { decisionsGen, type Nature } from "#nature.ts"
 import { makeReports, type Sent, type TimebackReports, type Weather, type World } from "#reports.ts"
 import { law } from "#test/support/law.ts"
 
@@ -13,10 +14,12 @@ type Session = "redelivery" | "stretch" | "redrive"
 /** A move: send one of the race's reports after letting `gap` milliseconds pass. */
 type Move = Readonly<{ report: number; gap: number }>
 
+/** An endpoint, the reports the race delivers, each delivery's moves, and the decisions its schedule and weather are drawn from. */
 export type Race = Readonly<{
 	world: World
 	reports: number
 	moves: Readonly<Record<Session, Arr.NonEmptyReadonlyArray<Move>>>
+	decisions: ReadonlyArray<number>
 }>
 
 export type Seen =
@@ -61,13 +64,14 @@ export const raceGen: Gen<Race> = (source) => {
 			redelivery: source.draw(movesGen),
 			stretch: source.draw(movesGen),
 			redrive: source.draw(movesGen)
-		}
+		},
+		decisions: source.draw(decisionsGen)
 	}
 }
 
 type Delivery = Readonly<{ report: string; at: number; sent: Sent }>
 
-export const driverOf = (race: Race, c: Case<Seen>) => {
+export const driverOf = (race: Race, nature: Nature) => {
 	let endpoint: Option.Option<TimebackReports["Service"]> = Option.none()
 	let now = 0
 	const log: Array<Delivery> = []
@@ -84,7 +88,7 @@ export const driverOf = (race: Race, c: Case<Seen>) => {
 		reset: Effect.gen(function* () {
 			now = 0
 			log.length = 0
-			const fresh = yield* makeReports(race.world, c)
+			const fresh = yield* makeReports(race.world, nature)
 			endpoint = Option.some(fresh)
 		}),
 		run: (_session, move) =>

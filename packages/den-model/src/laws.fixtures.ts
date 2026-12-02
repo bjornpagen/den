@@ -21,7 +21,7 @@ export const lawful = (scenario: Scenario, c: Case<Noticed>) =>
 		}
 		const run = simulate(
 			{ program, acts, platform: scenario.platform, horizon },
-			natureOf(c, scenario.faults)
+			natureOf(scenario.decisions, scenario.faults)
 		)
 		c.noteAll(run.seen)
 		yield* holds(LAWS, evidenceOf(run, program))

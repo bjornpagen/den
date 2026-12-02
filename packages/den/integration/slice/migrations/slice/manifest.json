@@ -1596,23 +1596,6 @@
 			"keys": [
 				{
 					"dir": "asc",
-					"expr": "outcome"
-				},
-				{
-					"dir": "asc",
-					"expr": "root"
-				}
-			],
-			"method": "btree",
-			"relation": "AssignResult",
-			"role": "access",
-			"use": "equality lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
 					"expr": "root"
 				},
 				{
@@ -1934,31 +1917,6 @@
 					"dir": "asc",
 					"expr": "due"
 				},
-				{
-					"dir": "asc",
-					"expr": "kind"
-				},
-				{
-					"dir": "asc",
-					"expr": "root"
-				},
-				{
-					"dir": "asc",
-					"expr": "scope"
-				},
-				{
-					"dir": "asc",
-					"expr": "step"
-				}
-			],
-			"method": "btree",
-			"relation": "AssignStep",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 4,
-			"keys": [
 				{
 					"dir": "asc",
 					"expr": "kind"
@@ -3167,23 +3125,6 @@
 			"keys": [
 				{
 					"dir": "asc",
-					"expr": "outcome"
-				},
-				{
-					"dir": "asc",
-					"expr": "root"
-				}
-			],
-			"method": "btree",
-			"relation": "ChainResult",
-			"role": "access",
-			"use": "equality lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
 					"expr": "root"
 				},
 				{
@@ -3518,31 +3459,6 @@
 					"dir": "asc",
 					"expr": "due"
 				},
-				{
-					"dir": "asc",
-					"expr": "kind"
-				},
-				{
-					"dir": "asc",
-					"expr": "root"
-				},
-				{
-					"dir": "asc",
-					"expr": "scope"
-				},
-				{
-					"dir": "asc",
-					"expr": "step"
-				}
-			],
-			"method": "btree",
-			"relation": "ChainStep",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 4,
-			"keys": [
 				{
 					"dir": "asc",
 					"expr": "kind"
@@ -5965,23 +5881,6 @@
 			"keys": [
 				{
 					"dir": "asc",
-					"expr": "outcome"
-				},
-				{
-					"dir": "asc",
-					"expr": "root"
-				}
-			],
-			"method": "btree",
-			"relation": "FanResult",
-			"role": "access",
-			"use": "equality lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
 					"expr": "root"
 				},
 				{
@@ -6498,31 +6397,6 @@
 					"dir": "asc",
 					"expr": "due"
 				},
-				{
-					"dir": "asc",
-					"expr": "kind"
-				},
-				{
-					"dir": "asc",
-					"expr": "root"
-				},
-				{
-					"dir": "asc",
-					"expr": "scope"
-				},
-				{
-					"dir": "asc",
-					"expr": "step"
-				}
-			],
-			"method": "btree",
-			"relation": "FanStep",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 4,
-			"keys": [
 				{
 					"dir": "asc",
 					"expr": "kind"
@@ -7789,23 +7663,6 @@
 			"keys": [
 				{
 					"dir": "asc",
-					"expr": "outcome"
-				},
-				{
-					"dir": "asc",
-					"expr": "root"
-				}
-			],
-			"method": "btree",
-			"relation": "RetryResult",
-			"role": "access",
-			"use": "equality lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
 					"expr": "root"
 				},
 				{
@@ -8229,31 +8086,6 @@
 					"dir": "asc",
 					"expr": "due"
 				},
-				{
-					"dir": "asc",
-					"expr": "kind"
-				},
-				{
-					"dir": "asc",
-					"expr": "root"
-				},
-				{
-					"dir": "asc",
-					"expr": "scope"
-				},
-				{
-					"dir": "asc",
-					"expr": "step"
-				}
-			],
-			"method": "btree",
-			"relation": "RetryStep",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 4,
-			"keys": [
 				{
 					"dir": "asc",
 					"expr": "kind"
@@ -9486,23 +9318,6 @@
 			"keys": [
 				{
 					"dir": "asc",
-					"expr": "outcome"
-				},
-				{
-					"dir": "asc",
-					"expr": "root"
-				}
-			],
-			"method": "btree",
-			"relation": "ReviewResult",
-			"role": "access",
-			"use": "equality lookup"
-		},
-		{
-			"fixed": 2,
-			"keys": [
-				{
-					"dir": "asc",
 					"expr": "root"
 				},
 				{
@@ -10315,31 +10130,6 @@
 					"dir": "asc",
 					"expr": "due"
 				},
-				{
-					"dir": "asc",
-					"expr": "kind"
-				},
-				{
-					"dir": "asc",
-					"expr": "root"
-				},
-				{
-					"dir": "asc",
-					"expr": "scope"
-				},
-				{
-					"dir": "asc",
-					"expr": "step"
-				}
-			],
-			"method": "btree",
-			"relation": "ReviewStep",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
-			"fixed": 4,
-			"keys": [
 				{
 					"dir": "asc",
 					"expr": "kind"
@@ -14077,7 +13867,6 @@
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__assign_embed_input_exclude_ix_step_pred_ordinal_e_g4pvuyld2j","schema":"slice_den"}},"text":"btree index AssignEmbedInputExclude(step, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__assign_embed_input_near_ix_step_pred_ordinal_e_545_zato3md6gx","schema":"slice_den"}},"text":"btree index AssignEmbedInputNear(step, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__assign_paused_ix_target_pred_turn_qryngij_6_c_4_u3nbuiteko","schema":"slice_den"}},"text":"btree index AssignPaused(target, __pred_turn_qryngij6c4)"},
-			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__assign_result_ix_root_outcome_vfu6fjnep4","schema":"slice_den"}},"text":"btree index AssignResult(root, outcome)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__assign_skipped_ix_by_phe5rdziqg","schema":"slice_den"}},"text":"btree index AssignSkipped(by)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__assign_skipped_ix_scope_ftup4gbap6","schema":"slice_den"}},"text":"btree index AssignSkipped(scope)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__assign_step_ix_root_scope_kind_drsz5mwtr4","schema":"slice_den"}},"text":"btree index AssignStep(root, scope, kind)"},
@@ -14089,7 +13878,6 @@
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__chain_page_read_tree_ix_digest_qz4flptsbe","schema":"slice_den"}},"text":"btree index ChainPageReadTree(digest)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__chain_page_read_weights_ix_digest_p6eekmx2x6","schema":"slice_den"}},"text":"btree index ChainPageReadWeights(digest)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__chain_paused_ix_target_pred_turn_qryngij_6_c_4_azkairtri3","schema":"slice_den"}},"text":"btree index ChainPaused(target, __pred_turn_qryngij6c4)"},
-			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__chain_result_ix_root_outcome_b3ed6hz2xc","schema":"slice_den"}},"text":"btree index ChainResult(root, outcome)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__chain_result_ix_step_4lfojblc4o","schema":"slice_den"}},"text":"btree index ChainResult(step)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__chain_skipped_ix_by_2c45vyfwzy","schema":"slice_den"}},"text":"btree index ChainSkipped(by)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__chain_skipped_ix_scope_jvrcbbmf2m","schema":"slice_den"}},"text":"btree index ChainSkipped(scope)"},
@@ -14109,7 +13897,6 @@
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__fan_fan_run_input_ix_scope_rgmbrwdcvq","schema":"slice_den"}},"text":"btree index FanFanRunInput(scope)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__fan_hold_ix_resource_seat_s7bnw22355","schema":"slice_den"}},"text":"btree index FanHold(resource, seat)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__fan_paused_ix_target_pred_turn_qryngij_6_c_4_526conssyj","schema":"slice_den"}},"text":"btree index FanPaused(target, __pred_turn_qryngij6c4)"},
-			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__fan_result_ix_root_outcome_wy67z6qjlg","schema":"slice_den"}},"text":"btree index FanResult(root, outcome)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__fan_result_ix_step_n47cclxm64","schema":"slice_den"}},"text":"btree index FanResult(step)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__fan_skipped_ix_by_3aejofkhor","schema":"slice_den"}},"text":"btree index FanSkipped(by)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__fan_skipped_ix_scope_h5pzdoa32a","schema":"slice_den"}},"text":"btree index FanSkipped(scope)"},
@@ -14121,7 +13908,6 @@
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__retry_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_66l375ycrl","schema":"slice_den"}},"text":"btree index RetryClaim(step, __pred_attempt_oey4tm5xyl, __root_yewsvvtcyz)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__retry_ladders_input_ix_scope_ktwahiu353","schema":"slice_den"}},"text":"btree index RetryLaddersInput(scope)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__retry_paused_ix_target_pred_turn_qryngij_6_c_4_5kkljt6kwu","schema":"slice_den"}},"text":"btree index RetryPaused(target, __pred_turn_qryngij6c4)"},
-			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__retry_result_ix_root_outcome_mokpa5tbiz","schema":"slice_den"}},"text":"btree index RetryResult(root, outcome)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__retry_skipped_ix_by_s7pekf7xtg","schema":"slice_den"}},"text":"btree index RetrySkipped(by)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__retry_skipped_ix_scope_pj72ptncqt","schema":"slice_den"}},"text":"btree index RetrySkipped(scope)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__retry_step_ix_root_scope_kind_2fjaoxcf4e","schema":"slice_den"}},"text":"btree index RetryStep(root, scope, kind)"},
@@ -14132,7 +13918,6 @@
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__review_gather_input_sizes_ix_step_pred_ordinal_e_7dlth35tuv","schema":"slice_den"}},"text":"btree index ReviewGatherInputSizes(step, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__review_hold_ix_resource_seat_3p66dnxzad","schema":"slice_den"}},"text":"btree index ReviewHold(resource, seat)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__review_paused_ix_target_pred_turn_qryngij_6_c_4_sdt7yco6va","schema":"slice_den"}},"text":"btree index ReviewPaused(target, __pred_turn_qryngij6c4)"},
-			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__review_result_ix_root_outcome_um2qpg5dbg","schema":"slice_den"}},"text":"btree index ReviewResult(root, outcome)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__review_result_ix_step_epvfaz7rh3","schema":"slice_den"}},"text":"btree index ReviewResult(step)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__review_review_run_input_ix_scope_pjiclt36mp","schema":"slice_den"}},"text":"btree index ReviewReviewRunInput(scope)"},
 			{"kind":"comment","on":{"kind":"INDEX","name":{"name":"__review_review_run_input_sizes_ix_scope_pred_pgudijocqy","schema":"slice_den"}},"text":"btree index ReviewReviewRunInputSizes(scope, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)"},
@@ -30621,17 +30406,6 @@
 			{
 				"after": [
 					"schema:slice_den",
-					"table:slice_den.assign_result"
-				],
-				"ddl": [
-					{"concurrently":false,"include":[],"keys":[{"direction":"ASC","key":{"column":"root","kind":"column"}},{"direction":"ASC","key":{"column":"outcome","kind":"column"}}],"kind":"createIndex","method":"btree","name":"__assign_result_ix_root_outcome_vfu6fjnep4","table":{"name":"assign_result","schema":"slice_den"},"unique":false}
-				],
-				"ident": "index:slice_den.__assign_result_ix_root_outcome_vfu6fjnep4",
-				"kind": "index"
-			},
-			{
-				"after": [
-					"schema:slice_den",
 					"table:slice_den.assign_skipped"
 				],
 				"ddl": [
@@ -30751,17 +30525,6 @@
 					{"concurrently":false,"include":[],"keys":[{"direction":"ASC","key":{"column":"target","kind":"column"}},{"direction":"ASC","key":{"column":"__pred_turn_qryngij6c4","kind":"column"}}],"kind":"createIndex","method":"btree","name":"__chain_paused_ix_target_pred_turn_qryngij_6_c_4_azkairtri3","table":{"name":"chain_paused","schema":"slice_den"},"unique":false}
 				],
 				"ident": "index:slice_den.__chain_paused_ix_target_pred_turn_qryngij_6_c_4_azkairtri3",
-				"kind": "index"
-			},
-			{
-				"after": [
-					"schema:slice_den",
-					"table:slice_den.chain_result"
-				],
-				"ddl": [
-					{"concurrently":false,"include":[],"keys":[{"direction":"ASC","key":{"column":"root","kind":"column"}},{"direction":"ASC","key":{"column":"outcome","kind":"column"}}],"kind":"createIndex","method":"btree","name":"__chain_result_ix_root_outcome_b3ed6hz2xc","table":{"name":"chain_result","schema":"slice_den"},"unique":false}
-				],
-				"ident": "index:slice_den.__chain_result_ix_root_outcome_b3ed6hz2xc",
 				"kind": "index"
 			},
 			{
@@ -30986,17 +30749,6 @@
 					"table:slice_den.fan_result"
 				],
 				"ddl": [
-					{"concurrently":false,"include":[],"keys":[{"direction":"ASC","key":{"column":"root","kind":"column"}},{"direction":"ASC","key":{"column":"outcome","kind":"column"}}],"kind":"createIndex","method":"btree","name":"__fan_result_ix_root_outcome_wy67z6qjlg","table":{"name":"fan_result","schema":"slice_den"},"unique":false}
-				],
-				"ident": "index:slice_den.__fan_result_ix_root_outcome_wy67z6qjlg",
-				"kind": "index"
-			},
-			{
-				"after": [
-					"schema:slice_den",
-					"table:slice_den.fan_result"
-				],
-				"ddl": [
 					{"concurrently":false,"include":[],"keys":[{"direction":"ASC","key":{"column":"step","kind":"column"}}],"kind":"createIndex","method":"btree","name":"__fan_result_ix_step_n47cclxm64","table":{"name":"fan_result","schema":"slice_den"},"unique":false}
 				],
 				"ident": "index:slice_den.__fan_result_ix_step_n47cclxm64",
@@ -31118,17 +30870,6 @@
 			{
 				"after": [
 					"schema:slice_den",
-					"table:slice_den.retry_result"
-				],
-				"ddl": [
-					{"concurrently":false,"include":[],"keys":[{"direction":"ASC","key":{"column":"root","kind":"column"}},{"direction":"ASC","key":{"column":"outcome","kind":"column"}}],"kind":"createIndex","method":"btree","name":"__retry_result_ix_root_outcome_mokpa5tbiz","table":{"name":"retry_result","schema":"slice_den"},"unique":false}
-				],
-				"ident": "index:slice_den.__retry_result_ix_root_outcome_mokpa5tbiz",
-				"kind": "index"
-			},
-			{
-				"after": [
-					"schema:slice_den",
 					"table:slice_den.retry_skipped"
 				],
 				"ddl": [
@@ -31239,17 +30980,6 @@
 					{"concurrently":false,"include":[],"keys":[{"direction":"ASC","key":{"column":"target","kind":"column"}},{"direction":"ASC","key":{"column":"__pred_turn_qryngij6c4","kind":"column"}}],"kind":"createIndex","method":"btree","name":"__review_paused_ix_target_pred_turn_qryngij_6_c_4_sdt7yco6va","table":{"name":"review_paused","schema":"slice_den"},"unique":false}
 				],
 				"ident": "index:slice_den.__review_paused_ix_target_pred_turn_qryngij_6_c_4_sdt7yco6va",
-				"kind": "index"
-			},
-			{
-				"after": [
-					"schema:slice_den",
-					"table:slice_den.review_result"
-				],
-				"ddl": [
-					{"concurrently":false,"include":[],"keys":[{"direction":"ASC","key":{"column":"root","kind":"column"}},{"direction":"ASC","key":{"column":"outcome","kind":"column"}}],"kind":"createIndex","method":"btree","name":"__review_result_ix_root_outcome_um2qpg5dbg","table":{"name":"review_result","schema":"slice_den"},"unique":false}
-				],
-				"ident": "index:slice_den.__review_result_ix_root_outcome_um2qpg5dbg",
 				"kind": "index"
 			},
 			{
@@ -65426,7 +65156,7 @@
 	},
 	"schema": "slice",
 	"schemaName": "Slice",
-	"seal": "41415516ed1748902fda995425a39ba3d90abadc84617fdda541e69558412f4f",
+	"seal": "20eef3b0d483eecfbcc4146eb4393cff6daed5955a75704e1ac3a28204d18406",
 	"theory": {
 		"laws": {
 			"__assign_admitted_in_assign_scope_k674zmpvkp": {
@@ -83726,7 +83456,7 @@
 				"paths": [
 					{
 						"derived": false,
-						"fixed": 2,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -83735,15 +83465,19 @@
 							{
 								"dir": "asc",
 								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "AssignResult",
-						"use": "equality lookup"
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -83756,15 +83490,11 @@
 							{
 								"dir": "asc",
 								"field": "scope"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "AssignStep",
-						"use": "key lookup"
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -83964,20 +83694,24 @@
 				"paths": [
 					{
 						"derived": false,
-						"fixed": 1,
+						"fixed": 2,
 						"keys": [
 							{
 								"dir": "asc",
 								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "AssignDecideInputModeNearest",
-						"use": "equality lookup"
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -83990,15 +83724,11 @@
 							{
 								"dir": "asc",
 								"field": "scope"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "AssignStep",
-						"use": "key lookup"
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -84093,20 +83823,24 @@
 				"paths": [
 					{
 						"derived": false,
-						"fixed": 1,
+						"fixed": 2,
 						"keys": [
 							{
 								"dir": "asc",
 								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "AssignDecideOutputStageRest",
-						"use": "equality lookup"
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -84119,15 +83853,11 @@
 							{
 								"dir": "asc",
 								"field": "scope"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "AssignStep",
-						"use": "key lookup"
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -86604,7 +86334,7 @@
 				"paths": [
 					{
 						"derived": false,
-						"fixed": 2,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -86613,15 +86343,19 @@
 							{
 								"dir": "asc",
 								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "ChainResult",
-						"use": "equality lookup"
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -86634,15 +86368,11 @@
 							{
 								"dir": "asc",
 								"field": "scope"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "ChainStep",
-						"use": "key lookup"
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -86650,7 +86380,7 @@
 				"paths": [
 					{
 						"derived": false,
-						"fixed": 2,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -86659,15 +86389,19 @@
 							{
 								"dir": "asc",
 								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "ChainResult",
-						"use": "equality lookup"
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -86680,15 +86414,11 @@
 							{
 								"dir": "asc",
 								"field": "scope"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "ChainStep",
-						"use": "key lookup"
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -90881,7 +90611,7 @@
 				"paths": [
 					{
 						"derived": false,
-						"fixed": 2,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -90890,15 +90620,19 @@
 							{
 								"dir": "asc",
 								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "FanResult",
-						"use": "equality lookup"
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -90911,15 +90645,11 @@
 							{
 								"dir": "asc",
 								"field": "scope"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "FanStep",
-						"use": "key lookup"
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -93956,7 +93686,7 @@
 				"paths": [
 					{
 						"derived": false,
-						"fixed": 2,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -93965,15 +93695,19 @@
 							{
 								"dir": "asc",
 								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "RetryResult",
-						"use": "equality lookup"
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -93986,15 +93720,11 @@
 							{
 								"dir": "asc",
 								"field": "scope"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "RetryStep",
-						"use": "key lookup"
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -94002,7 +93732,7 @@
 				"paths": [
 					{
 						"derived": false,
-						"fixed": 2,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -94011,15 +93741,19 @@
 							{
 								"dir": "asc",
 								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "RetryResult",
-						"use": "equality lookup"
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -94032,15 +93766,11 @@
 							{
 								"dir": "asc",
 								"field": "scope"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "RetryStep",
-						"use": "key lookup"
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -94048,7 +93778,7 @@
 				"paths": [
 					{
 						"derived": false,
-						"fixed": 2,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -94057,15 +93787,19 @@
 							{
 								"dir": "asc",
 								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "RetryResult",
-						"use": "equality lookup"
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -94078,15 +93812,11 @@
 							{
 								"dir": "asc",
 								"field": "scope"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "RetryStep",
-						"use": "key lookup"
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -94094,7 +93824,7 @@
 				"paths": [
 					{
 						"derived": false,
-						"fixed": 2,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -94103,15 +93833,19 @@
 							{
 								"dir": "asc",
 								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "RetryResult",
-						"use": "equality lookup"
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -94124,15 +93858,11 @@
 							{
 								"dir": "asc",
 								"field": "scope"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "RetryStep",
-						"use": "key lookup"
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -96740,7 +96470,7 @@
 				"paths": [
 					{
 						"derived": false,
-						"fixed": 2,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -96749,15 +96479,19 @@
 							{
 								"dir": "asc",
 								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "ReviewResult",
-						"use": "equality lookup"
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -96770,15 +96504,11 @@
 							{
 								"dir": "asc",
 								"field": "scope"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "ReviewStep",
-						"use": "key lookup"
+						"use": "equality lookup"
 					}
 				]
 			},
@@ -96849,7 +96579,7 @@
 				"paths": [
 					{
 						"derived": false,
-						"fixed": 2,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -96858,15 +96588,19 @@
 							{
 								"dir": "asc",
 								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "ReviewResult",
-						"use": "equality lookup"
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
 							{
 								"dir": "asc",
@@ -96879,15 +96613,11 @@
 							{
 								"dir": "asc",
 								"field": "scope"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
 							}
 						],
 						"method": "btree",
 						"relation": "ReviewStep",
-						"use": "key lookup"
+						"use": "equality lookup"
 					}
 				]
 			},

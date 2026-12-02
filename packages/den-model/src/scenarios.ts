@@ -1,4 +1,5 @@
 import {
+	array,
 	boolean,
 	type Gen,
 	int,
@@ -6,7 +7,6 @@ import {
 	type Weighted,
 	weighted
 } from "@bjornpagen/testing/gen"
-import type { Case } from "@bjornpagen/testing/property"
 import { type Swarm, swarm, weightOf } from "@bjornpagen/testing/swarm"
 import { Array as Arr, Duration, Option, Record } from "effect"
 import type { By } from "#facts.ts"
@@ -30,18 +30,57 @@ import type { Behaviour, Running, Shape, Sub, Timer } from "#workloads/synthetic
 const retentionSeconds = 86_400
 
 /**
- * The simulator's nature drawn from a case's tape: each choice a decision of the case, so a run replays from its token
- * and shrinks like any value. A fault strikes, where it may, at most three times in eight, by its swarm weight, and
- * never when its swarm leaves it off; every decision shrinks toward no fault and the first option.
+ * The most decisions a case draws for its run's nature (natureOf): past them every decision is at its simplest, no fault
+ * and the first option, so a run that outlasts them still runs, deterministically, its tail calm.
+ *
+ * @limitKind measured
+ * @owner den-model's scenarios (packages/den-model/src/scenarios.ts)
+ * @unit decisions of a run's nature: a choice among options, a fault's strike, a magnitude
+ * @scope one simulated run of one case, its chaotic phase and its fair one
+ * @evidence ~/.cache/den/DENREPIN-evidence/decisions-20261202T1454Z.log, by decisions-measure.ts beside it: each
+ *   space's cases drawn at random and simulated with every decision drawn from the case's own tape, as natureOf drew
+ *   them before toolchain c2115c4 took `draw` from a property's case
+ * @observed 2026-12-02 14:54 to 14:58 UTC
+ * @environment cassowary, Ubuntu 26.04 on arm64 in AWS, 64 cores and 247 GiB, shared (load average 39 to 50), Node
+ *   26, toolchain c2115c4cad86, grizzle ba3253b32728
+ * @workload 20,000 random cases of each of the spaces of laws.test.ts, workloads.test.ts and metis.test.ts
+ * @result largest 924 (workloads.test.ts's space), 889 (laws.test.ts's), 917 (metis.test.ts's); p99 680 to 708
+ * @decision twice the largest
+ * @revalidate a simulator, a workload or a space whose runs decide more, a toolchain repin
  */
-export const natureOf = <F extends string>(c: Case<F>, faults: Swarm<Fault>): Nature => ({
-	pick: (options) => (options <= 1 ? 0 : c.draw(int(0, options - 1))),
-	bool: (fault) => {
-		const weight = weightOf(faults, fault)
-		return weight > 0 && c.draw(int(0, 7)) >= 8 - weight
-	},
-	upTo: (most) => (most <= 0 ? 0 : c.draw(int(0, most)))
+const runDecisions = 1_848
+
+/**
+ * The decisions a case draws in its space for its run's nature (natureOf), each a word taken into its decision's range
+ * as the run makes it: fewer as the case shrinks, and smaller, so a shrunk run strikes fewer faults.
+ */
+export const decisionsGen: Gen<ReadonlyArray<number>> = array(int(0, 2 ** 31 - 1), {
+	min: 0,
+	max: runDecisions
 })
+
+/**
+ * The simulator's nature made from the decisions a case drew in its space (decisionsGen), so a run replays from its
+ * token and shrinks with its case: each choice the next decision taken into its range. A fault strikes, where it may,
+ * at most three times in eight, by its swarm weight, and never when its swarm leaves it off; every decision shrinks
+ * toward no fault and the first option, and every one past the case's decisions is at its simplest.
+ */
+export const natureOf = (decisions: ReadonlyArray<number>, faults: Swarm<Fault>): Nature => {
+	let at = 0
+	const decide = (range: number): number => {
+		const decision = Option.getOrElse(Arr.get(decisions, at), () => 0)
+		at += 1
+		return decision % range
+	}
+	return {
+		pick: (options) => (options <= 1 ? 0 : decide(options)),
+		bool: (fault) => {
+			const weight = weightOf(faults, fault)
+			return weight > 0 && decide(8) >= 8 - weight
+		},
+		upTo: (most) => (most <= 0 ? 0 : decide(most + 1))
+	}
+}
 
 /**
  * How long the transport deduplicates a key, in the model's ticks of a minute: Vercel Queues drops a later send of a key
@@ -209,8 +248,13 @@ export const shapeGen =
 		}
 	}
 
-/** A case of a generated program: its shape, the platform and the faults on. */
-export type Scenario = Readonly<{ shape: Shape; platform: Platform; faults: Swarm<Fault> }>
+/** A case of a generated program: its shape, the platform, the faults on and the decisions its run's nature makes. */
+export type Scenario = Readonly<{
+	shape: Shape
+	platform: Platform
+	faults: Swarm<Fault>
+	decisions: ReadonlyArray<number>
+}>
 
 /** A generated program's scenario, its shape adjusted for its platform and `forced` faults always on. */
 export const scenarioGen =
@@ -223,6 +267,7 @@ export const scenarioGen =
 		return {
 			shape: adjust(source.draw(shapeGen(platform.census)), platform),
 			platform,
-			faults: source.draw(faultsGen(forced))
+			faults: source.draw(faultsGen(forced)),
+			decisions: source.draw(decisionsGen)
 		}
 	}

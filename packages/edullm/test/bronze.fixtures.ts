@@ -6,14 +6,16 @@ import type { Case } from "@bjornpagen/testing/property"
 import { Array as Arr, Effect, HashMap, Option, Result } from "effect"
 import { Digest } from "effect/crypto"
 import { Bronze, makeBronze, sha256Of, type Stored, type Weather } from "#bronze.ts"
+import { decisionsGen, type Nature } from "#nature.ts"
 import { law } from "#test/support/law.ts"
 
 type Session = "first" | "second" | "third"
 
-/** The bodies a race puts, and each writer's puts, by body. */
+/** The bodies a race puts, each writer's puts, by body, and the decisions its schedule and S3's answers are drawn from. */
 export type Race = Readonly<{
 	bodies: Arr.NonEmptyReadonlyArray<Uint8Array>
 	puts: Readonly<Record<Session, Arr.NonEmptyReadonlyArray<number>>>
+	decisions: ReadonlyArray<number>
 }>
 
 type Outcome = Result.Result<Stored, "unanswered">
@@ -41,12 +43,17 @@ export const raceGen: Gen<Race> = (source) => {
 	]
 	return {
 		bodies,
-		puts: { first: source.draw(putsGen), second: source.draw(putsGen), third: source.draw(putsGen) }
+		puts: {
+			first: source.draw(putsGen),
+			second: source.draw(putsGen),
+			third: source.draw(putsGen)
+		},
+		decisions: source.draw(decisionsGen)
 	}
 }
 
 /** A driver over one fake bucket the writers share, every put one atomic call. */
-export const driverOf = (race: Race, c: Case<Seen>, digest: Digest.Digest["Service"]) => {
+export const driverOf = (race: Race, nature: Nature, digest: Digest.Digest["Service"]) => {
 	let bucket: Option.Option<Bronze["Service"]> = Option.none()
 	const log: Array<Readonly<{ body: number; outcome: Outcome }>> = []
 	const put = (body: number) =>
@@ -73,7 +80,7 @@ export const driverOf = (race: Race, c: Case<Seen>, digest: Digest.Digest["Servi
 	> = {
 		reset: Effect.gen(function* () {
 			log.length = 0
-			const fresh = yield* makeBronze(weatherGen, c).pipe(
+			const fresh = yield* makeBronze(weatherGen, nature).pipe(
 				Effect.provideService(Digest.Digest, digest)
 			)
 			bucket = Option.some(fresh)

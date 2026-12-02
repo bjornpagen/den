@@ -2672,3 +2672,1319 @@ ALTER TABLE "slice_den"."__sync_gold_input_3odt2l5j2i" ADD CONSTRAINT "__sync_go
 ALTER TABLE "slice_den"."__sync_sync_run_input_qo4lf3kyiy" ADD CONSTRAINT "__sync_sync_run_input_fk_scope_tag_kind_sync_run_5ldve3xhyp" FOREIGN KEY ("scope", "__tag_kind_sync_run_wmr74dvsia") REFERENCES "slice_den"."sync_root" ("root", "kind") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE "slice_den"."__writeback_writeback_input_zalrrn5ggs" ADD CONSTRAINT "__writeback_writeback_input_fk_scope_tag_kind_wy35jinrsh" FOREIGN KEY ("scope", "__tag_kind_writeback_7zc6o24iqm") REFERENCES "slice_den"."writeback_root" ("root", "kind") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
+
+COMMENT ON CONSTRAINT "__assigned_pk_72xowecbf7" ON "slice"."assigned" IS 'primary key of Assigned';
+
+COMMENT ON CONSTRAINT "__built_pk_5tj25hcq6k" ON "slice"."built" IS 'primary key of Built';
+
+COMMENT ON CONSTRAINT "__chimed_pk_7p6ypuplhn" ON "slice"."chimed" IS 'primary key of Chimed';
+
+COMMENT ON CONSTRAINT "__concluded_pk_b44jbktrki" ON "slice"."concluded" IS 'primary key of Concluded';
+
+COMMENT ON CONSTRAINT "__copied_pk_6dsi4gohbu" ON "slice"."copied" IS 'primary key of Copied';
+
+COMMENT ON CONSTRAINT "__cursor_pk_wl2ngqny4j" ON "slice"."cursor" IS 'primary key of Cursor';
+
+COMMENT ON CONSTRAINT "__delivered_pk_xzukubt47t" ON "slice"."delivered" IS 'primary key of Delivered';
+
+COMMENT ON CONSTRAINT "__heard_pk_sdu7ysinks" ON "slice"."heard" IS 'primary key of Heard';
+
+COMMENT ON CONSTRAINT "__item_pk_ai4obgmq4k" ON "slice"."item" IS 'primary key of Item';
+
+COMMENT ON CONSTRAINT "__order_pk_qodq3est7o" ON "slice"."order" IS 'primary key of Order';
+
+COMMENT ON CONSTRAINT "__passage_pk_kayjlxd3gv" ON "slice"."passage" IS 'primary key of Passage';
+
+COMMENT ON CONSTRAINT "__passage_norm_embedding_d2siyt575a" ON "slice"."passage" IS 'cosine norm check of Passage.embedding';
+
+COMMENT ON CONSTRAINT "__reviewed_pk_z3sm6wzse2" ON "slice"."reviewed" IS 'primary key of Reviewed';
+
+COMMENT ON CONSTRAINT "__seen_pk_g4ptcxwowb" ON "slice"."seen" IS 'primary key of Seen';
+
+COMMENT ON CONSTRAINT "__settled_pk_yitdz6z3ts" ON "slice"."settled" IS 'primary key of Settled';
+
+COMMENT ON CONSTRAINT "__summary_pk_rpajkerfah" ON "slice"."summary" IS 'primary key of Summary';
+
+COMMENT ON CONSTRAINT "__tally_pk_7jc66uxxx4" ON "slice"."tally" IS 'primary key of Tally';
+
+COMMENT ON CONSTRAINT "__want_pk_exjpgudfoz" ON "slice"."want" IS 'primary key of Want';
+
+COMMENT ON CONSTRAINT "__weight_pk_p77rl634io" ON "slice"."weight" IS 'primary key of Weight';
+
+COMMENT ON CONSTRAINT "__assign_admitted_pk_gj2obtfaxk" ON "slice_den"."assign_admitted" IS 'primary key of AssignAdmitted';
+
+COMMENT ON CONSTRAINT "__assign_claim_pk_gy4yhzk2me" ON "slice_den"."assign_claim" IS 'primary key of AssignClaim';
+
+COMMENT ON CONSTRAINT "__assign_done_pk_gzil7jvxpz" ON "slice_den"."assign_done" IS 'primary key of AssignDone';
+
+COMMENT ON CONSTRAINT "__assign_ended_pk_nriwwbcneu" ON "slice_den"."assign_ended" IS 'primary key of AssignEnded';
+
+COMMENT ON CONSTRAINT "__assign_exhausted_pk_utz6lwqgv6" ON "slice_den"."assign_exhausted" IS 'primary key of AssignExhausted';
+
+COMMENT ON CONSTRAINT "__assign_failed_pk_ygxslcya4o" ON "slice_den"."assign_failed" IS 'primary key of AssignFailed';
+
+COMMENT ON CONSTRAINT "__assign_fenced_pk_y6jyfviepa" ON "slice_den"."assign_fenced" IS 'primary key of AssignFenced';
+
+COMMENT ON CONSTRAINT "__assign_finish_pk_kfe2ztwv2z" ON "slice_den"."assign_finish" IS 'primary key of AssignFinish';
+
+COMMENT ON CONSTRAINT "__assign_finish_key_root_step_eqtmpheihj" ON "slice_den"."assign_finish" IS 'key AssignFinish(root, step)';
+
+COMMENT ON CONSTRAINT "__assign_held_pk_by245z7t45" ON "slice_den"."assign_held" IS 'primary key of AssignHeld';
+
+COMMENT ON CONSTRAINT "__assign_paused_pk_ulo4grv4e2" ON "slice_den"."assign_paused" IS 'primary key of AssignPaused';
+
+COMMENT ON CONSTRAINT "__assign_refusal_pk_xs5e4ryh4k" ON "slice_den"."assign_refusal" IS 'primary key of AssignRefusal';
+
+COMMENT ON CONSTRAINT "__assign_requested_with_pk_on2y3g7zqy" ON "slice_den"."assign_requested_with" IS 'primary key of AssignRequestedWith';
+
+COMMENT ON CONSTRAINT "__assign_result_pk_i2yxmpkyzr" ON "slice_den"."assign_result" IS 'primary key of AssignResult';
+
+COMMENT ON CONSTRAINT "__assign_resumed_pk_vy5pj6hbez" ON "slice_den"."assign_resumed" IS 'primary key of AssignResumed';
+
+COMMENT ON CONSTRAINT "__assign_retry_pk_4dcm5yzzhe" ON "slice_den"."assign_retry" IS 'primary key of AssignRetry';
+
+COMMENT ON CONSTRAINT "__assign_root_pk_b23qqyryx4" ON "slice_den"."assign_root" IS 'primary key of AssignRoot';
+
+COMMENT ON CONSTRAINT "__assign_root_key_root_kind_albudrr2vv" ON "slice_den"."assign_root" IS 'key AssignRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__assign_scope_pk_xytntbncid" ON "slice_den"."assign_scope" IS 'primary key of AssignScope';
+
+COMMENT ON CONSTRAINT "__assign_scope_key_scope_6ayivwnr6w" ON "slice_den"."assign_scope" IS 'key AssignScope(scope)';
+
+COMMENT ON CONSTRAINT "__assign_served_pk_gahaxyiegw" ON "slice_den"."assign_served" IS 'primary key of AssignServed';
+
+COMMENT ON CONSTRAINT "__assign_skipped_pk_5qhgbueof7" ON "slice_den"."assign_skipped" IS 'primary key of AssignSkipped';
+
+COMMENT ON CONSTRAINT "__assign_start_step_pk_jjcfkvptmp" ON "slice_den"."assign_start_step" IS 'primary key of AssignStartStep';
+
+COMMENT ON CONSTRAINT "__assign_start_step_key_root_step_n7nc3rlewh" ON "slice_den"."assign_start_step" IS 'key AssignStartStep(root, step)';
+
+COMMENT ON CONSTRAINT "__assign_step_pk_2oc4ehvfzd" ON "slice_den"."assign_step" IS 'primary key of AssignStep';
+
+COMMENT ON CONSTRAINT "__assign_step_key_step_onrbsu6v67" ON "slice_den"."assign_step" IS 'key AssignStep(step)';
+
+COMMENT ON CONSTRAINT "__audit_pk_dcvpvv5cjz" ON "slice_den"."audit" IS 'primary key of Audit';
+
+COMMENT ON CONSTRAINT "__chain_admitted_pk_iexc6ruxuv" ON "slice_den"."chain_admitted" IS 'primary key of ChainAdmitted';
+
+COMMENT ON CONSTRAINT "__chain_claim_pk_nrr2rn3gui" ON "slice_den"."chain_claim" IS 'primary key of ChainClaim';
+
+COMMENT ON CONSTRAINT "__chain_done_pk_tyyx2hmu3r" ON "slice_den"."chain_done" IS 'primary key of ChainDone';
+
+COMMENT ON CONSTRAINT "__chain_ended_pk_wusc7vjjx6" ON "slice_den"."chain_ended" IS 'primary key of ChainEnded';
+
+COMMENT ON CONSTRAINT "__chain_exhausted_pk_nc4gvildnw" ON "slice_den"."chain_exhausted" IS 'primary key of ChainExhausted';
+
+COMMENT ON CONSTRAINT "__chain_failed_pk_m7o5m3xzrr" ON "slice_den"."chain_failed" IS 'primary key of ChainFailed';
+
+COMMENT ON CONSTRAINT "__chain_fenced_pk_wwbie4qq5k" ON "slice_den"."chain_fenced" IS 'primary key of ChainFenced';
+
+COMMENT ON CONSTRAINT "__chain_finish_pk_ebe75jmnzy" ON "slice_den"."chain_finish" IS 'primary key of ChainFinish';
+
+COMMENT ON CONSTRAINT "__chain_finish_key_root_step_jhhtviztjs" ON "slice_den"."chain_finish" IS 'key ChainFinish(root, step)';
+
+COMMENT ON CONSTRAINT "__chain_held_pk_73idl7oo5c" ON "slice_den"."chain_held" IS 'primary key of ChainHeld';
+
+COMMENT ON CONSTRAINT "__chain_paused_pk_oorovhvyps" ON "slice_den"."chain_paused" IS 'primary key of ChainPaused';
+
+COMMENT ON CONSTRAINT "__chain_refusal_pk_4j4yw3qc6m" ON "slice_den"."chain_refusal" IS 'primary key of ChainRefusal';
+
+COMMENT ON CONSTRAINT "__chain_requested_with_pk_lkg4jmp76c" ON "slice_den"."chain_requested_with" IS 'primary key of ChainRequestedWith';
+
+COMMENT ON CONSTRAINT "__chain_result_pk_btw3jzlkgl" ON "slice_den"."chain_result" IS 'primary key of ChainResult';
+
+COMMENT ON CONSTRAINT "__chain_resumed_pk_smdbyqzxn2" ON "slice_den"."chain_resumed" IS 'primary key of ChainResumed';
+
+COMMENT ON CONSTRAINT "__chain_retry_pk_522nodru3s" ON "slice_den"."chain_retry" IS 'primary key of ChainRetry';
+
+COMMENT ON CONSTRAINT "__chain_root_pk_wqfycdg3x5" ON "slice_den"."chain_root" IS 'primary key of ChainRoot';
+
+COMMENT ON CONSTRAINT "__chain_root_key_root_kind_nrgbg46psl" ON "slice_den"."chain_root" IS 'key ChainRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__chain_scope_pk_fxzt444lf6" ON "slice_den"."chain_scope" IS 'primary key of ChainScope';
+
+COMMENT ON CONSTRAINT "__chain_scope_key_scope_w373uqpwyq" ON "slice_den"."chain_scope" IS 'key ChainScope(scope)';
+
+COMMENT ON CONSTRAINT "__chain_served_pk_wzbdafznld" ON "slice_den"."chain_served" IS 'primary key of ChainServed';
+
+COMMENT ON CONSTRAINT "__chain_skipped_pk_cjdtdttlyx" ON "slice_den"."chain_skipped" IS 'primary key of ChainSkipped';
+
+COMMENT ON CONSTRAINT "__chain_start_step_pk_dgda7shxb4" ON "slice_den"."chain_start_step" IS 'primary key of ChainStartStep';
+
+COMMENT ON CONSTRAINT "__chain_start_step_key_root_step_ncsd5g5nar" ON "slice_den"."chain_start_step" IS 'key ChainStartStep(root, step)';
+
+COMMENT ON CONSTRAINT "__chain_step_pk_u6x5wnvfbv" ON "slice_den"."chain_step" IS 'primary key of ChainStep';
+
+COMMENT ON CONSTRAINT "__chain_step_key_step_32tfhd2p5e" ON "slice_den"."chain_step" IS 'key ChainStep(step)';
+
+COMMENT ON CONSTRAINT "__clock_admitted_pk_a7wwsyakra" ON "slice_den"."clock_admitted" IS 'primary key of ClockAdmitted';
+
+COMMENT ON CONSTRAINT "__clock_claim_pk_ihqmnokjqm" ON "slice_den"."clock_claim" IS 'primary key of ClockClaim';
+
+COMMENT ON CONSTRAINT "__clock_done_pk_f4vl6frrax" ON "slice_den"."clock_done" IS 'primary key of ClockDone';
+
+COMMENT ON CONSTRAINT "__clock_ended_pk_pqp6yh3qgg" ON "slice_den"."clock_ended" IS 'primary key of ClockEnded';
+
+COMMENT ON CONSTRAINT "__clock_exhausted_pk_4m2tieyrky" ON "slice_den"."clock_exhausted" IS 'primary key of ClockExhausted';
+
+COMMENT ON CONSTRAINT "__clock_failed_pk_6twuzcs6kf" ON "slice_den"."clock_failed" IS 'primary key of ClockFailed';
+
+COMMENT ON CONSTRAINT "__clock_fenced_pk_mzppv2rrab" ON "slice_den"."clock_fenced" IS 'primary key of ClockFenced';
+
+COMMENT ON CONSTRAINT "__clock_finish_pk_eqj7fcnrnq" ON "slice_den"."clock_finish" IS 'primary key of ClockFinish';
+
+COMMENT ON CONSTRAINT "__clock_finish_key_root_step_gg4t25lynz" ON "slice_den"."clock_finish" IS 'key ClockFinish(root, step)';
+
+COMMENT ON CONSTRAINT "__clock_held_pk_qqxrvee2gy" ON "slice_den"."clock_held" IS 'primary key of ClockHeld';
+
+COMMENT ON CONSTRAINT "__clock_paused_pk_fsld2lekav" ON "slice_den"."clock_paused" IS 'primary key of ClockPaused';
+
+COMMENT ON CONSTRAINT "__clock_refusal_pk_dslb6cgxa3" ON "slice_den"."clock_refusal" IS 'primary key of ClockRefusal';
+
+COMMENT ON CONSTRAINT "__clock_requested_with_pk_4p3mwvs5e3" ON "slice_den"."clock_requested_with" IS 'primary key of ClockRequestedWith';
+
+COMMENT ON CONSTRAINT "__clock_result_pk_yptcdjm6pu" ON "slice_den"."clock_result" IS 'primary key of ClockResult';
+
+COMMENT ON CONSTRAINT "__clock_resumed_pk_iqjwv5tioc" ON "slice_den"."clock_resumed" IS 'primary key of ClockResumed';
+
+COMMENT ON CONSTRAINT "__clock_retry_pk_4kyiqeoeqd" ON "slice_den"."clock_retry" IS 'primary key of ClockRetry';
+
+COMMENT ON CONSTRAINT "__clock_root_pk_rnmiw3efr2" ON "slice_den"."clock_root" IS 'primary key of ClockRoot';
+
+COMMENT ON CONSTRAINT "__clock_root_key_root_kind_e4vt5g6ggk" ON "slice_den"."clock_root" IS 'key ClockRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__clock_scope_pk_dux445xz6c" ON "slice_den"."clock_scope" IS 'primary key of ClockScope';
+
+COMMENT ON CONSTRAINT "__clock_scope_key_scope_ikor7cy7lf" ON "slice_den"."clock_scope" IS 'key ClockScope(scope)';
+
+COMMENT ON CONSTRAINT "__clock_served_pk_t5lm3cvd5b" ON "slice_den"."clock_served" IS 'primary key of ClockServed';
+
+COMMENT ON CONSTRAINT "__clock_skipped_pk_2whj2jo6zo" ON "slice_den"."clock_skipped" IS 'primary key of ClockSkipped';
+
+COMMENT ON CONSTRAINT "__clock_start_step_pk_qgw6bnuo54" ON "slice_den"."clock_start_step" IS 'primary key of ClockStartStep';
+
+COMMENT ON CONSTRAINT "__clock_start_step_key_root_step_pknqcsg3yv" ON "slice_den"."clock_start_step" IS 'key ClockStartStep(root, step)';
+
+COMMENT ON CONSTRAINT "__clock_step_pk_jjmk3diqpl" ON "slice_den"."clock_step" IS 'primary key of ClockStep';
+
+COMMENT ON CONSTRAINT "__clock_step_key_step_hgcnovy6vv" ON "slice_den"."clock_step" IS 'key ClockStep(step)';
+
+COMMENT ON CONSTRAINT "__fan_admitted_pk_jzt7rtrzny" ON "slice_den"."fan_admitted" IS 'primary key of FanAdmitted';
+
+COMMENT ON CONSTRAINT "__fan_claim_pk_e7zimqppco" ON "slice_den"."fan_claim" IS 'primary key of FanClaim';
+
+COMMENT ON CONSTRAINT "__fan_done_pk_5u65252q52" ON "slice_den"."fan_done" IS 'primary key of FanDone';
+
+COMMENT ON CONSTRAINT "__fan_ended_pk_23aeteyyv7" ON "slice_den"."fan_ended" IS 'primary key of FanEnded';
+
+COMMENT ON CONSTRAINT "__fan_exclusive_pk_m6sgdzlvmh" ON "slice_den"."fan_exclusive" IS 'primary key of FanExclusive';
+
+COMMENT ON CONSTRAINT "__fan_exclusive_key_pk_dqq46aar7y" ON "slice_den"."fan_exclusive_key" IS 'primary key of FanExclusiveKey';
+
+COMMENT ON CONSTRAINT "__fan_exhausted_pk_4t3sxjskvd" ON "slice_den"."fan_exhausted" IS 'primary key of FanExhausted';
+
+COMMENT ON CONSTRAINT "__fan_failed_pk_z4etp5dmax" ON "slice_den"."fan_failed" IS 'primary key of FanFailed';
+
+COMMENT ON CONSTRAINT "__fan_fenced_pk_6tkvirerez" ON "slice_den"."fan_fenced" IS 'primary key of FanFenced';
+
+COMMENT ON CONSTRAINT "__fan_finish_pk_6mb33urjra" ON "slice_den"."fan_finish" IS 'primary key of FanFinish';
+
+COMMENT ON CONSTRAINT "__fan_finish_key_root_step_4hpunaiysi" ON "slice_den"."fan_finish" IS 'key FanFinish(root, step)';
+
+COMMENT ON CONSTRAINT "__fan_held_pk_4ic6tjvac4" ON "slice_den"."fan_held" IS 'primary key of FanHeld';
+
+COMMENT ON CONSTRAINT "__fan_hold_pk_avuqdkljvb" ON "slice_den"."fan_hold" IS 'primary key of FanHold';
+
+COMMENT ON CONSTRAINT "__fan_hold_key_root_step_attempt_at_vy3k4db54f" ON "slice_den"."fan_hold" IS 'key FanHold(root, step, attempt, at)';
+
+COMMENT ON CONSTRAINT "__fan_paused_pk_3eaz2xb4qg" ON "slice_den"."fan_paused" IS 'primary key of FanPaused';
+
+COMMENT ON CONSTRAINT "__fan_refusal_pk_7va55wo2wj" ON "slice_den"."fan_refusal" IS 'primary key of FanRefusal';
+
+COMMENT ON CONSTRAINT "__fan_released_pk_kzdup6rx4m" ON "slice_den"."fan_released" IS 'primary key of FanReleased';
+
+COMMENT ON CONSTRAINT "__fan_requested_with_pk_vaj2obx6si" ON "slice_den"."fan_requested_with" IS 'primary key of FanRequestedWith';
+
+COMMENT ON CONSTRAINT "__fan_result_pk_yeear352sx" ON "slice_den"."fan_result" IS 'primary key of FanResult';
+
+COMMENT ON CONSTRAINT "__fan_resumed_pk_w6ao5h3tp7" ON "slice_den"."fan_resumed" IS 'primary key of FanResumed';
+
+COMMENT ON CONSTRAINT "__fan_retry_pk_7xubce4v66" ON "slice_den"."fan_retry" IS 'primary key of FanRetry';
+
+COMMENT ON CONSTRAINT "__fan_root_pk_jesu7xtefn" ON "slice_den"."fan_root" IS 'primary key of FanRoot';
+
+COMMENT ON CONSTRAINT "__fan_root_key_root_kind_fhgsejgmzx" ON "slice_den"."fan_root" IS 'key FanRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__fan_scope_pk_7bvjfihnef" ON "slice_den"."fan_scope" IS 'primary key of FanScope';
+
+COMMENT ON CONSTRAINT "__fan_scope_key_scope_ehh72plhww" ON "slice_den"."fan_scope" IS 'key FanScope(scope)';
+
+COMMENT ON CONSTRAINT "__fan_served_pk_hcfoxxhdsr" ON "slice_den"."fan_served" IS 'primary key of FanServed';
+
+COMMENT ON CONSTRAINT "__fan_skipped_pk_22erbmfzer" ON "slice_den"."fan_skipped" IS 'primary key of FanSkipped';
+
+COMMENT ON CONSTRAINT "__fan_start_scope_pk_nnms2gjwyi" ON "slice_den"."fan_start_scope" IS 'primary key of FanStartScope';
+
+COMMENT ON CONSTRAINT "__fan_start_scope_key_root_child_7zmuuriysl" ON "slice_den"."fan_start_scope" IS 'key FanStartScope(root, child)';
+
+COMMENT ON CONSTRAINT "__fan_start_step_pk_7e247xk4mz" ON "slice_den"."fan_start_step" IS 'primary key of FanStartStep';
+
+COMMENT ON CONSTRAINT "__fan_start_step_key_root_step_edhkhzfqxw" ON "slice_den"."fan_start_step" IS 'key FanStartStep(root, step)';
+
+COMMENT ON CONSTRAINT "__fan_step_pk_2f4tcxnofk" ON "slice_den"."fan_step" IS 'primary key of FanStep';
+
+COMMENT ON CONSTRAINT "__fan_step_key_step_zhkwete5vm" ON "slice_den"."fan_step" IS 'key FanStep(step)';
+
+COMMENT ON CONSTRAINT "__fan_within_pk_g5tswgjfa6" ON "slice_den"."fan_within" IS 'primary key of FanWithin';
+
+COMMENT ON CONSTRAINT "__retry_admitted_pk_qyp7cminjx" ON "slice_den"."retry_admitted" IS 'primary key of RetryAdmitted';
+
+COMMENT ON CONSTRAINT "__retry_claim_pk_aayzt5ni6z" ON "slice_den"."retry_claim" IS 'primary key of RetryClaim';
+
+COMMENT ON CONSTRAINT "__retry_done_pk_vtkpce7rkq" ON "slice_den"."retry_done" IS 'primary key of RetryDone';
+
+COMMENT ON CONSTRAINT "__retry_ended_pk_hq35r7u2t2" ON "slice_den"."retry_ended" IS 'primary key of RetryEnded';
+
+COMMENT ON CONSTRAINT "__retry_exhausted_pk_v56c23krid" ON "slice_den"."retry_exhausted" IS 'primary key of RetryExhausted';
+
+COMMENT ON CONSTRAINT "__retry_failed_pk_mygc4onczp" ON "slice_den"."retry_failed" IS 'primary key of RetryFailed';
+
+COMMENT ON CONSTRAINT "__retry_fenced_pk_umzicmiruo" ON "slice_den"."retry_fenced" IS 'primary key of RetryFenced';
+
+COMMENT ON CONSTRAINT "__retry_finish_pk_yhwp5uk5cg" ON "slice_den"."retry_finish" IS 'primary key of RetryFinish';
+
+COMMENT ON CONSTRAINT "__retry_finish_key_root_step_lrmuwwupuk" ON "slice_den"."retry_finish" IS 'key RetryFinish(root, step)';
+
+COMMENT ON CONSTRAINT "__retry_held_pk_nvgeylmjp2" ON "slice_den"."retry_held" IS 'primary key of RetryHeld';
+
+COMMENT ON CONSTRAINT "__retry_paused_pk_umm2nscqny" ON "slice_den"."retry_paused" IS 'primary key of RetryPaused';
+
+COMMENT ON CONSTRAINT "__retry_refusal_pk_nifndsd6pp" ON "slice_den"."retry_refusal" IS 'primary key of RetryRefusal';
+
+COMMENT ON CONSTRAINT "__retry_requested_with_pk_hud2g5nhzq" ON "slice_den"."retry_requested_with" IS 'primary key of RetryRequestedWith';
+
+COMMENT ON CONSTRAINT "__retry_result_pk_5fegihvmml" ON "slice_den"."retry_result" IS 'primary key of RetryResult';
+
+COMMENT ON CONSTRAINT "__retry_resumed_pk_jdtjm5vy5r" ON "slice_den"."retry_resumed" IS 'primary key of RetryResumed';
+
+COMMENT ON CONSTRAINT "__retry_retry_pk_slrwn4rt5d" ON "slice_den"."retry_retry" IS 'primary key of RetryRetry';
+
+COMMENT ON CONSTRAINT "__retry_root_pk_qi2iw36jky" ON "slice_den"."retry_root" IS 'primary key of RetryRoot';
+
+COMMENT ON CONSTRAINT "__retry_root_key_root_kind_fljwbhyeaq" ON "slice_den"."retry_root" IS 'key RetryRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__retry_scope_pk_fgji2phvxy" ON "slice_den"."retry_scope" IS 'primary key of RetryScope';
+
+COMMENT ON CONSTRAINT "__retry_scope_key_scope_cxzylhyf64" ON "slice_den"."retry_scope" IS 'key RetryScope(scope)';
+
+COMMENT ON CONSTRAINT "__retry_served_pk_wgxtug7z34" ON "slice_den"."retry_served" IS 'primary key of RetryServed';
+
+COMMENT ON CONSTRAINT "__retry_skipped_pk_au5z33ql7a" ON "slice_den"."retry_skipped" IS 'primary key of RetrySkipped';
+
+COMMENT ON CONSTRAINT "__retry_start_step_pk_mp77csmi26" ON "slice_den"."retry_start_step" IS 'primary key of RetryStartStep';
+
+COMMENT ON CONSTRAINT "__retry_start_step_key_root_step_zrielh73lq" ON "slice_den"."retry_start_step" IS 'key RetryStartStep(root, step)';
+
+COMMENT ON CONSTRAINT "__retry_step_pk_opjqidwhzg" ON "slice_den"."retry_step" IS 'primary key of RetryStep';
+
+COMMENT ON CONSTRAINT "__retry_step_key_step_nrthvwlxer" ON "slice_den"."retry_step" IS 'key RetryStep(step)';
+
+COMMENT ON CONSTRAINT "__review_admitted_pk_woy7ee4y4p" ON "slice_den"."review_admitted" IS 'primary key of ReviewAdmitted';
+
+COMMENT ON CONSTRAINT "__review_claim_pk_twa72qaol7" ON "slice_den"."review_claim" IS 'primary key of ReviewClaim';
+
+COMMENT ON CONSTRAINT "__review_done_pk_ve6inioidy" ON "slice_den"."review_done" IS 'primary key of ReviewDone';
+
+COMMENT ON CONSTRAINT "__review_ended_pk_2hihcuxln2" ON "slice_den"."review_ended" IS 'primary key of ReviewEnded';
+
+COMMENT ON CONSTRAINT "__review_exhausted_pk_5bmktauwd3" ON "slice_den"."review_exhausted" IS 'primary key of ReviewExhausted';
+
+COMMENT ON CONSTRAINT "__review_failed_pk_7iszsjaybr" ON "slice_den"."review_failed" IS 'primary key of ReviewFailed';
+
+COMMENT ON CONSTRAINT "__review_fenced_pk_chaexdbnzu" ON "slice_den"."review_fenced" IS 'primary key of ReviewFenced';
+
+COMMENT ON CONSTRAINT "__review_finish_pk_ovczbakxjz" ON "slice_den"."review_finish" IS 'primary key of ReviewFinish';
+
+COMMENT ON CONSTRAINT "__review_finish_key_root_step_cq4yeqzi25" ON "slice_den"."review_finish" IS 'key ReviewFinish(root, step)';
+
+COMMENT ON CONSTRAINT "__review_held_pk_cwyo7jovuu" ON "slice_den"."review_held" IS 'primary key of ReviewHeld';
+
+COMMENT ON CONSTRAINT "__review_hold_pk_uhb6w3fp5v" ON "slice_den"."review_hold" IS 'primary key of ReviewHold';
+
+COMMENT ON CONSTRAINT "__review_hold_key_root_step_attempt_at_6p3v4lr6zi" ON "slice_den"."review_hold" IS 'key ReviewHold(root, step, attempt, at)';
+
+COMMENT ON CONSTRAINT "__review_paused_pk_eamccblv6g" ON "slice_den"."review_paused" IS 'primary key of ReviewPaused';
+
+COMMENT ON CONSTRAINT "__review_refusal_pk_ajyglinn6r" ON "slice_den"."review_refusal" IS 'primary key of ReviewRefusal';
+
+COMMENT ON CONSTRAINT "__review_requested_with_pk_eauvdhg7kh" ON "slice_den"."review_requested_with" IS 'primary key of ReviewRequestedWith';
+
+COMMENT ON CONSTRAINT "__review_result_pk_o5x5griurk" ON "slice_den"."review_result" IS 'primary key of ReviewResult';
+
+COMMENT ON CONSTRAINT "__review_resumed_pk_jqgqbkvl65" ON "slice_den"."review_resumed" IS 'primary key of ReviewResumed';
+
+COMMENT ON CONSTRAINT "__review_retry_pk_is3m5sa5tx" ON "slice_den"."review_retry" IS 'primary key of ReviewRetry';
+
+COMMENT ON CONSTRAINT "__review_root_pk_btvrw2kxvs" ON "slice_den"."review_root" IS 'primary key of ReviewRoot';
+
+COMMENT ON CONSTRAINT "__review_root_key_root_kind_g7dcwn7ekf" ON "slice_den"."review_root" IS 'key ReviewRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__review_scope_pk_grsivyyp7b" ON "slice_den"."review_scope" IS 'primary key of ReviewScope';
+
+COMMENT ON CONSTRAINT "__review_scope_key_scope_zikoayu732" ON "slice_den"."review_scope" IS 'key ReviewScope(scope)';
+
+COMMENT ON CONSTRAINT "__review_served_pk_bkbrtbk3k7" ON "slice_den"."review_served" IS 'primary key of ReviewServed';
+
+COMMENT ON CONSTRAINT "__review_skipped_pk_ymsn25w74u" ON "slice_den"."review_skipped" IS 'primary key of ReviewSkipped';
+
+COMMENT ON CONSTRAINT "__review_start_scope_pk_qlm2r5uhqp" ON "slice_den"."review_start_scope" IS 'primary key of ReviewStartScope';
+
+COMMENT ON CONSTRAINT "__review_start_scope_key_root_child_cz7ajv7kqf" ON "slice_den"."review_start_scope" IS 'key ReviewStartScope(root, child)';
+
+COMMENT ON CONSTRAINT "__review_start_step_pk_w5suwqqg4p" ON "slice_den"."review_start_step" IS 'primary key of ReviewStartStep';
+
+COMMENT ON CONSTRAINT "__review_start_step_key_root_step_sgv2fu4bpg" ON "slice_den"."review_start_step" IS 'key ReviewStartStep(root, step)';
+
+COMMENT ON CONSTRAINT "__review_step_pk_gfbmnzqbc3" ON "slice_den"."review_step" IS 'primary key of ReviewStep';
+
+COMMENT ON CONSTRAINT "__review_step_key_step_6zswnepqkd" ON "slice_den"."review_step" IS 'key ReviewStep(step)';
+
+COMMENT ON CONSTRAINT "__review_within_pk_ohgogpkz4s" ON "slice_den"."review_within" IS 'primary key of ReviewWithin';
+
+COMMENT ON CONSTRAINT "__sync_admitted_pk_ral53o3fpi" ON "slice_den"."sync_admitted" IS 'primary key of SyncAdmitted';
+
+COMMENT ON CONSTRAINT "__sync_claim_pk_s2tqnziq4u" ON "slice_den"."sync_claim" IS 'primary key of SyncClaim';
+
+COMMENT ON CONSTRAINT "__sync_done_pk_nllomjb7og" ON "slice_den"."sync_done" IS 'primary key of SyncDone';
+
+COMMENT ON CONSTRAINT "__sync_ended_pk_uxijjz7koz" ON "slice_den"."sync_ended" IS 'primary key of SyncEnded';
+
+COMMENT ON CONSTRAINT "__sync_exclusive_pk_joiibnjuvf" ON "slice_den"."sync_exclusive" IS 'primary key of SyncExclusive';
+
+COMMENT ON CONSTRAINT "__sync_exclusive_key_pk_dba4nxbky5" ON "slice_den"."sync_exclusive_key" IS 'primary key of SyncExclusiveKey';
+
+COMMENT ON CONSTRAINT "__sync_exhausted_pk_ek6zxvo6it" ON "slice_den"."sync_exhausted" IS 'primary key of SyncExhausted';
+
+COMMENT ON CONSTRAINT "__sync_failed_pk_gqykngewxb" ON "slice_den"."sync_failed" IS 'primary key of SyncFailed';
+
+COMMENT ON CONSTRAINT "__sync_fenced_pk_tszx4qm2gz" ON "slice_den"."sync_fenced" IS 'primary key of SyncFenced';
+
+COMMENT ON CONSTRAINT "__sync_finish_pk_hn7tmx25xc" ON "slice_den"."sync_finish" IS 'primary key of SyncFinish';
+
+COMMENT ON CONSTRAINT "__sync_finish_key_root_step_mccyu3467o" ON "slice_den"."sync_finish" IS 'key SyncFinish(root, step)';
+
+COMMENT ON CONSTRAINT "__sync_held_pk_wsme4moka4" ON "slice_den"."sync_held" IS 'primary key of SyncHeld';
+
+COMMENT ON CONSTRAINT "__sync_paused_pk_tstk2okngj" ON "slice_den"."sync_paused" IS 'primary key of SyncPaused';
+
+COMMENT ON CONSTRAINT "__sync_refusal_pk_mbmfornc5c" ON "slice_den"."sync_refusal" IS 'primary key of SyncRefusal';
+
+COMMENT ON CONSTRAINT "__sync_released_pk_k7qaw2iram" ON "slice_den"."sync_released" IS 'primary key of SyncReleased';
+
+COMMENT ON CONSTRAINT "__sync_requested_with_pk_dz754jk7j3" ON "slice_den"."sync_requested_with" IS 'primary key of SyncRequestedWith';
+
+COMMENT ON CONSTRAINT "__sync_result_pk_jmwy2p3mqf" ON "slice_den"."sync_result" IS 'primary key of SyncResult';
+
+COMMENT ON CONSTRAINT "__sync_resumed_pk_3xc5n2yvjk" ON "slice_den"."sync_resumed" IS 'primary key of SyncResumed';
+
+COMMENT ON CONSTRAINT "__sync_retry_pk_6q52red7iw" ON "slice_den"."sync_retry" IS 'primary key of SyncRetry';
+
+COMMENT ON CONSTRAINT "__sync_root_pk_daktpubfe2" ON "slice_den"."sync_root" IS 'primary key of SyncRoot';
+
+COMMENT ON CONSTRAINT "__sync_root_key_root_kind_eiyeq632ma" ON "slice_den"."sync_root" IS 'key SyncRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__sync_scope_pk_bg72sm6p4z" ON "slice_den"."sync_scope" IS 'primary key of SyncScope';
+
+COMMENT ON CONSTRAINT "__sync_scope_key_scope_wd7ijpypy3" ON "slice_den"."sync_scope" IS 'key SyncScope(scope)';
+
+COMMENT ON CONSTRAINT "__sync_served_pk_ed5gkrpyzv" ON "slice_den"."sync_served" IS 'primary key of SyncServed';
+
+COMMENT ON CONSTRAINT "__sync_skipped_pk_yutjqacvws" ON "slice_den"."sync_skipped" IS 'primary key of SyncSkipped';
+
+COMMENT ON CONSTRAINT "__sync_start_step_pk_4dv7h6kuu3" ON "slice_den"."sync_start_step" IS 'primary key of SyncStartStep';
+
+COMMENT ON CONSTRAINT "__sync_start_step_key_root_step_otrdmdbrol" ON "slice_den"."sync_start_step" IS 'key SyncStartStep(root, step)';
+
+COMMENT ON CONSTRAINT "__sync_step_pk_wfgcxdvbwo" ON "slice_den"."sync_step" IS 'primary key of SyncStep';
+
+COMMENT ON CONSTRAINT "__sync_step_key_step_d7ugjkasz4" ON "slice_den"."sync_step" IS 'key SyncStep(step)';
+
+COMMENT ON CONSTRAINT "__writeback_admitted_pk_eplj3gsbzy" ON "slice_den"."writeback_admitted" IS 'primary key of WritebackAdmitted';
+
+COMMENT ON CONSTRAINT "__writeback_claim_pk_j7bglnjq7b" ON "slice_den"."writeback_claim" IS 'primary key of WritebackClaim';
+
+COMMENT ON CONSTRAINT "__writeback_done_pk_x32l3wxb3c" ON "slice_den"."writeback_done" IS 'primary key of WritebackDone';
+
+COMMENT ON CONSTRAINT "__writeback_ended_pk_atnezxtfz6" ON "slice_den"."writeback_ended" IS 'primary key of WritebackEnded';
+
+COMMENT ON CONSTRAINT "__writeback_exhausted_pk_sqddw6eedo" ON "slice_den"."writeback_exhausted" IS 'primary key of WritebackExhausted';
+
+COMMENT ON CONSTRAINT "__writeback_failed_pk_g4uud6r5kb" ON "slice_den"."writeback_failed" IS 'primary key of WritebackFailed';
+
+COMMENT ON CONSTRAINT "__writeback_fenced_pk_exblcoemag" ON "slice_den"."writeback_fenced" IS 'primary key of WritebackFenced';
+
+COMMENT ON CONSTRAINT "__writeback_finish_pk_htcvidwpy6" ON "slice_den"."writeback_finish" IS 'primary key of WritebackFinish';
+
+COMMENT ON CONSTRAINT "__writeback_finish_key_root_step_mwy36ww7ko" ON "slice_den"."writeback_finish" IS 'key WritebackFinish(root, step)';
+
+COMMENT ON CONSTRAINT "__writeback_held_pk_5tktjcet5w" ON "slice_den"."writeback_held" IS 'primary key of WritebackHeld';
+
+COMMENT ON CONSTRAINT "__writeback_paused_pk_ncs2aff76t" ON "slice_den"."writeback_paused" IS 'primary key of WritebackPaused';
+
+COMMENT ON CONSTRAINT "__writeback_refusal_pk_lqictdn67w" ON "slice_den"."writeback_refusal" IS 'primary key of WritebackRefusal';
+
+COMMENT ON CONSTRAINT "__writeback_requested_with_pk_yiae7pktd3" ON "slice_den"."writeback_requested_with" IS 'primary key of WritebackRequestedWith';
+
+COMMENT ON CONSTRAINT "__writeback_result_pk_lygppaax77" ON "slice_den"."writeback_result" IS 'primary key of WritebackResult';
+
+COMMENT ON CONSTRAINT "__writeback_resumed_pk_qrrua45xou" ON "slice_den"."writeback_resumed" IS 'primary key of WritebackResumed';
+
+COMMENT ON CONSTRAINT "__writeback_retry_pk_j2ien3obty" ON "slice_den"."writeback_retry" IS 'primary key of WritebackRetry';
+
+COMMENT ON CONSTRAINT "__writeback_root_pk_a5puwyrem6" ON "slice_den"."writeback_root" IS 'primary key of WritebackRoot';
+
+COMMENT ON CONSTRAINT "__writeback_root_key_root_kind_xcyyolrc7c" ON "slice_den"."writeback_root" IS 'key WritebackRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__writeback_scope_pk_aywjorzcsy" ON "slice_den"."writeback_scope" IS 'primary key of WritebackScope';
+
+COMMENT ON CONSTRAINT "__writeback_scope_key_scope_lessf5blgh" ON "slice_den"."writeback_scope" IS 'key WritebackScope(scope)';
+
+COMMENT ON CONSTRAINT "__writeback_served_pk_pw2fwekjjm" ON "slice_den"."writeback_served" IS 'primary key of WritebackServed';
+
+COMMENT ON CONSTRAINT "__writeback_skipped_pk_3pijvusl26" ON "slice_den"."writeback_skipped" IS 'primary key of WritebackSkipped';
+
+COMMENT ON CONSTRAINT "__writeback_start_step_pk_sp7hkcjz7m" ON "slice_den"."writeback_start_step" IS 'primary key of WritebackStartStep';
+
+COMMENT ON CONSTRAINT "__writeback_start_step_key_root_step_td6hftw5pk" ON "slice_den"."writeback_start_step" IS 'key WritebackStartStep(root, step)';
+
+COMMENT ON CONSTRAINT "__writeback_step_pk_xsrl5j4mlf" ON "slice_den"."writeback_step" IS 'primary key of WritebackStep';
+
+COMMENT ON CONSTRAINT "__writeback_step_key_step_js3rfiokua" ON "slice_den"."writeback_step" IS 'key WritebackStep(step)';
+
+COMMENT ON TABLE "slice_den"."__assign_asked_ydsj2i3eaz" IS 'relation AssignAsked';
+
+COMMENT ON CONSTRAINT "__assign_asked_pk_5hpdamg2sv" ON "slice_den"."__assign_asked_ydsj2i3eaz" IS 'primary key of AssignAsked';
+
+COMMENT ON CONSTRAINT "__assign_asked_key_root_to_nusrq43or3" ON "slice_den"."__assign_asked_ydsj2i3eaz" IS 'key AssignAsked(root, to)';
+
+COMMENT ON TABLE "slice_den"."__assign_assignment_finish_output_tgx2l6dcwa" IS 'relation AssignAssignmentFinishOutput';
+
+COMMENT ON CONSTRAINT "__assign_assignment_finish_output_pk_djholiuras" ON "slice_den"."__assign_assignment_finish_output_tgx2l6dcwa" IS 'primary key of AssignAssignmentFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__assign_assignment_input_jkityquzjz" IS 'relation AssignAssignmentInput';
+
+COMMENT ON CONSTRAINT "__assign_assignment_input_pk_rhoa22jovt" ON "slice_den"."__assign_assignment_input_jkityquzjz" IS 'primary key of AssignAssignmentInput';
+
+COMMENT ON TABLE "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" IS 'relation AssignAssignmentInputExclude';
+
+COMMENT ON CONSTRAINT "__assign_assignment_input_exclude_pk_53cp6tgi7q" ON "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" IS 'primary key of AssignAssignmentInputExclude';
+
+COMMENT ON TABLE "slice_den"."__assign_assignment_input_mode_nearest_rphbo3zi77" IS 'relation AssignAssignmentInputModeNearest';
+
+COMMENT ON CONSTRAINT "__assign_assignment_input_mode_nearest_pk_fztb2eqo2a" ON "slice_den"."__assign_assignment_input_mode_nearest_rphbo3zi77" IS 'primary key of AssignAssignmentInputModeNearest';
+
+COMMENT ON TABLE "slice_den"."__assign_assignment_input_mode_within_ct54emb5dy" IS 'relation AssignAssignmentInputModeWithin';
+
+COMMENT ON CONSTRAINT "__assign_assignment_input_mode_within_pk_udozvnjxuq" ON "slice_den"."__assign_assignment_input_mode_within_ct54emb5dy" IS 'primary key of AssignAssignmentInputModeWithin';
+
+COMMENT ON TABLE "slice_den"."__assign_assignment_input_near_6teditkssg" IS 'relation AssignAssignmentInputNear';
+
+COMMENT ON CONSTRAINT "__assign_assignment_input_near_pk_yr4pki7m7t" ON "slice_den"."__assign_assignment_input_near_6teditkssg" IS 'primary key of AssignAssignmentInputNear';
+
+COMMENT ON TABLE "slice_den"."__assign_decide_input_x2ivfl6dr6" IS 'relation AssignDecideInput';
+
+COMMENT ON CONSTRAINT "__assign_decide_input_pk_phi7dovwvq" ON "slice_den"."__assign_decide_input_x2ivfl6dr6" IS 'primary key of AssignDecideInput';
+
+COMMENT ON CONSTRAINT "__assign_decide_input_norm_vector_it3heqzuab" ON "slice_den"."__assign_decide_input_x2ivfl6dr6" IS 'cosine norm check of AssignDecideInput.vector';
+
+COMMENT ON TABLE "slice_den"."__assign_decide_input_exclude_hsjt7zirht" IS 'relation AssignDecideInputExclude';
+
+COMMENT ON CONSTRAINT "__assign_decide_input_exclude_pk_emksiazulk" ON "slice_den"."__assign_decide_input_exclude_hsjt7zirht" IS 'primary key of AssignDecideInputExclude';
+
+COMMENT ON TABLE "slice_den"."__assign_decide_input_mode_nearest_cl7wnjtnl6" IS 'relation AssignDecideInputModeNearest';
+
+COMMENT ON CONSTRAINT "__assign_decide_input_mode_nearest_pk_ajsecg3xwl" ON "slice_den"."__assign_decide_input_mode_nearest_cl7wnjtnl6" IS 'primary key of AssignDecideInputModeNearest';
+
+COMMENT ON TABLE "slice_den"."__assign_decide_input_mode_within_wyrtyk7xxz" IS 'relation AssignDecideInputModeWithin';
+
+COMMENT ON CONSTRAINT "__assign_decide_input_mode_within_pk_5ir7rapaar" ON "slice_den"."__assign_decide_input_mode_within_wyrtyk7xxz" IS 'primary key of AssignDecideInputModeWithin';
+
+COMMENT ON TABLE "slice_den"."__assign_decide_output_lzpgzlkjyw" IS 'relation AssignDecideOutput';
+
+COMMENT ON CONSTRAINT "__assign_decide_output_pk_tf6r7wtfse" ON "slice_den"."__assign_decide_output_lzpgzlkjyw" IS 'primary key of AssignDecideOutput';
+
+COMMENT ON TABLE "slice_den"."__assign_decide_output_stage_rest_zhvgamofet" IS 'relation AssignDecideOutputStageRest';
+
+COMMENT ON CONSTRAINT "__assign_decide_output_stage_rest_pk_6ufjdcdzhx" ON "slice_den"."__assign_decide_output_stage_rest_zhvgamofet" IS 'primary key of AssignDecideOutputStageRest';
+
+COMMENT ON TABLE "slice_den"."__assign_decide_output_stage_serve_t5rc4e7rkh" IS 'relation AssignDecideOutputStageServe';
+
+COMMENT ON CONSTRAINT "__assign_decide_output_stage_serve_pk_g54atpshow" ON "slice_den"."__assign_decide_output_stage_serve_t5rc4e7rkh" IS 'primary key of AssignDecideOutputStageServe';
+
+COMMENT ON TABLE "slice_den"."__assign_decide_output_weighed_3owmsgm56c" IS 'relation AssignDecideOutputWeighed';
+
+COMMENT ON CONSTRAINT "__assign_decide_output_weighed_pk_gf74rfsfbw" ON "slice_den"."__assign_decide_output_weighed_3owmsgm56c" IS 'primary key of AssignDecideOutputWeighed';
+
+COMMENT ON TABLE "slice_den"."__assign_decide_read_nearest_rpgjzn2izt" IS 'relation AssignDecideReadNearest';
+
+COMMENT ON CONSTRAINT "__assign_decide_read_nearest_pk_22bk6frvyf" ON "slice_den"."__assign_decide_read_nearest_rpgjzn2izt" IS 'primary key of AssignDecideReadNearest';
+
+COMMENT ON TABLE "slice_den"."__assign_decide_read_nearest_rgphb72gov" IS 'relation AssignDecideReadNearestRow';
+
+COMMENT ON CONSTRAINT "__assign_decide_read_nearest_row_pk_j5pwukyltc" ON "slice_den"."__assign_decide_read_nearest_rgphb72gov" IS 'primary key of AssignDecideReadNearestRow';
+
+COMMENT ON TABLE "slice_den"."__assign_decide_read_seen_imbphpples" IS 'relation AssignDecideReadSeen';
+
+COMMENT ON CONSTRAINT "__assign_decide_read_seen_pk_wllnx7uy5j" ON "slice_den"."__assign_decide_read_seen_imbphpples" IS 'primary key of AssignDecideReadSeen';
+
+COMMENT ON TABLE "slice_den"."__assign_decide_read_seen_74cjs74p4e" IS 'relation AssignDecideReadSeenRow';
+
+COMMENT ON CONSTRAINT "__assign_decide_read_seen_row_pk_fab2ngfdqq" ON "slice_den"."__assign_decide_read_seen_74cjs74p4e" IS 'primary key of AssignDecideReadSeenRow';
+
+COMMENT ON TABLE "slice_den"."__assign_embed_input_plsl5oyfme" IS 'relation AssignEmbedInput';
+
+COMMENT ON CONSTRAINT "__assign_embed_input_pk_q4ezcfvwia" ON "slice_den"."__assign_embed_input_plsl5oyfme" IS 'primary key of AssignEmbedInput';
+
+COMMENT ON TABLE "slice_den"."__assign_embed_input_exclude_jck2tra3om" IS 'relation AssignEmbedInputExclude';
+
+COMMENT ON CONSTRAINT "__assign_embed_input_exclude_pk_5bklowmkgt" ON "slice_den"."__assign_embed_input_exclude_jck2tra3om" IS 'primary key of AssignEmbedInputExclude';
+
+COMMENT ON TABLE "slice_den"."__assign_embed_input_mode_nearest_arzebnvbjm" IS 'relation AssignEmbedInputModeNearest';
+
+COMMENT ON CONSTRAINT "__assign_embed_input_mode_nearest_pk_wiskd5j54m" ON "slice_den"."__assign_embed_input_mode_nearest_arzebnvbjm" IS 'primary key of AssignEmbedInputModeNearest';
+
+COMMENT ON TABLE "slice_den"."__assign_embed_input_mode_within_ngfsonab43" IS 'relation AssignEmbedInputModeWithin';
+
+COMMENT ON CONSTRAINT "__assign_embed_input_mode_within_pk_zldmxccjlo" ON "slice_den"."__assign_embed_input_mode_within_ngfsonab43" IS 'primary key of AssignEmbedInputModeWithin';
+
+COMMENT ON TABLE "slice_den"."__assign_embed_input_near_jmllazcmpe" IS 'relation AssignEmbedInputNear';
+
+COMMENT ON CONSTRAINT "__assign_embed_input_near_pk_bkusmda72a" ON "slice_den"."__assign_embed_input_near_jmllazcmpe" IS 'primary key of AssignEmbedInputNear';
+
+COMMENT ON TABLE "slice_den"."__assign_embed_output_outjkqxuwn" IS 'relation AssignEmbedOutput';
+
+COMMENT ON CONSTRAINT "__assign_embed_output_pk_noiv3qgtry" ON "slice_den"."__assign_embed_output_outjkqxuwn" IS 'primary key of AssignEmbedOutput';
+
+COMMENT ON CONSTRAINT "__assign_embed_output_norm_vector_yuy6gaplly" ON "slice_den"."__assign_embed_output_outjkqxuwn" IS 'cosine norm check of AssignEmbedOutput.vector';
+
+COMMENT ON TABLE "slice_den"."__chain_chain_run_finish_output_c5x6npov3q" IS 'relation ChainChainRunFinishOutput';
+
+COMMENT ON CONSTRAINT "__chain_chain_run_finish_output_pk_hj22ebjnf7" ON "slice_den"."__chain_chain_run_finish_output_c5x6npov3q" IS 'primary key of ChainChainRunFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__chain_chain_run_input_bmdsmqbrk2" IS 'relation ChainChainRunInput';
+
+COMMENT ON CONSTRAINT "__chain_chain_run_input_pk_ezbgzw4jha" ON "slice_den"."__chain_chain_run_input_bmdsmqbrk2" IS 'primary key of ChainChainRunInput';
+
+COMMENT ON TABLE "slice_den"."__chain_next_hix6yqf25z" IS 'relation ChainNext';
+
+COMMENT ON CONSTRAINT "__chain_next_pk_qeumlilvtk" ON "slice_den"."__chain_next_hix6yqf25z" IS 'primary key of ChainNext';
+
+COMMENT ON CONSTRAINT "__chain_next_key_root_to_jwrkpakwhb" ON "slice_den"."__chain_next_hix6yqf25z" IS 'key ChainNext(root, to)';
+
+COMMENT ON TABLE "slice_den"."__chain_ordered_finish_output_v4b6b7jaop" IS 'relation ChainOrderedFinishOutput';
+
+COMMENT ON CONSTRAINT "__chain_ordered_finish_output_pk_t5k5pqxfdo" ON "slice_den"."__chain_ordered_finish_output_v4b6b7jaop" IS 'primary key of ChainOrderedFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__chain_ordered_input_tlj4ihbubo" IS 'relation ChainOrderedInput';
+
+COMMENT ON CONSTRAINT "__chain_ordered_input_pk_iv2357obqh" ON "slice_den"."__chain_ordered_input_tlj4ihbubo" IS 'primary key of ChainOrderedInput';
+
+COMMENT ON TABLE "slice_den"."__chain_page_input_kbmuk2fo2o" IS 'relation ChainPageInput';
+
+COMMENT ON CONSTRAINT "__chain_page_input_pk_xuafsbu5vz" ON "slice_den"."__chain_page_input_kbmuk2fo2o" IS 'primary key of ChainPageInput';
+
+COMMENT ON TABLE "slice_den"."__chain_page_input_after_lml64urvyw" IS 'relation ChainPageInputAfter';
+
+COMMENT ON CONSTRAINT "__chain_page_input_after_pk_zsdylv6pam" ON "slice_den"."__chain_page_input_after_lml64urvyw" IS 'primary key of ChainPageInputAfter';
+
+COMMENT ON TABLE "slice_den"."__chain_page_output_ar56neu7kw" IS 'relation ChainPageOutput';
+
+COMMENT ON CONSTRAINT "__chain_page_output_pk_whwnpdfgmi" ON "slice_den"."__chain_page_output_ar56neu7kw" IS 'primary key of ChainPageOutput';
+
+COMMENT ON TABLE "slice_den"."__chain_page_output_next_ettneiluga" IS 'relation ChainPageOutputNext';
+
+COMMENT ON CONSTRAINT "__chain_page_output_next_pk_h55uzx4bbq" ON "slice_den"."__chain_page_output_next_ettneiluga" IS 'primary key of ChainPageOutputNext';
+
+COMMENT ON TABLE "slice_den"."__chain_page_read_earlier_33grnly7mg" IS 'relation ChainPageReadEarlier';
+
+COMMENT ON CONSTRAINT "__chain_page_read_earlier_pk_2xyyf45r3u" ON "slice_den"."__chain_page_read_earlier_33grnly7mg" IS 'primary key of ChainPageReadEarlier';
+
+COMMENT ON TABLE "slice_den"."__chain_page_read_earlier_z5dqatdfnb" IS 'relation ChainPageReadEarlierRow';
+
+COMMENT ON CONSTRAINT "__chain_page_read_earlier_row_pk_fzp2fq7wlv" ON "slice_den"."__chain_page_read_earlier_z5dqatdfnb" IS 'primary key of ChainPageReadEarlierRow';
+
+COMMENT ON TABLE "slice_den"."__chain_page_read_tree_mt76djloc5" IS 'relation ChainPageReadTree';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_pk_yi4lj5ou7f" ON "slice_den"."__chain_page_read_tree_mt76djloc5" IS 'primary key of ChainPageReadTree';
+
+COMMENT ON TABLE "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" IS 'relation ChainPageReadTreeFirst';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_first_pk_elrx4yzmnb" ON "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" IS 'primary key of ChainPageReadTreeFirst';
+
+COMMENT ON TABLE "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'relation ChainPageReadTreeItems';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_items_pk_fay3dxulye" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'primary key of ChainPageReadTreeItems';
+
+COMMENT ON TABLE "slice_den"."__chain_page_read_tree_nd6esoa3d3" IS 'relation ChainPageReadTreeRow';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_row_pk_krei6zvz6t" ON "slice_den"."__chain_page_read_tree_nd6esoa3d3" IS 'primary key of ChainPageReadTreeRow';
+
+COMMENT ON TABLE "slice_den"."__chain_page_read_weights_fcely5x3ye" IS 'relation ChainPageReadWeights';
+
+COMMENT ON CONSTRAINT "__chain_page_read_weights_pk_7oohwtj6x4" ON "slice_den"."__chain_page_read_weights_fcely5x3ye" IS 'primary key of ChainPageReadWeights';
+
+COMMENT ON TABLE "slice_den"."__chain_page_read_weights_as4vhffas4" IS 'relation ChainPageReadWeightsRow';
+
+COMMENT ON CONSTRAINT "__chain_page_read_weights_row_pk_bmwffycauu" ON "slice_den"."__chain_page_read_weights_as4vhffas4" IS 'primary key of ChainPageReadWeightsRow';
+
+COMMENT ON TABLE "slice_den"."__clock_chime_input_nc7szz5fdz" IS 'relation ClockChimeInput';
+
+COMMENT ON CONSTRAINT "__clock_chime_input_pk_rx6722hrpy" ON "slice_den"."__clock_chime_input_nc7szz5fdz" IS 'primary key of ClockChimeInput';
+
+COMMENT ON TABLE "slice_den"."__clock_chime_output_yk3jszl3nz" IS 'relation ClockChimeOutput';
+
+COMMENT ON CONSTRAINT "__clock_chime_output_pk_aqm3k5vyxa" ON "slice_den"."__clock_chime_output_yk3jszl3nz" IS 'primary key of ClockChimeOutput';
+
+COMMENT ON TABLE "slice_den"."__clock_close_input_h75u27cqtv" IS 'relation ClockCloseInput';
+
+COMMENT ON CONSTRAINT "__clock_close_input_pk_kzcush3qdx" ON "slice_den"."__clock_close_input_h75u27cqtv" IS 'primary key of ClockCloseInput';
+
+COMMENT ON TABLE "slice_den"."__clock_close_output_eburj7fb27" IS 'relation ClockCloseOutput';
+
+COMMENT ON CONSTRAINT "__clock_close_output_pk_ckrp5oabyy" ON "slice_den"."__clock_close_output_eburj7fb27" IS 'primary key of ClockCloseOutput';
+
+COMMENT ON TABLE "slice_den"."__clock_hourly_finish_output_4z7ppwlpey" IS 'relation ClockHourlyFinishOutput';
+
+COMMENT ON CONSTRAINT "__clock_hourly_finish_output_pk_6bcdc5q3dt" ON "slice_den"."__clock_hourly_finish_output_4z7ppwlpey" IS 'primary key of ClockHourlyFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__clock_hourly_input_nq4knj5mda" IS 'relation ClockHourlyInput';
+
+COMMENT ON CONSTRAINT "__clock_hourly_input_pk_s536mhvux3" ON "slice_den"."__clock_hourly_input_nq4knj5mda" IS 'primary key of ClockHourlyInput';
+
+COMMENT ON TABLE "slice_den"."__clock_hourly_key_ntq5bjzb5f" IS 'relation ClockHourlyKey';
+
+COMMENT ON CONSTRAINT "__clock_hourly_key_pk_iqlcy244pv" ON "slice_den"."__clock_hourly_key_ntq5bjzb5f" IS 'primary key of ClockHourlyKey';
+
+COMMENT ON CONSTRAINT "__clock_hourly_key_key_at_member_digest_kkthzqojax" ON "slice_den"."__clock_hourly_key_ntq5bjzb5f" IS 'key ClockHourlyKey(at, memberDigest)';
+
+COMMENT ON TABLE "slice_den"."__clock_sitting_finish_output_fwh455o2k3" IS 'relation ClockSittingFinishOutput';
+
+COMMENT ON CONSTRAINT "__clock_sitting_finish_output_pk_pejmuwtji5" ON "slice_den"."__clock_sitting_finish_output_fwh455o2k3" IS 'primary key of ClockSittingFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__clock_sitting_input_rjgg4hnzuz" IS 'relation ClockSittingInput';
+
+COMMENT ON CONSTRAINT "__clock_sitting_input_pk_le4qxvpabo" ON "slice_den"."__clock_sitting_input_rjgg4hnzuz" IS 'primary key of ClockSittingInput';
+
+COMMENT ON TABLE "slice_den"."__fan_batch_finish_output_w3ybhcpn32" IS 'relation FanBatchFinishOutput';
+
+COMMENT ON CONSTRAINT "__fan_batch_finish_output_pk_mq5omzswqd" ON "slice_den"."__fan_batch_finish_output_w3ybhcpn32" IS 'primary key of FanBatchFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__fan_batch_input_g7ltcwxihg" IS 'relation FanBatchInput';
+
+COMMENT ON CONSTRAINT "__fan_batch_input_pk_bmhyfuy2bw" ON "slice_den"."__fan_batch_input_g7ltcwxihg" IS 'primary key of FanBatchInput';
+
+COMMENT ON TABLE "slice_den"."__fan_dust_input_nl5ryyxwda" IS 'relation FanDustInput';
+
+COMMENT ON CONSTRAINT "__fan_dust_input_pk_xyleoykgmc" ON "slice_den"."__fan_dust_input_nl5ryyxwda" IS 'primary key of FanDustInput';
+
+COMMENT ON TABLE "slice_den"."__fan_dust_output_g3a5zvfwyn" IS 'relation FanDustOutput';
+
+COMMENT ON CONSTRAINT "__fan_dust_output_pk_3ve4gi5x6b" ON "slice_den"."__fan_dust_output_g3a5zvfwyn" IS 'primary key of FanDustOutput';
+
+COMMENT ON TABLE "slice_den"."__fan_fan_run_finish_output_tihwjhg4ga" IS 'relation FanFanRunFinishOutput';
+
+COMMENT ON CONSTRAINT "__fan_fan_run_finish_output_pk_rhhjregxru" ON "slice_den"."__fan_fan_run_finish_output_tihwjhg4ga" IS 'primary key of FanFanRunFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__fan_fan_run_input_lbk743wucv" IS 'relation FanFanRunInput';
+
+COMMENT ON CONSTRAINT "__fan_fan_run_input_pk_tbzpgbwe7g" ON "slice_den"."__fan_fan_run_input_lbk743wucv" IS 'primary key of FanFanRunInput';
+
+COMMENT ON TABLE "slice_den"."__fan_mop_input_dygkjxsbxg" IS 'relation FanMopInput';
+
+COMMENT ON CONSTRAINT "__fan_mop_input_pk_jwnqekad76" ON "slice_den"."__fan_mop_input_dygkjxsbxg" IS 'primary key of FanMopInput';
+
+COMMENT ON TABLE "slice_den"."__fan_mop_output_tpbr6xzihr" IS 'relation FanMopOutput';
+
+COMMENT ON CONSTRAINT "__fan_mop_output_pk_rcebyoc32v" ON "slice_den"."__fan_mop_output_tpbr6xzihr" IS 'primary key of FanMopOutput';
+
+COMMENT ON TABLE "slice_den"."__fan_square_input_nrma7ymfpq" IS 'relation FanSquareInput';
+
+COMMENT ON CONSTRAINT "__fan_square_input_pk_uzumoizv53" ON "slice_den"."__fan_square_input_nrma7ymfpq" IS 'primary key of FanSquareInput';
+
+COMMENT ON TABLE "slice_den"."__fan_square_output_gjyqmfzpg4" IS 'relation FanSquareOutput';
+
+COMMENT ON CONSTRAINT "__fan_square_output_pk_wcgarjqvhr" ON "slice_den"."__fan_square_output_gjyqmfzpg4" IS 'primary key of FanSquareOutput';
+
+COMMENT ON TABLE "slice_den"."__fan_sweep_finish_output_x6kmrogoe4" IS 'relation FanSweepFinishOutput';
+
+COMMENT ON CONSTRAINT "__fan_sweep_finish_output_pk_7dvx2ngckn" ON "slice_den"."__fan_sweep_finish_output_x6kmrogoe4" IS 'primary key of FanSweepFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__fan_sweep_input_zh2fwcaxpj" IS 'relation FanSweepInput';
+
+COMMENT ON CONSTRAINT "__fan_sweep_input_pk_zzlgjjqr6f" ON "slice_den"."__fan_sweep_input_zh2fwcaxpj" IS 'primary key of FanSweepInput';
+
+COMMENT ON TABLE "slice_den"."__fan_wanted_finish_output_fbbbpc7sk2" IS 'relation FanWantedFinishOutput';
+
+COMMENT ON CONSTRAINT "__fan_wanted_finish_output_pk_yzfwxx7lln" ON "slice_den"."__fan_wanted_finish_output_fbbbpc7sk2" IS 'primary key of FanWantedFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__fan_wanted_input_chczog66p4" IS 'relation FanWantedInput';
+
+COMMENT ON CONSTRAINT "__fan_wanted_input_pk_dnq2nzzzkx" ON "slice_den"."__fan_wanted_input_chczog66p4" IS 'primary key of FanWantedInput';
+
+COMMENT ON TABLE "slice_den"."__fan_wanted_key_zqopchzdok" IS 'relation FanWantedKey';
+
+COMMENT ON CONSTRAINT "__fan_wanted_key_pk_uqg7pqcckj" ON "slice_den"."__fan_wanted_key_zqopchzdok" IS 'primary key of FanWantedKey';
+
+COMMENT ON CONSTRAINT "__fan_wanted_key_key_batch_digest_otdiqnej2r" ON "slice_den"."__fan_wanted_key_zqopchzdok" IS 'key FanWantedKey(batchDigest)';
+
+COMMENT ON TABLE "slice_den"."__retry_brittle_input_zxa27dfpcf" IS 'relation RetryBrittleInput';
+
+COMMENT ON CONSTRAINT "__retry_brittle_input_pk_tlqssexohy" ON "slice_den"."__retry_brittle_input_zxa27dfpcf" IS 'primary key of RetryBrittleInput';
+
+COMMENT ON TABLE "slice_den"."__retry_brittle_output_bvdj5xglgr" IS 'relation RetryBrittleOutput';
+
+COMMENT ON CONSTRAINT "__retry_brittle_output_pk_oecjcng2s4" ON "slice_den"."__retry_brittle_output_bvdj5xglgr" IS 'primary key of RetryBrittleOutput';
+
+COMMENT ON TABLE "slice_den"."__retry_ladders_finish_output_lamvpr56cy" IS 'relation RetryLaddersFinishOutput';
+
+COMMENT ON CONSTRAINT "__retry_ladders_finish_output_pk_5352zkn7xu" ON "slice_den"."__retry_ladders_finish_output_lamvpr56cy" IS 'primary key of RetryLaddersFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__retry_ladders_input_kwlnpvmkji" IS 'relation RetryLaddersInput';
+
+COMMENT ON CONSTRAINT "__retry_ladders_input_pk_5cdnkfgg3x" ON "slice_den"."__retry_ladders_input_kwlnpvmkji" IS 'primary key of RetryLaddersInput';
+
+COMMENT ON TABLE "slice_den"."__retry_patient_input_jgz2ypwo6h" IS 'relation RetryPatientInput';
+
+COMMENT ON CONSTRAINT "__retry_patient_input_pk_74247zb7wo" ON "slice_den"."__retry_patient_input_jgz2ypwo6h" IS 'primary key of RetryPatientInput';
+
+COMMENT ON TABLE "slice_den"."__retry_patient_output_4efhqtb55s" IS 'relation RetryPatientOutput';
+
+COMMENT ON CONSTRAINT "__retry_patient_output_pk_whtgus732k" ON "slice_den"."__retry_patient_output_4efhqtb55s" IS 'primary key of RetryPatientOutput';
+
+COMMENT ON TABLE "slice_den"."__retry_polite_input_i6nfplmbrq" IS 'relation RetryPoliteInput';
+
+COMMENT ON CONSTRAINT "__retry_polite_input_pk_ptzd72dxff" ON "slice_den"."__retry_polite_input_i6nfplmbrq" IS 'primary key of RetryPoliteInput';
+
+COMMENT ON TABLE "slice_den"."__retry_polite_output_5gkkilaesu" IS 'relation RetryPoliteOutput';
+
+COMMENT ON CONSTRAINT "__retry_polite_output_pk_2kuwfluplv" ON "slice_den"."__retry_polite_output_5gkkilaesu" IS 'primary key of RetryPoliteOutput';
+
+COMMENT ON TABLE "slice_den"."__retry_steadfast_input_ktw6jkjsgs" IS 'relation RetrySteadfastInput';
+
+COMMENT ON CONSTRAINT "__retry_steadfast_input_pk_omubooh2k3" ON "slice_den"."__retry_steadfast_input_ktw6jkjsgs" IS 'primary key of RetrySteadfastInput';
+
+COMMENT ON TABLE "slice_den"."__retry_steadfast_output_mluqjs7euo" IS 'relation RetrySteadfastOutput';
+
+COMMENT ON CONSTRAINT "__retry_steadfast_output_pk_xyvfgnpd5w" ON "slice_den"."__retry_steadfast_output_mluqjs7euo" IS 'primary key of RetrySteadfastOutput';
+
+COMMENT ON TABLE "slice_den"."__retry_throttled_finish_output_km4aldifvp" IS 'relation RetryThrottledFinishOutput';
+
+COMMENT ON CONSTRAINT "__retry_throttled_finish_output_pk_o6epepnuox" ON "slice_den"."__retry_throttled_finish_output_km4aldifvp" IS 'primary key of RetryThrottledFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__retry_throttled_input_khzxxl3wcp" IS 'relation RetryThrottledInput';
+
+COMMENT ON CONSTRAINT "__retry_throttled_input_pk_zv264azw4s" ON "slice_den"."__retry_throttled_input_khzxxl3wcp" IS 'primary key of RetryThrottledInput';
+
+COMMENT ON TABLE "slice_den"."__retry_unhurried_finish_output_tvybo25flf" IS 'relation RetryUnhurriedFinishOutput';
+
+COMMENT ON CONSTRAINT "__retry_unhurried_finish_output_pk_d5mmuqfkuq" ON "slice_den"."__retry_unhurried_finish_output_tvybo25flf" IS 'primary key of RetryUnhurriedFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__retry_unhurried_input_2o2io4czfn" IS 'relation RetryUnhurriedInput';
+
+COMMENT ON CONSTRAINT "__retry_unhurried_input_pk_g5dkiedexm" ON "slice_den"."__retry_unhurried_input_2o2io4czfn" IS 'primary key of RetryUnhurriedInput';
+
+COMMENT ON TABLE "slice_den"."__review_analyze_input_ihh24uynlq" IS 'relation ReviewAnalyzeInput';
+
+COMMENT ON CONSTRAINT "__review_analyze_input_pk_jr7qmhqwgi" ON "slice_den"."__review_analyze_input_ihh24uynlq" IS 'primary key of ReviewAnalyzeInput';
+
+COMMENT ON TABLE "slice_den"."__review_analyze_output_q7frt4d7gx" IS 'relation ReviewAnalyzeOutput';
+
+COMMENT ON CONSTRAINT "__review_analyze_output_pk_35aclxnkmb" ON "slice_den"."__review_analyze_output_q7frt4d7gx" IS 'primary key of ReviewAnalyzeOutput';
+
+COMMENT ON TABLE "slice_den"."__review_gather_input_ctew4fh6k4" IS 'relation ReviewGatherInput';
+
+COMMENT ON CONSTRAINT "__review_gather_input_pk_rllaxtocmq" ON "slice_den"."__review_gather_input_ctew4fh6k4" IS 'primary key of ReviewGatherInput';
+
+COMMENT ON TABLE "slice_den"."__review_gather_input_sizes_bcltwv6ebr" IS 'relation ReviewGatherInputSizes';
+
+COMMENT ON CONSTRAINT "__review_gather_input_sizes_pk_w5cgw65wpx" ON "slice_den"."__review_gather_input_sizes_bcltwv6ebr" IS 'primary key of ReviewGatherInputSizes';
+
+COMMENT ON TABLE "slice_den"."__review_gather_output_wu55xueycd" IS 'relation ReviewGatherOutput';
+
+COMMENT ON CONSTRAINT "__review_gather_output_pk_fecesmjazj" ON "slice_den"."__review_gather_output_wu55xueycd" IS 'primary key of ReviewGatherOutput';
+
+COMMENT ON TABLE "slice_den"."__review_questions_finish_output_fzoucv66df" IS 'relation ReviewQuestionsFinishOutput';
+
+COMMENT ON CONSTRAINT "__review_questions_finish_output_pk_36plo53gmb" ON "slice_den"."__review_questions_finish_output_fzoucv66df" IS 'primary key of ReviewQuestionsFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__review_questions_input_mdxrdossfi" IS 'relation ReviewQuestionsInput';
+
+COMMENT ON CONSTRAINT "__review_questions_input_pk_4d27veaz4g" ON "slice_den"."__review_questions_input_mdxrdossfi" IS 'primary key of ReviewQuestionsInput';
+
+COMMENT ON TABLE "slice_den"."__review_review_run_finish_output_t6i22fh3a6" IS 'relation ReviewReviewRunFinishOutput';
+
+COMMENT ON CONSTRAINT "__review_review_run_finish_output_pk_qwfb4ycp7r" ON "slice_den"."__review_review_run_finish_output_t6i22fh3a6" IS 'primary key of ReviewReviewRunFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__review_review_run_input_jzp47telwo" IS 'relation ReviewReviewRunInput';
+
+COMMENT ON CONSTRAINT "__review_review_run_input_pk_7ommryhd6b" ON "slice_den"."__review_review_run_input_jzp47telwo" IS 'primary key of ReviewReviewRunInput';
+
+COMMENT ON TABLE "slice_den"."__review_review_run_input_sizes_cuh2lwogrl" IS 'relation ReviewReviewRunInputSizes';
+
+COMMENT ON CONSTRAINT "__review_review_run_input_sizes_pk_bguaae726h" ON "slice_den"."__review_review_run_input_sizes_cuh2lwogrl" IS 'primary key of ReviewReviewRunInputSizes';
+
+COMMENT ON TABLE "slice_den"."__review_save_input_co47sfi2mr" IS 'relation ReviewSaveInput';
+
+COMMENT ON CONSTRAINT "__review_save_input_pk_iaqr5cg2c2" ON "slice_den"."__review_save_input_co47sfi2mr" IS 'primary key of ReviewSaveInput';
+
+COMMENT ON TABLE "slice_den"."__review_save_output_lyuy6h4srf" IS 'relation ReviewSaveOutput';
+
+COMMENT ON CONSTRAINT "__review_save_output_pk_usbddkytv7" ON "slice_den"."__review_save_output_lyuy6h4srf" IS 'primary key of ReviewSaveOutput';
+
+COMMENT ON TABLE "slice_den"."__review_saved_5iq7m2fmyr" IS 'relation ReviewSaved';
+
+COMMENT ON CONSTRAINT "__review_saved_pk_mrkz2ovxcx" ON "slice_den"."__review_saved_5iq7m2fmyr" IS 'primary key of ReviewSaved';
+
+COMMENT ON CONSTRAINT "__review_saved_key_root_to_hfwtbsvtvv" ON "slice_den"."__review_saved_5iq7m2fmyr" IS 'key ReviewSaved(root, to)';
+
+COMMENT ON TABLE "slice_den"."__review_split_ggs6ku5tr5" IS 'relation ReviewSplit';
+
+COMMENT ON CONSTRAINT "__review_split_pk_im65kbvnho" ON "slice_den"."__review_split_ggs6ku5tr5" IS 'primary key of ReviewSplit';
+
+COMMENT ON CONSTRAINT "__review_split_key_root_to_3bsdaxl7fd" ON "slice_den"."__review_split_ggs6ku5tr5" IS 'key ReviewSplit(root, to)';
+
+COMMENT ON TABLE "slice_den"."__sync_build_input_2ax6pwgsaz" IS 'relation SyncBuildInput';
+
+COMMENT ON CONSTRAINT "__sync_build_input_pk_wtjr2xzecg" ON "slice_den"."__sync_build_input_2ax6pwgsaz" IS 'primary key of SyncBuildInput';
+
+COMMENT ON TABLE "slice_den"."__sync_build_output_q4gdmteauj" IS 'relation SyncBuildOutput';
+
+COMMENT ON CONSTRAINT "__sync_build_output_pk_rhnco3epch" ON "slice_den"."__sync_build_output_q4gdmteauj" IS 'primary key of SyncBuildOutput';
+
+COMMENT ON TABLE "slice_den"."__sync_copy_input_wrlz7dd6wx" IS 'relation SyncCopyInput';
+
+COMMENT ON CONSTRAINT "__sync_copy_input_pk_nzsbbbp6o5" ON "slice_den"."__sync_copy_input_wrlz7dd6wx" IS 'primary key of SyncCopyInput';
+
+COMMENT ON TABLE "slice_den"."__sync_copy_output_bgyc3dxoz3" IS 'relation SyncCopyOutput';
+
+COMMENT ON CONSTRAINT "__sync_copy_output_pk_x6s2tcx7ot" ON "slice_den"."__sync_copy_output_bgyc3dxoz3" IS 'primary key of SyncCopyOutput';
+
+COMMENT ON TABLE "slice_den"."__sync_gold_finish_output_bli5mgqtdu" IS 'relation SyncGoldFinishOutput';
+
+COMMENT ON CONSTRAINT "__sync_gold_finish_output_pk_3z5gemduto" ON "slice_den"."__sync_gold_finish_output_bli5mgqtdu" IS 'primary key of SyncGoldFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__sync_gold_input_3odt2l5j2i" IS 'relation SyncGoldInput';
+
+COMMENT ON CONSTRAINT "__sync_gold_input_pk_wp7hfx6n2e" ON "slice_den"."__sync_gold_input_3odt2l5j2i" IS 'primary key of SyncGoldInput';
+
+COMMENT ON TABLE "slice_den"."__sync_sync_run_finish_output_h7vi6bsoxq" IS 'relation SyncSyncRunFinishOutput';
+
+COMMENT ON CONSTRAINT "__sync_sync_run_finish_output_pk_n74f63qvg6" ON "slice_den"."__sync_sync_run_finish_output_h7vi6bsoxq" IS 'primary key of SyncSyncRunFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__sync_sync_run_input_qo4lf3kyiy" IS 'relation SyncSyncRunInput';
+
+COMMENT ON CONSTRAINT "__sync_sync_run_input_pk_cpbaujyjwv" ON "slice_den"."__sync_sync_run_input_qo4lf3kyiy" IS 'primary key of SyncSyncRunInput';
+
+COMMENT ON TABLE "slice_den"."__writeback_deliver_input_ka7ox24nbt" IS 'relation WritebackDeliverInput';
+
+COMMENT ON CONSTRAINT "__writeback_deliver_input_pk_i7vk7dq3eb" ON "slice_den"."__writeback_deliver_input_ka7ox24nbt" IS 'primary key of WritebackDeliverInput';
+
+COMMENT ON TABLE "slice_den"."__writeback_deliver_output_qjzukfor3j" IS 'relation WritebackDeliverOutput';
+
+COMMENT ON CONSTRAINT "__writeback_deliver_output_pk_jkhggp3cer" ON "slice_den"."__writeback_deliver_output_qjzukfor3j" IS 'primary key of WritebackDeliverOutput';
+
+COMMENT ON TABLE "slice_den"."__writeback_writeback_finish_output_ckitnszwtc" IS 'relation WritebackWritebackFinishOutput';
+
+COMMENT ON CONSTRAINT "__writeback_writeback_finish_output_pk_payvcqalt7" ON "slice_den"."__writeback_writeback_finish_output_ckitnszwtc" IS 'primary key of WritebackWritebackFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__writeback_writeback_input_zalrrn5ggs" IS 'relation WritebackWritebackInput';
+
+COMMENT ON CONSTRAINT "__writeback_writeback_input_pk_ejs235aju2" ON "slice_den"."__writeback_writeback_input_zalrrn5ggs" IS 'primary key of WritebackWritebackInput';
+
+COMMENT ON COLUMN "slice_den"."assign_claim"."__root_yewsvvtcyz" IS 'root where Logic.ge(attempt, 1n)';
+
+COMMENT ON COLUMN "slice_den"."assign_claim"."__pred_attempt_oey4tm5xyl" IS 'pred(attempt)';
+
+COMMENT ON COLUMN "slice_den"."assign_paused"."__pred_turn_qryngij6c4" IS 'pred(turn)';
+
+COMMENT ON COLUMN "slice_den"."chain_claim"."__root_yewsvvtcyz" IS 'root where Logic.ge(attempt, 1n)';
+
+COMMENT ON COLUMN "slice_den"."chain_claim"."__pred_attempt_oey4tm5xyl" IS 'pred(attempt)';
+
+COMMENT ON COLUMN "slice_den"."chain_paused"."__pred_turn_qryngij6c4" IS 'pred(turn)';
+
+COMMENT ON COLUMN "slice_den"."clock_claim"."__root_yewsvvtcyz" IS 'root where Logic.ge(attempt, 1n)';
+
+COMMENT ON COLUMN "slice_den"."clock_claim"."__pred_attempt_oey4tm5xyl" IS 'pred(attempt)';
+
+COMMENT ON COLUMN "slice_den"."clock_paused"."__pred_turn_qryngij6c4" IS 'pred(turn)';
+
+COMMENT ON COLUMN "slice_den"."fan_claim"."__root_yewsvvtcyz" IS 'root where Logic.ge(attempt, 1n)';
+
+COMMENT ON COLUMN "slice_den"."fan_claim"."__pred_attempt_oey4tm5xyl" IS 'pred(attempt)';
+
+COMMENT ON COLUMN "slice_den"."fan_claim"."__pred_holds_lq7itfruzz" IS 'pred(holds)';
+
+COMMENT ON COLUMN "slice_den"."fan_exclusive"."__pred_turn_qryngij6c4" IS 'pred(turn)';
+
+COMMENT ON COLUMN "slice_den"."fan_hold"."__next_holds_qe2ylbyjxu" IS 'the successor of the family FanClaim.holds';
+
+COMMENT ON COLUMN "slice_den"."fan_hold"."__pred_at_xktcobhsti" IS 'pred(at)';
+
+COMMENT ON COLUMN "slice_den"."fan_paused"."__pred_turn_qryngij6c4" IS 'pred(turn)';
+
+COMMENT ON COLUMN "slice_den"."retry_claim"."__root_yewsvvtcyz" IS 'root where Logic.ge(attempt, 1n)';
+
+COMMENT ON COLUMN "slice_den"."retry_claim"."__pred_attempt_oey4tm5xyl" IS 'pred(attempt)';
+
+COMMENT ON COLUMN "slice_den"."retry_paused"."__pred_turn_qryngij6c4" IS 'pred(turn)';
+
+COMMENT ON COLUMN "slice_den"."review_claim"."__root_yewsvvtcyz" IS 'root where Logic.ge(attempt, 1n)';
+
+COMMENT ON COLUMN "slice_den"."review_claim"."__pred_attempt_oey4tm5xyl" IS 'pred(attempt)';
+
+COMMENT ON COLUMN "slice_den"."review_claim"."__pred_holds_lq7itfruzz" IS 'pred(holds)';
+
+COMMENT ON COLUMN "slice_den"."review_hold"."__next_holds_7j7ynyqmw6" IS 'the successor of the family ReviewClaim.holds';
+
+COMMENT ON COLUMN "slice_den"."review_hold"."__pred_at_xktcobhsti" IS 'pred(at)';
+
+COMMENT ON COLUMN "slice_den"."review_paused"."__pred_turn_qryngij6c4" IS 'pred(turn)';
+
+COMMENT ON COLUMN "slice_den"."sync_claim"."__root_yewsvvtcyz" IS 'root where Logic.ge(attempt, 1n)';
+
+COMMENT ON COLUMN "slice_den"."sync_claim"."__pred_attempt_oey4tm5xyl" IS 'pred(attempt)';
+
+COMMENT ON COLUMN "slice_den"."sync_exclusive"."__pred_turn_qryngij6c4" IS 'pred(turn)';
+
+COMMENT ON COLUMN "slice_den"."sync_paused"."__pred_turn_qryngij6c4" IS 'pred(turn)';
+
+COMMENT ON COLUMN "slice_den"."writeback_claim"."__root_yewsvvtcyz" IS 'root where Logic.ge(attempt, 1n)';
+
+COMMENT ON COLUMN "slice_den"."writeback_claim"."__pred_attempt_oey4tm5xyl" IS 'pred(attempt)';
+
+COMMENT ON COLUMN "slice_den"."writeback_paused"."__pred_turn_qryngij6c4" IS 'pred(turn)';
+
+COMMENT ON COLUMN "slice_den"."__assign_assignment_input_jkityquzjz"."__tag_kind_assignment_q5nqvzv6jc" IS 'tag AssignRoot.kind = Assignment';
+
+COMMENT ON COLUMN "slice_den"."__assign_assignment_input_exclude_wqrktw62ew"."__root_yjobx7uyrd" IS 'root where Logic.ge(ordinal, 1n)';
+
+COMMENT ON COLUMN "slice_den"."__assign_assignment_input_exclude_wqrktw62ew"."__pred_ordinal_e545zctcav" IS 'pred(ordinal)';
+
+COMMENT ON COLUMN "slice_den"."__assign_assignment_input_near_6teditkssg"."__root_yjobx7uyrd" IS 'root where Logic.ge(ordinal, 1n)';
+
+COMMENT ON COLUMN "slice_den"."__assign_assignment_input_near_6teditkssg"."__pred_ordinal_e545zctcav" IS 'pred(ordinal)';
+
+COMMENT ON COLUMN "slice_den"."__assign_decide_input_exclude_hsjt7zirht"."__root_yjobx7uyrd" IS 'root where Logic.ge(ordinal, 1n)';
+
+COMMENT ON COLUMN "slice_den"."__assign_decide_input_exclude_hsjt7zirht"."__pred_ordinal_e545zctcav" IS 'pred(ordinal)';
+
+COMMENT ON COLUMN "slice_den"."__assign_decide_output_weighed_3owmsgm56c"."__root_yjobx7uyrd" IS 'root where Logic.ge(ordinal, 1n)';
+
+COMMENT ON COLUMN "slice_den"."__assign_decide_output_weighed_3owmsgm56c"."__pred_ordinal_e545zctcav" IS 'pred(ordinal)';
+
+COMMENT ON COLUMN "slice_den"."__assign_embed_input_exclude_jck2tra3om"."__root_yjobx7uyrd" IS 'root where Logic.ge(ordinal, 1n)';
+
+COMMENT ON COLUMN "slice_den"."__assign_embed_input_exclude_jck2tra3om"."__pred_ordinal_e545zctcav" IS 'pred(ordinal)';
+
+COMMENT ON COLUMN "slice_den"."__assign_embed_input_near_jmllazcmpe"."__root_yjobx7uyrd" IS 'root where Logic.ge(ordinal, 1n)';
+
+COMMENT ON COLUMN "slice_den"."__assign_embed_input_near_jmllazcmpe"."__pred_ordinal_e545zctcav" IS 'pred(ordinal)';
+
+COMMENT ON COLUMN "slice_den"."__chain_chain_run_input_bmdsmqbrk2"."__tag_kind_chain_run_ccthhdybqw" IS 'tag ChainRoot.kind = ChainRun';
+
+COMMENT ON COLUMN "slice_den"."__chain_ordered_input_tlj4ihbubo"."__tag_kind_ordered_ms3hwzrkhl" IS 'tag ChainRoot.kind = Ordered';
+
+COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"."__next_items_32zkibnpeq" IS 'the successor of the family ChainPageReadTreeRow.items';
+
+COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"."__pred_at_xktcobhsti" IS 'pred(at)';
+
+COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_nd6esoa3d3"."__digest_7nxtpg25rz" IS 'digest where Logic.gt(items, 0n)';
+
+COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_nd6esoa3d3"."__pred_items_3qltx5cx27" IS 'pred(items)';
+
+COMMENT ON COLUMN "slice_den"."__clock_hourly_input_nq4knj5mda"."__tag_kind_hourly_axvj7zlyzy" IS 'tag ClockRoot.kind = Hourly';
+
+COMMENT ON COLUMN "slice_den"."__clock_sitting_input_rjgg4hnzuz"."__tag_kind_sitting_zbhu3onph5" IS 'tag ClockRoot.kind = Sitting';
+
+COMMENT ON COLUMN "slice_den"."__fan_fan_run_input_lbk743wucv"."__tag_kind_fan_run_2liqlumqkj" IS 'tag FanRoot.kind = FanRun';
+
+COMMENT ON COLUMN "slice_den"."__fan_sweep_input_zh2fwcaxpj"."__tag_kind_sweep_4lmrlblufr" IS 'tag FanRoot.kind = Sweep';
+
+COMMENT ON COLUMN "slice_den"."__fan_wanted_input_chczog66p4"."__tag_kind_wanted_lpgalpid4g" IS 'tag FanRoot.kind = Wanted';
+
+COMMENT ON COLUMN "slice_den"."__retry_ladders_input_kwlnpvmkji"."__tag_kind_ladders_amjml3bobr" IS 'tag RetryRoot.kind = Ladders';
+
+COMMENT ON COLUMN "slice_den"."__retry_throttled_input_khzxxl3wcp"."__tag_kind_throttled_uy63hl6qg7" IS 'tag RetryRoot.kind = Throttled';
+
+COMMENT ON COLUMN "slice_den"."__retry_unhurried_input_2o2io4czfn"."__tag_kind_unhurried_yf3vrtngno" IS 'tag RetryRoot.kind = Unhurried';
+
+COMMENT ON COLUMN "slice_den"."__review_gather_input_sizes_bcltwv6ebr"."__root_yjobx7uyrd" IS 'root where Logic.ge(ordinal, 1n)';
+
+COMMENT ON COLUMN "slice_den"."__review_gather_input_sizes_bcltwv6ebr"."__pred_ordinal_e545zctcav" IS 'pred(ordinal)';
+
+COMMENT ON COLUMN "slice_den"."__review_review_run_input_jzp47telwo"."__tag_kind_review_run_npquoqpyk4" IS 'tag ReviewRoot.kind = ReviewRun';
+
+COMMENT ON COLUMN "slice_den"."__review_review_run_input_sizes_cuh2lwogrl"."__root_yjobx7uyrd" IS 'root where Logic.ge(ordinal, 1n)';
+
+COMMENT ON COLUMN "slice_den"."__review_review_run_input_sizes_cuh2lwogrl"."__pred_ordinal_e545zctcav" IS 'pred(ordinal)';
+
+COMMENT ON COLUMN "slice_den"."__sync_gold_input_3odt2l5j2i"."__tag_kind_gold_phmoz6zyym" IS 'tag SyncRoot.kind = Gold';
+
+COMMENT ON COLUMN "slice_den"."__sync_sync_run_input_qo4lf3kyiy"."__tag_kind_sync_run_wmr74dvsia" IS 'tag SyncRoot.kind = SyncRun';
+
+COMMENT ON COLUMN "slice_den"."__writeback_writeback_input_zalrrn5ggs"."__tag_kind_writeback_7zc6o24iqm" IS 'tag WritebackRoot.kind = Writeback';
+
+COMMENT ON CONSTRAINT "__fan_hold_key_root_step_attempt_at_next_holds_2jq65xeeeq" ON "slice_den"."fan_hold" IS 'key FanHold(root, step, attempt, at, the successor of the family FanClaim.holds)';
+
+COMMENT ON CONSTRAINT "__fan_hold_key_root_step_attempt_pred_at_pr3hqe44bn" ON "slice_den"."fan_hold" IS 'key FanHold(root, step, attempt, pred(at))';
+
+COMMENT ON CONSTRAINT "__review_hold_key_root_step_attempt_at_next_holds_yiw42djdl7" ON "slice_den"."review_hold" IS 'key ReviewHold(root, step, attempt, at, the successor of the family ReviewClaim.holds)';
+
+COMMENT ON CONSTRAINT "__review_hold_key_root_step_attempt_pred_at_adiit7mrkk" ON "slice_den"."review_hold" IS 'key ReviewHold(root, step, attempt, pred(at))';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_items_key_digest_at_next_zwr7ept537" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'key ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_items_key_digest_pred_at_ipnjzk4wne" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'key ChainPageReadTreeItems(digest, pred(at))';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_row_key_digest_e3kzriq3cu" ON "slice_den"."__chain_page_read_tree_nd6esoa3d3" IS 'key ChainPageReadTreeRow(digest where Logic.gt(items, 0n))';
+
+COMMENT ON CONSTRAINT "__assign_claim_fk_root_step_pred_attempt_bt5m6xhi43" ON "slice_den"."assign_claim" IS 'foreign key AssignClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to AssignEnded(root, step, attempt)';
+
+COMMENT ON CONSTRAINT "__assign_paused_fk_target_pred_turn_xgirbknudp" ON "slice_den"."assign_paused" IS 'foreign key AssignPaused(target, pred(turn)) to AssignResumed(target, turn)';
+
+COMMENT ON CONSTRAINT "__assign_requested_with_fk_root_zx4lvtx6x5" ON "slice_den"."assign_requested_with" IS 'foreign key AssignRequestedWith(root) to AssignRoot(root)';
+
+COMMENT ON CONSTRAINT "__assign_resumed_fk_target_turn_3xan3ax2be" ON "slice_den"."assign_resumed" IS 'foreign key AssignResumed(target, turn) to AssignPaused(target, turn)';
+
+COMMENT ON CONSTRAINT "__assign_scope_fk_root_j4jocebgtw" ON "slice_den"."assign_scope" IS 'foreign key AssignScope(root) to AssignRoot(root)';
+
+COMMENT ON CONSTRAINT "__assign_skipped_fk_by_2bt5slbwgj" ON "slice_den"."assign_skipped" IS 'foreign key AssignSkipped(by) to AssignRoot(root)';
+
+COMMENT ON CONSTRAINT "__assign_skipped_fk_scope_x4sryze463" ON "slice_den"."assign_skipped" IS 'foreign key AssignSkipped(scope) to AssignRoot(root)';
+
+COMMENT ON CONSTRAINT "__chain_claim_fk_root_step_pred_attempt_fmwmco64ak" ON "slice_den"."chain_claim" IS 'foreign key ChainClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to ChainEnded(root, step, attempt)';
+
+COMMENT ON CONSTRAINT "__chain_paused_fk_target_pred_turn_mokmv27wuy" ON "slice_den"."chain_paused" IS 'foreign key ChainPaused(target, pred(turn)) to ChainResumed(target, turn)';
+
+COMMENT ON CONSTRAINT "__chain_requested_with_fk_root_kaou5g6ytt" ON "slice_den"."chain_requested_with" IS 'foreign key ChainRequestedWith(root) to ChainRoot(root)';
+
+COMMENT ON CONSTRAINT "__chain_resumed_fk_target_turn_qdtxs3euay" ON "slice_den"."chain_resumed" IS 'foreign key ChainResumed(target, turn) to ChainPaused(target, turn)';
+
+COMMENT ON CONSTRAINT "__chain_scope_fk_root_3oxsnvnyqm" ON "slice_den"."chain_scope" IS 'foreign key ChainScope(root) to ChainRoot(root)';
+
+COMMENT ON CONSTRAINT "__chain_skipped_fk_by_s5hrvg2lf3" ON "slice_den"."chain_skipped" IS 'foreign key ChainSkipped(by) to ChainRoot(root)';
+
+COMMENT ON CONSTRAINT "__chain_skipped_fk_scope_2p7bml3674" ON "slice_den"."chain_skipped" IS 'foreign key ChainSkipped(scope) to ChainRoot(root)';
+
+COMMENT ON CONSTRAINT "__clock_claim_fk_root_step_pred_attempt_s6bkkwaqnz" ON "slice_den"."clock_claim" IS 'foreign key ClockClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to ClockEnded(root, step, attempt)';
+
+COMMENT ON CONSTRAINT "__clock_paused_fk_target_pred_turn_7tgjovpr6x" ON "slice_den"."clock_paused" IS 'foreign key ClockPaused(target, pred(turn)) to ClockResumed(target, turn)';
+
+COMMENT ON CONSTRAINT "__clock_requested_with_fk_root_pyuj4tglmv" ON "slice_den"."clock_requested_with" IS 'foreign key ClockRequestedWith(root) to ClockRoot(root)';
+
+COMMENT ON CONSTRAINT "__clock_resumed_fk_target_turn_45dwn4cwo5" ON "slice_den"."clock_resumed" IS 'foreign key ClockResumed(target, turn) to ClockPaused(target, turn)';
+
+COMMENT ON CONSTRAINT "__clock_scope_fk_root_xasutriv42" ON "slice_den"."clock_scope" IS 'foreign key ClockScope(root) to ClockRoot(root)';
+
+COMMENT ON CONSTRAINT "__clock_skipped_fk_by_nuxpfr6rlt" ON "slice_den"."clock_skipped" IS 'foreign key ClockSkipped(by) to ClockRoot(root)';
+
+COMMENT ON CONSTRAINT "__clock_skipped_fk_scope_oi3a3bn4yj" ON "slice_den"."clock_skipped" IS 'foreign key ClockSkipped(scope) to ClockRoot(root)';
+
+COMMENT ON CONSTRAINT "__fan_claim_fk_root_step_attempt_pred_holds_pred_7lusubqoow" ON "slice_den"."fan_claim" IS 'foreign key FanClaim(root, step, attempt, pred(holds), pred(holds)) to FanHold(root, step, attempt, at, the successor of the family FanClaim.holds)';
+
+COMMENT ON CONSTRAINT "__fan_claim_fk_root_step_pred_attempt_thlj3gkwmg" ON "slice_den"."fan_claim" IS 'foreign key FanClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to FanEnded(root, step, attempt)';
+
+COMMENT ON CONSTRAINT "__fan_exclusive_fk_kind_key_pred_turn_dyvewabv75" ON "slice_den"."fan_exclusive" IS 'foreign key FanExclusive(kind, key, pred(turn)) to FanReleased(kind, key, turn)';
+
+COMMENT ON CONSTRAINT "__fan_hold_fk_root_step_attempt_pred_at_at_h5rmevrkns" ON "slice_den"."fan_hold" IS 'foreign key FanHold(root, step, attempt, pred(at), at) to FanHold(root, step, attempt, at, the successor of the family FanClaim.holds)';
+
+COMMENT ON CONSTRAINT "__fan_paused_fk_target_pred_turn_flvtnhgqoq" ON "slice_den"."fan_paused" IS 'foreign key FanPaused(target, pred(turn)) to FanResumed(target, turn)';
+
+COMMENT ON CONSTRAINT "__fan_released_fk_kind_key_turn_3w24p2wqa2" ON "slice_den"."fan_released" IS 'foreign key FanReleased(kind, key, turn) to FanExclusive(kind, key, turn)';
+
+COMMENT ON CONSTRAINT "__fan_requested_with_fk_root_4p6mpdfivp" ON "slice_den"."fan_requested_with" IS 'foreign key FanRequestedWith(root) to FanRoot(root)';
+
+COMMENT ON CONSTRAINT "__fan_resumed_fk_target_turn_c5d76zka2w" ON "slice_den"."fan_resumed" IS 'foreign key FanResumed(target, turn) to FanPaused(target, turn)';
+
+COMMENT ON CONSTRAINT "__fan_scope_fk_root_peo7vjux2b" ON "slice_den"."fan_scope" IS 'foreign key FanScope(root) to FanRoot(root)';
+
+COMMENT ON CONSTRAINT "__fan_skipped_fk_by_ptbn5ftpw3" ON "slice_den"."fan_skipped" IS 'foreign key FanSkipped(by) to FanRoot(root)';
+
+COMMENT ON CONSTRAINT "__fan_skipped_fk_scope_5rsfnka2al" ON "slice_den"."fan_skipped" IS 'foreign key FanSkipped(scope) to FanRoot(root)';
+
+COMMENT ON CONSTRAINT "__retry_claim_fk_root_step_pred_attempt_ygcziesx4q" ON "slice_den"."retry_claim" IS 'foreign key RetryClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to RetryEnded(root, step, attempt)';
+
+COMMENT ON CONSTRAINT "__retry_paused_fk_target_pred_turn_i33p2skdd4" ON "slice_den"."retry_paused" IS 'foreign key RetryPaused(target, pred(turn)) to RetryResumed(target, turn)';
+
+COMMENT ON CONSTRAINT "__retry_requested_with_fk_root_xpqnsapd2c" ON "slice_den"."retry_requested_with" IS 'foreign key RetryRequestedWith(root) to RetryRoot(root)';
+
+COMMENT ON CONSTRAINT "__retry_resumed_fk_target_turn_x2e4jllxuy" ON "slice_den"."retry_resumed" IS 'foreign key RetryResumed(target, turn) to RetryPaused(target, turn)';
+
+COMMENT ON CONSTRAINT "__retry_scope_fk_root_p6ulzqc36r" ON "slice_den"."retry_scope" IS 'foreign key RetryScope(root) to RetryRoot(root)';
+
+COMMENT ON CONSTRAINT "__retry_skipped_fk_by_jf24rn5sep" ON "slice_den"."retry_skipped" IS 'foreign key RetrySkipped(by) to RetryRoot(root)';
+
+COMMENT ON CONSTRAINT "__retry_skipped_fk_scope_my57tu4oty" ON "slice_den"."retry_skipped" IS 'foreign key RetrySkipped(scope) to RetryRoot(root)';
+
+COMMENT ON CONSTRAINT "__review_claim_fk_root_step_attempt_pred_holds_pred_m435qghyae" ON "slice_den"."review_claim" IS 'foreign key ReviewClaim(root, step, attempt, pred(holds), pred(holds)) to ReviewHold(root, step, attempt, at, the successor of the family ReviewClaim.holds)';
+
+COMMENT ON CONSTRAINT "__review_claim_fk_root_step_pred_attempt_77xjl3onsd" ON "slice_den"."review_claim" IS 'foreign key ReviewClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to ReviewEnded(root, step, attempt)';
+
+COMMENT ON CONSTRAINT "__review_hold_fk_root_step_attempt_pred_at_at_w5cftoczlu" ON "slice_den"."review_hold" IS 'foreign key ReviewHold(root, step, attempt, pred(at), at) to ReviewHold(root, step, attempt, at, the successor of the family ReviewClaim.holds)';
+
+COMMENT ON CONSTRAINT "__review_paused_fk_target_pred_turn_rig5fmgcvc" ON "slice_den"."review_paused" IS 'foreign key ReviewPaused(target, pred(turn)) to ReviewResumed(target, turn)';
+
+COMMENT ON CONSTRAINT "__review_requested_with_fk_root_qr6x7qjzy6" ON "slice_den"."review_requested_with" IS 'foreign key ReviewRequestedWith(root) to ReviewRoot(root)';
+
+COMMENT ON CONSTRAINT "__review_resumed_fk_target_turn_nvm252hscc" ON "slice_den"."review_resumed" IS 'foreign key ReviewResumed(target, turn) to ReviewPaused(target, turn)';
+
+COMMENT ON CONSTRAINT "__review_scope_fk_root_rc4vyqpoku" ON "slice_den"."review_scope" IS 'foreign key ReviewScope(root) to ReviewRoot(root)';
+
+COMMENT ON CONSTRAINT "__review_skipped_fk_by_mzoxrlpp7w" ON "slice_den"."review_skipped" IS 'foreign key ReviewSkipped(by) to ReviewRoot(root)';
+
+COMMENT ON CONSTRAINT "__review_skipped_fk_scope_zgzwa7kzos" ON "slice_den"."review_skipped" IS 'foreign key ReviewSkipped(scope) to ReviewRoot(root)';
+
+COMMENT ON CONSTRAINT "__sync_claim_fk_root_step_pred_attempt_bol6pjm3eo" ON "slice_den"."sync_claim" IS 'foreign key SyncClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to SyncEnded(root, step, attempt)';
+
+COMMENT ON CONSTRAINT "__sync_exclusive_fk_kind_key_pred_turn_opo5gkimc4" ON "slice_den"."sync_exclusive" IS 'foreign key SyncExclusive(kind, key, pred(turn)) to SyncReleased(kind, key, turn)';
+
+COMMENT ON CONSTRAINT "__sync_paused_fk_target_pred_turn_ovy6ezc3ey" ON "slice_den"."sync_paused" IS 'foreign key SyncPaused(target, pred(turn)) to SyncResumed(target, turn)';
+
+COMMENT ON CONSTRAINT "__sync_released_fk_kind_key_turn_e54e5at4ya" ON "slice_den"."sync_released" IS 'foreign key SyncReleased(kind, key, turn) to SyncExclusive(kind, key, turn)';
+
+COMMENT ON CONSTRAINT "__sync_requested_with_fk_root_bihshryreo" ON "slice_den"."sync_requested_with" IS 'foreign key SyncRequestedWith(root) to SyncRoot(root)';
+
+COMMENT ON CONSTRAINT "__sync_resumed_fk_target_turn_x3nw56h4tx" ON "slice_den"."sync_resumed" IS 'foreign key SyncResumed(target, turn) to SyncPaused(target, turn)';
+
+COMMENT ON CONSTRAINT "__sync_scope_fk_root_wx7v6qyztc" ON "slice_den"."sync_scope" IS 'foreign key SyncScope(root) to SyncRoot(root)';
+
+COMMENT ON CONSTRAINT "__sync_skipped_fk_by_wk5g3hkdey" ON "slice_den"."sync_skipped" IS 'foreign key SyncSkipped(by) to SyncRoot(root)';
+
+COMMENT ON CONSTRAINT "__sync_skipped_fk_scope_hufe6pzhes" ON "slice_den"."sync_skipped" IS 'foreign key SyncSkipped(scope) to SyncRoot(root)';
+
+COMMENT ON CONSTRAINT "__writeback_claim_fk_root_step_pred_attempt_4zvl2uw25a" ON "slice_den"."writeback_claim" IS 'foreign key WritebackClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to WritebackEnded(root, step, attempt)';
+
+COMMENT ON CONSTRAINT "__writeback_paused_fk_target_pred_turn_rvsgo6wgpe" ON "slice_den"."writeback_paused" IS 'foreign key WritebackPaused(target, pred(turn)) to WritebackResumed(target, turn)';
+
+COMMENT ON CONSTRAINT "__writeback_requested_with_fk_root_72fgh2eqe3" ON "slice_den"."writeback_requested_with" IS 'foreign key WritebackRequestedWith(root) to WritebackRoot(root)';
+
+COMMENT ON CONSTRAINT "__writeback_resumed_fk_target_turn_vfx6l6vk75" ON "slice_den"."writeback_resumed" IS 'foreign key WritebackResumed(target, turn) to WritebackPaused(target, turn)';
+
+COMMENT ON CONSTRAINT "__writeback_scope_fk_root_ewz6khigbz" ON "slice_den"."writeback_scope" IS 'foreign key WritebackScope(root) to WritebackRoot(root)';
+
+COMMENT ON CONSTRAINT "__writeback_skipped_fk_by_3dxz35zl4d" ON "slice_den"."writeback_skipped" IS 'foreign key WritebackSkipped(by) to WritebackRoot(root)';
+
+COMMENT ON CONSTRAINT "__writeback_skipped_fk_scope_4nuhyyemgw" ON "slice_den"."writeback_skipped" IS 'foreign key WritebackSkipped(scope) to WritebackRoot(root)';
+
+COMMENT ON CONSTRAINT "__assign_assignment_input_fk_scope_tag_kind_646lzaw56q" ON "slice_den"."__assign_assignment_input_jkityquzjz" IS 'foreign key AssignAssignmentInput(scope, tag AssignRoot.kind = Assignment) to AssignRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__assign_assignment_input_exclude_fk_root_scope_pred_xyfmadmy2x" ON "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" IS 'foreign key AssignAssignmentInputExclude(root where Logic.ge(ordinal, 1n), scope, pred(ordinal)) to AssignAssignmentInputExclude(root, scope, ordinal)';
+
+COMMENT ON CONSTRAINT "__assign_assignment_input_near_fk_root_scope_pred_irjyvyphrh" ON "slice_den"."__assign_assignment_input_near_6teditkssg" IS 'foreign key AssignAssignmentInputNear(root where Logic.ge(ordinal, 1n), scope, pred(ordinal)) to AssignAssignmentInputNear(root, scope, ordinal)';
+
+COMMENT ON CONSTRAINT "__assign_decide_input_exclude_fk_root_step_pred_vc4il3cgp6" ON "slice_den"."__assign_decide_input_exclude_hsjt7zirht" IS 'foreign key AssignDecideInputExclude(root where Logic.ge(ordinal, 1n), step, pred(ordinal)) to AssignDecideInputExclude(root, step, ordinal)';
+
+COMMENT ON CONSTRAINT "__assign_decide_output_weighed_fk_root_step_pred_ii5u7bfryh" ON "slice_den"."__assign_decide_output_weighed_3owmsgm56c" IS 'foreign key AssignDecideOutputWeighed(root where Logic.ge(ordinal, 1n), step, pred(ordinal)) to AssignDecideOutputWeighed(root, step, ordinal)';
+
+COMMENT ON CONSTRAINT "__assign_decide_read_nearest_fk_digest_bpdnxpzp5m" ON "slice_den"."__assign_decide_read_nearest_rpgjzn2izt" IS 'foreign key AssignDecideReadNearest(digest) to AssignDecideReadNearestRow(digest)';
+
+COMMENT ON CONSTRAINT "__assign_decide_read_seen_fk_digest_zjwk3f7pfz" ON "slice_den"."__assign_decide_read_seen_imbphpples" IS 'foreign key AssignDecideReadSeen(digest) to AssignDecideReadSeenRow(digest)';
+
+COMMENT ON CONSTRAINT "__assign_embed_input_exclude_fk_root_step_pred_pcwizkmay4" ON "slice_den"."__assign_embed_input_exclude_jck2tra3om" IS 'foreign key AssignEmbedInputExclude(root where Logic.ge(ordinal, 1n), step, pred(ordinal)) to AssignEmbedInputExclude(root, step, ordinal)';
+
+COMMENT ON CONSTRAINT "__assign_embed_input_near_fk_root_step_pred_ordinal_tmq3bjkufn" ON "slice_den"."__assign_embed_input_near_jmllazcmpe" IS 'foreign key AssignEmbedInputNear(root where Logic.ge(ordinal, 1n), step, pred(ordinal)) to AssignEmbedInputNear(root, step, ordinal)';
+
+COMMENT ON CONSTRAINT "__chain_chain_run_input_fk_scope_tag_kind_chain_run_5wb4haod5z" ON "slice_den"."__chain_chain_run_input_bmdsmqbrk2" IS 'foreign key ChainChainRunInput(scope, tag ChainRoot.kind = ChainRun) to ChainRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__chain_ordered_input_fk_scope_tag_kind_ordered_3oj5bnc73t" ON "slice_den"."__chain_ordered_input_tlj4ihbubo" IS 'foreign key ChainOrderedInput(scope, tag ChainRoot.kind = Ordered) to ChainRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__chain_page_read_earlier_fk_digest_draxd5jrld" ON "slice_den"."__chain_page_read_earlier_33grnly7mg" IS 'foreign key ChainPageReadEarlier(digest) to ChainPageReadEarlierRow(digest)';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_fk_digest_cz6fzlmtk4" ON "slice_den"."__chain_page_read_tree_mt76djloc5" IS 'foreign key ChainPageReadTree(digest) to ChainPageReadTreeRow(digest)';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_first_fk_digest_at_mxnolu45np" ON "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" IS 'foreign key ChainPageReadTreeFirst(digest, at) to ChainPageReadTreeItems(digest, at)';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_items_fk_digest_myuh5xjhli" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'foreign key ChainPageReadTreeItems(digest) to ChainPageReadTreeRow(digest where Logic.gt(items, 0n))';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_items_fk_digest_pred_at_at_uuldtqtzh5" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'foreign key ChainPageReadTreeItems(digest, pred(at), at) to ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_pred_ddbsxh3gq5" ON "slice_den"."__chain_page_read_tree_nd6esoa3d3" IS 'foreign key ChainPageReadTreeRow(digest, pred(items), pred(items)) to ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
+
+COMMENT ON CONSTRAINT "__chain_page_read_weights_fk_digest_73zfvhpwus" ON "slice_den"."__chain_page_read_weights_fcely5x3ye" IS 'foreign key ChainPageReadWeights(digest) to ChainPageReadWeightsRow(digest)';
+
+COMMENT ON CONSTRAINT "__clock_hourly_input_fk_scope_tag_kind_hourly_yqnjwt5yzr" ON "slice_den"."__clock_hourly_input_nq4knj5mda" IS 'foreign key ClockHourlyInput(scope, tag ClockRoot.kind = Hourly) to ClockRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__clock_sitting_input_fk_scope_tag_kind_sitting_v4ep6mjxje" ON "slice_den"."__clock_sitting_input_rjgg4hnzuz" IS 'foreign key ClockSittingInput(scope, tag ClockRoot.kind = Sitting) to ClockRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__fan_fan_run_input_fk_scope_tag_kind_fan_run_nkgxbb32ui" ON "slice_den"."__fan_fan_run_input_lbk743wucv" IS 'foreign key FanFanRunInput(scope, tag FanRoot.kind = FanRun) to FanRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__fan_sweep_input_fk_scope_tag_kind_sweep_m67ubjgrsc" ON "slice_den"."__fan_sweep_input_zh2fwcaxpj" IS 'foreign key FanSweepInput(scope, tag FanRoot.kind = Sweep) to FanRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__fan_wanted_input_fk_scope_tag_kind_wanted_3573mr5njd" ON "slice_den"."__fan_wanted_input_chczog66p4" IS 'foreign key FanWantedInput(scope, tag FanRoot.kind = Wanted) to FanRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__retry_ladders_input_fk_scope_tag_kind_ladders_erl4knm7ui" ON "slice_den"."__retry_ladders_input_kwlnpvmkji" IS 'foreign key RetryLaddersInput(scope, tag RetryRoot.kind = Ladders) to RetryRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__retry_throttled_input_fk_scope_tag_kind_throttled_trbhgfiswb" ON "slice_den"."__retry_throttled_input_khzxxl3wcp" IS 'foreign key RetryThrottledInput(scope, tag RetryRoot.kind = Throttled) to RetryRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__retry_unhurried_input_fk_scope_tag_kind_unhurried_4hx7yzieur" ON "slice_den"."__retry_unhurried_input_2o2io4czfn" IS 'foreign key RetryUnhurriedInput(scope, tag RetryRoot.kind = Unhurried) to RetryRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__review_gather_input_sizes_fk_root_step_pred_oebvwidbtm" ON "slice_den"."__review_gather_input_sizes_bcltwv6ebr" IS 'foreign key ReviewGatherInputSizes(root where Logic.ge(ordinal, 1n), step, pred(ordinal)) to ReviewGatherInputSizes(root, step, ordinal)';
+
+COMMENT ON CONSTRAINT "__review_review_run_input_fk_scope_tag_kind_review_mewu5adpnd" ON "slice_den"."__review_review_run_input_jzp47telwo" IS 'foreign key ReviewReviewRunInput(scope, tag ReviewRoot.kind = ReviewRun) to ReviewRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__review_review_run_input_sizes_fk_root_scope_pred_72aqqzv6rv" ON "slice_den"."__review_review_run_input_sizes_cuh2lwogrl" IS 'foreign key ReviewReviewRunInputSizes(root where Logic.ge(ordinal, 1n), scope, pred(ordinal)) to ReviewReviewRunInputSizes(root, scope, ordinal)';
+
+COMMENT ON CONSTRAINT "__sync_gold_input_fk_scope_tag_kind_gold_jrvjw7qlef" ON "slice_den"."__sync_gold_input_3odt2l5j2i" IS 'foreign key SyncGoldInput(scope, tag SyncRoot.kind = Gold) to SyncRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__sync_sync_run_input_fk_scope_tag_kind_sync_run_5ldve3xhyp" ON "slice_den"."__sync_sync_run_input_qo4lf3kyiy" IS 'foreign key SyncSyncRunInput(scope, tag SyncRoot.kind = SyncRun) to SyncRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__writeback_writeback_input_fk_scope_tag_kind_wy35jinrsh" ON "slice_den"."__writeback_writeback_input_zalrrn5ggs" IS 'foreign key WritebackWritebackInput(scope, tag WritebackRoot.kind = Writeback) to WritebackRoot(root, kind)';
+
+COMMENT ON TABLE "slice_den"."__head_assign_claim_attempt_h744pvqs3v" IS 'head table of AssignClaim.attempt';
+
+COMMENT ON CONSTRAINT "__head_assign_claim_attempt_pk_ukplhioyap" ON "slice_den"."__head_assign_claim_attempt_h744pvqs3v" IS 'primary key of the head table of AssignClaim.attempt';
+
+COMMENT ON TABLE "slice_den"."__head_chain_claim_attempt_n5yg3h2b6a" IS 'head table of ChainClaim.attempt';
+
+COMMENT ON CONSTRAINT "__head_chain_claim_attempt_pk_uil6dupsak" ON "slice_den"."__head_chain_claim_attempt_n5yg3h2b6a" IS 'primary key of the head table of ChainClaim.attempt';
+
+COMMENT ON TABLE "slice_den"."__head_clock_claim_attempt_ddh5rjlfkk" IS 'head table of ClockClaim.attempt';
+
+COMMENT ON CONSTRAINT "__head_clock_claim_attempt_pk_qk5yhk2dpe" ON "slice_den"."__head_clock_claim_attempt_ddh5rjlfkk" IS 'primary key of the head table of ClockClaim.attempt';
+
+COMMENT ON TABLE "slice_den"."__head_fan_claim_attempt_u34lm72lgr" IS 'head table of FanClaim.attempt';
+
+COMMENT ON CONSTRAINT "__head_fan_claim_attempt_pk_fxxlbksulz" ON "slice_den"."__head_fan_claim_attempt_u34lm72lgr" IS 'primary key of the head table of FanClaim.attempt';
+
+COMMENT ON TABLE "slice_den"."__head_retry_claim_attempt_exbl6vgycp" IS 'head table of RetryClaim.attempt';
+
+COMMENT ON CONSTRAINT "__head_retry_claim_attempt_pk_ejhdquayr7" ON "slice_den"."__head_retry_claim_attempt_exbl6vgycp" IS 'primary key of the head table of RetryClaim.attempt';
+
+COMMENT ON TABLE "slice_den"."__head_review_claim_attempt_lsmvyy7ajm" IS 'head table of ReviewClaim.attempt';
+
+COMMENT ON CONSTRAINT "__head_review_claim_attempt_pk_zws5xp3jki" ON "slice_den"."__head_review_claim_attempt_lsmvyy7ajm" IS 'primary key of the head table of ReviewClaim.attempt';
+
+COMMENT ON TABLE "slice_den"."__head_sync_claim_attempt_dtv5nw4b3m" IS 'head table of SyncClaim.attempt';
+
+COMMENT ON CONSTRAINT "__head_sync_claim_attempt_pk_xgyze7x7sx" ON "slice_den"."__head_sync_claim_attempt_dtv5nw4b3m" IS 'primary key of the head table of SyncClaim.attempt';
+
+COMMENT ON TABLE "slice_den"."__head_writeback_claim_attempt_pk673p2jar" IS 'head table of WritebackClaim.attempt';
+
+COMMENT ON CONSTRAINT "__head_writeback_claim_attempt_pk_iervt3geuj" ON "slice_den"."__head_writeback_claim_attempt_pk673p2jar" IS 'primary key of the head table of WritebackClaim.attempt';
+
+COMMENT ON FUNCTION "slice_den"."__stamp_assign_claim_attempt_wafvnidpqp"("slice"."__sha256"[], "slice"."__sha256"[]) IS 'stamp function of AssignClaim.attempt';
+
+COMMENT ON FUNCTION "slice_den"."__stamp_chain_claim_attempt_fn4w5elo4b"("slice"."__sha256"[], "slice"."__sha256"[]) IS 'stamp function of ChainClaim.attempt';
+
+COMMENT ON FUNCTION "slice_den"."__stamp_clock_claim_attempt_ofrgvxuwnp"("slice"."__sha256"[], "slice"."__sha256"[]) IS 'stamp function of ClockClaim.attempt';
+
+COMMENT ON FUNCTION "slice_den"."__stamp_fan_claim_attempt_chhiwa5h36"("slice"."__sha256"[], "slice"."__sha256"[]) IS 'stamp function of FanClaim.attempt';
+
+COMMENT ON FUNCTION "slice_den"."__stamp_retry_claim_attempt_djs2c6uume"("slice"."__sha256"[], "slice"."__sha256"[]) IS 'stamp function of RetryClaim.attempt';
+
+COMMENT ON FUNCTION "slice_den"."__stamp_review_claim_attempt_xxo4vl3amg"("slice"."__sha256"[], "slice"."__sha256"[]) IS 'stamp function of ReviewClaim.attempt';
+
+COMMENT ON FUNCTION "slice_den"."__stamp_sync_claim_attempt_26b5li3j4v"("slice"."__sha256"[], "slice"."__sha256"[]) IS 'stamp function of SyncClaim.attempt';
+
+COMMENT ON FUNCTION "slice_den"."__stamp_writeback_claim_attempt_iasyjokmx7"("slice"."__sha256"[], "slice"."__sha256"[]) IS 'stamp function of WritebackClaim.attempt';

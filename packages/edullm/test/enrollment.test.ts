@@ -12,6 +12,7 @@ import type { Reached } from "@bjornpagen/testing/features"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { Array as Arr, Effect, Option } from "effect"
 import { IntentLedger, makeIntentLedger, makeRoster, TimebackRoster } from "#enrollment.ts"
+import { natureOf } from "#nature.ts"
 import {
 	passOf,
 	type Scenario,
@@ -70,7 +71,10 @@ export const reconciliation = property.explore(scenarioGen, {
 				c.note("drifted")
 			}
 		}).pipe(
-			Effect.provideServiceEffect(TimebackRoster, makeRoster(scenario.world, c)),
+			Effect.provideServiceEffect(
+				TimebackRoster,
+				makeRoster(scenario.world, natureOf(scenario.decisions))
+			),
 			Effect.provideServiceEffect(IntentLedger, makeIntentLedger)
 		),
 	oracle: {

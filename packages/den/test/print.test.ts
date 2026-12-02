@@ -638,10 +638,10 @@ layer(NodeServices.layer)((it) =>
 						kind: "specification",
 						name: "docs/decisions.md: a request again under another fingerprint, after a deploy that changed the kind's input heading, is the same keyed act"
 					},
-					draw: aimed(deployed, [
-						["a roster's handles changed", swapped("east or west", "east or north")],
-						["a brand's base changed", swapped("a brand of text", "a brand of bigint")]
-					]),
+					draw: aimed(deployed, {
+						"a roster's handles changed": swapped("east or west", "east or north"),
+						"a brand's base changed": swapped("a brand of text", "a brand of bigint")
+					}),
 					literal: Formatter.format,
 					coverage: required<Deployed>(
 						[

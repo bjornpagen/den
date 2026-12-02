@@ -11,6 +11,7 @@ import type { Reached } from "@bjornpagen/testing/features"
 import { interleave } from "@bjornpagen/testing/interleave"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { HashMap, Option } from "effect"
+import { natureOf } from "#nature.ts"
 import { driverOf, judged, type Race, raceGen, type Seen } from "#test/reports.fixtures.ts"
 
 /**
@@ -32,7 +33,8 @@ export const deliveries = property.explore(raceGen, {
 		"transport"
 	] satisfies ReadonlyArray<Reached<Seen>>,
 	check: (_, c: Case<Seen>) => (race: Race) => {
-		const { driver, log } = driverOf(race, c)
+		const nature = natureOf(race.decisions)
+		const { driver, log } = driverOf(race, nature)
 		return interleave(
 			driver,
 			{
@@ -44,7 +46,7 @@ export const deliveries = property.explore(raceGen, {
 				exclusive: [],
 				state: Option.some("accepted")
 			},
-			{ kind: "drawn", nature: c },
+			{ kind: "drawn", nature: { draw: nature.draw, observe: c.observe } },
 			(run) =>
 				judged(
 					race,

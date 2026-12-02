@@ -13,6 +13,7 @@ import { type Case, property } from "@bjornpagen/testing/property"
 import { Array as Arr, Effect, Option } from "effect"
 import { AlphaTestApi, makeAlphaTest } from "#alphatest.ts"
 import { bbr } from "#flow-control.ts"
+import { natureOf } from "#nature.ts"
 import {
 	itemsOf,
 	legal,
@@ -51,8 +52,9 @@ export const controller = property.explore(scenarioGen, {
 				maxRate: 0,
 				minLatency: (scenario.knee.window / scenario.knee.rate) * 1000
 			}
-			const batch = yield* batchOf(itemsOf(scenario), flow, 0, c).pipe(
-				Effect.provideServiceEffect(AlphaTestApi, makeAlphaTest(worldOf(scenario), c))
+			const nature = natureOf(scenario.decisions)
+			const batch = yield* batchOf(itemsOf(scenario), flow, 0, nature).pipe(
+				Effect.provideServiceEffect(AlphaTestApi, makeAlphaTest(worldOf(scenario), nature))
 			)
 			for (const transition of batch.transitions) {
 				noteOf(transition, scenario.knee, c)

@@ -10,6 +10,7 @@
 import type { Reached } from "@bjornpagen/testing/features"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { Array as Arr, Effect, Option } from "effect"
+import { natureOf } from "#nature.ts"
 import { type Document, makeQti, pageOf, QtiApi } from "#qti-sync.ts"
 import { inWindow, type Scenario, scenarioGen, type Seen } from "#test/qti-sync.fixtures.ts"
 import { law } from "#test/support/law.ts"
@@ -110,7 +111,9 @@ export const afterChain = property.explore(scenarioGen, {
 				Arr.every(stable, (document) => Arr.some(read, (got) => got.id === document.id)),
 				() => "a document in the window for the whole read was never returned"
 			)
-		}).pipe(Effect.provideServiceEffect(QtiApi, makeQti(scenario.world, c))),
+		}).pipe(
+			Effect.provideServiceEffect(QtiApi, makeQti(scenario.world, natureOf(scenario.decisions)))
+		),
 	oracle: {
 		kind: "specification",
 		name: "the QTI after contract: every document matching the window for the whole read, once, in identifier byte order"

@@ -16,6 +16,7 @@ import {
 	type Weather,
 	type World
 } from "#enrollment.ts"
+import { decisionsGen } from "#nature.ts"
 import { law } from "#test/support/law.ts"
 
 export const STUDENT = "student"
@@ -25,7 +26,12 @@ type Step =
 	| Readonly<{ _tag: "Decide"; kind: IntentKind }>
 	| Readonly<{ _tag: "Pass"; midPass: Option.Option<IntentKind> }>
 
-export type Scenario = Readonly<{ world: World; steps: ReadonlyArray<Step> }>
+/** A roster, the steps taken against it, and the decisions its drift and weather are drawn from. */
+export type Scenario = Readonly<{
+	world: World
+	steps: ReadonlyArray<Step>
+	decisions: ReadonlyArray<number>
+}>
 
 export type Seen =
 	| "enrolled"
@@ -97,7 +103,8 @@ export const scenarioGen: Gen<Scenario> = (source) => ({
 		),
 		weather: weatherGen
 	},
-	steps: source.draw(array(stepGen, { min: 1, max: 8 }))
+	steps: source.draw(array(stepGen, { min: 1, max: 8 })),
+	decisions: source.draw(decisionsGen)
 })
 
 /** Whether a read agrees with an intent: enrolled somewhere for an enrolling one, no current record of ours for an unenrolling one. */

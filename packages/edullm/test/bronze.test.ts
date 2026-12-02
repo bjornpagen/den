@@ -12,6 +12,7 @@ import { interleave } from "@bjornpagen/testing/interleave"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { Effect, Option } from "effect"
 import { Digest } from "effect/crypto"
+import { natureOf } from "#nature.ts"
 import { driverOf, judged, type Race, raceGen, type Seen } from "#test/bronze.fixtures.ts"
 import { webCrypto } from "#test/support/digest.ts"
 
@@ -34,7 +35,8 @@ export const createOnly = property.explore(raceGen, {
 		Effect.provideServiceEffect(
 			Effect.gen(function* () {
 				const digest = yield* Digest.Digest
-				const { driver, log } = driverOf(race, c, digest)
+				const nature = natureOf(race.decisions)
+				const { driver, log } = driverOf(race, nature, digest)
 				yield* interleave(
 					driver,
 					{
@@ -46,7 +48,7 @@ export const createOnly = property.explore(raceGen, {
 						exclusive: [],
 						state: Option.some("objects")
 					},
-					{ kind: "drawn", nature: c },
+					{ kind: "drawn", nature: { draw: nature.draw, observe: c.observe } },
 					(run) => judged(race, run, log, c)
 				)
 			}),

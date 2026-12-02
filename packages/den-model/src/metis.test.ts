@@ -3,7 +3,7 @@ import { type Case, property } from "@bjornpagen/testing/property"
 import { Effect, Option } from "effect"
 import { type MetisNoticed, metisLaws, metisLimitsGen, metisWorldGen } from "#metis.fixtures.ts"
 import { LAWS } from "#properties.ts"
-import { faultsGen, natureOf, platformGen } from "#scenarios.ts"
+import { decisionsGen, faultsGen, natureOf, platformGen } from "#scenarios.ts"
 import { evidenceOf, holds } from "#search.ts"
 import { simulate } from "#simulator.ts"
 import { metisOf } from "#workloads/metis.ts"
@@ -24,7 +24,8 @@ export const alphatestsWorkKeepsEveryLawAndItsOwn = property.explore(
 		limits: source.draw(metisLimitsGen),
 		world: source.draw(metisWorldGen),
 		platform: source.draw(platformGen),
-		faults: source.draw(faultsGen([]))
+		faults: source.draw(faultsGen([])),
+		decisions: source.draw(decisionsGen)
 	}),
 	{
 		needs: {},
@@ -50,7 +51,7 @@ export const alphatestsWorkKeepsEveryLawAndItsOwn = property.explore(
 				const { program, acts, horizon } = metisOf(scenario.limits, scenario.world)
 				const run = simulate(
 					{ program, acts, platform: scenario.platform, horizon },
-					natureOf(c, scenario.faults)
+					natureOf(scenario.decisions, scenario.faults)
 				)
 				c.noteAll(run.seen)
 				yield* holds(LAWS, evidenceOf(run, program))

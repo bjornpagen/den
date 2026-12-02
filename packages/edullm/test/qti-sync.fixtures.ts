@@ -2,6 +2,7 @@
 
 import { array, constant, element, type Gen, int, option, weighted } from "@bjornpagen/testing/gen"
 import { Array as Arr } from "effect"
+import { decisionsGen } from "#nature.ts"
 import {
 	type Collection,
 	COLLECTIONS,
@@ -11,13 +12,17 @@ import {
 	type World
 } from "#qti-sync.ts"
 
-/** A chain's collection, window and page size, and the edits the source makes before each page. */
+/**
+ * A chain's collection, window and page size, the edits the source makes before each page, and the decisions its
+ * weather is drawn from.
+ */
 export type Scenario = Readonly<{
 	world: World
 	collection: Collection
 	window: Window
 	limit: number
 	edits: ReadonlyArray<ReadonlyArray<Document>>
+	decisions: ReadonlyArray<number>
 }>
 
 export type Seen =
@@ -73,7 +78,8 @@ export const scenarioGen: Gen<Scenario> = (source) => {
 		limit: source.draw(int(1, 5)),
 		edits: source.draw(
 			array((s) => s.draw(array(documentGen(ids + 3), { min: 0, max: 2 })), { min: 0, max: 6 })
-		)
+		),
+		decisions: source.draw(decisionsGen)
 	}
 }
 

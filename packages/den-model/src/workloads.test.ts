@@ -2,7 +2,7 @@ import type { Reached } from "@bjornpagen/testing/features"
 import { type Case, property } from "@bjornpagen/testing/property"
 import { Effect, Option } from "effect"
 import { LAWS } from "#properties.ts"
-import { faultsGen, natureOf, platformGen } from "#scenarios.ts"
+import { decisionsGen, faultsGen, natureOf, platformGen } from "#scenarios.ts"
 import { declares, evidenceOf, holds } from "#search.ts"
 import { simulate } from "#simulator.ts"
 import { limitsGen, type Noticed, ownLaws, worldGen } from "#workloads.fixtures.ts"
@@ -20,7 +20,8 @@ export const edullmsWorkloadsKeepEveryLawAndTheirOwn = property.explore(
 		limits: source.draw(limitsGen),
 		world: source.draw(worldGen),
 		platform: source.draw(platformGen),
-		faults: source.draw(faultsGen([]))
+		faults: source.draw(faultsGen([])),
+		decisions: source.draw(decisionsGen)
 	}),
 	{
 		needs: {},
@@ -59,7 +60,7 @@ export const edullmsWorkloadsKeepEveryLawAndTheirOwn = property.explore(
 				}
 				const run = simulate(
 					{ program, acts, platform: scenario.platform, horizon },
-					natureOf(c, scenario.faults)
+					natureOf(scenario.decisions, scenario.faults)
 				)
 				c.noteAll(run.seen)
 				yield* holds(LAWS, evidenceOf(run, program))
