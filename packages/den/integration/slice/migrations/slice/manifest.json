@@ -4932,31 +4932,6 @@
 			"use": "equality lookup"
 		},
 		{
-			"fixed": 4,
-			"keys": [
-				{
-					"dir": "asc",
-					"expr": "attempt"
-				},
-				{
-					"dir": "asc",
-					"expr": "root"
-				},
-				{
-					"dir": "asc",
-					"expr": "step"
-				},
-				{
-					"dir": "asc",
-					"expr": "until"
-				}
-			],
-			"method": "btree",
-			"relation": "FanClaim",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
 			"fixed": 3,
 			"keys": [
 				{
@@ -5017,7 +4992,28 @@
 			"method": "btree",
 			"relation": "FanClaim",
 			"role": "access",
-			"use": "membership lookup"
+			"use": "equality lookup"
+		},
+		{
+			"fixed": 3,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "root"
+				},
+				{
+					"dir": "asc",
+					"expr": "step"
+				},
+				{
+					"dir": "asc",
+					"expr": "until"
+				}
+			],
+			"method": "btree",
+			"relation": "FanClaim",
+			"role": "access",
+			"use": "join key"
 		},
 		{
 			"fixed": 2,
@@ -5633,7 +5629,7 @@
 			"method": "btree",
 			"relation": "FanHold",
 			"role": "access",
-			"use": "membership lookup"
+			"use": "join key"
 		},
 		{
 			"fixed": 4,
@@ -5684,19 +5680,6 @@
 			"relation": "FanHold",
 			"role": "access",
 			"use": "key lookup"
-		},
-		{
-			"fixed": 1,
-			"keys": [
-				{
-					"dir": "asc",
-					"expr": "root"
-				}
-			],
-			"method": "btree",
-			"relation": "FanHold",
-			"role": "access",
-			"use": "equality lookup"
 		},
 		{
 			"fixed": 3,
@@ -8492,31 +8475,6 @@
 			"use": "equality lookup"
 		},
 		{
-			"fixed": 4,
-			"keys": [
-				{
-					"dir": "asc",
-					"expr": "attempt"
-				},
-				{
-					"dir": "asc",
-					"expr": "root"
-				},
-				{
-					"dir": "asc",
-					"expr": "step"
-				},
-				{
-					"dir": "asc",
-					"expr": "until"
-				}
-			],
-			"method": "btree",
-			"relation": "ReviewClaim",
-			"role": "access",
-			"use": "key lookup"
-		},
-		{
 			"fixed": 3,
 			"keys": [
 				{
@@ -8577,7 +8535,28 @@
 			"method": "btree",
 			"relation": "ReviewClaim",
 			"role": "access",
-			"use": "membership lookup"
+			"use": "equality lookup"
+		},
+		{
+			"fixed": 3,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "root"
+				},
+				{
+					"dir": "asc",
+					"expr": "step"
+				},
+				{
+					"dir": "asc",
+					"expr": "until"
+				}
+			],
+			"method": "btree",
+			"relation": "ReviewClaim",
+			"role": "access",
+			"use": "join key"
 		},
 		{
 			"fixed": 2,
@@ -9062,7 +9041,7 @@
 			"method": "btree",
 			"relation": "ReviewHold",
 			"role": "access",
-			"use": "membership lookup"
+			"use": "join key"
 		},
 		{
 			"fixed": 4,
@@ -9113,19 +9092,6 @@
 			"relation": "ReviewHold",
 			"role": "access",
 			"use": "key lookup"
-		},
-		{
-			"fixed": 1,
-			"keys": [
-				{
-					"dir": "asc",
-					"expr": "root"
-				}
-			],
-			"method": "btree",
-			"relation": "ReviewHold",
-			"role": "access",
-			"use": "equality lookup"
 		},
 		{
 			"fixed": 4,
@@ -65156,7 +65122,7 @@
 	},
 	"schema": "slice",
 	"schemaName": "Slice",
-	"seal": "20eef3b0d483eecfbcc4146eb4393cff6daed5955a75704e1ac3a28204d18406",
+	"seal": "d2727237c05e3694324479190488aca4b06c0c0623b76538893fbbee2d661c2d",
 	"theory": {
 		"laws": {
 			"__assign_admitted_in_assign_scope_k674zmpvkp": {
@@ -91980,12 +91946,8 @@
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
-							{
-								"dir": "asc",
-								"field": "attempt"
-							},
 							{
 								"dir": "asc",
 								"field": "root"
@@ -92001,7 +91963,7 @@
 						],
 						"method": "btree",
 						"relation": "FanClaim",
-						"use": "key lookup"
+						"use": "equality lookup"
 					},
 					{
 						"derived": false,
@@ -92022,24 +91984,7 @@
 						],
 						"method": "btree",
 						"relation": "FanClaim",
-						"use": "membership lookup"
-					},
-					{
-						"derived": false,
-						"fixed": 2,
-						"keys": [
-							{
-								"dir": "asc",
-								"field": "root"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
-							}
-						],
-						"method": "btree",
-						"relation": "FanClaim",
-						"use": "equality lookup"
+						"use": "join key"
 					},
 					{
 						"derived": false,
@@ -92477,20 +92422,7 @@
 						],
 						"method": "btree",
 						"relation": "FanHold",
-						"use": "membership lookup"
-					},
-					{
-						"derived": false,
-						"fixed": 1,
-						"keys": [
-							{
-								"dir": "asc",
-								"field": "root"
-							}
-						],
-						"method": "btree",
-						"relation": "FanHold",
-						"use": "equality lookup"
+						"use": "join key"
 					},
 					{
 						"derived": false,
@@ -97693,12 +97625,8 @@
 					},
 					{
 						"derived": false,
-						"fixed": 4,
+						"fixed": 3,
 						"keys": [
-							{
-								"dir": "asc",
-								"field": "attempt"
-							},
 							{
 								"dir": "asc",
 								"field": "root"
@@ -97714,7 +97642,7 @@
 						],
 						"method": "btree",
 						"relation": "ReviewClaim",
-						"use": "key lookup"
+						"use": "equality lookup"
 					},
 					{
 						"derived": false,
@@ -97735,24 +97663,7 @@
 						],
 						"method": "btree",
 						"relation": "ReviewClaim",
-						"use": "membership lookup"
-					},
-					{
-						"derived": false,
-						"fixed": 2,
-						"keys": [
-							{
-								"dir": "asc",
-								"field": "root"
-							},
-							{
-								"dir": "asc",
-								"field": "step"
-							}
-						],
-						"method": "btree",
-						"relation": "ReviewClaim",
-						"use": "equality lookup"
+						"use": "join key"
 					},
 					{
 						"derived": false,
@@ -98118,20 +98029,7 @@
 						],
 						"method": "btree",
 						"relation": "ReviewHold",
-						"use": "membership lookup"
-					},
-					{
-						"derived": false,
-						"fixed": 1,
-						"keys": [
-							{
-								"dir": "asc",
-								"field": "root"
-							}
-						],
-						"method": "btree",
-						"relation": "ReviewHold",
-						"use": "equality lookup"
+						"use": "join key"
 					},
 					{
 						"derived": false,

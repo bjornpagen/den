@@ -19,7 +19,7 @@ export default g.defineConfig({
 		const connection: g.MigrationConnectionConfig = {
 			driver: pgDriver,
 			transport: {
-				kind: "sslRequest",
+				kind: "directTls",
 				host: "localhost",
 				port: yield* Config.Int("DEN_PG_PORT"),
 				open: () => new net.Socket(),

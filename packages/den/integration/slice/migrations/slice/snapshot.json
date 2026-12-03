@@ -91953,7 +91953,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignAsked": {
 					"datums": {
@@ -91984,7 +91985,14 @@
 						"root": "many",
 						"to": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignAssignmentFinishOutput": {
 					"datums": {
@@ -92003,7 +92011,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignAssignmentInput": {
 					"datums": {
@@ -92036,7 +92045,19 @@
 						"scope": "many",
 						"topic": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__assign_assignment_input_mode_qgsuyzj2rf": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						},
+						"assign_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"AssignAssignmentInputExclude": {
 					"datums": {
@@ -92074,7 +92095,14 @@
 						"scope": "many",
 						"value": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignAssignmentInputModeNearest": {
 					"datums": {
@@ -92093,7 +92121,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignAssignmentInputModeWithin": {
 					"datums": {
@@ -92118,7 +92147,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignAssignmentInputNear": {
 					"datums": {
@@ -92161,7 +92191,14 @@
 						"scope": "many",
 						"value": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignClaim": {
 					"datums": {
@@ -92204,7 +92241,19 @@
 						"step": "many",
 						"until": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignDecideInput": {
 					"datums": {
@@ -92237,7 +92286,14 @@
 						"topic": "many",
 						"vector": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__assign_decide_input_mode_uc225m6nfx": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"AssignDecideInputExclude": {
 					"datums": {
@@ -92275,7 +92331,14 @@
 						"step": "many",
 						"value": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignDecideInputModeNearest": {
 					"datums": {
@@ -92294,7 +92357,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignDecideInputModeWithin": {
 					"datums": {
@@ -92319,7 +92383,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignDecideOutput": {
 					"datums": {
@@ -92350,7 +92415,14 @@
 						"stage": "few",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__assign_decide_output_stage_h6m76hjspn": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"AssignDecideOutputStageRest": {
 					"datums": {
@@ -92369,7 +92441,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignDecideOutputStageServe": {
 					"datums": {
@@ -92395,7 +92468,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignDecideOutputWeighed": {
 					"datums": {
@@ -92445,7 +92519,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignDecideReadNearest": {
 					"datums": {
@@ -92476,7 +92557,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignDecideReadNearestRow": {
 					"datums": {
@@ -92507,7 +92595,8 @@
 						"passage": "many",
 						"topic": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignDecideReadSeen": {
 					"datums": {
@@ -92538,7 +92627,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignDecideReadSeenRow": {
 					"datums": {
@@ -92563,7 +92659,8 @@
 						"learner": "many",
 						"passage": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignDone": {
 					"datums": {
@@ -92582,7 +92679,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignEmbedInput": {
 					"datums": {
@@ -92609,7 +92707,14 @@
 						"step": "many",
 						"topic": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__assign_embed_input_mode_kmqv2n54cy": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"AssignEmbedInputExclude": {
 					"datums": {
@@ -92647,7 +92752,14 @@
 						"step": "many",
 						"value": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignEmbedInputModeNearest": {
 					"datums": {
@@ -92666,7 +92778,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignEmbedInputModeWithin": {
 					"datums": {
@@ -92691,7 +92804,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignEmbedInputNear": {
 					"datums": {
@@ -92734,7 +92848,14 @@
 						"step": "many",
 						"value": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignEmbedOutput": {
 					"datums": {
@@ -92759,7 +92880,8 @@
 						"step": "many",
 						"vector": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignEnded": {
 					"datums": {
@@ -92784,7 +92906,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignExhausted": {
 					"datums": {
@@ -92803,7 +92932,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignFailed": {
 					"datums": {
@@ -92822,7 +92952,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignFenced": {
 					"datums": {
@@ -92847,7 +92978,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignFinish": {
 					"datums": {
@@ -92872,7 +93010,8 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignHeld": {
 					"datums": {
@@ -92897,7 +93036,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignPaused": {
 					"datums": {
@@ -92922,7 +93068,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"assign_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"AssignRefusal": {
 					"datums": {
@@ -92942,7 +93100,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignRequestedWith": {
 					"datums": {
@@ -92967,7 +93126,8 @@
 						"input": "many",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignResult": {
 					"datums": {
@@ -92992,7 +93152,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"assign_outcome": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"AssignResumed": {
 					"datums": {
@@ -93011,7 +93178,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"assign_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"AssignRetry": {
 					"datums": {
@@ -93048,7 +93227,24 @@
 						"step": "many",
 						"why": "few"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"assign_retry_why": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"AssignRoot": {
 					"datums": {
@@ -93074,7 +93270,19 @@
 						"kind": "few",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"assign_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"AssignScope": {
 					"datums": {
@@ -93093,7 +93301,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignServed": {
 					"datums": {
@@ -93118,7 +93327,14 @@
 						"deployment": "many",
 						"environment": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignSkipped": {
 					"datums": {
@@ -93143,7 +93359,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"AssignStartStep": {
 					"datums": {
@@ -93174,7 +93391,14 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"AssignStep": {
 					"datums": {
@@ -93211,7 +93435,19 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"assign_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"Assigned": {
 					"datums": {
@@ -93230,7 +93466,8 @@
 						"learner": "many",
 						"passage": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"Audit": {
 					"datums": {
@@ -93250,7 +93487,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"Built": {
 					"datums": {
@@ -93269,7 +93507,19 @@
 						"at": "many",
 						"build": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_kcvkiq2rj3": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainAdmitted": {
 					"datums": {
@@ -93288,7 +93538,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainChainRunFinishOutput": {
 					"datums": {
@@ -93307,7 +93558,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainChainRunInput": {
 					"datums": {
@@ -93344,7 +93596,19 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__chain_chain_run_input_feed_tu7p4zezp4": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						},
+						"chain_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ChainClaim": {
 					"datums": {
@@ -93387,7 +93651,19 @@
 						"step": "many",
 						"until": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainDone": {
 					"datums": {
@@ -93406,7 +93682,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainEnded": {
 					"datums": {
@@ -93431,7 +93708,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainExhausted": {
 					"datums": {
@@ -93450,7 +93734,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainFailed": {
 					"datums": {
@@ -93469,7 +93754,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainFenced": {
 					"datums": {
@@ -93494,7 +93780,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainFinish": {
 					"datums": {
@@ -93519,7 +93812,8 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainHeld": {
 					"datums": {
@@ -93544,7 +93838,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainNext": {
 					"datums": {
@@ -93575,7 +93876,14 @@
 						"root": "many",
 						"to": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainOrderedFinishOutput": {
 					"datums": {
@@ -93594,7 +93902,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainOrderedInput": {
 					"datums": {
@@ -93631,7 +93940,19 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__chain_ordered_input_feed_mnwz7hkicc": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						},
+						"chain_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ChainPageInput": {
 					"datums": {
@@ -93668,7 +93989,19 @@
 						"seq": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__chain_page_input_feed_3lfpnabckm": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainPageInputAfter": {
 					"datums": {
@@ -93688,7 +94021,8 @@
 						"step": "many",
 						"value": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainPageOutput": {
 					"datums": {
@@ -93725,7 +94059,14 @@
 						"seq": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainPageOutputNext": {
 					"datums": {
@@ -93745,7 +94086,8 @@
 						"step": "many",
 						"value": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainPageReadEarlier": {
 					"datums": {
@@ -93776,7 +94118,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainPageReadEarlierRow": {
 					"datums": {
@@ -93807,7 +94156,19 @@
 						"n": "many",
 						"seq": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"feed": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ChainPageReadTree": {
 					"datums": {
@@ -93838,7 +94199,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainPageReadTreeFirst": {
 					"datums": {
@@ -93857,7 +94225,14 @@
 						"at": "many",
 						"digest": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainPageReadTreeItems": {
 					"datums": {
@@ -93906,7 +94281,19 @@
 						"n": "many",
 						"seq": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"feed": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ChainPageReadTreeRow": {
 					"datums": {
@@ -93949,7 +94336,19 @@
 						"feed": "few",
 						"items": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"feed": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ChainPageReadWeights": {
 					"datums": {
@@ -93980,7 +94379,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainPageReadWeightsRow": {
 					"datums": {
@@ -94005,7 +94411,19 @@
 						"factor": "many",
 						"feed": "few"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"feed": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ChainPaused": {
 					"datums": {
@@ -94030,7 +94448,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"chain_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ChainRefusal": {
 					"datums": {
@@ -94050,7 +94480,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainRequestedWith": {
 					"datums": {
@@ -94075,7 +94506,8 @@
 						"input": "many",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainResult": {
 					"datums": {
@@ -94100,7 +94532,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"chain_outcome": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ChainResumed": {
 					"datums": {
@@ -94119,7 +94558,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"chain_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ChainRetry": {
 					"datums": {
@@ -94156,7 +94607,24 @@
 						"step": "many",
 						"why": "few"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"chain_retry_why": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ChainRoot": {
 					"datums": {
@@ -94182,7 +94650,19 @@
 						"kind": "few",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"chain_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ChainScope": {
 					"datums": {
@@ -94201,7 +94681,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainServed": {
 					"datums": {
@@ -94226,7 +94707,14 @@
 						"deployment": "many",
 						"environment": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainSkipped": {
 					"datums": {
@@ -94251,7 +94739,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ChainStartStep": {
 					"datums": {
@@ -94282,7 +94771,14 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ChainStep": {
 					"datums": {
@@ -94319,7 +94815,19 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"chain_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"Chimed": {
 					"datums": {
@@ -94338,7 +94846,8 @@
 						"bell": "many",
 						"hour": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockAdmitted": {
 					"datums": {
@@ -94357,7 +94866,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockChimeInput": {
 					"datums": {
@@ -94383,7 +94893,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockChimeOutput": {
 					"datums": {
@@ -94409,7 +94920,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockClaim": {
 					"datums": {
@@ -94452,7 +94964,19 @@
 						"step": "many",
 						"until": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ClockCloseInput": {
 					"datums": {
@@ -94478,7 +95002,14 @@
 						"sitting": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ClockCloseOutput": {
 					"datums": {
@@ -94504,7 +95035,14 @@
 						"sitting": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ClockDone": {
 					"datums": {
@@ -94523,7 +95061,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockEnded": {
 					"datums": {
@@ -94548,7 +95087,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ClockExhausted": {
 					"datums": {
@@ -94567,7 +95113,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockFailed": {
 					"datums": {
@@ -94586,7 +95133,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockFenced": {
 					"datums": {
@@ -94611,7 +95159,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ClockFinish": {
 					"datums": {
@@ -94636,7 +95191,8 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockHeld": {
 					"datums": {
@@ -94661,7 +95217,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ClockHourlyFinishOutput": {
 					"datums": {
@@ -94680,7 +95243,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockHourlyInput": {
 					"datums": {
@@ -94712,7 +95276,14 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"clock_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ClockHourlyKey": {
 					"datums": {
@@ -94738,7 +95309,8 @@
 						"memberDigest": "many",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockPaused": {
 					"datums": {
@@ -94763,7 +95335,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"clock_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ClockRefusal": {
 					"datums": {
@@ -94783,7 +95367,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockRequestedWith": {
 					"datums": {
@@ -94808,7 +95393,8 @@
 						"input": "many",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockResult": {
 					"datums": {
@@ -94833,7 +95419,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"clock_outcome": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ClockResumed": {
 					"datums": {
@@ -94852,7 +95445,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"clock_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ClockRetry": {
 					"datums": {
@@ -94889,7 +95494,24 @@
 						"step": "many",
 						"why": "few"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"clock_retry_why": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ClockRoot": {
 					"datums": {
@@ -94915,7 +95537,19 @@
 						"kind": "few",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"clock_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ClockScope": {
 					"datums": {
@@ -94934,7 +95568,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockServed": {
 					"datums": {
@@ -94959,7 +95594,14 @@
 						"deployment": "many",
 						"environment": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ClockSittingFinishOutput": {
 					"datums": {
@@ -94978,7 +95620,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockSittingInput": {
 					"datums": {
@@ -95010,7 +95653,19 @@
 						"scope": "many",
 						"sitting": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"clock_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ClockSkipped": {
 					"datums": {
@@ -95035,7 +95690,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ClockStartStep": {
 					"datums": {
@@ -95066,7 +95722,14 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ClockStep": {
 					"datums": {
@@ -95103,7 +95766,19 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"clock_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"Concluded": {
 					"datums": {
@@ -95128,7 +95803,14 @@
 						"served": "many",
 						"weighed": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"Copied": {
 					"datums": {
@@ -95147,7 +95829,14 @@
 						"relation": "many",
 						"run": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"Cursor": {
 					"datums": {
@@ -95166,7 +95855,14 @@
 						"feed": "few",
 						"position": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"feed": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"Delivered": {
 					"datums": {
@@ -95179,7 +95875,8 @@
 					"holds": {
 						"attempt": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanAdmitted": {
 					"datums": {
@@ -95198,7 +95895,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanBatchFinishOutput": {
 					"datums": {
@@ -95217,7 +95915,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanBatchInput": {
 					"datums": {
@@ -95243,7 +95942,8 @@
 						"scope": "many",
 						"size": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanClaim": {
 					"datums": {
@@ -95298,7 +95998,19 @@
 						"step": "many",
 						"until": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"FanDone": {
 					"datums": {
@@ -95317,7 +96029,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanDustInput": {
 					"datums": {
@@ -95337,7 +96050,8 @@
 						"step": "many",
 						"sweep": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanDustOutput": {
 					"datums": {
@@ -95357,7 +96071,8 @@
 						"step": "many",
 						"sweep": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanEnded": {
 					"datums": {
@@ -95382,7 +96097,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"FanExclusive": {
 					"datums": {
@@ -95425,7 +96147,24 @@
 						"scope": "many",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"fan_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"FanExclusiveKey": {
 					"datums": {
@@ -95457,7 +96196,14 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"FanExhausted": {
 					"datums": {
@@ -95476,7 +96222,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanFailed": {
 					"datums": {
@@ -95495,7 +96242,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanFanRunFinishOutput": {
 					"datums": {
@@ -95514,7 +96262,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanFanRunInput": {
 					"datums": {
@@ -95546,7 +96295,14 @@
 						"scope": "many",
 						"size": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"fan_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"FanFenced": {
 					"datums": {
@@ -95571,7 +96327,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"FanFinish": {
 					"datums": {
@@ -95596,7 +96359,8 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanHeld": {
 					"datums": {
@@ -95621,7 +96385,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"FanHold": {
 					"datums": {
@@ -95676,7 +96447,19 @@
 						"seat": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"fan_resource": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"FanMopInput": {
 					"datums": {
@@ -95696,7 +96479,8 @@
 						"step": "many",
 						"sweep": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanMopOutput": {
 					"datums": {
@@ -95716,7 +96500,8 @@
 						"step": "many",
 						"sweep": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanPaused": {
 					"datums": {
@@ -95741,7 +96526,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"fan_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"FanRefusal": {
 					"datums": {
@@ -95761,7 +96558,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanReleased": {
 					"datums": {
@@ -95786,7 +96584,19 @@
 						"kind": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"fan_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"FanRequestedWith": {
 					"datums": {
@@ -95811,7 +96621,8 @@
 						"input": "many",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanResult": {
 					"datums": {
@@ -95836,7 +96647,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"fan_outcome": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"FanResumed": {
 					"datums": {
@@ -95855,7 +96673,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"fan_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"FanRetry": {
 					"datums": {
@@ -95892,7 +96722,24 @@
 						"step": "many",
 						"why": "few"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"fan_retry_why": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"FanRoot": {
 					"datums": {
@@ -95918,7 +96765,19 @@
 						"kind": "few",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"fan_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"FanScope": {
 					"datums": {
@@ -95937,7 +96796,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanServed": {
 					"datums": {
@@ -95962,7 +96822,14 @@
 						"deployment": "many",
 						"environment": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"FanSkipped": {
 					"datums": {
@@ -95987,7 +96854,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanSquareInput": {
 					"datums": {
@@ -96013,7 +96881,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanSquareOutput": {
 					"datums": {
@@ -96038,7 +96907,8 @@
 						"square": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanStartScope": {
 					"datums": {
@@ -96069,7 +96939,14 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"FanStartStep": {
 					"datums": {
@@ -96100,7 +96977,14 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"FanStep": {
 					"datums": {
@@ -96137,7 +97021,19 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"fan_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"FanSweepFinishOutput": {
 					"datums": {
@@ -96156,7 +97052,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanSweepInput": {
 					"datums": {
@@ -96182,7 +97079,14 @@
 						"scope": "many",
 						"sweep": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"fan_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"FanWantedFinishOutput": {
 					"datums": {
@@ -96201,7 +97105,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanWantedInput": {
 					"datums": {
@@ -96233,7 +97138,14 @@
 						"scope": "many",
 						"size": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"fan_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"FanWantedKey": {
 					"datums": {
@@ -96253,7 +97165,8 @@
 						"batchDigest": "many",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"FanWithin": {
 					"datums": {
@@ -96284,7 +97197,14 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"fan_child_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"Heard": {
 					"datums": {
@@ -96303,7 +97223,8 @@
 						"answered": "few",
 						"key": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"Item": {
 					"datums": {
@@ -96328,7 +97249,19 @@
 						"n": "many",
 						"seq": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"feed": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"Order": {
 					"datums": {
@@ -96347,7 +97280,14 @@
 						"feed": "few",
 						"order": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"feed": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"Passage": {
 					"datums": {
@@ -96372,7 +97312,8 @@
 						"passage": "many",
 						"topic": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryAdmitted": {
 					"datums": {
@@ -96391,7 +97332,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryBrittleInput": {
 					"datums": {
@@ -96411,7 +97353,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryBrittleOutput": {
 					"datums": {
@@ -96431,7 +97374,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryClaim": {
 					"datums": {
@@ -96474,7 +97418,19 @@
 						"step": "many",
 						"until": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"RetryDone": {
 					"datums": {
@@ -96493,7 +97449,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryEnded": {
 					"datums": {
@@ -96518,7 +97475,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"RetryExhausted": {
 					"datums": {
@@ -96537,7 +97501,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryFailed": {
 					"datums": {
@@ -96556,7 +97521,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryFenced": {
 					"datums": {
@@ -96581,7 +97547,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"RetryFinish": {
 					"datums": {
@@ -96606,7 +97579,8 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryHeld": {
 					"datums": {
@@ -96631,7 +97605,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"RetryLaddersFinishOutput": {
 					"datums": {
@@ -96650,7 +97631,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryLaddersInput": {
 					"datums": {
@@ -96677,7 +97659,14 @@
 						"scope": "many",
 						"steadfast": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"retry_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"RetryPatientInput": {
 					"datums": {
@@ -96697,7 +97686,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryPatientOutput": {
 					"datums": {
@@ -96717,7 +97707,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryPaused": {
 					"datums": {
@@ -96742,7 +97733,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"retry_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"RetryPoliteInput": {
 					"datums": {
@@ -96762,7 +97765,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryPoliteOutput": {
 					"datums": {
@@ -96782,7 +97786,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryRefusal": {
 					"datums": {
@@ -96802,7 +97807,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryRequestedWith": {
 					"datums": {
@@ -96827,7 +97833,8 @@
 						"input": "many",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryResult": {
 					"datums": {
@@ -96852,7 +97859,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"retry_outcome": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"RetryResumed": {
 					"datums": {
@@ -96871,7 +97885,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"retry_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"RetryRetry": {
 					"datums": {
@@ -96908,7 +97934,24 @@
 						"step": "many",
 						"why": "few"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"retry_retry_why": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"RetryRoot": {
 					"datums": {
@@ -96934,7 +97977,19 @@
 						"kind": "few",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"retry_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"RetryScope": {
 					"datums": {
@@ -96953,7 +98008,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryServed": {
 					"datums": {
@@ -96978,7 +98034,14 @@
 						"deployment": "many",
 						"environment": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"RetrySkipped": {
 					"datums": {
@@ -97003,7 +98066,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryStartStep": {
 					"datums": {
@@ -97034,7 +98098,14 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"RetrySteadfastInput": {
 					"datums": {
@@ -97054,7 +98125,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetrySteadfastOutput": {
 					"datums": {
@@ -97074,7 +98146,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryStep": {
 					"datums": {
@@ -97111,7 +98184,19 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"retry_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"RetryThrottledFinishOutput": {
 					"datums": {
@@ -97130,7 +98215,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryThrottledInput": {
 					"datums": {
@@ -97156,7 +98242,14 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"retry_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"RetryUnhurriedFinishOutput": {
 					"datums": {
@@ -97175,7 +98268,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"RetryUnhurriedInput": {
 					"datums": {
@@ -97201,7 +98295,14 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"retry_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ReviewAdmitted": {
 					"datums": {
@@ -97220,7 +98321,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewAnalyzeInput": {
 					"datums": {
@@ -97252,7 +98354,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewAnalyzeOutput": {
 					"datums": {
@@ -97277,7 +98380,8 @@
 						"score": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewClaim": {
 					"datums": {
@@ -97332,7 +98436,19 @@
 						"step": "many",
 						"until": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ReviewDone": {
 					"datums": {
@@ -97351,7 +98467,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewEnded": {
 					"datums": {
@@ -97376,7 +98493,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ReviewExhausted": {
 					"datums": {
@@ -97395,7 +98519,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewFailed": {
 					"datums": {
@@ -97414,7 +98539,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewFenced": {
 					"datums": {
@@ -97439,7 +98565,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ReviewFinish": {
 					"datums": {
@@ -97464,7 +98597,8 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewGatherInput": {
 					"datums": {
@@ -97489,7 +98623,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewGatherInputSizes": {
 					"datums": {
@@ -97532,7 +98667,14 @@
 						"step": "many",
 						"value": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ReviewGatherOutput": {
 					"datums": {
@@ -97557,7 +98699,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewHeld": {
 					"datums": {
@@ -97582,7 +98725,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ReviewHold": {
 					"datums": {
@@ -97637,7 +98787,19 @@
 						"seat": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"review_resource": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ReviewPaused": {
 					"datums": {
@@ -97662,7 +98824,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"review_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ReviewQuestionsFinishOutput": {
 					"datums": {
@@ -97693,7 +98867,8 @@
 						"step": "many",
 						"total": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewQuestionsInput": {
 					"datums": {
@@ -97725,7 +98900,8 @@
 						"scope": "many",
 						"size": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewRefusal": {
 					"datums": {
@@ -97745,7 +98921,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewRequestedWith": {
 					"datums": {
@@ -97770,7 +98947,8 @@
 						"input": "many",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewResult": {
 					"datums": {
@@ -97795,7 +98973,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"review_outcome": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ReviewResumed": {
 					"datums": {
@@ -97814,7 +98999,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"review_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ReviewRetry": {
 					"datums": {
@@ -97851,7 +99048,24 @@
 						"step": "many",
 						"why": "few"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"review_retry_why": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ReviewReviewRunFinishOutput": {
 					"datums": {
@@ -97870,7 +99084,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewReviewRunInput": {
 					"datums": {
@@ -97896,7 +99111,14 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"review_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ReviewReviewRunInputSizes": {
 					"datums": {
@@ -97939,7 +99161,14 @@
 						"scope": "many",
 						"value": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ReviewRoot": {
 					"datums": {
@@ -97965,7 +99194,19 @@
 						"kind": "few",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"review_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ReviewSaveInput": {
 					"datums": {
@@ -98003,7 +99244,8 @@
 						"step": "many",
 						"total": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewSaveOutput": {
 					"datums": {
@@ -98028,7 +99270,8 @@
 						"step": "many",
 						"total": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewSaved": {
 					"datums": {
@@ -98059,7 +99302,14 @@
 						"root": "many",
 						"to": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ReviewScope": {
 					"datums": {
@@ -98078,7 +99328,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewServed": {
 					"datums": {
@@ -98103,7 +99354,14 @@
 						"deployment": "many",
 						"environment": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ReviewSkipped": {
 					"datums": {
@@ -98128,7 +99386,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"ReviewSplit": {
 					"datums": {
@@ -98159,7 +99418,14 @@
 						"root": "many",
 						"to": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ReviewStartScope": {
 					"datums": {
@@ -98190,7 +99456,14 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ReviewStartStep": {
 					"datums": {
@@ -98221,7 +99494,14 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"ReviewStep": {
 					"datums": {
@@ -98258,7 +99538,19 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"review_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"ReviewWithin": {
 					"datums": {
@@ -98289,7 +99581,14 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"review_child_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"Reviewed": {
 					"datums": {
@@ -98320,7 +99619,14 @@
 						"review": "many",
 						"total": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"Seen": {
 					"datums": {
@@ -98339,7 +99645,8 @@
 						"learner": "many",
 						"passage": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"Settled": {
 					"datums": {
@@ -98352,7 +99659,8 @@
 					"holds": {
 						"batch": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"Summary": {
 					"datums": {
@@ -98377,7 +99685,14 @@
 						"review": "many",
 						"total": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"SyncAdmitted": {
 					"datums": {
@@ -98396,7 +99711,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncBuildInput": {
 					"datums": {
@@ -98421,7 +99737,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_kcvkiq2rj3": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"SyncBuildOutput": {
 					"datums": {
@@ -98446,7 +99769,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_kcvkiq2rj3": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"SyncClaim": {
 					"datums": {
@@ -98489,7 +99819,19 @@
 						"step": "many",
 						"until": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"SyncCopyInput": {
 					"datums": {
@@ -98515,7 +99857,8 @@
 						"run": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncCopyOutput": {
 					"datums": {
@@ -98540,7 +99883,8 @@
 						"run": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncDone": {
 					"datums": {
@@ -98559,7 +99903,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncEnded": {
 					"datums": {
@@ -98584,7 +99929,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"SyncExclusive": {
 					"datums": {
@@ -98627,7 +99979,24 @@
 						"scope": "many",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"sync_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"SyncExclusiveKey": {
 					"datums": {
@@ -98659,7 +100028,14 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"SyncExhausted": {
 					"datums": {
@@ -98678,7 +100054,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncFailed": {
 					"datums": {
@@ -98697,7 +100074,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncFenced": {
 					"datums": {
@@ -98722,7 +100100,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"SyncFinish": {
 					"datums": {
@@ -98747,7 +100132,8 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncGoldFinishOutput": {
 					"datums": {
@@ -98766,7 +100152,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncGoldInput": {
 					"datums": {
@@ -98797,7 +100184,19 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_kcvkiq2rj3": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"sync_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"SyncHeld": {
 					"datums": {
@@ -98822,7 +100221,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"SyncPaused": {
 					"datums": {
@@ -98847,7 +100253,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"sync_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"SyncRefusal": {
 					"datums": {
@@ -98867,7 +100285,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncReleased": {
 					"datums": {
@@ -98892,7 +100311,19 @@
 						"kind": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"sync_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"SyncRequestedWith": {
 					"datums": {
@@ -98917,7 +100348,8 @@
 						"input": "many",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncResult": {
 					"datums": {
@@ -98942,7 +100374,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"sync_outcome": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"SyncResumed": {
 					"datums": {
@@ -98961,7 +100400,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"sync_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"SyncRetry": {
 					"datums": {
@@ -98998,7 +100449,24 @@
 						"step": "many",
 						"why": "few"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"sync_retry_why": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"SyncRoot": {
 					"datums": {
@@ -99024,7 +100492,19 @@
 						"kind": "few",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"sync_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"SyncScope": {
 					"datums": {
@@ -99043,7 +100523,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncServed": {
 					"datums": {
@@ -99068,7 +100549,14 @@
 						"deployment": "many",
 						"environment": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"SyncSkipped": {
 					"datums": {
@@ -99093,7 +100581,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncStartStep": {
 					"datums": {
@@ -99124,7 +100613,14 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"SyncStep": {
 					"datums": {
@@ -99161,7 +100657,19 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"sync_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"SyncSyncRunFinishOutput": {
 					"datums": {
@@ -99180,7 +100688,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"SyncSyncRunInput": {
 					"datums": {
@@ -99212,7 +100721,14 @@
 						"run": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"sync_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"Tally": {
 					"datums": {
@@ -99237,7 +100753,14 @@
 						"count": "many",
 						"total": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"Want": {
 					"datums": {
@@ -99256,7 +100779,8 @@
 						"batch": "many",
 						"size": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"Weight": {
 					"datums": {
@@ -99275,7 +100799,19 @@
 						"factor": "many",
 						"feed": "few"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"feed": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"WritebackAdmitted": {
 					"datums": {
@@ -99294,7 +100830,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"WritebackClaim": {
 					"datums": {
@@ -99337,7 +100874,19 @@
 						"step": "many",
 						"until": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"WritebackDeliverInput": {
 					"datums": {
@@ -99357,7 +100906,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"WritebackDeliverOutput": {
 					"datums": {
@@ -99377,7 +100927,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"WritebackDone": {
 					"datums": {
@@ -99396,7 +100947,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"WritebackEnded": {
 					"datums": {
@@ -99421,7 +100973,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"WritebackExhausted": {
 					"datums": {
@@ -99440,7 +100999,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"WritebackFailed": {
 					"datums": {
@@ -99459,7 +101019,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"WritebackFenced": {
 					"datums": {
@@ -99484,7 +101045,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"WritebackFinish": {
 					"datums": {
@@ -99509,7 +101077,8 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"WritebackHeld": {
 					"datums": {
@@ -99534,7 +101103,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"WritebackPaused": {
 					"datums": {
@@ -99559,7 +101135,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"writeback_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"WritebackRefusal": {
 					"datums": {
@@ -99579,7 +101167,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"WritebackRequestedWith": {
 					"datums": {
@@ -99604,7 +101193,8 @@
 						"input": "many",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"WritebackResult": {
 					"datums": {
@@ -99629,7 +101219,14 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"writeback_outcome": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"WritebackResumed": {
 					"datums": {
@@ -99648,7 +101245,19 @@
 						"target": "few",
 						"turn": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"writeback_pausable": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"WritebackRetry": {
 					"datums": {
@@ -99685,7 +101294,24 @@
 						"step": "many",
 						"why": "few"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"writeback_retry_why": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"WritebackRoot": {
 					"datums": {
@@ -99711,7 +101337,19 @@
 						"kind": "few",
 						"root": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"writeback_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"WritebackScope": {
 					"datums": {
@@ -99730,7 +101368,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"WritebackServed": {
 					"datums": {
@@ -99755,7 +101394,14 @@
 						"deployment": "many",
 						"environment": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"WritebackSkipped": {
 					"datums": {
@@ -99780,7 +101426,8 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"WritebackStartStep": {
 					"datums": {
@@ -99811,7 +101458,14 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_azhscbpabj": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						}
+					}
 				},
 				"WritebackStep": {
 					"datums": {
@@ -99848,7 +101502,19 @@
 						"scope": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"__domain_gb3yxhowih": {
+							"align": 8,
+							"bytes": 8,
+							"family": "int8"
+						},
+						"writeback_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				},
 				"WritebackWritebackFinishOutput": {
 					"datums": {
@@ -99867,7 +101533,8 @@
 						"root": "many",
 						"step": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {}
 				},
 				"WritebackWritebackInput": {
 					"datums": {
@@ -99893,7 +101560,14 @@
 						"root": "many",
 						"scope": "many"
 					},
-					"stored": false
+					"stored": false,
+					"types": {
+						"writeback_root_kind": {
+							"align": 2,
+							"bytes": 2,
+							"family": "code"
+						}
+					}
 				}
 			}
 		},
@@ -113497,9 +115171,6 @@
 									"law": "__fan_hold_ordered_fan_claim_holds_up5sgwnat3"
 								},
 								{
-									"kind": "access"
-								},
-								{
 									"kind": "law",
 									"law": "__fan_claim_in_fan_step_ql3adukcru"
 								},
@@ -113518,6 +115189,9 @@
 								{
 									"kind": "law",
 									"law": "__fan_live_key_resource_seat_wqkc2jfkpw"
+								},
+								{
+									"kind": "access"
 								}
 							]
 						}
@@ -116493,9 +118167,6 @@
 									"law": "__review_hold_ordered_review_claim_holds_dkdv2y63xg"
 								},
 								{
-									"kind": "access"
-								},
-								{
 									"kind": "law",
 									"law": "__review_claim_in_review_step_bcoimogpjs"
 								},
@@ -116514,6 +118185,9 @@
 								{
 									"kind": "law",
 									"law": "__review_live_key_resource_seat_u3kqty7cdc"
+								},
+								{
+									"kind": "access"
 								}
 							]
 						}
@@ -120423,8 +122097,8 @@
 			"8ea3b3b3430988be5b15247b0255025a6d4f598f8485e1f1284e8d6a9bf1e15f": "6f5ba169462bdb47db4c56bb5fe21d5091867333e4952f2c20b18e8fa085befc"
 		}
 	},
-	"fingerprint": "2a448396137a0f70384940108d76a47b8d1b542bf567a8a99d4c0f65a2cc843a",
-	"format": "10:ae80bcbfbf4cd91a18c923632b61f6cdc4918463ff8cf5dc1288172038380ee1",
+	"fingerprint": "adf7c0f164927bd6dcd70f0093ee16a0552cd26216848379f5d6ca21e317433d",
+	"format": "10:eae3568c796e83204dd4acd8faf0192856d709fcfd94eb692cb0439fb511c32e",
 	"levels": [
 		{
 			"fingerprint": "affd730d07772571e98b908e05c73f8d48398a8e75a0ab5d846602b93217846a",
