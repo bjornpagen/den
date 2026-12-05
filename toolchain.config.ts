@@ -109,12 +109,7 @@ export default toolchain({
 			unstableApiUsage: "Effect's whole Node platform layer is marked unstable"
 		}
 	},
-	exceptions: [
-		{
-			rule: "ts-only-extensions",
-			files: ["packages/den/integration/slice/migrations/slice/served/"]
-		}
-	],
+	exceptions: [],
 	effectFree: [],
 	packs: { grizzle: true },
 	bannedPackages: []
