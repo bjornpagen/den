@@ -438,6 +438,23 @@
 			"use": "equality lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "root"
+				},
+				{
+					"dir": "asc",
+					"expr": "step"
+				}
+			],
+			"method": "btree",
+			"relation": "AssignClaim.attempt",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 6,
 			"keys": [
 				{
@@ -2217,6 +2234,23 @@
 				}
 			],
 			"method": "btree",
+			"relation": "ChainClaim.attempt",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "root"
+				},
+				{
+					"dir": "asc",
+					"expr": "step"
+				}
+			],
+			"method": "btree",
 			"relation": "ChainDone",
 			"role": "access",
 			"use": "key lookup"
@@ -3773,6 +3807,23 @@
 			"use": "equality lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "root"
+				},
+				{
+					"dir": "asc",
+					"expr": "step"
+				}
+			],
+			"method": "btree",
+			"relation": "ClockClaim.attempt",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 4,
 			"keys": [
 				{
@@ -5098,6 +5149,23 @@
 			"relation": "FanClaim",
 			"role": "access",
 			"use": "equality lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "root"
+				},
+				{
+					"dir": "asc",
+					"expr": "step"
+				}
+			],
+			"method": "btree",
+			"relation": "FanClaim.attempt",
+			"role": "access",
+			"use": "key lookup"
 		},
 		{
 			"fixed": 2,
@@ -7071,6 +7139,23 @@
 				}
 			],
 			"method": "btree",
+			"relation": "RetryClaim.attempt",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "root"
+				},
+				{
+					"dir": "asc",
+					"expr": "step"
+				}
+			],
+			"method": "btree",
 			"relation": "RetryDone",
 			"role": "access",
 			"use": "key lookup"
@@ -8677,6 +8762,23 @@
 			"relation": "ReviewClaim",
 			"role": "access",
 			"use": "equality lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "root"
+				},
+				{
+					"dir": "asc",
+					"expr": "step"
+				}
+			],
+			"method": "btree",
+			"relation": "ReviewClaim.attempt",
+			"role": "access",
+			"use": "key lookup"
 		},
 		{
 			"fixed": 2,
@@ -10597,6 +10699,23 @@
 			"use": "equality lookup"
 		},
 		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "root"
+				},
+				{
+					"dir": "asc",
+					"expr": "step"
+				}
+			],
+			"method": "btree",
+			"relation": "SyncClaim.attempt",
+			"role": "access",
+			"use": "key lookup"
+		},
+		{
 			"fixed": 4,
 			"keys": [
 				{
@@ -11871,6 +11990,23 @@
 			"relation": "WritebackClaim",
 			"role": "access",
 			"use": "equality lookup"
+		},
+		{
+			"fixed": 2,
+			"keys": [
+				{
+					"dir": "asc",
+					"expr": "root"
+				},
+				{
+					"dir": "asc",
+					"expr": "step"
+				}
+			],
+			"method": "btree",
+			"relation": "WritebackClaim.attempt",
+			"role": "access",
+			"use": "key lookup"
 		},
 		{
 			"fixed": 3,
@@ -65362,7 +65498,7 @@
 	},
 	"schema": "slice",
 	"schemaName": "Slice",
-	"seal": "f6e757bc0a621b00f9c32cf56005daaf4c5fac09edef74ff2592584f2b0fdfe3",
+	"seal": "bd438775d27d12158a541c32be37a01a93d71b62e2df6b863e6a539813bbd347",
 	"theory": {
 		"laws": {
 			"__assign_admitted_in_assign_scope_k674zmpvkp": {
@@ -85026,6 +85162,23 @@
 					},
 					{
 						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
+							}
+						],
+						"method": "btree",
+						"relation": "AssignClaim.attempt",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
 						"fixed": 6,
 						"keys": [
 							{
@@ -87588,6 +87741,23 @@
 							}
 						],
 						"method": "btree",
+						"relation": "ChainClaim.attempt",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
+							}
+						],
+						"method": "btree",
 						"relation": "ChainDone",
 						"use": "key lookup"
 					},
@@ -89560,6 +89730,23 @@
 						"method": "btree",
 						"relation": "ClockClaim",
 						"use": "equality lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
+							}
+						],
+						"method": "btree",
+						"relation": "ClockClaim.attempt",
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
@@ -92310,6 +92497,23 @@
 						"method": "btree",
 						"relation": "FanClaim",
 						"use": "equality lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
+							}
+						],
+						"method": "btree",
+						"relation": "FanClaim.attempt",
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
@@ -95243,6 +95447,23 @@
 							}
 						],
 						"method": "btree",
+						"relation": "RetryClaim.attempt",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
+							}
+						],
+						"method": "btree",
 						"relation": "RetryDone",
 						"use": "key lookup"
 					},
@@ -98040,6 +98261,23 @@
 							}
 						],
 						"method": "btree",
+						"relation": "ReviewClaim.attempt",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
+							}
+						],
+						"method": "btree",
 						"relation": "ReviewDone",
 						"use": "key lookup"
 					},
@@ -100438,6 +100676,23 @@
 					},
 					{
 						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
+							}
+						],
+						"method": "btree",
+						"relation": "SyncClaim.attempt",
+						"use": "key lookup"
+					},
+					{
+						"derived": false,
 						"fixed": 4,
 						"keys": [
 							{
@@ -102164,6 +102419,23 @@
 						"method": "btree",
 						"relation": "WritebackClaim",
 						"use": "equality lookup"
+					},
+					{
+						"derived": false,
+						"fixed": 2,
+						"keys": [
+							{
+								"dir": "asc",
+								"field": "root"
+							},
+							{
+								"dir": "asc",
+								"field": "step"
+							}
+						],
+						"method": "btree",
+						"relation": "WritebackClaim.attempt",
+						"use": "key lookup"
 					},
 					{
 						"derived": false,
