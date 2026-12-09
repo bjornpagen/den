@@ -47,7 +47,7 @@ export const assignedAmong = 3
 
 /**
  * A page's reads: its feed's weight, the items its feed holds so far, and the weight once more as a tree, the items so
- * far attached under it and each item's page's first item under each, a relation of the records at each path, which den
+ * far attached under it and each item's page's items under each, a relation of the records at each path, which den
  * names.
  */
 export const PageReads = reads(
@@ -89,14 +89,16 @@ export const PageReads = reads(
 								.find({ feed, seq, n })
 						})
 						.attach(
-							"first",
+							"page",
 							(item) =>
 								g
 									.query(SliceBase)
-									.rule((r) =>
-										r.match(Item, { feed: item.feed, seq: item.seq, n: 0n }).find({ n: 0n })
-									),
-							"option"
+									.rule((r) => {
+										const { n } = g.v(Item, "page")
+										return r.match(Item, { feed: item.feed, seq: item.seq, n }).find({ n })
+									})
+									.orderBy(["n", "asc"]),
+							"array"
 						)
 						.orderBy(["seq", "asc"], ["n", "asc"]),
 				"array"

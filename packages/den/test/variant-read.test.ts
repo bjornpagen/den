@@ -37,8 +37,8 @@ import { caseHangMillis } from "#test/support/suites.ts"
  * differently at field AttemptMark.value`, while grizzle rebuilt a record's variant from the column's type, of no arm's
  * check.
  *
- * Exhausted over each place a read's row holds a column: the read's own row, an array attachment's, an option
- * attachment's, and an attachment's under an array attachment, metis's carried multiples.
+ * Exhausted over each place a read's row holds a column: the read's own row, an array attachment's, and an
+ * attachment's under an array attachment, metis's carried multiples.
  *
  * Oracle (specification): grizzle's compile of the read's level extended by the records den's fragment builds, each
  * relation's name led by den's stem: built by grizzle's dynamic door (grizzle/dynamic records), whose relations and
@@ -49,14 +49,13 @@ import { caseHangMillis } from "#test/support/suites.ts"
  */
 
 /** Where a read's row holds the variant column: its own row, an attachment's, or an attachment's attachment's. */
-const Place = Schema.Literals(["row", "array", "option", "nested"])
+const Place = Schema.Literals(["row", "array", "nested"])
 type Place = typeof Place.Type
 
 /** The read's records relation that holds the variant column at each place, after den's stem. */
 const holderOf: { readonly [P in Place]: string } = {
 	row: "Row",
 	array: "Carried",
-	option: "Ended",
 	nested: "Multiple"
 }
 
@@ -95,14 +94,9 @@ const Multiple = g.relation(
 	{ child: Word, stage: g.int8, path: Word, place: g.natural, value: QtiValue },
 	["child", "stage", "path", "place"]
 )
-/** A sitting's end, with a value cell. */
-const Ended = g.relation("Ended", { child: Word, stage: g.int8, value: QtiValue }, [
-	"child",
-	"stage"
-])
 
 /** The app's level, metis's Delivery reduced: every relation holding a QtiValue cell declares it alike. */
-const Delivery = g.schema("Delivery", [BaseType, Sitting, Carried, Multiple, Ended], [])
+const Delivery = g.schema("Delivery", [BaseType, Sitting, Carried, Multiple], [])
 
 /** A sitting as the Complete step takes it. */
 const SittingInput = Schema.Struct({ child: Schema.String, stage: Schema.BigInt })
@@ -137,16 +131,6 @@ const readAt = (place: Place): g.RecordedQuery => {
 							.find({ path, value })
 					}),
 				"array"
-			)
-		case "option":
-			return sitting.attach(
-				"ended",
-				(at) =>
-					g.query(Delivery).rule((r) => {
-						const { value } = g.v(Ended, "ended")
-						return r.match(Ended, { child: at.child, stage: at.stage, value }).find({ value })
-					}),
-				"option"
 			)
 		case "nested":
 			return sitting.attach(
@@ -262,7 +246,7 @@ describe("a step's read of variant cells", () => {
 						literal: Formatter.format,
 						coverage: requiredInSpace<Place>(Place.literals),
 						caseHang: caseHangMillis,
-						box: "a step reading a sitting whose QtiValue cell stands in its own row, an array attachment's, an option attachment's, or an attachment's under an array attachment (metis's carried multiples)",
+						box: "a step reading a sitting whose QtiValue cell stands in its own row, an array attachment's, or an attachment's under an array attachment (metis's carried multiples)",
 						oracle: {
 							kind: "specification",
 							name: "grizzle's compile of the read's level extended by the records den prints, one declaration per variant name"

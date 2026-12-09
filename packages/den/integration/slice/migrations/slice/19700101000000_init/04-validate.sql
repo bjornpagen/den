@@ -16910,29 +16910,29 @@ $$;
 
 REVOKE EXECUTE ON FUNCTION "slice"."__immutable_chain_page_read_earlier_row_r5wq27ktld"() FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__immutable_chain_page_read_tree_first_guqw4isetr"() RETURNS "pg_catalog"."trigger"
-LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
-AS $$
-BEGIN
-  IF TG_OP = 'TRUNCATE'::"pg_catalog"."text" THEN RAISE EXCEPTION 'a TRUNCATE of an immutable relation removes its rows' USING ERRCODE = 'insufficient_privilege'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'declare mutable(ChainPageReadTreeFirst) among the schema''s rules: a closed relation''s facts are never removed'::"pg_catalog"."text"; ELSIF TG_OP = 'DELETE'::"pg_catalog"."text" THEN RAISE EXCEPTION 'a DELETE of an immutable relation removes its row' USING ERRCODE = 'insufficient_privilege'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'declare mutable(ChainPageReadTreeFirst) among the schema''s rules: a closed relation''s facts are never removed'::"pg_catalog"."text"; END IF;
-  IF "pg_catalog"."record_image_ne"((OLD."digest", OLD."at"), (NEW."digest", NEW."at")) THEN RAISE EXCEPTION 'an UPDATE of an immutable relation changes its row' USING ERRCODE = 'insufficient_privilege'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'declare mutable(ChainPageReadTreeFirst) among the schema''s rules, or insert a fact that supersedes it'::"pg_catalog"."text"; END IF;
-  RETURN NEW;
-END
-$$;
-
-REVOKE EXECUTE ON FUNCTION "slice"."__immutable_chain_page_read_tree_first_guqw4isetr"() FROM PUBLIC;
-
 CREATE OR REPLACE FUNCTION "slice"."__immutable_chain_page_read_tree_items_u4ibjvjdaq"() RETURNS "pg_catalog"."trigger"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
 AS $$
 BEGIN
   IF TG_OP = 'TRUNCATE'::"pg_catalog"."text" THEN RAISE EXCEPTION 'a TRUNCATE of an immutable relation removes its rows' USING ERRCODE = 'insufficient_privilege'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'declare mutable(ChainPageReadTreeItems) among the schema''s rules: a closed relation''s facts are never removed'::"pg_catalog"."text"; ELSIF TG_OP = 'DELETE'::"pg_catalog"."text" THEN RAISE EXCEPTION 'a DELETE of an immutable relation removes its row' USING ERRCODE = 'insufficient_privilege'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'declare mutable(ChainPageReadTreeItems) among the schema''s rules: a closed relation''s facts are never removed'::"pg_catalog"."text"; END IF;
-  IF "pg_catalog"."record_image_ne"((OLD."digest", OLD."at", OLD."feed", OLD."seq", OLD."n"), (NEW."digest", NEW."at", NEW."feed", NEW."seq", NEW."n")) THEN RAISE EXCEPTION 'an UPDATE of an immutable relation changes its row' USING ERRCODE = 'insufficient_privilege'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'declare mutable(ChainPageReadTreeItems) among the schema''s rules, or insert a fact that supersedes it'::"pg_catalog"."text"; END IF;
+  IF "pg_catalog"."record_image_ne"((OLD."digest", OLD."at", OLD."feed", OLD."seq", OLD."n", OLD."page"), (NEW."digest", NEW."at", NEW."feed", NEW."seq", NEW."n", NEW."page")) THEN RAISE EXCEPTION 'an UPDATE of an immutable relation changes its row' USING ERRCODE = 'insufficient_privilege'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'declare mutable(ChainPageReadTreeItems) among the schema''s rules, or insert a fact that supersedes it'::"pg_catalog"."text"; END IF;
   RETURN NEW;
 END
 $$;
 
 REVOKE EXECUTE ON FUNCTION "slice"."__immutable_chain_page_read_tree_items_u4ibjvjdaq"() FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION "slice"."__immutable_chain_page_read_tree_page_l3xj4mz3jd"() RETURNS "pg_catalog"."trigger"
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
+AS $$
+BEGIN
+  IF TG_OP = 'TRUNCATE'::"pg_catalog"."text" THEN RAISE EXCEPTION 'a TRUNCATE of an immutable relation removes its rows' USING ERRCODE = 'insufficient_privilege'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'declare mutable(ChainPageReadTreePage) among the schema''s rules: a closed relation''s facts are never removed'::"pg_catalog"."text"; ELSIF TG_OP = 'DELETE'::"pg_catalog"."text" THEN RAISE EXCEPTION 'a DELETE of an immutable relation removes its row' USING ERRCODE = 'insufficient_privilege'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'declare mutable(ChainPageReadTreePage) among the schema''s rules: a closed relation''s facts are never removed'::"pg_catalog"."text"; END IF;
+  IF "pg_catalog"."record_image_ne"((OLD."digest", OLD."at", OLD."at_2", OLD."n"), (NEW."digest", NEW."at", NEW."at_2", NEW."n")) THEN RAISE EXCEPTION 'an UPDATE of an immutable relation changes its row' USING ERRCODE = 'insufficient_privilege'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'declare mutable(ChainPageReadTreePage) among the schema''s rules, or insert a fact that supersedes it'::"pg_catalog"."text"; END IF;
+  RETURN NEW;
+END
+$$;
+
+REVOKE EXECUTE ON FUNCTION "slice"."__immutable_chain_page_read_tree_page_l3xj4mz3jd"() FROM PUBLIC;
 
 CREATE OR REPLACE FUNCTION "slice"."__immutable_chain_page_read_tree_row_t4zlff325i"() RETURNS "pg_catalog"."trigger"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
@@ -18131,20 +18131,20 @@ CREATE TRIGGER "__immutable_truncate"
   FOR EACH STATEMENT EXECUTE FUNCTION "slice"."__immutable_chain_page_read_earlier_row_r5wq27ktld"();
 
 CREATE TRIGGER "__immutable"
-  BEFORE UPDATE OR DELETE ON "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m"
-  FOR EACH ROW EXECUTE FUNCTION "slice"."__immutable_chain_page_read_tree_first_guqw4isetr"();
-
-CREATE TRIGGER "__immutable_truncate"
-  BEFORE TRUNCATE ON "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m"
-  FOR EACH STATEMENT EXECUTE FUNCTION "slice"."__immutable_chain_page_read_tree_first_guqw4isetr"();
-
-CREATE TRIGGER "__immutable"
   BEFORE UPDATE OR DELETE ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"
   FOR EACH ROW EXECUTE FUNCTION "slice"."__immutable_chain_page_read_tree_items_u4ibjvjdaq"();
 
 CREATE TRIGGER "__immutable_truncate"
   BEFORE TRUNCATE ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"
   FOR EACH STATEMENT EXECUTE FUNCTION "slice"."__immutable_chain_page_read_tree_items_u4ibjvjdaq"();
+
+CREATE TRIGGER "__immutable"
+  BEFORE UPDATE OR DELETE ON "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2"
+  FOR EACH ROW EXECUTE FUNCTION "slice"."__immutable_chain_page_read_tree_page_l3xj4mz3jd"();
+
+CREATE TRIGGER "__immutable_truncate"
+  BEFORE TRUNCATE ON "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2"
+  FOR EACH STATEMENT EXECUTE FUNCTION "slice"."__immutable_chain_page_read_tree_page_l3xj4mz3jd"();
 
 CREATE TRIGGER "__immutable"
   BEFORE UPDATE OR DELETE ON "slice_den"."__chain_page_read_tree_nd6esoa3d3"
@@ -20734,9 +20734,9 @@ COMMENT ON FUNCTION "slice"."__immutable_built_g3a2modfhy"() IS 'immutability gu
 
 COMMENT ON FUNCTION "slice"."__immutable_chain_page_read_earlier_row_r5wq27ktld"() IS 'immutability guard of ChainPageReadEarlierRow';
 
-COMMENT ON FUNCTION "slice"."__immutable_chain_page_read_tree_first_guqw4isetr"() IS 'immutability guard of ChainPageReadTreeFirst';
-
 COMMENT ON FUNCTION "slice"."__immutable_chain_page_read_tree_items_u4ibjvjdaq"() IS 'immutability guard of ChainPageReadTreeItems';
+
+COMMENT ON FUNCTION "slice"."__immutable_chain_page_read_tree_page_l3xj4mz3jd"() IS 'immutability guard of ChainPageReadTreePage';
 
 COMMENT ON FUNCTION "slice"."__immutable_chain_page_read_tree_row_t4zlff325i"() IS 'immutability guard of ChainPageReadTreeRow';
 

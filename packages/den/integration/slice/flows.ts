@@ -108,7 +108,7 @@ const PageRead = Schema.Struct({
  * next. It reads its feed's items so far beside the weight, as each turn of a conversation reads its thread, and counts
  * them. Its items are the app's rows, committed with its result and the rows it read: each a reference to a row its
  * root records once, so the feed's items, which every later page reads again, are stored once each. It reads the
- * weight once more as a tree, the items so far attached under it and each item's page's first item under each, so each
+ * weight once more as a tree, the items so far attached under it and each item's page's items under each, so each
  * page's tree is a row of its own, recorded with every row its attachments delivered.
  */
 const Page = step(

@@ -1789,23 +1789,33 @@ CREATE TABLE "slice_den"."__chain_page_read_tree_mt76djloc5" (
   CONSTRAINT "__chain_page_read_tree_pk_yi4lj5ou7f" PRIMARY KEY ("root", "step", "ordinal")
 );
 
-CREATE TABLE "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" (
-  "digest" "slice"."__sha256" NOT NULL,
-  "at" "slice"."__domain_azhscbpabj" NOT NULL,
-  CONSTRAINT "__chain_page_read_tree_first_pk_elrx4yzmnb" PRIMARY KEY ("digest", "at")
-);
-
 CREATE TABLE "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" (
   "digest" "slice"."__sha256" NOT NULL,
   "at" "slice"."__domain_azhscbpabj" NOT NULL,
   "feed" "slice"."feed" NOT NULL,
   "seq" bigint NOT NULL,
   "n" "slice"."__domain_azhscbpabj" NOT NULL,
+  "page" "slice"."__domain_azhscbpabj" NOT NULL,
   "__next_items_5tl7oia6yv" bigint NOT NULL,
+  "__digest_ecbot2qmdp" "pg_catalog"."bytea" GENERATED ALWAYS AS (CASE WHEN "page" > 0::bigint THEN "digest" END) STORED,
   "__pred_at_xktcobhsti" bigint GENERATED ALWAYS AS (CASE WHEN "at" > 0::bigint THEN "at"::numeric - (1::bigint)::numeric END) STORED,
+  "__pred_page_iym2ugxyuh" bigint GENERATED ALWAYS AS (CASE WHEN "page" > 0::bigint THEN "page"::numeric - (1::bigint)::numeric END) STORED,
   CONSTRAINT "__chain_page_read_tree_items_pk_fay3dxulye" PRIMARY KEY ("digest", "at"),
   CONSTRAINT "__chain_page_read_tree_items_key_digest_at_next_fzbc5t6qus" UNIQUE NULLS DISTINCT ("digest", "at", "__next_items_5tl7oia6yv"),
-  CONSTRAINT "__chain_page_read_tree_items_key_digest_pred_at_ipnjzk4wne" UNIQUE NULLS DISTINCT ("digest", "__pred_at_xktcobhsti")
+  CONSTRAINT "__chain_page_read_tree_items_key_digest_pred_at_ipnjzk4wne" UNIQUE NULLS DISTINCT ("digest", "__pred_at_xktcobhsti"),
+  CONSTRAINT "__chain_page_read_tree_items_key_digest_at_yznpcdzuxe" UNIQUE NULLS DISTINCT ("__digest_ecbot2qmdp", "at")
+);
+
+CREATE TABLE "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2" (
+  "digest" "slice"."__sha256" NOT NULL,
+  "at" "slice"."__domain_azhscbpabj" NOT NULL,
+  "at_2" "slice"."__domain_azhscbpabj" NOT NULL,
+  "n" "slice"."__domain_azhscbpabj" NOT NULL,
+  "__next_page_yi2zwucp4h" bigint NOT NULL,
+  "__pred_at_2_pcoygrjc6q" bigint GENERATED ALWAYS AS (CASE WHEN "at_2" > 0::bigint THEN "at_2"::numeric - (1::bigint)::numeric END) STORED,
+  CONSTRAINT "__chain_page_read_tree_page_pk_nlpbjfhyen" PRIMARY KEY ("digest", "at", "at_2"),
+  CONSTRAINT "__chain_page_read_tree_page_key_digest_at_at_2_next_sjqq3bv5df" UNIQUE NULLS DISTINCT ("digest", "at", "at_2", "__next_page_yi2zwucp4h"),
+  CONSTRAINT "__chain_page_read_tree_page_key_digest_at_pred_at_2_gtnbpoapj7" UNIQUE NULLS DISTINCT ("digest", "at", "__pred_at_2_pcoygrjc6q")
 );
 
 CREATE TABLE "slice_den"."__chain_page_read_tree_nd6esoa3d3" (
@@ -2644,11 +2654,14 @@ ALTER TABLE "slice_den"."__chain_page_read_earlier_33grnly7mg" ADD CONSTRAINT "_
 
 ALTER TABLE "slice_den"."__chain_page_read_tree_mt76djloc5" ADD CONSTRAINT "__chain_page_read_tree_fk_digest_cz6fzlmtk4" FOREIGN KEY ("digest") REFERENCES "slice_den"."__chain_page_read_tree_nd6esoa3d3" ("digest") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
-ALTER TABLE "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" ADD CONSTRAINT "__chain_page_read_tree_first_fk_digest_at_mxnolu45np" FOREIGN KEY ("digest", "at") REFERENCES "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
-
 ALTER TABLE "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"
   ADD CONSTRAINT "__chain_page_read_tree_items_fk_digest_myuh5xjhli" FOREIGN KEY ("digest") REFERENCES "slice_den"."__chain_page_read_tree_nd6esoa3d3" ("__digest_7nxtpg25rz") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED,
+  ADD CONSTRAINT "__chain_page_read_tree_items_fk_digest_at_pred_page_dtn2axvs4x" FOREIGN KEY ("digest", "at", "__pred_page_iym2ugxyuh", "__pred_page_iym2ugxyuh") REFERENCES "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2" ("digest", "at", "at_2", "__next_page_yi2zwucp4h") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED,
   ADD CONSTRAINT "__chain_page_read_tree_items_fk_digest_pred_at_at_ezqrnfzxva" FOREIGN KEY ("digest", "__pred_at_xktcobhsti", "at") REFERENCES "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at", "__next_items_5tl7oia6yv") MATCH SIMPLE;
+
+ALTER TABLE "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2"
+  ADD CONSTRAINT "__chain_page_read_tree_page_fk_digest_at_n47wotrwnz" FOREIGN KEY ("digest", "at") REFERENCES "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("__digest_ecbot2qmdp", "at") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED,
+  ADD CONSTRAINT "__chain_page_read_tree_page_fk_digest_at_pred_at_2_ow4hdlf2rd" FOREIGN KEY ("digest", "at", "__pred_at_2_pcoygrjc6q", "at_2") REFERENCES "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2" ("digest", "at", "at_2", "__next_page_yi2zwucp4h") MATCH SIMPLE;
 
 ALTER TABLE "slice_den"."__chain_page_read_tree_nd6esoa3d3" ADD CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_te532yfbhd" FOREIGN KEY ("digest", "__pred_items_3qltx5cx27", "__pred_items_3qltx5cx27") REFERENCES "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at", "__next_items_5tl7oia6yv") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
@@ -3326,13 +3339,13 @@ COMMENT ON TABLE "slice_den"."__chain_page_read_tree_mt76djloc5" IS 'relation Ch
 
 COMMENT ON CONSTRAINT "__chain_page_read_tree_pk_yi4lj5ou7f" ON "slice_den"."__chain_page_read_tree_mt76djloc5" IS 'primary key of ChainPageReadTree';
 
-COMMENT ON TABLE "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" IS 'relation ChainPageReadTreeFirst';
-
-COMMENT ON CONSTRAINT "__chain_page_read_tree_first_pk_elrx4yzmnb" ON "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" IS 'primary key of ChainPageReadTreeFirst';
-
 COMMENT ON TABLE "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'relation ChainPageReadTreeItems';
 
 COMMENT ON CONSTRAINT "__chain_page_read_tree_items_pk_fay3dxulye" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'primary key of ChainPageReadTreeItems';
+
+COMMENT ON TABLE "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2" IS 'relation ChainPageReadTreePage';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_page_pk_nlpbjfhyen" ON "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2" IS 'primary key of ChainPageReadTreePage';
 
 COMMENT ON TABLE "slice_den"."__chain_page_read_tree_nd6esoa3d3" IS 'relation ChainPageReadTreeRow';
 
@@ -3706,7 +3719,15 @@ COMMENT ON COLUMN "slice_den"."__chain_ordered_input_tlj4ihbubo"."__tag_kind_ord
 
 COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"."__next_items_5tl7oia6yv" IS 'the successor of the family ChainPageReadTreeRow.items';
 
+COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"."__digest_ecbot2qmdp" IS 'digest where Logic.gt(page, 0n)';
+
 COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"."__pred_at_xktcobhsti" IS 'pred(at)';
+
+COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"."__pred_page_iym2ugxyuh" IS 'pred(page)';
+
+COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2"."__next_page_yi2zwucp4h" IS 'the successor of the family ChainPageReadTreeItems.page';
+
+COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2"."__pred_at_2_pcoygrjc6q" IS 'pred(at2)';
 
 COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_nd6esoa3d3"."__digest_7nxtpg25rz" IS 'digest where Logic.gt(items, 0n)';
 
@@ -3755,6 +3776,12 @@ COMMENT ON CONSTRAINT "__review_hold_key_root_step_attempt_pred_at_adiit7mrkk" O
 COMMENT ON CONSTRAINT "__chain_page_read_tree_items_key_digest_at_next_fzbc5t6qus" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'key ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
 
 COMMENT ON CONSTRAINT "__chain_page_read_tree_items_key_digest_pred_at_ipnjzk4wne" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'key ChainPageReadTreeItems(digest, pred(at))';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_items_key_digest_at_yznpcdzuxe" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'key ChainPageReadTreeItems(digest where Logic.gt(page, 0n), at)';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_page_key_digest_at_at_2_next_sjqq3bv5df" ON "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2" IS 'key ChainPageReadTreePage(digest, at, at2, the successor of the family ChainPageReadTreeItems.page)';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_page_key_digest_at_pred_at_2_gtnbpoapj7" ON "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2" IS 'key ChainPageReadTreePage(digest, at, pred(at2))';
 
 COMMENT ON CONSTRAINT "__chain_page_read_tree_row_key_digest_e3kzriq3cu" ON "slice_den"."__chain_page_read_tree_nd6esoa3d3" IS 'key ChainPageReadTreeRow(digest where Logic.gt(items, 0n))';
 
@@ -3912,11 +3939,15 @@ COMMENT ON CONSTRAINT "__chain_page_read_earlier_fk_digest_draxd5jrld" ON "slice
 
 COMMENT ON CONSTRAINT "__chain_page_read_tree_fk_digest_cz6fzlmtk4" ON "slice_den"."__chain_page_read_tree_mt76djloc5" IS 'foreign key ChainPageReadTree(digest) to ChainPageReadTreeRow(digest)';
 
-COMMENT ON CONSTRAINT "__chain_page_read_tree_first_fk_digest_at_mxnolu45np" ON "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" IS 'foreign key ChainPageReadTreeFirst(digest, at) to ChainPageReadTreeItems(digest, at)';
-
 COMMENT ON CONSTRAINT "__chain_page_read_tree_items_fk_digest_myuh5xjhli" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'foreign key ChainPageReadTreeItems(digest) to ChainPageReadTreeRow(digest where Logic.gt(items, 0n))';
 
+COMMENT ON CONSTRAINT "__chain_page_read_tree_items_fk_digest_at_pred_page_dtn2axvs4x" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'foreign key ChainPageReadTreeItems(digest, at, pred(page), pred(page)) to ChainPageReadTreePage(digest, at, at2, the successor of the family ChainPageReadTreeItems.page)';
+
 COMMENT ON CONSTRAINT "__chain_page_read_tree_items_fk_digest_pred_at_at_ezqrnfzxva" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'foreign key ChainPageReadTreeItems(digest, pred(at), at) to ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_page_fk_digest_at_n47wotrwnz" ON "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2" IS 'foreign key ChainPageReadTreePage(digest, at) to ChainPageReadTreeItems(digest where Logic.gt(page, 0n), at)';
+
+COMMENT ON CONSTRAINT "__chain_page_read_tree_page_fk_digest_at_pred_at_2_ow4hdlf2rd" ON "slice_den"."__chain_page_read_tree_items_page_gzm435l6m2" IS 'foreign key ChainPageReadTreePage(digest, at, pred(at2), at2) to ChainPageReadTreePage(digest, at, at2, the successor of the family ChainPageReadTreeItems.page)';
 
 COMMENT ON CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_te532yfbhd" ON "slice_den"."__chain_page_read_tree_nd6esoa3d3" IS 'foreign key ChainPageReadTreeRow(digest, pred(items), pred(items)) to ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
 
