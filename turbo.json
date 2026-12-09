@@ -3,7 +3,7 @@
 	"agentGuidance": false,
 	"concurrency": "100%",
 	"globalDependencies": ["tsconfig.json", "tsconfig.base.json", "oxlint.config.ts"],
-	"globalEnv": ["NODE_ENV"],
+	"globalEnv": ["NODE_ENV", "TOOLCHAIN_SUBMODULES"],
 	"globalPassThroughEnv": [
 		"TMPDIR",
 		"NODE_OPTIONS",
