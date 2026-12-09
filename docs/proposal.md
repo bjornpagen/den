@@ -83,7 +83,7 @@ The QTI chain, as an illustration of shape only:
 
 ```ts
 const Page = step("QtiPage", { input: PageInput, output: PageRead, error: QtiRefused, retry: untilSettled }, readPage)
-const Next = edge(Page, Page, (page, read) => Option.map(read.next, (after) => ({ ...page, seq: page.seq + 1n, after })))
+const Next = edge(Page, Page, (page, read) => read.next._tag === "Next" ? [{ ...page, seq: page.seq + 1n, from: { _tag: "After", cursor: read.next.cursor } }] : [])
 const Read = scope("QtiRead", { input: Window, exclusive: (w) => w.collection, window: utcHours(7, 13), start: (w) => [Page.first(w)], finish: moveFrontier })
 const Nightly = root("QtiNightly", { trigger: schedule("0 7 * * *"), start: () => COLLECTIONS.map(Read.of) })
 export const qtiFlow = flow("qti", { writes: Loader, kinds: [Page, Read, Nightly], edges: [Next] })
@@ -124,8 +124,8 @@ export const Worker = login(App, "worker", [AppRole, ...qtiPrograms.roles])
 
 ## 6. The graph as relations
 
-Generated into the app's schema under the flow's prefix; every optional thing is its own relation, never a nullable
-column. Generic, per flow: `Lane`, `Slot`, `Paused`, `Window`, `Root` (trigger, idempotency key), `Scope` (kind,
+Generated into the app's schema under the flow's prefix; a value that may be absent is a variant of its own, never a
+nullable column or an Option. Generic, per flow: `Lane`, `Slot`, `Paused`, `Window`, `Root` (trigger, idempotency key), `Scope` (kind,
 spawning step), `Step` (kind, owning scope), `Claim` (step, attempt, slot, until), `Finished`, `Failed`, `Stopped`,
 `Retry`. Per declared kind: a typed input and output relation per step kind, a typed error relation, and one edge
 relation per edge kind with a foreign key on each side.
@@ -133,7 +133,7 @@ relation per edge kind with a foreign key on each side.
 - **Identity is derived:** a step's key is (parent step, edge kind, ordinal), a root's (trigger, idempotency key), so a
   step run twice spawns onto the same keys, which grizzle reads as no change.
 - **Types from Effect Schema:** Struct to relation, literal union to closed relation, tagged union to a header with a
-  table per variant, Option to a row that may be missing, Array to an ordered family, brand to contract, recursive to
+  table per variant (absence among its variants, by name), Array to an ordered family, brand to contract, recursive to
   tree; `Unknown`, `Any` and function refinements are refused.
 - **Edges are foreign keys.** "This scope is done" is a read-only query and a key race on the finish, sound because
   only a child's own result, committed in the same call, can add a sibling.

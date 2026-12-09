@@ -56,7 +56,7 @@ import { caseHangMillis } from "#test/support/suites.ts"
  * den's naming door (lower/names.ts): every name den gives grizzle stays readable, the schema type's key and its row
  * maps', which apps name in source: a flow's singletons `<P><Word>`, declared, refused at den's door, naming the flow,
  * where they cannot fit; every other relation and roster name den composes from a flow's names (`<P><Step>Input`, an
- * option's `<Relation><Field>`, an edge's `<P><Edge>`, a read's `<P><Step>Read<Read>`), of any length, held by grizzle's
+ * array's `<Relation><Field>`, an edge's `<P><Edge>`, a read's `<P><Step>Read<Read>`), of any length, held by grizzle's
  * derived naming, its every identifier hashed, so no nesting and no length of a flow's names carries a PostgreSQL
  * identifier past 63 bytes; two identities whose readable names meet are refused by den's census; and a read's records
  * take the names grizzle derives, readable, their identifiers hashed too.
@@ -156,7 +156,7 @@ const box = [nodes(), deep1, deep2, deep3, deep4, deep5, deep6, citedWithScans] 
 
 /**
  * The words a name is drawn of: den's own words among them, so a flow's names compose into the names den composes (an
- * edge named as a step's input's option), and long ones, so a name runs past PostgreSQL's bytes.
+ * edge named as a step's input's array), and long ones, so a name runs past PostgreSQL's bytes.
  */
 const words = [
 	"Page",
@@ -179,7 +179,7 @@ const pascal = (most: number): Gen<string> =>
 const camel = (most: number): Gen<string> => map(pascal(most), Str.uncapitalize)
 
 /** What a drawn input field holds. */
-const Form = Schema.Literals(["text", "finite", "literals", "option", "array", "union"])
+const Form = Schema.Literals(["text", "finite", "literals", "array", "union"])
 type Form = typeof Form.Type
 
 /** A drawn flow: its name, its steps' names and fields, the first step's reads by their box index, and an edge's name. */
@@ -200,8 +200,6 @@ const fieldOf = (form: Form) => {
 			return Schema.Finite
 		case "literals":
 			return Schema.Literals(["low", "high"])
-		case "option":
-			return Schema.Option(Schema.String)
 		case "array":
 			return Schema.Array(Schema.BigInt)
 		case "union":

@@ -47,7 +47,7 @@ import { caseHangMillis } from "#test/support/suites.ts"
  * - Decoding reads a value of the base and holds it to the contract: a value inside it decodes as itself, minted under
  *   the contract's key, and encodes back to the base as itself; a value outside it is refused at decode with the mint's own issue, grizzle's
  *   InvalidValue naming the type: "a value outside SittingKey" below zero and "no value of SittingKey (...)" past int8.
- * - Lowering types the field's column by the contract itself, wherever a value holds it (a column, an Option's value, an
+ * - Lowering types the field's column by the contract itself, wherever a value holds it (a column, an
  *   array's element or a field of its structs, a tagged union's variant's field): the fragment imports the contract
  *   from the placement's contracts module under its name and declares the column by it, so PostgreSQL holds every value
  *   den stores to the contract's domain and grizzle's column delivers the contract's host type back into the step's
@@ -140,24 +140,16 @@ const bigintGen: Gen<bigint> = (source) => {
 	return (negative ? -1n : 1n) * 2n ** BigInt(exponent) + BigInt(offset)
 }
 
-/** The places a value holds a column: a column, an Option's value, an array's element, a struct's in an array, a variant's. */
-type Place = "column" | "option" | "array" | "structs" | "variant"
+/** The places a value holds a column: a column, an array's element, a struct's in an array, a variant's. */
+type Place = "column" | "array" | "structs" | "variant"
 
-const places = [
-	"column",
-	"option",
-	"array",
-	"structs",
-	"variant"
-] as const satisfies ReadonlyArray<Place>
+const places = ["column", "array", "structs", "variant"] as const satisfies ReadonlyArray<Place>
 
 /** A step's output holding a sitting's stage at `place`, every place a value holds a column. */
 const outputAt = (place: Place) => {
 	switch (place) {
 		case "column":
 			return Schema.Struct({ stage: Stage })
-		case "option":
-			return Schema.Struct({ stage: Schema.Option(Stage) })
 		case "array":
 			return Schema.Struct({ stage: Schema.Array(Stage) })
 		case "structs":

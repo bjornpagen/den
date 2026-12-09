@@ -17,7 +17,7 @@ constants with their evidence beside the code they bound (`src/runtime/turn.ts`,
 | `src/transport.ts` | the wake contract: `Wake`, a step's attempt, a scope's admission or a period's census, its keys grizzle's `Sha256`; on a wire `WireWakeSchema`, each key its hex, written by `wireOf` and parsed once by `wakeOf`; `idempotencyKey` (the wake's text and its cause's); `Transport`, a `Context.Service` whose `send` never fails; the in-process transport over an unbounded `Queue` |
 | `src/algebra/kinds.ts` | `lane` (width, window, pause, ceiling of attempts), `step`, `awaiting`, `scope`, `root`, `edge`, `writes`; a step's reads, `reads(query, records, params)`, one grizzle query of the app role, a record of named queries, its parameters from the step's input, each name's rows recorded by its record, taken in one statement; the facts a step awaits (`awaitFact`); what it uses, each a `resource`, a seat of which it holds while it runs, or a `pauseHandle`, a target of the flow's pauses with no seats; whether it is tried again after a spent attempt and waits on its source (`untilSettled` or `none`); spawns typed by their kind (`Page.of(input)`); bodies `(input, found) → Effect<{ output, writes }, E, R>`, `found` each read's rows by its name; `Refused` |
 | `src/algebra/flow.ts` | `flow(name, { lanes, kinds, edges })` and its declaration-time checks (below) |
-| `src/lower/schema.ts` | Effect Schema to relations: columns of `String`, `BigInt`, `Finite` (double precision, held finite by a row check), `Boolean`, a literal union of texts (a roster) or a brand of one (a contract); an `Option` of a column (a relation of its own); an `Array` of columns or of structs of them (an ordered family keyed by owner and a gap-free ordinal from 0); a `TaggedUnion` of structs of columns (its tag a roster column of the owner's row, a relation per variant holding a row exactly where the tag names it); anything else, a refinement by a check included, `Refused` |
+| `src/lower/schema.ts` | Effect Schema to relations: columns of `String`, `BigInt`, `Finite` (double precision, held finite by a row check), `Boolean`, a literal union of texts (a roster) or a brand of one (a contract); an `Array` of columns or of structs of them (an ordered family keyed by owner and a gap-free ordinal from 0); a `TaggedUnion` of structs of columns (its tag a roster column of the owner's row, a relation per variant holding a row exactly where the tag names it); anything else, a refinement by a check included, `Refused` |
 | `src/lower/fragment.ts` | a flow to its fragment as data (`Lowered`): rosters, contracts, relations, laws, and the kinds, joins and edges the printer reads |
 | `src/lower/print.ts`, `generate.ts` | the fragment, the programs and the binding printed as three TypeScript modules the app commits (`den generate`) |
 | `src/lower/merge.ts` | den's clash check: the app's relations and a fragment merged, a shared name refused |
@@ -65,7 +65,7 @@ ordinal; `PWithin` and `PStartScope` only where the flow declares a child scope)
 (scope → its finish step, the finish's key race), `PClaim` (step, its stamped attempt, until, and its holds' count), `PHold` (a claim's seats, its ordered family), `PEnded` (an attempt's end), `PResult` (one per step,
 done or failed), `PHeld` (the attempt whose commit holds the result), `PRefusal` (the law's id), `PExhausted` (a step
 failed by its ladder's end, at the attempt `PHeld` names); per step kind `PKInput` and `PKOutput` (and `PKError` for a
-typed error), per join `PJInput`, per finish `PJFinishError`, per Option field a relation of its own, per declared read
+typed error), per join `PJInput`, per finish `PJFinishError`, per declared read
 `PKNRow` (each row the read named N found, once per root, keyed by the digest of its record) and `PKNRead` (the
 step's references to them: step, ordinal, digest), and per edge kind `PE` (from,
 ordinal, to). Every law is a key, a native containment or a row check: a claim's attempt is its place among its step's
@@ -221,7 +221,7 @@ output into `select(PResult, outcome = done)`) certifies.
 
 Every case is a search on `@bjornpagen/testing`. Unit (`pnpm test`): the wake contract (decode ∘ encode = id, and a key names
 one wake), the flow's declaration checks (exhausted, one fault at a time), derived identity, and lowering (every name
-prefixed, every law over the fragment's own relations, an Option a relation of its own, the merge refusing a clash).
+prefixed, every law over the fragment's own relations, the merge refusing a clash).
 
 ## What wave 2 builds next
 

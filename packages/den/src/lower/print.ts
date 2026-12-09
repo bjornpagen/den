@@ -1567,11 +1567,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	]
 	const denValueReads = (v: ValueIR) => {
 		Arr.forEach(
-			[
-				v.relation,
-				...Arr.map(v.sidecars, (side) => side.relation),
-				...Arr.flatMap(v.unions, (u) => Arr.map(u.variants, (vr) => vr.relation))
-			],
+			[v.relation, ...Arr.flatMap(v.unions, (u) => Arr.map(u.variants, (vr) => vr.relation))],
 			(rel) => denPrograms.push([n.program(`Read${rel}`), ownedBy(l, n.graph, rel, v.owner)])
 		)
 		Arr.forEach(v.families, (f) =>
@@ -1670,14 +1666,6 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 						label
 					)
 				],
-				...Arr.map(
-					value.sidecars,
-					(side) =>
-						[
-							n.program(`${stem}${Str.capitalize(side.column.name)}`),
-							ownedRows(side.relation, value.owner, ["value"], "part")
-						] as const
-				),
 				...Arr.map(
 					value.families,
 					(f) =>
@@ -1929,10 +1917,6 @@ const factRowsOf = (
 			...Arr.map(v.unions, (u) => `${u.field.name}: ${x}.${u.field.name}._tag`)
 		])} }]`
 	],
-	...Arr.map(v.sidecars, (s): readonly [string, string] => [
-		s.relation,
-		`${x}.${s.column.name}.pipe(Option.map((value) => ({ ${v.owner}: ${key}, root: ${root}, value: ${hostValue(s.column.type, "value")} })), Option.toArray)`
-	]),
 	...Arr.map(v.families, (f): readonly [string, string] => [
 		f.relation,
 		`Arr.map(${x}.${f.field.name}, (element, index) => ({ ${commas([
@@ -1968,9 +1952,8 @@ const factRowsOf = (
 const factsOf = (v: ValueIR, key: string, x: string, root: string): ReadonlyArray<string> =>
 	Arr.map(factRowsOf(v, key, x, root), ([relation, rows]) => `${relation}: ${rows}`)
 
-/** Where a value's parts are found as it is read: each option's row, each array's rows and each variant's row. */
+/** Where a value's parts are found as it is read: each array's rows and each variant's row. */
 interface Parts {
-	readonly side: (index: number) => string
 	readonly family: (index: number) => string
 	readonly variant: (union: number, index: number) => string
 }
@@ -2000,11 +1983,6 @@ const valueOf = (v: ValueIR, row: string, parts: Parts): Piped => {
 	const object = `({ ${commas([
 		...Arr.map(v.shape.columns, (c) => `${c.name}: ${bodyValue(c.type, `${row}.${c.name}`)}`),
 		...Arr.map(
-			v.sidecars,
-			(s, i) =>
-				`${s.column.name}: Option.map(${parts.side(i)}, (o) => ${bodyValue(s.column.type, "o.value")})`
-		),
-		...Arr.map(
 			v.families,
 			(f, i) =>
 				`${f.field.name}: Arr.map(ordered(${parts.family(i)}), (e) => ${
@@ -2023,10 +2001,9 @@ const valueOf = (v: ValueIR, row: string, parts: Parts): Piped => {
 			}
 }
 
-/** The type of every column a value holds: its own, each option's, each array's elements' and each variant's. */
+/** The type of every column a value holds: its own, each array's elements' and each variant's. */
 const columnTypesOf = (v: ValueIR): ReadonlyArray<ColumnType> => [
 	...Arr.map(v.shape.columns, (c) => c.type),
-	...Arr.map(v.sidecars, (sd) => sd.column.type),
 	...Arr.flatMap(v.families, (f) =>
 		f.field.element.kind === "value"
 			? [f.field.element.type]
@@ -2124,11 +2101,6 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 			"Effect.gen(function* () {",
 			`\tconst row = yield* ${keyRead(n.program(`Read${v.relation}`), `{ root, ${v.owner} }`)}`,
 			...Arr.map(
-				v.sidecars,
-				(s, i) =>
-					`\tconst side${i} = yield* ${keyRead(n.program(`Read${s.relation}`), `{ root, ${v.owner} }`)}`
-			),
-			...Arr.map(
 				v.families,
 				(f, i) =>
 					`\tconst family${i} = yield* h.den.${n.program(`Read${f.relation}`)}.once({ params: { root, ${v.owner} }, facts: {} }).pipe(settled, Effect.map(rowsOf))`
@@ -2142,7 +2114,6 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 			),
 			`\treturn Option.${unioned(v) ? "flatMap" : "map"}(row, (found) => ${piped(
 				valueOf(v, "found", {
-					side: (i) => `side${i}`,
 					family: (i) => `family${i}`,
 					variant: (i, j) => `variant${i}_${j}`
 				})
@@ -2349,9 +2320,6 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 			/** The set reads of every relation of `value`, under `stem`, each into a constant named from `at`. */
 			const loaded = (value: ValueIR, stem: string, at: string): ReadonlyArray<string> => [
 				all(`${at}Rows`, stem),
-				...Arr.map(value.sidecars, (s, i) =>
-					all(`${at}Side${i}`, `${stem}${Str.capitalize(s.column.name)}`)
-				),
 				...Arr.map(value.families, (f, i) =>
 					all(`${at}Family${i}`, `${stem}${Str.capitalize(f.field.name)}`)
 				),
@@ -2364,7 +2332,6 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 			/** The value of the child whose step `row` names, from the set reads `loaded` named from `at`. */
 			const valueAt = (value: ValueIR, at: string): Piped =>
 				valueOf(value, "row", {
-					side: (i) => `Arr.findFirst(${at}Side${i}, (o) => g.Sha256.equals(o.step, row.step))`,
 					family: (i) => `Arr.filter(${at}Family${i}, (o) => g.Sha256.equals(o.step, row.step))`,
 					variant: (i, k) =>
 						`Arr.findFirst(${at}Variant${i}_${k}, (o) => g.Sha256.equals(o.step, row.step))`
@@ -2372,7 +2339,6 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 			/** A row of `value`, named only where its value reads it: a value of no field reads none. */
 			const rowOf = (value: ValueIR): string =>
 				Arr.isReadonlyArrayEmpty(value.shape.columns) &&
-				Arr.isReadonlyArrayEmpty(value.sidecars) &&
 				Arr.isReadonlyArrayEmpty(value.families) &&
 				!unioned(value)
 					? ""

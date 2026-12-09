@@ -39,7 +39,7 @@ import { caseHangMillis } from "#test/support/suites.ts"
 
 /**
  * Lowering a flow: every relation and roster it declares carries the flow's prefix, every law names only relations the
- * fragment declares, an Option field lowers to a relation of its own, and its printing is a function of the flow. The
+ * fragment declares, an array field lowers to a family of its own, and its printing is a function of the flow. The
  * selected sides of a step's Result each have one source alone, its Done or its Failed arm, every output, error,
  * refusal and exhaustion contained in that arm by its plain key: a selected side with several sources is discharged by a
  * generated column grizzle's certifier reads as an unsealed foreign key check, which takes every writer of the flow to
@@ -76,7 +76,6 @@ const Form = Schema.Literals([
 	"boolean",
 	"literals",
 	"brand",
-	"option",
 	"array",
 	"structs",
 	"union"
@@ -138,8 +137,6 @@ const fieldOf = (form: Form): FieldSchema => {
 			return Schema.Literals(["low", "high"])
 		case "brand":
 			return Schema.BigInt.pipe(Schema.brand("Level"))
-		case "option":
-			return Schema.Option(Schema.String)
 		case "array":
 			return Schema.Array(Schema.BigInt)
 		case "structs":
@@ -465,10 +462,7 @@ it.effect(
 							}
 						})
 						assert.isTrue(Arr.every(sides, (side) => Arr.contains(names, side)))
-						assert.strictEqual(
-							has(s0Array),
-							sketch.form === "option" || sketch.form === "array" || sketch.form === "structs"
-						)
+						assert.strictEqual(has(s0Array), sketch.form === "array" || sketch.form === "structs")
 						const keyed = (name: string) =>
 							Option.map(
 								Arr.findFirst(lowered.relations, (r) => r.name === name),

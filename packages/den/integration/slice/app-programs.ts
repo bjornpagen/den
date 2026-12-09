@@ -21,9 +21,9 @@ import {
 	ChainNext,
 	ChainOrderedInput,
 	ChainPageInput,
-	ChainPageInputAfter,
+	ChainPageInputFromAfter,
 	ChainPageOutput,
-	ChainPageOutputNext,
+	ChainPageOutputNextNext,
 	ChainPageReadWeights,
 	ChainPageReadEarlierRow,
 	ChainPageReadTree,
@@ -563,16 +563,16 @@ const every = Object.freeze({
 			.find({ step, feed, seq, pages: count })
 	}),
 	chainPageAfters: g.query(Auditor).rule((r) => {
-		const { step, value } = g.v(ChainPageInputAfter, "s")
-		return r.match(ChainPageInputAfter, { step, value }).find({ step, value })
+		const { step, cursor } = g.v(ChainPageInputFromAfter, "s")
+		return r.match(ChainPageInputFromAfter, { step, cursor }).find({ step, cursor })
 	}),
 	chainPageOutputs: g.query(Auditor).rule((r) => {
 		const { step, seq, items: count } = g.v(ChainPageOutput, "s")
 		return r.match(ChainPageOutput, { step, seq, items: count }).find({ step, seq, items: count })
 	}),
 	chainPageNexts: g.query(Auditor).rule((r) => {
-		const { step, value } = g.v(ChainPageOutputNext, "s")
-		return r.match(ChainPageOutputNext, { step, value }).find({ step, value })
+		const { step, cursor } = g.v(ChainPageOutputNextNext, "s")
+		return r.match(ChainPageOutputNextNext, { step, cursor }).find({ step, cursor })
 	}),
 	chainRunInputs: g.query(Auditor).rule((r) => {
 		const { scope, feed, pages: count } = g.v(ChainChainRunInput, "s")

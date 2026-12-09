@@ -209,14 +209,13 @@ export interface SeatsIR {
 }
 
 /**
- * A value as relations: its owner's relation; for each optional field, the relation of its own; for each array, its
- * ordered family; for each tagged union, a relation per variant.
+ * A value as relations: its owner's relation; for each array, its ordered family; for each tagged union, a relation
+ * per variant.
  */
 export interface ValueIR {
 	readonly relation: string
 	readonly owner: "step" | "scope"
 	readonly shape: Shape
-	readonly sidecars: ReadonlyArray<{ readonly column: Column; readonly relation: string }>
 	readonly families: ReadonlyArray<{ readonly field: ArrayField; readonly relation: string }>
 	readonly unions: ReadonlyArray<{
 		readonly field: UnionField
@@ -224,10 +223,9 @@ export interface ValueIR {
 	}>
 }
 
-/** Every relation of a value: its owner's, each option's, each array's family and each tagged union's variants. */
+/** Every relation of a value: its owner's, each array's family and each tagged union's variants. */
 export const valueRelations = (value: ValueIR): ReadonlyArray<string> => [
 	value.relation,
-	...Arr.map(value.sidecars, (s) => s.relation),
 	...Arr.map(value.families, (f) => f.relation),
 	...Arr.flatMap(value.unions, (u) => Arr.map(u.variants, (v) => v.relation))
 ]
@@ -889,7 +887,7 @@ export const lower = (flow: AnyFlow): Lowered => {
 	})
 
 	/**
-	 * A value's relations: its owner's row and a relation per optional field, each held to `owned`; a column `keyed`
+	 * A value's relations: its owner's row, held to `owned`, its arrays' families and its variants'; a column `keyed`
 	 * names is typed as the app's key field it holds (an awaited fact's), so the printed programs join it to that field.
 	 */
 	const valued = (
@@ -903,7 +901,7 @@ export const lower = (flow: AnyFlow): Lowered => {
 		const shape = "columns" in schema ? schema : shapeOf(declaration, schema)
 		const key = owner === "step" ? "step" : "scope"
 		const fieldNames = [
-			...Arr.map([...shape.columns, ...shape.options], (c) => c.name),
+			...Arr.map(shape.columns, (c) => c.name),
 			...Arr.map(shape.arrays, (a) => a.name),
 			...Arr.map(shape.unions, (u) => u.name)
 		]
@@ -935,19 +933,6 @@ export const lower = (flow: AnyFlow): Lowered => {
 		})
 		Arr.forEach(owned, (to) => laws.push(into(side(relationName, [key]), to)))
 		finite(named, shape.columns)
-		const sidecars = Arr.map(shape.options, (column) => {
-			const option = derive("option", [under(named), declared(column.name)])
-			const sidecar = derivedRelation(option, {
-				fields: [
-					{ name: key, type: ownerKey(owner) },
-					{ name: "value", type: fieldOf(option, column) }
-				],
-				key: [key]
-			})
-			laws.push(into(side(sidecar, [key]), side(relationName, [key])))
-			finite(option, [{ name: "value", type: column.type }])
-			return { column, relation: sidecar }
-		})
 		const families = Arr.map(shape.arrays, (field) => {
 			const array = derive("array", [under(named), declared(field.name)])
 			const columns =
@@ -1007,7 +992,7 @@ export const lower = (flow: AnyFlow): Lowered => {
 				return { variant, relation: held }
 			})
 		}))
-		return { relation: relationName, owner, shape, sidecars, families, unions }
+		return { relation: relationName, owner, shape, families, unions }
 	}
 
 	const at = (kindName: string): number =>
@@ -1108,14 +1093,10 @@ export const lower = (flow: AnyFlow): Lowered => {
 				[`root ${j.name}'s derived input`, inputOf(j.name).shape]
 			] as const,
 			([refused, held]) => {
-				if (
-					Arr.isReadonlyArrayNonEmpty(held.options) ||
-					Arr.isReadonlyArrayNonEmpty(held.arrays) ||
-					Arr.isReadonlyArrayNonEmpty(held.unions)
-				) {
+				if (Arr.isReadonlyArrayNonEmpty(held.arrays) || Arr.isReadonlyArrayNonEmpty(held.unions)) {
 					throw new Refused({
 						declaration: refused,
-						why: "it holds columns alone, no Option, array or tagged union, the one row a read binds or delivers"
+						why: "it holds columns alone, no array or tagged union, the one row a read binds or delivers"
 					})
 				}
 				Arr.forEach(held.columns, (c) => {

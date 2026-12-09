@@ -25,12 +25,18 @@ export const ChainPausable = g.closed.unordered("ChainPausable", ["ChainRun", "O
 export const ChainPageInputFeed = g
 	.derivedName({ stem: "Chain", path: ["PageInputFeed"] })
 	.unordered("ChainPageInputFeed", ["news", "sport"])
+export const ChainPageInputFrom = g
+	.derivedName({ stem: "Chain", path: ["PageInputFrom"] })
+	.unordered("ChainPageInputFrom", ["Start", "After"])
 export const ChainChainRunInputFeed = g
 	.derivedName({ stem: "Chain", path: ["ChainRunInputFeed"] })
 	.unordered("ChainChainRunInputFeed", ["news", "sport"])
 export const ChainOrderedInputFeed = g
 	.derivedName({ stem: "Chain", path: ["OrderedInputFeed"] })
 	.unordered("ChainOrderedInputFeed", ["news", "sport"])
+export const ChainPageOutputNext = g
+	.derivedName({ stem: "Chain", path: ["PageOutputNext"] })
+	.unordered("ChainPageOutputNext", ["Last", "Next"])
 
 export const ChainScope = g.relation("ChainScope", { root: g.sha256, scope: g.sha256 }, [
 	"root",
@@ -130,13 +136,17 @@ export const ChainPageInput = g.derivedName({ stem: "Chain", path: ["PageInput"]
 		step: g.sha256,
 		feed: g.closedId(ChainPageInputFeed),
 		seq: Seq,
-		pages: g.int8
+		pages: g.int8,
+		from: g.closedId(ChainPageInputFrom)
 	},
 	["root", "step"]
 )
-export const ChainPageInputAfter = g
-	.derivedName({ stem: "Chain", path: ["PageInputAfter"] })
-	.relation("ChainPageInputAfter", { root: g.sha256, step: g.sha256, value: Text }, [
+export const ChainPageInputFromStart = g
+	.derivedName({ stem: "Chain", path: ["PageInputFromStart"] })
+	.relation("ChainPageInputFromStart", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+export const ChainPageInputFromAfter = g
+	.derivedName({ stem: "Chain", path: ["PageInputFromAfter"] })
+	.relation("ChainPageInputFromAfter", { root: g.sha256, step: g.sha256, cursor: Text }, [
 		"root",
 		"step"
 	])
@@ -154,16 +164,24 @@ export const ChainOrderedInput = g
 		{ root: g.sha256, scope: g.sha256, feed: g.closedId(ChainOrderedInputFeed), pages: g.int8 },
 		["root", "scope"]
 	)
-export const ChainPageOutput = g
-	.derivedName({ stem: "Chain", path: ["PageOutput"] })
-	.relation(
-		"ChainPageOutput",
-		{ root: g.sha256, step: g.sha256, seq: Seq, items: g.int8, earlier: g.int8 },
-		["root", "step"]
-	)
-export const ChainPageOutputNext = g
-	.derivedName({ stem: "Chain", path: ["PageOutputNext"] })
-	.relation("ChainPageOutputNext", { root: g.sha256, step: g.sha256, value: Text }, [
+export const ChainPageOutput = g.derivedName({ stem: "Chain", path: ["PageOutput"] }).relation(
+	"ChainPageOutput",
+	{
+		root: g.sha256,
+		step: g.sha256,
+		seq: Seq,
+		items: g.int8,
+		earlier: g.int8,
+		next: g.closedId(ChainPageOutputNext)
+	},
+	["root", "step"]
+)
+export const ChainPageOutputNextLast = g
+	.derivedName({ stem: "Chain", path: ["PageOutputNextLast"] })
+	.relation("ChainPageOutputNextLast", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+export const ChainPageOutputNextNext = g
+	.derivedName({ stem: "Chain", path: ["PageOutputNextNext"] })
+	.relation("ChainPageOutputNextNext", { root: g.sha256, step: g.sha256, cursor: Text }, [
 		"root",
 		"step"
 	])
@@ -253,8 +271,10 @@ export const chainGraph = g.fragment(
 		ChainRetryWhy,
 		ChainPausable,
 		ChainPageInputFeed,
+		ChainPageInputFrom,
 		ChainChainRunInputFeed,
 		ChainOrderedInputFeed,
+		ChainPageOutputNext,
 		ChainScope,
 		ChainRoot,
 		ChainRequestedWith,
@@ -274,11 +294,13 @@ export const chainGraph = g.fragment(
 		ChainRefusal,
 		ChainExhausted,
 		ChainPageInput,
-		ChainPageInputAfter,
+		ChainPageInputFromStart,
+		ChainPageInputFromAfter,
 		ChainChainRunInput,
 		ChainOrderedInput,
 		ChainPageOutput,
-		ChainPageOutputNext,
+		ChainPageOutputNextLast,
+		ChainPageOutputNextNext,
 		ChainChainRunFinishOutput,
 		ChainOrderedFinishOutput,
 		ChainNext,
@@ -372,7 +394,38 @@ export const chainGraph = g.fragment(
 				"step"
 			)
 		),
-		g.contained(g.on(ChainPageInputAfter, "root", "step"), g.on(ChainPageInput, "root", "step")),
+		g.contained(
+			g.on(ChainPageInputFromStart, "root", "step"),
+			g.on(
+				g.select(ChainPageInput, (row) => row.eq(row.from, "Start")),
+				"root",
+				"step"
+			)
+		),
+		g.contained(
+			g.on(
+				g.select(ChainPageInput, (row) => row.eq(row.from, "Start")),
+				"root",
+				"step"
+			),
+			g.on(ChainPageInputFromStart, "root", "step")
+		),
+		g.contained(
+			g.on(ChainPageInputFromAfter, "root", "step"),
+			g.on(
+				g.select(ChainPageInput, (row) => row.eq(row.from, "After")),
+				"root",
+				"step"
+			)
+		),
+		g.contained(
+			g.on(
+				g.select(ChainPageInput, (row) => row.eq(row.from, "After")),
+				"root",
+				"step"
+			),
+			g.on(ChainPageInputFromAfter, "root", "step")
+		),
 		g.contained(
 			g.on(ChainChainRunInput, "scope"),
 			g.on(
@@ -389,7 +442,38 @@ export const chainGraph = g.fragment(
 		),
 		g.contained(g.on(ChainPageOutput, "root", "step"), g.on(ChainPageInput, "root", "step")),
 		g.contained(g.on(ChainPageOutput, "root", "step"), g.on(ChainDone, "root", "step")),
-		g.contained(g.on(ChainPageOutputNext, "root", "step"), g.on(ChainPageOutput, "root", "step")),
+		g.contained(
+			g.on(ChainPageOutputNextLast, "root", "step"),
+			g.on(
+				g.select(ChainPageOutput, (row) => row.eq(row.next, "Last")),
+				"root",
+				"step"
+			)
+		),
+		g.contained(
+			g.on(
+				g.select(ChainPageOutput, (row) => row.eq(row.next, "Last")),
+				"root",
+				"step"
+			),
+			g.on(ChainPageOutputNextLast, "root", "step")
+		),
+		g.contained(
+			g.on(ChainPageOutputNextNext, "root", "step"),
+			g.on(
+				g.select(ChainPageOutput, (row) => row.eq(row.next, "Next")),
+				"root",
+				"step"
+			)
+		),
+		g.contained(
+			g.on(
+				g.select(ChainPageOutput, (row) => row.eq(row.next, "Next")),
+				"root",
+				"step"
+			),
+			g.on(ChainPageOutputNextNext, "root", "step")
+		),
 		g.contained(g.on(ChainChainRunFinishOutput, "root", "step"), g.on(ChainDone, "root", "step")),
 		g.contained(g.on(ChainOrderedFinishOutput, "root", "step"), g.on(ChainDone, "root", "step")),
 		g.contained(g.on(ChainNext, "root", "from"), g.on(ChainPageOutput, "root", "step")),
@@ -432,16 +516,20 @@ export const chainGraph = g.fragment(
 		g.mutable(ChainExhausted),
 		g.contained(g.on(ChainPageInput, "root", "step"), g.on(ChainStep, "root", "step")),
 		g.mutable(ChainPageInput),
-		g.contained(g.on(ChainPageInputAfter, "root", "step"), g.on(ChainStep, "root", "step")),
-		g.mutable(ChainPageInputAfter),
+		g.contained(g.on(ChainPageInputFromStart, "root", "step"), g.on(ChainStep, "root", "step")),
+		g.mutable(ChainPageInputFromStart),
+		g.contained(g.on(ChainPageInputFromAfter, "root", "step"), g.on(ChainStep, "root", "step")),
+		g.mutable(ChainPageInputFromAfter),
 		g.contained(g.on(ChainChainRunInput, "root", "scope"), g.on(ChainScope, "root", "scope")),
 		g.mutable(ChainChainRunInput),
 		g.contained(g.on(ChainOrderedInput, "root", "scope"), g.on(ChainScope, "root", "scope")),
 		g.mutable(ChainOrderedInput),
 		g.contained(g.on(ChainPageOutput, "root", "step"), g.on(ChainStep, "root", "step")),
 		g.mutable(ChainPageOutput),
-		g.contained(g.on(ChainPageOutputNext, "root", "step"), g.on(ChainStep, "root", "step")),
-		g.mutable(ChainPageOutputNext),
+		g.contained(g.on(ChainPageOutputNextLast, "root", "step"), g.on(ChainStep, "root", "step")),
+		g.mutable(ChainPageOutputNextLast),
+		g.contained(g.on(ChainPageOutputNextNext, "root", "step"), g.on(ChainStep, "root", "step")),
+		g.mutable(ChainPageOutputNextNext),
 		g.contained(g.on(ChainChainRunFinishOutput, "root", "step"), g.on(ChainStep, "root", "step")),
 		g.mutable(ChainChainRunFinishOutput),
 		g.contained(g.on(ChainOrderedFinishOutput, "root", "step"), g.on(ChainStep, "root", "step")),
@@ -469,8 +557,10 @@ export const chainCoordination = g.fragment(
 		ChainRetryWhy,
 		ChainPausable,
 		ChainPageInputFeed,
+		ChainPageInputFrom,
 		ChainChainRunInputFeed,
 		ChainOrderedInputFeed,
+		ChainPageOutputNext,
 		ChainPaused,
 		ChainResumed,
 		ChainServed
@@ -488,7 +578,8 @@ export const chainWriter = [
 	"ChainDone",
 	"ChainHeld",
 	"ChainPageOutput",
-	"ChainPageOutputNext",
+	"ChainPageOutputNextLast",
+	"ChainPageOutputNextNext",
 	"ChainChainRunFinishOutput",
 	"ChainOrderedFinishOutput",
 	"ChainPageReadWeights",
@@ -500,7 +591,8 @@ export const chainWriter = [
 	"ChainFinish",
 	"ChainStartStep",
 	"ChainPageInput",
-	"ChainPageInputAfter",
+	"ChainPageInputFromStart",
+	"ChainPageInputFromAfter",
 	"ChainNext",
 	"ChainOrderedInput",
 	"ChainRequestedWith",

@@ -83,23 +83,26 @@ const ordinals = (count: number): ReadonlyArray<number> =>
 const Seq = Schema.BigInt.pipe(Schema.brand("Seq"))
 const Feed = Schema.Literals(["news", "sport"])
 
-/** A page to read: its feed, its position, how many pages the feed holds, and the cursor it reads after. */
+/**
+ * A page to read: its feed, its position, how many pages the feed holds, and where it reads from: the feed's start, or
+ * after the cursor the page before it named.
+ */
 const PageInput = Schema.Struct({
 	feed: Feed,
 	seq: Seq,
 	pages: Schema.BigInt,
-	after: Schema.Option(Schema.String)
+	from: Schema.TaggedUnion({ Start: {}, After: { cursor: Schema.String } })
 })
 
 /**
- * What a page read: its position, how many items it held, how many of its feed's items the pages before it had, and the
- * cursor of the page after it, if any.
+ * What a page read: its position, how many items it held, how many of its feed's items the pages before it had, and
+ * what follows it: no page, as it is the feed's last, or the page after the cursor it names.
  */
 const PageRead = Schema.Struct({
 	seq: Seq,
 	items: Schema.BigInt,
 	earlier: Schema.BigInt,
-	next: Schema.Option(Schema.String)
+	next: Schema.TaggedUnion({ Last: {}, Next: { cursor: Schema.String } })
 })
 
 /**
@@ -133,7 +136,10 @@ const Page = step(
 				seq: page.seq,
 				items,
 				earlier: BigInt(earlier.length),
-				next: page.seq + 1n < page.pages ? Option.some(`after-${page.seq}`) : Option.none<string>()
+				next:
+					page.seq + 1n < page.pages
+						? { _tag: "Next" as const, cursor: `after-${page.seq}` }
+						: { _tag: "Last" as const }
 			},
 			writes: {
 				params: {},
@@ -151,20 +157,22 @@ const Page = step(
 	}
 )
 
-/** Page n's next is page n + 1, while the page names one. */
-const Next = edge("Next", Page, Page, (page, read) =>
-	Option.match(read.next, {
-		onNone: () => [],
-		onSome: (after) => [
-			{
-				feed: page.feed,
-				seq: Seq.make(page.seq + 1n),
-				pages: page.pages,
-				after: Option.some(after)
-			}
-		]
-	})
-)
+/** Page n's next is page n + 1, read after the cursor page n names, while page n is not the feed's last. */
+const Next = edge("Next", Page, Page, (page, read) => {
+	switch (read.next._tag) {
+		case "Last":
+			return []
+		case "Next":
+			return [
+				{
+					feed: page.feed,
+					seq: Seq.make(page.seq + 1n),
+					pages: page.pages,
+					from: { _tag: "After" as const, cursor: read.next.cursor }
+				}
+			]
+	}
+})
 
 /** A chain's input: the feed and how many pages it holds. */
 const ChainInput = Schema.Struct({ feed: Feed, pages: Schema.BigInt })
@@ -203,7 +211,7 @@ const moveCursor = Object.freeze({
 })
 
 const firstPage = (run: typeof ChainInput.Type) => [
-	Page.of({ feed: run.feed, seq: Seq.make(0n), pages: run.pages, after: Option.none() })
+	Page.of({ feed: run.feed, seq: Seq.make(0n), pages: run.pages, from: { _tag: "Start" } })
 ]
 
 /** A feed's chain an operator starts: its first page, the chain its edges grow, and a finish moving its cursor. */

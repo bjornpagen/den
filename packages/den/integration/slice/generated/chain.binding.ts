@@ -61,7 +61,8 @@ import type {
 	ChainFinish,
 	ChainStartStep,
 	ChainPageInput,
-	ChainPageInputAfter,
+	ChainPageInputFromStart,
+	ChainPageInputFromAfter,
 	ChainNext,
 	ChainKind,
 	ChainRootKind
@@ -128,7 +129,8 @@ interface Rows {
 	readonly ChainFinish: ReadonlyArray<g.Addition<typeof ChainFinish>>
 	readonly ChainStartStep: ReadonlyArray<g.Addition<typeof ChainStartStep>>
 	readonly ChainPageInput: ReadonlyArray<g.Addition<typeof ChainPageInput>>
-	readonly ChainPageInputAfter: ReadonlyArray<g.Addition<typeof ChainPageInputAfter>>
+	readonly ChainPageInputFromStart: ReadonlyArray<g.Addition<typeof ChainPageInputFromStart>>
+	readonly ChainPageInputFromAfter: ReadonlyArray<g.Addition<typeof ChainPageInputFromAfter>>
 	readonly ChainNext: ReadonlyArray<g.Addition<typeof ChainNext>>
 }
 
@@ -188,7 +190,8 @@ export const chainLedger = (h: ChainHandles) => {
 		ChainFinish: [],
 		ChainStartStep: [],
 		ChainPageInput: [],
-		ChainPageInputAfter: [],
+		ChainPageInputFromStart: [],
+		ChainPageInputFromAfter: [],
 		ChainNext: []
 	}
 	const nothingGrown: Grown = {
@@ -206,7 +209,14 @@ export const chainLedger = (h: ChainHandles) => {
 			ChainFinish: [...a.rows.ChainFinish, ...b.rows.ChainFinish],
 			ChainStartStep: [...a.rows.ChainStartStep, ...b.rows.ChainStartStep],
 			ChainPageInput: [...a.rows.ChainPageInput, ...b.rows.ChainPageInput],
-			ChainPageInputAfter: [...a.rows.ChainPageInputAfter, ...b.rows.ChainPageInputAfter],
+			ChainPageInputFromStart: [
+				...a.rows.ChainPageInputFromStart,
+				...b.rows.ChainPageInputFromStart
+			],
+			ChainPageInputFromAfter: [
+				...a.rows.ChainPageInputFromAfter,
+				...b.rows.ChainPageInputFromAfter
+			],
 			ChainNext: [...a.rows.ChainNext, ...b.rows.ChainNext]
 		},
 		steps: [...a.steps, ...b.steps],
@@ -233,12 +243,15 @@ export const chainLedger = (h: ChainHandles) => {
 								root: root,
 								feed: spawn.input.feed,
 								seq: seqMint(spawn.input.seq),
-								pages: spawn.input.pages
+								pages: spawn.input.pages,
+								from: spawn.input.from._tag
 							}
 						],
-						ChainPageInputAfter: spawn.input.after.pipe(
-							Option.map((value) => ({ step: key, root: root, value: value })),
-							Option.toArray
+						ChainPageInputFromStart: Arr.flatMap([spawn.input.from], (variant) =>
+							variant._tag === "Start" ? [{ step: key, root: root }] : []
+						),
+						ChainPageInputFromAfter: Arr.flatMap([spawn.input.from], (variant) =>
+							variant._tag === "After" ? [{ step: key, root: root, cursor: variant.cursor }] : []
 						)
 					},
 					...spawnedOf(
@@ -267,12 +280,15 @@ export const chainLedger = (h: ChainHandles) => {
 								root: root,
 								feed: spawn.input.feed,
 								seq: seqMint(spawn.input.seq),
-								pages: spawn.input.pages
+								pages: spawn.input.pages,
+								from: spawn.input.from._tag
 							}
 						],
-						ChainPageInputAfter: spawn.input.after.pipe(
-							Option.map((value) => ({ step: key, root: root, value: value })),
-							Option.toArray
+						ChainPageInputFromStart: Arr.flatMap([spawn.input.from], (variant) =>
+							variant._tag === "Start" ? [{ step: key, root: root }] : []
+						),
+						ChainPageInputFromAfter: Arr.flatMap([spawn.input.from], (variant) =>
+							variant._tag === "After" ? [{ step: key, root: root, cursor: variant.cursor }] : []
 						)
 					},
 					...spawnedOf(
@@ -289,15 +305,27 @@ export const chainLedger = (h: ChainHandles) => {
 			const row = yield* h.den.chainReadChainPageInput
 				.once({ params: { root, step }, facts: {} })
 				.pipe(settled, Effect.map(one))
-			const side0 = yield* h.den.chainReadChainPageInputAfter
+			const variant0_0 = yield* h.den.chainReadChainPageInputFromStart
 				.once({ params: { root, step }, facts: {} })
 				.pipe(settled, Effect.map(one))
-			return Option.map(row, (found) => ({
-				feed: found.feed,
-				seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(found.seq),
-				pages: found.pages,
-				after: Option.map(side0, (o) => o.value)
-			}))
+			const variant0_1 = yield* h.den.chainReadChainPageInputFromAfter
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
+			return Option.flatMap(row, (found) =>
+				Option.all({
+					from:
+						found.from === "Start"
+							? Option.map(variant0_0, () => ({ _tag: "Start" as const }))
+							: Option.map(variant0_1, (part) => ({ _tag: "After" as const, cursor: part.cursor }))
+				}).pipe(
+					Option.map((unions) => ({
+						feed: found.feed,
+						seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(found.seq),
+						pages: found.pages,
+						from: unions.from
+					}))
+				)
+			)
 		})
 	const readChainChainRunInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
@@ -412,16 +440,17 @@ export const chainLedger = (h: ChainHandles) => {
 														root: done.turn.root,
 														feed: input.feed,
 														seq: seqMint(input.seq),
-														pages: input.pages
+														pages: input.pages,
+														from: input.from._tag
 													}
 												],
-												ChainPageInputAfter: input.after.pipe(
-													Option.map((value) => ({
-														step: key,
-														root: done.turn.root,
-														value: value
-													})),
-													Option.toArray
+												ChainPageInputFromStart: Arr.flatMap([input.from], (variant) =>
+													variant._tag === "Start" ? [{ step: key, root: done.turn.root }] : []
+												),
+												ChainPageInputFromAfter: Arr.flatMap([input.from], (variant) =>
+													variant._tag === "After"
+														? [{ step: key, root: done.turn.root, cursor: variant.cursor }]
+														: []
 												)
 											},
 											...spawnedOf(
@@ -484,16 +513,19 @@ export const chainLedger = (h: ChainHandles) => {
 													root: done.turn.root,
 													seq: seqMint(done.output.seq),
 													items: done.output.items,
-													earlier: done.output.earlier
+													earlier: done.output.earlier,
+													next: done.output.next._tag
 												}
 											],
-											ChainPageOutputNext: done.output.next.pipe(
-												Option.map((value) => ({
-													step: done.turn.step,
-													root: done.turn.root,
-													value: value
-												})),
-												Option.toArray
+											ChainPageOutputNextLast: Arr.flatMap([done.output.next], (variant) =>
+												variant._tag === "Last"
+													? [{ step: done.turn.step, root: done.turn.root }]
+													: []
+											),
+											ChainPageOutputNextNext: Arr.flatMap([done.output.next], (variant) =>
+												variant._tag === "Next"
+													? [{ step: done.turn.step, root: done.turn.root, cursor: variant.cursor }]
+													: []
 											),
 											...g.recordsFacts(
 												chainGraph,
@@ -581,13 +613,19 @@ export const chainLedger = (h: ChainHandles) => {
 						const outputPageRows = yield* h.den.chainOutputsChainRunPage
 							.once({ params: { root, scope }, facts: {} })
 							.pipe(settled, Effect.map(rowsOf))
-						const outputPageSide0 = yield* h.den.chainOutputsChainRunPageNext
+						const outputPageVariant0_0 = yield* h.den.chainOutputsChainRunPageNextLast
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const outputPageVariant0_1 = yield* h.den.chainOutputsChainRunPageNextNext
 							.once({ params: { root, scope }, facts: {} })
 							.pipe(settled, Effect.map(rowsOf))
 						const inputPageRows = yield* h.den.chainInputsChainRunPage
 							.once({ params: { root, scope }, facts: {} })
 							.pipe(settled, Effect.map(rowsOf))
-						const inputPageSide0 = yield* h.den.chainInputsChainRunPageAfter
+						const inputPageVariant0_0 = yield* h.den.chainInputsChainRunPageFromStart
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputPageVariant0_1 = yield* h.den.chainInputsChainRunPageFromAfter
 							.once({ params: { root, scope }, facts: {} })
 							.pipe(settled, Effect.map(rowsOf))
 						const failuresPage = yield* h.den.chainFailuresChainRunPage
@@ -595,15 +633,31 @@ export const chainLedger = (h: ChainHandles) => {
 							.pipe(settled, Effect.map(rowsOf))
 						const inputPage = (child: (typeof inputPageRows)[number]["step"]) =>
 							Arr.findFirst(inputPageRows, (row) => g.Sha256.equals(row.step, child)).pipe(
-								Option.map((row) => ({
-									feed: row.feed,
-									seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(row.seq),
-									pages: row.pages,
-									after: Option.map(
-										Arr.findFirst(inputPageSide0, (o) => g.Sha256.equals(o.step, row.step)),
-										(o) => o.value
+								Option.flatMap((row) =>
+									Option.all({
+										from:
+											row.from === "Start"
+												? Option.map(
+														Arr.findFirst(inputPageVariant0_0, (o) =>
+															g.Sha256.equals(o.step, row.step)
+														),
+														() => ({ _tag: "Start" as const })
+													)
+												: Option.map(
+														Arr.findFirst(inputPageVariant0_1, (o) =>
+															g.Sha256.equals(o.step, row.step)
+														),
+														(part) => ({ _tag: "After" as const, cursor: part.cursor })
+													)
+									}).pipe(
+										Option.map((unions) => ({
+											feed: row.feed,
+											seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(row.seq),
+											pages: row.pages,
+											from: unions.from
+										}))
 									)
-								})),
+								),
 								held
 							)
 						const Page = [
@@ -611,15 +665,30 @@ export const chainLedger = (h: ChainHandles) => {
 								Effect.map(
 									Effect.all({
 										input: inputPage(row.step),
-										output: Effect.succeed({
-											seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(row.seq),
-											items: row.items,
-											earlier: row.earlier,
-											next: Option.map(
-												Arr.findFirst(outputPageSide0, (o) => g.Sha256.equals(o.step, row.step)),
-												(o) => o.value
-											)
-										})
+										output: Option.all({
+											next:
+												row.next === "Last"
+													? Option.map(
+															Arr.findFirst(outputPageVariant0_0, (o) =>
+																g.Sha256.equals(o.step, row.step)
+															),
+															() => ({ _tag: "Last" as const })
+														)
+													: Option.map(
+															Arr.findFirst(outputPageVariant0_1, (o) =>
+																g.Sha256.equals(o.step, row.step)
+															),
+															(part) => ({ _tag: "Next" as const, cursor: part.cursor })
+														)
+										}).pipe(
+											Option.map((unions) => ({
+												seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(row.seq),
+												items: row.items,
+												earlier: row.earlier,
+												next: unions.next
+											})),
+											held
+										)
 									}),
 									(ended) => ({ _tag: "Done" as const, ...ended })
 								)
@@ -692,13 +761,19 @@ export const chainLedger = (h: ChainHandles) => {
 						const outputPageRows = yield* h.den.chainOutputsOrderedPage
 							.once({ params: { root, scope }, facts: {} })
 							.pipe(settled, Effect.map(rowsOf))
-						const outputPageSide0 = yield* h.den.chainOutputsOrderedPageNext
+						const outputPageVariant0_0 = yield* h.den.chainOutputsOrderedPageNextLast
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const outputPageVariant0_1 = yield* h.den.chainOutputsOrderedPageNextNext
 							.once({ params: { root, scope }, facts: {} })
 							.pipe(settled, Effect.map(rowsOf))
 						const inputPageRows = yield* h.den.chainInputsOrderedPage
 							.once({ params: { root, scope }, facts: {} })
 							.pipe(settled, Effect.map(rowsOf))
-						const inputPageSide0 = yield* h.den.chainInputsOrderedPageAfter
+						const inputPageVariant0_0 = yield* h.den.chainInputsOrderedPageFromStart
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputPageVariant0_1 = yield* h.den.chainInputsOrderedPageFromAfter
 							.once({ params: { root, scope }, facts: {} })
 							.pipe(settled, Effect.map(rowsOf))
 						const failuresPage = yield* h.den.chainFailuresOrderedPage
@@ -706,15 +781,31 @@ export const chainLedger = (h: ChainHandles) => {
 							.pipe(settled, Effect.map(rowsOf))
 						const inputPage = (child: (typeof inputPageRows)[number]["step"]) =>
 							Arr.findFirst(inputPageRows, (row) => g.Sha256.equals(row.step, child)).pipe(
-								Option.map((row) => ({
-									feed: row.feed,
-									seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(row.seq),
-									pages: row.pages,
-									after: Option.map(
-										Arr.findFirst(inputPageSide0, (o) => g.Sha256.equals(o.step, row.step)),
-										(o) => o.value
+								Option.flatMap((row) =>
+									Option.all({
+										from:
+											row.from === "Start"
+												? Option.map(
+														Arr.findFirst(inputPageVariant0_0, (o) =>
+															g.Sha256.equals(o.step, row.step)
+														),
+														() => ({ _tag: "Start" as const })
+													)
+												: Option.map(
+														Arr.findFirst(inputPageVariant0_1, (o) =>
+															g.Sha256.equals(o.step, row.step)
+														),
+														(part) => ({ _tag: "After" as const, cursor: part.cursor })
+													)
+									}).pipe(
+										Option.map((unions) => ({
+											feed: row.feed,
+											seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(row.seq),
+											pages: row.pages,
+											from: unions.from
+										}))
 									)
-								})),
+								),
 								held
 							)
 						const Page = [
@@ -722,15 +813,30 @@ export const chainLedger = (h: ChainHandles) => {
 								Effect.map(
 									Effect.all({
 										input: inputPage(row.step),
-										output: Effect.succeed({
-											seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(row.seq),
-											items: row.items,
-											earlier: row.earlier,
-											next: Option.map(
-												Arr.findFirst(outputPageSide0, (o) => g.Sha256.equals(o.step, row.step)),
-												(o) => o.value
-											)
-										})
+										output: Option.all({
+											next:
+												row.next === "Last"
+													? Option.map(
+															Arr.findFirst(outputPageVariant0_0, (o) =>
+																g.Sha256.equals(o.step, row.step)
+															),
+															() => ({ _tag: "Last" as const })
+														)
+													: Option.map(
+															Arr.findFirst(outputPageVariant0_1, (o) =>
+																g.Sha256.equals(o.step, row.step)
+															),
+															(part) => ({ _tag: "Next" as const, cursor: part.cursor })
+														)
+										}).pipe(
+											Option.map((unions) => ({
+												seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(row.seq),
+												items: row.items,
+												earlier: row.earlier,
+												next: unions.next
+											})),
+											held
+										)
 									}),
 									(ended) => ({ _tag: "Done" as const, ...ended })
 								)
@@ -808,7 +914,8 @@ export const chainLedger = (h: ChainHandles) => {
 									ChainScope: grown.rows.ChainScope,
 									ChainStartStep: grown.rows.ChainStartStep,
 									ChainPageInput: grown.rows.ChainPageInput,
-									ChainPageInputAfter: grown.rows.ChainPageInputAfter,
+									ChainPageInputFromStart: grown.rows.ChainPageInputFromStart,
+									ChainPageInputFromAfter: grown.rows.ChainPageInputFromAfter,
 									ChainAdmitted: admitted,
 									ChainFinish: finishes
 								}
@@ -856,7 +963,8 @@ export const chainLedger = (h: ChainHandles) => {
 									ChainScope: grown.rows.ChainScope,
 									ChainStartStep: grown.rows.ChainStartStep,
 									ChainPageInput: grown.rows.ChainPageInput,
-									ChainPageInputAfter: grown.rows.ChainPageInputAfter,
+									ChainPageInputFromStart: grown.rows.ChainPageInputFromStart,
+									ChainPageInputFromAfter: grown.rows.ChainPageInputFromAfter,
 									ChainAdmitted: admitted,
 									ChainFinish: finishes
 								}

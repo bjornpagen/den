@@ -13,13 +13,13 @@ import { framedText } from "#runtime/identity.ts"
  *   identity is the flow's name and the word, so it is one-to-one in the schema's namespace, and it is refused at den's
  *   door, as its flow's, when its conversion passes nameBytes (`readableOf`), before grizzle sees it.
  * - Derived: every other relation or roster name den makes from the flow's names (a kind's or a join's input, output
- *   and error relations and their options, arrays and variants, a column's roster, a derived root's key, an edge, a
+ *   and error relations and their arrays and variants, a column's roster, a derived root's key, an edge, a
  *   read's references), the readable composition of its pieces, `<P><Kind>Input`, `<Relation><Field>`, of any length,
  *   which grizzle holds by derived naming (its `derivedName`): its name refused for nothing but a collision, and every
  *   identifier grizzle installs for it the hashed form of its kind, over the flow's name and the rest of the name, so
  *   no nesting and no length of a flow's names carries an identifier past PostgreSQL's 63 bytes.
  *
- * Two identities can compose one readable name (an edge named as a kind's input field's option), so the census of a
+ * Two identities can compose one readable name (an edge named as a kind's input field's variant), so the census of a
  * flow's names refuses two declarations of distinct identities whose conversions meet (`censusOf`), before grizzle
  * would. A derived name's identity is its canonical encoding: what it names (DerivedKind), then each piece tagged by
  * what it is (a name the flow declares, a word of den's, the derived name it is under, by that name's canonical
@@ -28,14 +28,13 @@ import { framedText } from "#runtime/identity.ts"
 
 /**
  * What a derived name names, the first part of its identity: a kind's or a join's input, output or error relation; one
- * of a value's options, arrays or variants; a column's roster; a derived root's key; an edge; a read's references, the
+ * of a value's arrays or variants; a column's roster; a derived root's key; an edge; a read's references, the
  * stem of its records.
  */
 export type DerivedKind =
 	| "input"
 	| "output"
 	| "error"
-	| "option"
 	| "array"
 	| "variant"
 	| "roster"

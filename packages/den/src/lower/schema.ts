@@ -16,9 +16,9 @@ import {
 /**
  * Effect Schema, lowered to typed relations: a struct to a relation keyed by its owner; text, bigint, finite number and
  * boolean to their PostgreSQL types (a finite number to double precision, held finite by a row check), a literal union
- * of texts to a closed roster, a brand to a contract of its base (den's own contract, for a brand of its name), a vector to pgvector's of its dimensions, a consumer's contract (domainInput) to a column of that contract; an Option to a relation of its own, holding a row
- * exactly when the value is there; an array to an ordered family; and a tagged union to its tag and a relation per
- * variant. `Unknown` and `Any` have no typed home and never reach here: the algebra's types admit only these forms, and
+ * of texts to a closed roster, a brand to a contract of its base (den's own contract, for a brand of its name), a vector to pgvector's of its dimensions, a consumer's contract (domainInput) to a column of that contract; an array to an ordered family; and a tagged union
+ * to its tag and a relation per variant. A value that may be absent states what its absence is, a variant of a tagged
+ * union: an Option says only maybe, so it has no typed home. `Unknown` and `Any` have no typed home and never reach here: the algebra's types admit only these forms, and
  * anything else is refused by name.
  */
 
@@ -77,18 +77,17 @@ export interface UnionField {
 }
 
 /**
- * A value's relational shape: its columns, which its owner's row holds; its optional ones, each a relation; its arrays,
- * each an ordered family; and its tagged unions, each a tag column of its owner's row and a relation per variant.
+ * A value's relational shape: its columns, which its owner's row holds; its arrays, each an ordered family; and its
+ * tagged unions, each a tag column of its owner's row and a relation per variant.
  */
 export interface Shape {
 	readonly columns: ReadonlyArray<Column>
-	readonly options: ReadonlyArray<Column>
 	readonly arrays: ReadonlyArray<ArrayField>
 	readonly unions: ReadonlyArray<UnionField>
 }
 
 /** The shape of no value: a step that never fails with a typed error. */
-export const noShape: Shape = { columns: [], options: [], arrays: [], unions: [] }
+export const noShape: Shape = { columns: [], arrays: [], unions: [] }
 
 const baseOf = (declaration: string, field: string, schema: Schema.Top): Base => {
 	const ast = schema.ast
@@ -112,7 +111,7 @@ const baseOf = (declaration: string, field: string, schema: Schema.Top): Base =>
 	}
 	throw new Refused({
 		declaration,
-		why: `field ${field} is a ${ast._tag}, which has no typed home: use text, a bigint, Schema.Finite, a boolean, a literal union of texts or a brand of one, an Option of one, an array of columns or of structs of them, or a tagged union of structs of columns`
+		why: `field ${field} is a ${ast._tag}, which has no typed home: use text, a bigint, Schema.Finite, a boolean, a literal union of texts or a brand of one, an array of columns or of structs of them, or a tagged union of structs of columns, whose variants name what an absent value is`
 	})
 }
 
@@ -197,10 +196,9 @@ const columnsOf = (
 		return { name, type: columnOf(declaration, `${field}.${name}`, schema) }
 	})
 
-/** How a field lowers: a column of its owner's row, an option, an array or a tagged union. */
+/** How a field lowers: a column of its owner's row, an array or a tagged union. */
 type Part =
 	| { readonly kind: "column"; readonly type: ColumnType }
-	| { readonly kind: "option"; readonly type: ColumnType }
 	| { readonly kind: "array"; readonly element: Element }
 	| { readonly kind: "union"; readonly variants: readonly [Variant, ...Array<Variant>] }
 
@@ -241,13 +239,10 @@ const partOf = (declaration: string, field: string, schema: FieldSchema): Part =
 	if ("cases" in schema) {
 		return { kind: "union", variants: variantsOf(declaration, field, schema) }
 	}
-	if ("value" in schema) {
-		return { kind: "option", type: columnOf(declaration, field, schema.value) }
-	}
 	return { kind: "column", type: columnOf(declaration, field, schema) }
 }
 
-/** The shape of a stored struct: each field a column, an option, an array or a tagged union. */
+/** The shape of a stored struct: each field a column, an array or a tagged union. */
 export const shapeOf = (declaration: string, schema: Stored): Shape => {
 	const parts = Arr.map(Record.toEntries(schema.fields), ([name, field]) => ({
 		name,
@@ -256,9 +251,6 @@ export const shapeOf = (declaration: string, schema: Stored): Shape => {
 	return {
 		columns: Arr.flatMap(parts, ({ name, part }) =>
 			part.kind === "column" ? [{ name, type: part.type }] : []
-		),
-		options: Arr.flatMap(parts, ({ name, part }) =>
-			part.kind === "option" ? [{ name, type: part.type }] : []
 		),
 		arrays: Arr.flatMap(parts, ({ name, part }) =>
 			part.kind === "array" ? [{ name, element: part.element }] : []

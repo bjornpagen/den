@@ -1739,14 +1739,21 @@ CREATE TABLE "slice_den"."__chain_page_input_kbmuk2fo2o" (
   "feed" "slice_den"."__chain_page_input_feed_3lfpnabckm" NOT NULL,
   "seq" "slice"."__domain_gb3yxhowih" NOT NULL,
   "pages" bigint NOT NULL,
+  "from" "slice_den"."__chain_page_input_from_ljl7e7xtn7" NOT NULL,
   CONSTRAINT "__chain_page_input_pk_xuafsbu5vz" PRIMARY KEY ("root", "step")
 );
 
-CREATE TABLE "slice_den"."__chain_page_input_after_lml64urvyw" (
+CREATE TABLE "slice_den"."__chain_page_input_from_after_qvwx42yn2m" (
   "root" "slice"."__sha256" NOT NULL,
   "step" "slice"."__sha256" NOT NULL,
-  "value" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  CONSTRAINT "__chain_page_input_after_pk_zsdylv6pam" PRIMARY KEY ("root", "step")
+  "cursor" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
+  CONSTRAINT "__chain_page_input_from_after_pk_27wv7ugl5u" PRIMARY KEY ("root", "step")
+);
+
+CREATE TABLE "slice_den"."__chain_page_input_from_start_wbzkwsuky7" (
+  "root" "slice"."__sha256" NOT NULL,
+  "step" "slice"."__sha256" NOT NULL,
+  CONSTRAINT "__chain_page_input_from_start_pk_jt2jw7yoa5" PRIMARY KEY ("root", "step")
 );
 
 CREATE TABLE "slice_den"."__chain_page_output_ar56neu7kw" (
@@ -1755,14 +1762,21 @@ CREATE TABLE "slice_den"."__chain_page_output_ar56neu7kw" (
   "seq" "slice"."__domain_gb3yxhowih" NOT NULL,
   "items" bigint NOT NULL,
   "earlier" bigint NOT NULL,
+  "next" "slice_den"."__chain_page_output_next_xyyqk634nh" NOT NULL,
   CONSTRAINT "__chain_page_output_pk_whwnpdfgmi" PRIMARY KEY ("root", "step")
 );
 
-CREATE TABLE "slice_den"."__chain_page_output_next_ettneiluga" (
+CREATE TABLE "slice_den"."__chain_page_output_next_last_tgx42zdcar" (
   "root" "slice"."__sha256" NOT NULL,
   "step" "slice"."__sha256" NOT NULL,
-  "value" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
-  CONSTRAINT "__chain_page_output_next_pk_h55uzx4bbq" PRIMARY KEY ("root", "step")
+  CONSTRAINT "__chain_page_output_next_last_pk_ndvjbzhklh" PRIMARY KEY ("root", "step")
+);
+
+CREATE TABLE "slice_den"."__chain_page_output_next_next_7terkuywkv" (
+  "root" "slice"."__sha256" NOT NULL,
+  "step" "slice"."__sha256" NOT NULL,
+  "cursor" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
+  CONSTRAINT "__chain_page_output_next_next_pk_sghdqao2bu" PRIMARY KEY ("root", "step")
 );
 
 CREATE TABLE "slice_den"."__chain_page_read_earlier_33grnly7mg" (
@@ -3315,17 +3329,25 @@ COMMENT ON TABLE "slice_den"."__chain_page_input_kbmuk2fo2o" IS 'relation ChainP
 
 COMMENT ON CONSTRAINT "__chain_page_input_pk_xuafsbu5vz" ON "slice_den"."__chain_page_input_kbmuk2fo2o" IS 'primary key of ChainPageInput';
 
-COMMENT ON TABLE "slice_den"."__chain_page_input_after_lml64urvyw" IS 'relation ChainPageInputAfter';
+COMMENT ON TABLE "slice_den"."__chain_page_input_from_after_qvwx42yn2m" IS 'relation ChainPageInputFromAfter';
 
-COMMENT ON CONSTRAINT "__chain_page_input_after_pk_zsdylv6pam" ON "slice_den"."__chain_page_input_after_lml64urvyw" IS 'primary key of ChainPageInputAfter';
+COMMENT ON CONSTRAINT "__chain_page_input_from_after_pk_27wv7ugl5u" ON "slice_den"."__chain_page_input_from_after_qvwx42yn2m" IS 'primary key of ChainPageInputFromAfter';
+
+COMMENT ON TABLE "slice_den"."__chain_page_input_from_start_wbzkwsuky7" IS 'relation ChainPageInputFromStart';
+
+COMMENT ON CONSTRAINT "__chain_page_input_from_start_pk_jt2jw7yoa5" ON "slice_den"."__chain_page_input_from_start_wbzkwsuky7" IS 'primary key of ChainPageInputFromStart';
 
 COMMENT ON TABLE "slice_den"."__chain_page_output_ar56neu7kw" IS 'relation ChainPageOutput';
 
 COMMENT ON CONSTRAINT "__chain_page_output_pk_whwnpdfgmi" ON "slice_den"."__chain_page_output_ar56neu7kw" IS 'primary key of ChainPageOutput';
 
-COMMENT ON TABLE "slice_den"."__chain_page_output_next_ettneiluga" IS 'relation ChainPageOutputNext';
+COMMENT ON TABLE "slice_den"."__chain_page_output_next_last_tgx42zdcar" IS 'relation ChainPageOutputNextLast';
 
-COMMENT ON CONSTRAINT "__chain_page_output_next_pk_h55uzx4bbq" ON "slice_den"."__chain_page_output_next_ettneiluga" IS 'primary key of ChainPageOutputNext';
+COMMENT ON CONSTRAINT "__chain_page_output_next_last_pk_ndvjbzhklh" ON "slice_den"."__chain_page_output_next_last_tgx42zdcar" IS 'primary key of ChainPageOutputNextLast';
+
+COMMENT ON TABLE "slice_den"."__chain_page_output_next_next_7terkuywkv" IS 'relation ChainPageOutputNextNext';
+
+COMMENT ON CONSTRAINT "__chain_page_output_next_next_pk_sghdqao2bu" ON "slice_den"."__chain_page_output_next_next_7terkuywkv" IS 'primary key of ChainPageOutputNextNext';
 
 COMMENT ON TABLE "slice_den"."__chain_page_read_earlier_33grnly7mg" IS 'relation ChainPageReadEarlier';
 

@@ -11,8 +11,10 @@ import {
 	ChainRetryWhy,
 	ChainPausable,
 	ChainPageInputFeed,
+	ChainPageInputFrom,
 	ChainChainRunInputFeed,
 	ChainOrderedInputFeed,
+	ChainPageOutputNext,
 	ChainScope,
 	ChainRoot,
 	ChainRequestedWith,
@@ -32,11 +34,13 @@ import {
 	ChainRefusal,
 	ChainExhausted,
 	ChainPageInput,
-	ChainPageInputAfter,
+	ChainPageInputFromStart,
+	ChainPageInputFromAfter,
 	ChainChainRunInput,
 	ChainOrderedInput,
 	ChainPageOutput,
-	ChainPageOutputNext,
+	ChainPageOutputNextLast,
+	ChainPageOutputNextNext,
 	ChainChainRunFinishOutput,
 	ChainOrderedFinishOutput,
 	ChainNext,
@@ -80,7 +84,8 @@ export const ChainDen = g.role(
 			"ChainRefusal",
 			"ChainExhausted",
 			"ChainPageInput",
-			"ChainPageInputAfter",
+			"ChainPageInputFromStart",
+			"ChainPageInputFromAfter",
 			"ChainChainRunInput",
 			"ChainOrderedInput",
 			"ChainChainRunFinishOutput",
@@ -106,8 +111,10 @@ export const ChainCoordinator = g.role(
 		ChainRetryWhy,
 		ChainPausable,
 		ChainPageInputFeed,
+		ChainPageInputFrom,
 		ChainChainRunInputFeed,
 		ChainOrderedInputFeed,
+		ChainPageOutputNext,
 		ChainPaused,
 		ChainResumed,
 		ChainServed
@@ -246,7 +253,8 @@ export const chainDenPrograms = Object.freeze({
 			.insert(ChainStartStep, [])
 			.insert(ChainScope, [])
 			.insert(ChainPageInput, [])
-			.insert(ChainPageInputAfter, [])
+			.insert(ChainPageInputFromStart, [])
+			.insert(ChainPageInputFromAfter, [])
 			.insert(
 				ChainStep,
 				g.query(chainGraph).rule((r) => {
@@ -444,24 +452,34 @@ export const chainDenPrograms = Object.freeze({
 		})
 	}),
 	chainReadChainPageInput: g.query(chainGraph).rule((r) => {
-		const { root, step, feed, seq, pages } = g.v(ChainPageInput, "chainPageInput")
+		const { root, step, feed, seq, pages, from } = g.v(ChainPageInput, "chainPageInput")
 		return r
-			.match(ChainPageInput, { root, step, feed, seq, pages })
+			.match(ChainPageInput, { root, step, feed, seq, pages, from })
 			.where(
 				r.eq(root, r.param("root", ChainPageInput.fields.root)),
 				r.eq(step, r.param("step", ChainPageInput.fields.step))
 			)
-			.find({ root, step, feed, seq, pages })
+			.find({ root, step, feed, seq, pages, from })
 	}),
-	chainReadChainPageInputAfter: g.query(chainGraph).rule((r) => {
-		const { root, step, value } = g.v(ChainPageInputAfter, "chainPageInputAfter")
+	chainReadChainPageInputFromStart: g.query(chainGraph).rule((r) => {
+		const { root, step } = g.v(ChainPageInputFromStart, "chainPageInputFromStart")
 		return r
-			.match(ChainPageInputAfter, { root, step, value })
+			.match(ChainPageInputFromStart, { root, step })
 			.where(
-				r.eq(root, r.param("root", ChainPageInputAfter.fields.root)),
-				r.eq(step, r.param("step", ChainPageInputAfter.fields.step))
+				r.eq(root, r.param("root", ChainPageInputFromStart.fields.root)),
+				r.eq(step, r.param("step", ChainPageInputFromStart.fields.step))
 			)
-			.find({ root, step, value })
+			.find({ root, step })
+	}),
+	chainReadChainPageInputFromAfter: g.query(chainGraph).rule((r) => {
+		const { root, step, cursor } = g.v(ChainPageInputFromAfter, "chainPageInputFromAfter")
+		return r
+			.match(ChainPageInputFromAfter, { root, step, cursor })
+			.where(
+				r.eq(root, r.param("root", ChainPageInputFromAfter.fields.root)),
+				r.eq(step, r.param("step", ChainPageInputFromAfter.fields.step))
+			)
+			.find({ root, step, cursor })
 	}),
 	chainReadChainChainRunInput: g.query(chainGraph).rule((r) => {
 		const { root, scope, feed, pages } = g.v(ChainChainRunInput, "chainChainRunInput")
@@ -563,51 +581,73 @@ export const chainDenPrograms = Object.freeze({
 	),
 	chainOutputsChainRunPage: g.query(chainGraph).rule((r) => {
 		const { root, step, scope } = g.v(ChainStep, "step")
-		const { seq, items, earlier } = g.v(ChainPageOutput, "output")
+		const { seq, items, earlier, next } = g.v(ChainPageOutput, "output")
 		return r
 			.match(ChainStep, { root, step, kind: "Page", scope })
-			.match(ChainPageOutput, { root, step, seq, items, earlier })
+			.match(ChainPageOutput, { root, step, seq, items, earlier, next })
 			.where(
 				r.eq(root, r.param("root", ChainScope.fields.root)),
 				r.eq(scope, r.param("scope", ChainScope.fields.scope))
 			)
-			.find({ step, seq, items, earlier })
+			.find({ step, seq, items, earlier, next })
 	}),
-	chainOutputsChainRunPageNext: g.query(chainGraph).rule((r) => {
+	chainOutputsChainRunPageNextLast: g.query(chainGraph).rule((r) => {
 		const { root, step, scope } = g.v(ChainStep, "step")
-		const { value } = g.v(ChainPageOutputNext, "part")
 		return r
 			.match(ChainStep, { root, step, kind: "Page", scope })
-			.match(ChainPageOutputNext, { root, step, value })
+			.match(ChainPageOutputNextLast, { root, step })
 			.where(
 				r.eq(root, r.param("root", ChainScope.fields.root)),
 				r.eq(scope, r.param("scope", ChainScope.fields.scope))
 			)
-			.find({ step, value })
+			.find({ step })
+	}),
+	chainOutputsChainRunPageNextNext: g.query(chainGraph).rule((r) => {
+		const { root, step, scope } = g.v(ChainStep, "step")
+		const { cursor } = g.v(ChainPageOutputNextNext, "part")
+		return r
+			.match(ChainStep, { root, step, kind: "Page", scope })
+			.match(ChainPageOutputNextNext, { root, step, cursor })
+			.where(
+				r.eq(root, r.param("root", ChainScope.fields.root)),
+				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+			)
+			.find({ step, cursor })
 	}),
 	chainInputsChainRunPage: g.query(chainGraph).rule((r) => {
 		const { root, step, scope } = g.v(ChainStep, "step")
-		const { feed, seq, pages } = g.v(ChainPageInput, "input")
+		const { feed, seq, pages, from } = g.v(ChainPageInput, "input")
 		return r
 			.match(ChainStep, { root, step, kind: "Page", scope })
-			.match(ChainPageInput, { root, step, feed, seq, pages })
+			.match(ChainPageInput, { root, step, feed, seq, pages, from })
 			.where(
 				r.eq(root, r.param("root", ChainScope.fields.root)),
 				r.eq(scope, r.param("scope", ChainScope.fields.scope))
 			)
-			.find({ step, feed, seq, pages })
+			.find({ step, feed, seq, pages, from })
 	}),
-	chainInputsChainRunPageAfter: g.query(chainGraph).rule((r) => {
+	chainInputsChainRunPageFromStart: g.query(chainGraph).rule((r) => {
 		const { root, step, scope } = g.v(ChainStep, "step")
-		const { value } = g.v(ChainPageInputAfter, "part")
 		return r
 			.match(ChainStep, { root, step, kind: "Page", scope })
-			.match(ChainPageInputAfter, { root, step, value })
+			.match(ChainPageInputFromStart, { root, step })
 			.where(
 				r.eq(root, r.param("root", ChainScope.fields.root)),
 				r.eq(scope, r.param("scope", ChainScope.fields.scope))
 			)
-			.find({ step, value })
+			.find({ step })
+	}),
+	chainInputsChainRunPageFromAfter: g.query(chainGraph).rule((r) => {
+		const { root, step, scope } = g.v(ChainStep, "step")
+		const { cursor } = g.v(ChainPageInputFromAfter, "part")
+		return r
+			.match(ChainStep, { root, step, kind: "Page", scope })
+			.match(ChainPageInputFromAfter, { root, step, cursor })
+			.where(
+				r.eq(root, r.param("root", ChainScope.fields.root)),
+				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+			)
+			.find({ step, cursor })
 	}),
 	chainFailuresChainRunPage: g.query(chainGraph).rule((r) => {
 		const { root, step, scope } = g.v(ChainStep, "step")
@@ -632,51 +672,73 @@ export const chainDenPrograms = Object.freeze({
 	}),
 	chainOutputsOrderedPage: g.query(chainGraph).rule((r) => {
 		const { root, step, scope } = g.v(ChainStep, "step")
-		const { seq, items, earlier } = g.v(ChainPageOutput, "output")
+		const { seq, items, earlier, next } = g.v(ChainPageOutput, "output")
 		return r
 			.match(ChainStep, { root, step, kind: "Page", scope })
-			.match(ChainPageOutput, { root, step, seq, items, earlier })
+			.match(ChainPageOutput, { root, step, seq, items, earlier, next })
 			.where(
 				r.eq(root, r.param("root", ChainScope.fields.root)),
 				r.eq(scope, r.param("scope", ChainScope.fields.scope))
 			)
-			.find({ step, seq, items, earlier })
+			.find({ step, seq, items, earlier, next })
 	}),
-	chainOutputsOrderedPageNext: g.query(chainGraph).rule((r) => {
+	chainOutputsOrderedPageNextLast: g.query(chainGraph).rule((r) => {
 		const { root, step, scope } = g.v(ChainStep, "step")
-		const { value } = g.v(ChainPageOutputNext, "part")
 		return r
 			.match(ChainStep, { root, step, kind: "Page", scope })
-			.match(ChainPageOutputNext, { root, step, value })
+			.match(ChainPageOutputNextLast, { root, step })
 			.where(
 				r.eq(root, r.param("root", ChainScope.fields.root)),
 				r.eq(scope, r.param("scope", ChainScope.fields.scope))
 			)
-			.find({ step, value })
+			.find({ step })
+	}),
+	chainOutputsOrderedPageNextNext: g.query(chainGraph).rule((r) => {
+		const { root, step, scope } = g.v(ChainStep, "step")
+		const { cursor } = g.v(ChainPageOutputNextNext, "part")
+		return r
+			.match(ChainStep, { root, step, kind: "Page", scope })
+			.match(ChainPageOutputNextNext, { root, step, cursor })
+			.where(
+				r.eq(root, r.param("root", ChainScope.fields.root)),
+				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+			)
+			.find({ step, cursor })
 	}),
 	chainInputsOrderedPage: g.query(chainGraph).rule((r) => {
 		const { root, step, scope } = g.v(ChainStep, "step")
-		const { feed, seq, pages } = g.v(ChainPageInput, "input")
+		const { feed, seq, pages, from } = g.v(ChainPageInput, "input")
 		return r
 			.match(ChainStep, { root, step, kind: "Page", scope })
-			.match(ChainPageInput, { root, step, feed, seq, pages })
+			.match(ChainPageInput, { root, step, feed, seq, pages, from })
 			.where(
 				r.eq(root, r.param("root", ChainScope.fields.root)),
 				r.eq(scope, r.param("scope", ChainScope.fields.scope))
 			)
-			.find({ step, feed, seq, pages })
+			.find({ step, feed, seq, pages, from })
 	}),
-	chainInputsOrderedPageAfter: g.query(chainGraph).rule((r) => {
+	chainInputsOrderedPageFromStart: g.query(chainGraph).rule((r) => {
 		const { root, step, scope } = g.v(ChainStep, "step")
-		const { value } = g.v(ChainPageInputAfter, "part")
 		return r
 			.match(ChainStep, { root, step, kind: "Page", scope })
-			.match(ChainPageInputAfter, { root, step, value })
+			.match(ChainPageInputFromStart, { root, step })
 			.where(
 				r.eq(root, r.param("root", ChainScope.fields.root)),
 				r.eq(scope, r.param("scope", ChainScope.fields.scope))
 			)
-			.find({ step, value })
+			.find({ step })
+	}),
+	chainInputsOrderedPageFromAfter: g.query(chainGraph).rule((r) => {
+		const { root, step, scope } = g.v(ChainStep, "step")
+		const { cursor } = g.v(ChainPageInputFromAfter, "part")
+		return r
+			.match(ChainStep, { root, step, kind: "Page", scope })
+			.match(ChainPageInputFromAfter, { root, step, cursor })
+			.where(
+				r.eq(root, r.param("root", ChainScope.fields.root)),
+				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+			)
+			.find({ step, cursor })
 	}),
 	chainFailuresOrderedPage: g.query(chainGraph).rule((r) => {
 		const { root, step, scope } = g.v(ChainStep, "step")
@@ -778,11 +840,13 @@ export const ChainRetirer = g.role(
 			"ChainRefusal",
 			"ChainExhausted",
 			"ChainPageInput",
-			"ChainPageInputAfter",
+			"ChainPageInputFromStart",
+			"ChainPageInputFromAfter",
 			"ChainChainRunInput",
 			"ChainOrderedInput",
 			"ChainPageOutput",
-			"ChainPageOutputNext",
+			"ChainPageOutputNextLast",
+			"ChainPageOutputNextNext",
 			"ChainChainRunFinishOutput",
 			"ChainOrderedFinishOutput",
 			"ChainNext",
@@ -812,11 +876,13 @@ export const chainRetirerPrograms = Object.freeze({
 		ChainRefusal: { root: g.param("root", ChainRoot.fields.root) },
 		ChainExhausted: { root: g.param("root", ChainRoot.fields.root) },
 		ChainPageInput: { root: g.param("root", ChainRoot.fields.root) },
-		ChainPageInputAfter: { root: g.param("root", ChainRoot.fields.root) },
+		ChainPageInputFromStart: { root: g.param("root", ChainRoot.fields.root) },
+		ChainPageInputFromAfter: { root: g.param("root", ChainRoot.fields.root) },
 		ChainChainRunInput: { root: g.param("root", ChainRoot.fields.root) },
 		ChainOrderedInput: { root: g.param("root", ChainRoot.fields.root) },
 		ChainPageOutput: { root: g.param("root", ChainRoot.fields.root) },
-		ChainPageOutputNext: { root: g.param("root", ChainRoot.fields.root) },
+		ChainPageOutputNextLast: { root: g.param("root", ChainRoot.fields.root) },
+		ChainPageOutputNextNext: { root: g.param("root", ChainRoot.fields.root) },
 		ChainChainRunFinishOutput: { root: g.param("root", ChainRoot.fields.root) },
 		ChainOrderedFinishOutput: { root: g.param("root", ChainRoot.fields.root) },
 		ChainNext: { root: g.param("root", ChainRoot.fields.root) },
@@ -842,7 +908,8 @@ export const chainCommitPrograms = Object.freeze({
 				.insert(ChainDone, [])
 				.insert(ChainHeld, [])
 				.insert(ChainPageOutput, [])
-				.insert(ChainPageOutputNext, [])
+				.insert(ChainPageOutputNextLast, [])
+				.insert(ChainPageOutputNextNext, [])
 				.insert(ChainPageReadWeights, [])
 				.insert(ChainPageReadEarlier, [])
 				.insert(ChainPageReadTree, [])
@@ -851,7 +918,8 @@ export const chainCommitPrograms = Object.freeze({
 				.insert(ChainFinish, [])
 				.insert(ChainStartStep, [])
 				.insert(ChainPageInput, [])
-				.insert(ChainPageInputAfter, [])
+				.insert(ChainPageInputFromStart, [])
+				.insert(ChainPageInputFromAfter, [])
 				.insert(ChainNext, [])
 				.insertAll(g.recordsFacts(chainGraph, ChainPageReadWeightsRecords)([]))
 				.insertAll(g.recordsFacts(chainGraph, ChainPageReadEarlierRecords)([]))

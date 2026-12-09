@@ -330,17 +330,13 @@ export interface TaggedUnionSchema extends Schema.Top {
 }
 
 /**
- * A field's schema: a column; an Option of one, which lowers to a relation of its own; an array of columns or of
- * structs of them, which lowers to an ordered family, a relation keyed by its owner and a gap-free ordinal from 0; or a
- * tagged union (`Schema.TaggedUnion`) of structs of columns, which lowers to its tag, a roster column of its owner's
- * row, and a relation per variant keyed by its owner, which holds a row exactly when the tag names that variant. A
- * model's structured answer is a struct of these.
+ * A field's schema: a column; an array of columns or of structs of them, which lowers to an ordered family, a relation
+ * keyed by its owner and a gap-free ordinal from 0; or a tagged union (`Schema.TaggedUnion`) of structs of columns,
+ * which lowers to its tag, a roster column of its owner's row, and a relation per variant keyed by its owner, which
+ * holds a row exactly when the tag names that variant. A value that may be absent is a tagged union whose variants name
+ * what its absence is; no Option, which says only maybe. A model's structured answer is a struct of these.
  */
-export type FieldSchema =
-	| ColumnSchema
-	| Schema.Option<ColumnSchema>
-	| Schema.$Array<ElementSchema>
-	| TaggedUnionSchema
+export type FieldSchema = ColumnSchema | Schema.$Array<ElementSchema> | TaggedUnionSchema
 
 /** A step's input, output or error: a struct of fields den lowers to typed relations. */
 export type Stored = Schema.Struct<{ readonly [field: string]: FieldSchema }>
