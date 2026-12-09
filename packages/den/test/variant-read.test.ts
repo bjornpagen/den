@@ -95,8 +95,8 @@ const Multiple = g.relation(
 	["child", "stage", "path", "place"]
 )
 
-/** The app's level, metis's Delivery reduced: every relation holding a QtiValue cell declares it alike. */
-const Delivery = g.schema("Delivery", [BaseType, Sitting, Carried, Multiple], [])
+/** The app's level, metis's Delivery reduced: QtiValue listed beside its roster and the relations that hold its cells. */
+const Delivery = g.schema("Delivery", [BaseType, QtiValue, Sitting, Carried, Multiple], [])
 
 /** A sitting as the Complete step takes it. */
 const SittingInput = Schema.Struct({ child: Schema.String, stage: Schema.BigInt })

@@ -267,3 +267,9 @@ for the coordination group, and DBCLOCK:
   over the tables the migration itself creates. No den source moves.
 
 Still to come from the grizzle session: GUARD and SCHEMAMAP.
+
+- **A variant is a declaration a schema level lists (grizzle O-VARIANT 9391fc2d1).** A level lists every variant its
+  relations hold beside its roster (`g.schema("Delivery", [BaseType, QtiValue, Sitting, …], [])`), and the records den's
+  fragment builds of a step's read hold a variant column as the variant the read's level lists, so an app whose read
+  carries a variant cell lists that variant in its own level (test/variant-read.test.ts). den's fragments hold no
+  variant, so no den source moves; the slice's init migration is drafted anew at grizzle's format 14.
