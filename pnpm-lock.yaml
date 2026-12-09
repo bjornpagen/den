@@ -241,6 +241,9 @@ catalogs:
 overrides:
   '@types/node': '>=26.6.11'
 
+patchedDependencies:
+  arkregex: 9afab86a59716bc2aa6fb05b0f8030bb8b0db2931a173246f4b1a0e60f4e7a8c
+
 importers:
 
   .:
@@ -292,7 +295,7 @@ importers:
         version: 8.23.1
       arkregex:
         specifier: 'catalog:'
-        version: 0.0.21
+        version: 0.0.21(patch_hash=9afab86a59716bc2aa6fb05b0f8030bb8b0db2931a173246f4b1a0e60f4e7a8c)
       effect:
         specifier: 'catalog:'
         version: 4.1.7
@@ -372,7 +375,7 @@ importers:
         version: link:../text
       arkregex:
         specifier: 'catalog:'
-        version: 0.0.21
+        version: 0.0.21(patch_hash=9afab86a59716bc2aa6fb05b0f8030bb8b0db2931a173246f4b1a0e60f4e7a8c)
     devDependencies:
       effect:
         specifier: 'catalog:'
@@ -461,7 +464,7 @@ importers:
         version: 4.1.7(effect@4.1.7)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)))
       arkregex:
         specifier: 'catalog:'
-        version: 0.0.21
+        version: 0.0.21(patch_hash=9afab86a59716bc2aa6fb05b0f8030bb8b0db2931a173246f4b1a0e60f4e7a8c)
       effect:
         specifier: 'catalog:'
         version: 4.1.7
@@ -2304,7 +2307,7 @@ snapshots:
     dependencies:
       color-convert: 2.0.1
 
-  arkregex@0.0.21: {}
+  arkregex@0.0.21(patch_hash=9afab86a59716bc2aa6fb05b0f8030bb8b0db2931a173246f4b1a0e60f4e7a8c): {}
 
   assertion-error@2.0.1: {}
 

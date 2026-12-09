@@ -660,18 +660,28 @@ CREATE DOMAIN "slice"."__ledger_file_name" AS "pg_catalog"."text" COLLATE "pg_ca
 
 CREATE TABLE "slice"."__ledger" (
   "folder" "slice"."__ledger_file_name" NOT NULL,
-  "ordinal" integer NOT NULL,
-  "file" "slice"."__ledger_file_name" NOT NULL,
   "source" "slice"."__sha256" NOT NULL,
   "target" "slice"."__sha256" NOT NULL,
   "files" integer NOT NULL,
-  "digest" "slice"."__sha256" NOT NULL,
-  CONSTRAINT "__ledger_pk" PRIMARY KEY ("folder", "ordinal"),
-  CONSTRAINT "__ledger_ordinal_check" CHECK (("ordinal" >= 0) IS TRUE),
+  "meta" "slice"."__sha256" NOT NULL,
+  CONSTRAINT "__ledger_pk" PRIMARY KEY ("folder"),
   CONSTRAINT "__ledger_files_check" CHECK (("files" >= 0) IS TRUE)
 );
 
 REVOKE ALL ON TABLE "slice"."__ledger" FROM PUBLIC;
+
+CREATE TABLE "slice"."__ledger_files" (
+  "folder" "slice"."__ledger_file_name" NOT NULL,
+  "ordinal" integer NOT NULL,
+  "file" "slice"."__ledger_file_name" NOT NULL,
+  "digest" "slice"."__sha256" NOT NULL,
+  CONSTRAINT "__ledger_files_pk" PRIMARY KEY ("folder", "ordinal"),
+  CONSTRAINT "__ledger_files_ordinal_check" CHECK (("ordinal" >= 1) IS TRUE)
+);
+
+ALTER TABLE "slice"."__ledger_files" ADD CONSTRAINT "__ledger_files_folder_fk" FOREIGN KEY ("folder") REFERENCES "slice"."__ledger" ("folder") MATCH SIMPLE;
+
+REVOKE ALL ON TABLE "slice"."__ledger_files" FROM PUBLIC;
 
 CREATE TABLE "slice"."__ledger_head" (
   "head" boolean NOT NULL,
@@ -681,6 +691,8 @@ CREATE TABLE "slice"."__ledger_head" (
   CONSTRAINT "__ledger_head_pk" PRIMARY KEY ("head"),
   CONSTRAINT "__ledger_head_row_check" CHECK (("head") IS TRUE)
 );
+
+ALTER TABLE "slice"."__ledger_head" ADD CONSTRAINT "__ledger_head_folder_fk" FOREIGN KEY ("folder") REFERENCES "slice"."__ledger" ("folder") MATCH SIMPLE;
 
 REVOKE ALL ON TABLE "slice"."__ledger_head" FROM PUBLIC;
 

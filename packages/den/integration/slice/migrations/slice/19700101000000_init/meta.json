@@ -1,5 +1,5 @@
 {
-	"format": "11:673110c2f92dbe62c8160235f990423684e02c807c33c0396cea77539461997f",
+	"format": "12:63b5fde77202bd8e906d31f65a3b9b12ad4a1e58626a989a6eb3b45091cf6cd5",
 	"meta": {
 		"declared": {
 			"drops": [],
@@ -8,8 +8,8 @@
 		},
 		"files": [
 			{
-				"advice": "",
-				"locks": 886,
+				"advice": "JOIN_ORDER(fk pk) HASH_JOIN(pk) SEQ_SCAN(fk) SEQ_SCAN(pk) NO_GATHER(fk) NO_GATHER(pk)",
+				"locks": 894,
 				"name": "01-setup.sql",
 				"steps": [
 					{
@@ -905,7 +905,7 @@
 						"kind": "digest"
 					},
 					{
-						"digest": "1aa3f1e1dfaae90790f2affd584fbb09449150eb55754de97dcb1684e392d71c",
+						"digest": "99697c2dc3b5277c762abae7b7ee416ea9cb8eed90692a71cf52d1a53b3c4109",
 						"kind": "digest"
 					},
 					{
@@ -913,7 +913,23 @@
 						"kind": "digest"
 					},
 					{
+						"digest": "5f818cd23aae69c1f7e2934743c32bff7bc2c89c0a8927414cace11e9f9ef4b9",
+						"kind": "digest"
+					},
+					{
+						"digest": "0858c90376a4c7029c9063c647347c9dd7859bcbcfd480ac4bfbc5f0ac584672",
+						"kind": "digest"
+					},
+					{
+						"digest": "46d6fc47a8e2a81439d3824839b9be52234372ad5ba776296d2630c5bed4560c",
+						"kind": "digest"
+					},
+					{
 						"digest": "db9f204e459860ac70057e19ace0d2801694ac14c6a86ee820ab194d00deb36d",
+						"kind": "digest"
+					},
+					{
+						"digest": "fae9d61e456cf832358c09bf7ad5fe4faa1ded700e019a177eeeff41400d439c",
 						"kind": "digest"
 					},
 					{
@@ -5776,7 +5792,7 @@
 			},
 			{
 				"advice": "JOIN_ORDER(fk pk) HASH_JOIN(pk) SEQ_SCAN(fk) SEQ_SCAN(pk) NO_GATHER(fk) NO_GATHER(pk)",
-				"locks": 2147,
+				"locks": 2149,
 				"name": "02-structure.sql",
 				"steps": [
 					{
@@ -10123,7 +10139,7 @@
 			},
 			{
 				"advice": "",
-				"locks": 196,
+				"locks": 198,
 				"name": "03-indexes.sql",
 				"steps": [
 					{
@@ -10970,7 +10986,7 @@
 			},
 			{
 				"advice": "",
-				"locks": 2199,
+				"locks": 2201,
 				"name": "04-validate.sql",
 				"steps": [
 					{
@@ -28129,11 +28145,11 @@
 			},
 			{
 				"advice": "NO_GATHER(r1)",
-				"locks": 1170,
+				"locks": 1172,
 				"name": "05-publish.sql",
 				"steps": [
 					{
-						"digest": "8fed8bcb42c446f8b87e1de8e29aa04096311b1ee3bb2f502a2bebf595f04b23",
+						"digest": "f7898c66e716e52f0f6bd68a61eeab8f1ef6bbe77151d92d5d095b2e158bc68a",
 						"kind": "digest"
 					},
 					{
@@ -33449,7 +33465,7 @@
 						"kind": "digest"
 					},
 					{
-						"digest": "e938f1b760939365ecf60916247a8b1b726e067f5b2ace67873856c03745bd97",
+						"digest": "acb77284931cdf8e024cbb16b9cc580167920ddd44ef56e858adcfc4808023d4",
 						"kind": "digest"
 					},
 					{
@@ -38867,7 +38883,7 @@
 		"schema": "slice",
 		"schemaName": "Slice",
 		"source": "c05d81c6e77da49c56afb338cd23714f4001a82047304cab6c20b4bd05ef5165",
-		"target": "4dbbaaf06c0fca9ab79896851a9036a70c0d3232aefdc1d9ef323e9857639013"
+		"target": "c282fda9f4060af14dd76ad9e1a373a12ff093fe4c99bca88531df6a07021528"
 	},
-	"seal": "77cc1a0aa4c5d2805f97c74ab3ecae654c5325c67b0b37f0632e134c85b0f29a"
+	"seal": "71d756edaa4b23d1c124948edd736c2e3a48c070a192c79982e126db9d97a2a8"
 }

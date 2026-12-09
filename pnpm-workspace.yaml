@@ -49,6 +49,10 @@ catalog:
   typescript: ">=7.1.1-rc"
   vite: ">=8.4.1"
   vitest: ">=5.1.2"
+# arkregex patched as the toolchain patches it (vendor/toolchain/patches/arkregex.patch, type-only, until upstream takes
+# grizzle's draft upstream/arkregex-test-guard-widened): one patch through the tree (catalog-agreement).
+patchedDependencies:
+  arkregex: vendor/toolchain/patches/arkregex.patch
 # No package's agent skills are installed but fallow's: the dev tools' own is linked by hand
 # (.agents/skills/indefensible-numbers), and grizzle's is its own repository's.
 permissions:
