@@ -4,13 +4,13 @@ CREATE INDEX "__assign_assignment_input_ix_scope_2y6dle4van" ON "slice_den"."__a
 
 CREATE INDEX "__assign_assignment_input_exclude_ix_scope_pred_fkj5fuiwuy" ON "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" USING btree ("scope", "__pred_ordinal_e545zctcav", "__root_yjobx7uyrd");
 
-CREATE INDEX "__assign_assignment_input_near_ix_scope_pred_ordinal_bta37gplsn" ON "slice_den"."__assign_assignment_input_near_6teditkssg" USING btree ("scope", "__pred_ordinal_e545zctcav", "__root_yjobx7uyrd");
+CREATE INDEX "__assign_assignment_input_near_ix_scope_pred_bta37gplsn" ON "slice_den"."__assign_assignment_input_near_6teditkssg" USING btree ("scope", "__pred_ordinal_e545zctcav", "__root_yjobx7uyrd");
 
 CREATE INDEX "__assign_claim_ix_root_step_until_bengwfhtac" ON "slice_den"."assign_claim" USING btree ("root", "step", "until");
 
 CREATE INDEX "__assign_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_m6yuaw7627" ON "slice_den"."assign_claim" USING btree ("step", "__pred_attempt_oey4tm5xyl", "__root_yewsvvtcyz");
 
-CREATE INDEX "__assign_decide_input_exclude_ix_step_pred_ordinal_e_jpvevw4qhx" ON "slice_den"."__assign_decide_input_exclude_hsjt7zirht" USING btree ("step", "__pred_ordinal_e545zctcav", "__root_yjobx7uyrd");
+CREATE INDEX "__assign_decide_input_exclude_ix_step_pred_ordinal_jpvevw4qhx" ON "slice_den"."__assign_decide_input_exclude_hsjt7zirht" USING btree ("step", "__pred_ordinal_e545zctcav", "__root_yjobx7uyrd");
 
 CREATE INDEX "__assign_decide_output_weighed_ix_step_pred_ordinal_j6qawg5c6t" ON "slice_den"."__assign_decide_output_weighed_3owmsgm56c" USING btree ("step", "__pred_ordinal_e545zctcav", "__root_yjobx7uyrd");
 
@@ -20,9 +20,11 @@ CREATE INDEX "__assign_decide_read_seen_ix_digest_q7rgkxywvx" ON "slice_den"."__
 
 CREATE INDEX "__assign_embed_input_exclude_ix_step_pred_ordinal_e_g4pvuyld2j" ON "slice_den"."__assign_embed_input_exclude_jck2tra3om" USING btree ("step", "__pred_ordinal_e545zctcav", "__root_yjobx7uyrd");
 
-CREATE INDEX "__assign_embed_input_near_ix_step_pred_ordinal_e_545_zato3md6gx" ON "slice_den"."__assign_embed_input_near_jmllazcmpe" USING btree ("step", "__pred_ordinal_e545zctcav", "__root_yjobx7uyrd");
+CREATE INDEX "__assign_embed_input_near_ix_step_pred_ordinal_e_zato3md6gx" ON "slice_den"."__assign_embed_input_near_jmllazcmpe" USING btree ("step", "__pred_ordinal_e545zctcav", "__root_yjobx7uyrd");
 
 CREATE INDEX "__assign_paused_ix_target_pred_turn_qryngij_6_c_4_u3nbuiteko" ON "slice_den"."assign_paused" USING btree ("target", "__pred_turn_qryngij6c4");
+
+CREATE INDEX "__assign_scope_ix_root_scope_e67syzhysz" ON "slice_den"."assign_scope" USING btree ("root", "scope") WHERE "root" = "scope";
 
 CREATE INDEX "__assign_skipped_ix_by_phe5rdziqg" ON "slice_den"."assign_skipped" USING btree ("by");
 
@@ -50,6 +52,8 @@ CREATE INDEX "__chain_paused_ix_target_pred_turn_qryngij_6_c_4_azkairtri3" ON "s
 
 CREATE INDEX "__chain_result_ix_step_4lfojblc4o" ON "slice_den"."chain_result" USING btree ("step");
 
+CREATE INDEX "__chain_scope_ix_root_scope_hy2iuhuw3c" ON "slice_den"."chain_scope" USING btree ("root", "scope") WHERE "root" = "scope";
+
 CREATE INDEX "__chain_skipped_ix_by_2c45vyfwzy" ON "slice_den"."chain_skipped" USING btree ("by");
 
 CREATE INDEX "__chain_skipped_ix_root_scope_ceklml4cxe" ON "slice_den"."chain_skipped" USING btree ("root", "scope") WHERE "root" = "scope";
@@ -66,6 +70,8 @@ CREATE INDEX "__clock_hourly_input_ix_scope_hjvvwnlgos" ON "slice_den"."__clock_
 
 CREATE INDEX "__clock_paused_ix_target_pred_turn_qryngij_6_c_4_la4ocjtto2" ON "slice_den"."clock_paused" USING btree ("target", "__pred_turn_qryngij6c4");
 
+CREATE INDEX "__clock_scope_ix_root_scope_xxdhvtihfu" ON "slice_den"."clock_scope" USING btree ("root", "scope") WHERE "root" = "scope";
+
 CREATE INDEX "__clock_sitting_input_ix_scope_k6vxbcvu2a" ON "slice_den"."__clock_sitting_input_rjgg4hnzuz" USING btree ("scope");
 
 CREATE INDEX "__clock_skipped_ix_by_252vuphujb" ON "slice_den"."clock_skipped" USING btree ("by");
@@ -78,11 +84,11 @@ CREATE INDEX "__clock_step_ix_root_scope_xautpoatwk" ON "slice_den"."clock_step"
 
 CREATE INDEX "__fan_claim_ix_root_step_until_eoimsdmnc3" ON "slice_den"."fan_claim" USING btree ("root", "step", "until");
 
-CREATE INDEX "__fan_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_root_eihagatfae" ON "slice_den"."fan_claim" USING btree ("step", "__pred_attempt_oey4tm5xyl", "__root_yewsvvtcyz");
+CREATE INDEX "__fan_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_eihagatfae" ON "slice_den"."fan_claim" USING btree ("step", "__pred_attempt_oey4tm5xyl", "__root_yewsvvtcyz");
 
 CREATE INDEX "__fan_exclusive_ix_kind_key_pred_turn_qryngij_6_c_4_vboqjsyskn" ON "slice_den"."fan_exclusive" USING btree ("kind", "key", "__pred_turn_qryngij6c4");
 
-CREATE INDEX "__fan_exclusive_key_ix_id_at_root_bmmdlg5iwa" ON "slice_den"."fan_exclusive_key" USING btree ("id", "at", "root");
+CREATE INDEX "__fan_exclusive_key_ix_id_at_root_azx3yej4ya" ON "slice_den"."fan_exclusive_key" USING btree ("id", "at", "root") WHERE "scope" = "root";
 
 CREATE INDEX "__fan_fan_run_input_ix_scope_rgmbrwdcvq" ON "slice_den"."__fan_fan_run_input_lbk743wucv" USING btree ("scope");
 
@@ -91,6 +97,8 @@ CREATE INDEX "__fan_hold_ix_resource_seat_s7bnw22355" ON "slice_den"."fan_hold" 
 CREATE INDEX "__fan_paused_ix_target_pred_turn_qryngij_6_c_4_526conssyj" ON "slice_den"."fan_paused" USING btree ("target", "__pred_turn_qryngij6c4");
 
 CREATE INDEX "__fan_result_ix_step_n47cclxm64" ON "slice_den"."fan_result" USING btree ("step");
+
+CREATE INDEX "__fan_scope_ix_root_scope_lk5v3qcxka" ON "slice_den"."fan_scope" USING btree ("root", "scope") WHERE "root" = "scope";
 
 CREATE INDEX "__fan_skipped_ix_by_3aejofkhor" ON "slice_den"."fan_skipped" USING btree ("by");
 
@@ -113,6 +121,8 @@ CREATE INDEX "__retry_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_66l375ycrl" ON "
 CREATE INDEX "__retry_ladders_input_ix_scope_ktwahiu353" ON "slice_den"."__retry_ladders_input_kwlnpvmkji" USING btree ("scope");
 
 CREATE INDEX "__retry_paused_ix_target_pred_turn_qryngij_6_c_4_5kkljt6kwu" ON "slice_den"."retry_paused" USING btree ("target", "__pred_turn_qryngij6c4");
+
+CREATE INDEX "__retry_scope_ix_root_scope_7lxk7ugjla" ON "slice_den"."retry_scope" USING btree ("root", "scope") WHERE "root" = "scope";
 
 CREATE INDEX "__retry_skipped_ix_by_s7pekf7xtg" ON "slice_den"."retry_skipped" USING btree ("by");
 
@@ -142,6 +152,8 @@ CREATE INDEX "__review_review_run_input_ix_scope_pjiclt36mp" ON "slice_den"."__r
 
 CREATE INDEX "__review_review_run_input_sizes_ix_scope_pred_pgudijocqy" ON "slice_den"."__review_review_run_input_sizes_cuh2lwogrl" USING btree ("scope", "__pred_ordinal_e545zctcav", "__root_yjobx7uyrd");
 
+CREATE INDEX "__review_scope_ix_root_scope_vpdi66nngp" ON "slice_den"."review_scope" USING btree ("root", "scope") WHERE "root" = "scope";
+
 CREATE INDEX "__review_skipped_ix_by_6z5g634njq" ON "slice_den"."review_skipped" USING btree ("by");
 
 CREATE INDEX "__review_skipped_ix_root_scope_a3pmxlabtn" ON "slice_den"."review_skipped" USING btree ("root", "scope") WHERE "root" = "scope";
@@ -156,15 +168,17 @@ CREATE INDEX "__sync_claim_ix_root_step_until_dyjqsqcxg7" ON "slice_den"."sync_c
 
 CREATE INDEX "__sync_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_2krihntk52" ON "slice_den"."sync_claim" USING btree ("step", "__pred_attempt_oey4tm5xyl", "__root_yewsvvtcyz");
 
-CREATE INDEX "__sync_exclusive_ix_kind_key_pred_turn_qryngij_6_c_4_xscx3i4mti" ON "slice_den"."sync_exclusive" USING btree ("kind", "key", "__pred_turn_qryngij6c4");
+CREATE INDEX "__sync_exclusive_ix_kind_key_pred_turn_qryngij_6_c_xscx3i4mti" ON "slice_den"."sync_exclusive" USING btree ("kind", "key", "__pred_turn_qryngij6c4");
 
-CREATE INDEX "__sync_exclusive_key_ix_id_at_root_an2wev4w6e" ON "slice_den"."sync_exclusive_key" USING btree ("id", "at", "root");
+CREATE INDEX "__sync_exclusive_key_ix_id_at_root_rbhnsgkwbt" ON "slice_den"."sync_exclusive_key" USING btree ("id", "at", "root") WHERE "scope" = "root";
 
 CREATE INDEX "__sync_gold_input_ix_scope_5czwxdxbjp" ON "slice_den"."__sync_gold_input_3odt2l5j2i" USING btree ("scope");
 
 CREATE INDEX "__sync_paused_ix_target_pred_turn_qryngij_6_c_4_xfnff46zel" ON "slice_den"."sync_paused" USING btree ("target", "__pred_turn_qryngij6c4");
 
 CREATE INDEX "__sync_result_ix_step_g4pu37wr72" ON "slice_den"."sync_result" USING btree ("step");
+
+CREATE INDEX "__sync_scope_ix_root_scope_giurmlcgtu" ON "slice_den"."sync_scope" USING btree ("root", "scope") WHERE "root" = "scope";
 
 CREATE INDEX "__sync_skipped_ix_by_ttq6dm55n2" ON "slice_den"."sync_skipped" USING btree ("by");
 
@@ -180,7 +194,9 @@ CREATE INDEX "__writeback_claim_ix_root_step_until_zqzgmv43ml" ON "slice_den"."w
 
 CREATE INDEX "__writeback_claim_ix_step_pred_attempt_oey_4_tm_5_6cvrydc2i4" ON "slice_den"."writeback_claim" USING btree ("step", "__pred_attempt_oey4tm5xyl", "__root_yewsvvtcyz");
 
-CREATE INDEX "__writeback_paused_ix_target_pred_turn_qryngij_6_c_4_j2yz63n2im" ON "slice_den"."writeback_paused" USING btree ("target", "__pred_turn_qryngij6c4");
+CREATE INDEX "__writeback_paused_ix_target_pred_turn_qryngij_6_c_j2yz63n2im" ON "slice_den"."writeback_paused" USING btree ("target", "__pred_turn_qryngij6c4");
+
+CREATE INDEX "__writeback_scope_ix_root_scope_ddh2o2soil" ON "slice_den"."writeback_scope" USING btree ("root", "scope") WHERE "root" = "scope";
 
 CREATE INDEX "__writeback_skipped_ix_by_3ei4k4fj53" ON "slice_den"."writeback_skipped" USING btree ("by");
 
@@ -198,13 +214,13 @@ COMMENT ON INDEX "slice_den"."__assign_assignment_input_ix_scope_2y6dle4van" IS 
 
 COMMENT ON INDEX "slice_den"."__assign_assignment_input_exclude_ix_scope_pred_fkj5fuiwuy" IS 'btree index AssignAssignmentInputExclude(scope, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)';
 
-COMMENT ON INDEX "slice_den"."__assign_assignment_input_near_ix_scope_pred_ordinal_bta37gplsn" IS 'btree index AssignAssignmentInputNear(scope, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)';
+COMMENT ON INDEX "slice_den"."__assign_assignment_input_near_ix_scope_pred_bta37gplsn" IS 'btree index AssignAssignmentInputNear(scope, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)';
 
 COMMENT ON INDEX "slice_den"."__assign_claim_ix_root_step_until_bengwfhtac" IS 'btree index AssignClaim(root, step, until)';
 
 COMMENT ON INDEX "slice_den"."__assign_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_m6yuaw7627" IS 'btree index AssignClaim(step, __pred_attempt_oey4tm5xyl, __root_yewsvvtcyz)';
 
-COMMENT ON INDEX "slice_den"."__assign_decide_input_exclude_ix_step_pred_ordinal_e_jpvevw4qhx" IS 'btree index AssignDecideInputExclude(step, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)';
+COMMENT ON INDEX "slice_den"."__assign_decide_input_exclude_ix_step_pred_ordinal_jpvevw4qhx" IS 'btree index AssignDecideInputExclude(step, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)';
 
 COMMENT ON INDEX "slice_den"."__assign_decide_output_weighed_ix_step_pred_ordinal_j6qawg5c6t" IS 'btree index AssignDecideOutputWeighed(step, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)';
 
@@ -214,9 +230,11 @@ COMMENT ON INDEX "slice_den"."__assign_decide_read_seen_ix_digest_q7rgkxywvx" IS
 
 COMMENT ON INDEX "slice_den"."__assign_embed_input_exclude_ix_step_pred_ordinal_e_g4pvuyld2j" IS 'btree index AssignEmbedInputExclude(step, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)';
 
-COMMENT ON INDEX "slice_den"."__assign_embed_input_near_ix_step_pred_ordinal_e_545_zato3md6gx" IS 'btree index AssignEmbedInputNear(step, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)';
+COMMENT ON INDEX "slice_den"."__assign_embed_input_near_ix_step_pred_ordinal_e_zato3md6gx" IS 'btree index AssignEmbedInputNear(step, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)';
 
 COMMENT ON INDEX "slice_den"."__assign_paused_ix_target_pred_turn_qryngij_6_c_4_u3nbuiteko" IS 'btree index AssignPaused(target, __pred_turn_qryngij6c4)';
+
+COMMENT ON INDEX "slice_den"."__assign_scope_ix_root_scope_e67syzhysz" IS 'btree index AssignScope(root, scope) where "root" = "scope"';
 
 COMMENT ON INDEX "slice_den"."__assign_skipped_ix_by_phe5rdziqg" IS 'btree index AssignSkipped(by)';
 
@@ -244,6 +262,8 @@ COMMENT ON INDEX "slice_den"."__chain_paused_ix_target_pred_turn_qryngij_6_c_4_a
 
 COMMENT ON INDEX "slice_den"."__chain_result_ix_step_4lfojblc4o" IS 'btree index ChainResult(step)';
 
+COMMENT ON INDEX "slice_den"."__chain_scope_ix_root_scope_hy2iuhuw3c" IS 'btree index ChainScope(root, scope) where "root" = "scope"';
+
 COMMENT ON INDEX "slice_den"."__chain_skipped_ix_by_2c45vyfwzy" IS 'btree index ChainSkipped(by)';
 
 COMMENT ON INDEX "slice_den"."__chain_skipped_ix_root_scope_ceklml4cxe" IS 'btree index ChainSkipped(root, scope) where "root" = "scope"';
@@ -260,6 +280,8 @@ COMMENT ON INDEX "slice_den"."__clock_hourly_input_ix_scope_hjvvwnlgos" IS 'btre
 
 COMMENT ON INDEX "slice_den"."__clock_paused_ix_target_pred_turn_qryngij_6_c_4_la4ocjtto2" IS 'btree index ClockPaused(target, __pred_turn_qryngij6c4)';
 
+COMMENT ON INDEX "slice_den"."__clock_scope_ix_root_scope_xxdhvtihfu" IS 'btree index ClockScope(root, scope) where "root" = "scope"';
+
 COMMENT ON INDEX "slice_den"."__clock_sitting_input_ix_scope_k6vxbcvu2a" IS 'btree index ClockSittingInput(scope)';
 
 COMMENT ON INDEX "slice_den"."__clock_skipped_ix_by_252vuphujb" IS 'btree index ClockSkipped(by)';
@@ -272,11 +294,11 @@ COMMENT ON INDEX "slice_den"."__clock_step_ix_root_scope_xautpoatwk" IS 'btree i
 
 COMMENT ON INDEX "slice_den"."__fan_claim_ix_root_step_until_eoimsdmnc3" IS 'btree index FanClaim(root, step, until)';
 
-COMMENT ON INDEX "slice_den"."__fan_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_root_eihagatfae" IS 'btree index FanClaim(step, __pred_attempt_oey4tm5xyl, __root_yewsvvtcyz)';
+COMMENT ON INDEX "slice_den"."__fan_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_eihagatfae" IS 'btree index FanClaim(step, __pred_attempt_oey4tm5xyl, __root_yewsvvtcyz)';
 
 COMMENT ON INDEX "slice_den"."__fan_exclusive_ix_kind_key_pred_turn_qryngij_6_c_4_vboqjsyskn" IS 'btree index FanExclusive(kind, key, __pred_turn_qryngij6c4)';
 
-COMMENT ON INDEX "slice_den"."__fan_exclusive_key_ix_id_at_root_bmmdlg5iwa" IS 'btree index FanExclusiveKey(id, at, root)';
+COMMENT ON INDEX "slice_den"."__fan_exclusive_key_ix_id_at_root_azx3yej4ya" IS 'btree index FanExclusiveKey(id, at, root) where "scope" = "root"';
 
 COMMENT ON INDEX "slice_den"."__fan_fan_run_input_ix_scope_rgmbrwdcvq" IS 'btree index FanFanRunInput(scope)';
 
@@ -285,6 +307,8 @@ COMMENT ON INDEX "slice_den"."__fan_hold_ix_resource_seat_s7bnw22355" IS 'btree 
 COMMENT ON INDEX "slice_den"."__fan_paused_ix_target_pred_turn_qryngij_6_c_4_526conssyj" IS 'btree index FanPaused(target, __pred_turn_qryngij6c4)';
 
 COMMENT ON INDEX "slice_den"."__fan_result_ix_step_n47cclxm64" IS 'btree index FanResult(step)';
+
+COMMENT ON INDEX "slice_den"."__fan_scope_ix_root_scope_lk5v3qcxka" IS 'btree index FanScope(root, scope) where "root" = "scope"';
 
 COMMENT ON INDEX "slice_den"."__fan_skipped_ix_by_3aejofkhor" IS 'btree index FanSkipped(by)';
 
@@ -307,6 +331,8 @@ COMMENT ON INDEX "slice_den"."__retry_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_
 COMMENT ON INDEX "slice_den"."__retry_ladders_input_ix_scope_ktwahiu353" IS 'btree index RetryLaddersInput(scope)';
 
 COMMENT ON INDEX "slice_den"."__retry_paused_ix_target_pred_turn_qryngij_6_c_4_5kkljt6kwu" IS 'btree index RetryPaused(target, __pred_turn_qryngij6c4)';
+
+COMMENT ON INDEX "slice_den"."__retry_scope_ix_root_scope_7lxk7ugjla" IS 'btree index RetryScope(root, scope) where "root" = "scope"';
 
 COMMENT ON INDEX "slice_den"."__retry_skipped_ix_by_s7pekf7xtg" IS 'btree index RetrySkipped(by)';
 
@@ -336,6 +362,8 @@ COMMENT ON INDEX "slice_den"."__review_review_run_input_ix_scope_pjiclt36mp" IS 
 
 COMMENT ON INDEX "slice_den"."__review_review_run_input_sizes_ix_scope_pred_pgudijocqy" IS 'btree index ReviewReviewRunInputSizes(scope, __pred_ordinal_e545zctcav, __root_yjobx7uyrd)';
 
+COMMENT ON INDEX "slice_den"."__review_scope_ix_root_scope_vpdi66nngp" IS 'btree index ReviewScope(root, scope) where "root" = "scope"';
+
 COMMENT ON INDEX "slice_den"."__review_skipped_ix_by_6z5g634njq" IS 'btree index ReviewSkipped(by)';
 
 COMMENT ON INDEX "slice_den"."__review_skipped_ix_root_scope_a3pmxlabtn" IS 'btree index ReviewSkipped(root, scope) where "root" = "scope"';
@@ -350,15 +378,17 @@ COMMENT ON INDEX "slice_den"."__sync_claim_ix_root_step_until_dyjqsqcxg7" IS 'bt
 
 COMMENT ON INDEX "slice_den"."__sync_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_2krihntk52" IS 'btree index SyncClaim(step, __pred_attempt_oey4tm5xyl, __root_yewsvvtcyz)';
 
-COMMENT ON INDEX "slice_den"."__sync_exclusive_ix_kind_key_pred_turn_qryngij_6_c_4_xscx3i4mti" IS 'btree index SyncExclusive(kind, key, __pred_turn_qryngij6c4)';
+COMMENT ON INDEX "slice_den"."__sync_exclusive_ix_kind_key_pred_turn_qryngij_6_c_xscx3i4mti" IS 'btree index SyncExclusive(kind, key, __pred_turn_qryngij6c4)';
 
-COMMENT ON INDEX "slice_den"."__sync_exclusive_key_ix_id_at_root_an2wev4w6e" IS 'btree index SyncExclusiveKey(id, at, root)';
+COMMENT ON INDEX "slice_den"."__sync_exclusive_key_ix_id_at_root_rbhnsgkwbt" IS 'btree index SyncExclusiveKey(id, at, root) where "scope" = "root"';
 
 COMMENT ON INDEX "slice_den"."__sync_gold_input_ix_scope_5czwxdxbjp" IS 'btree index SyncGoldInput(scope)';
 
 COMMENT ON INDEX "slice_den"."__sync_paused_ix_target_pred_turn_qryngij_6_c_4_xfnff46zel" IS 'btree index SyncPaused(target, __pred_turn_qryngij6c4)';
 
 COMMENT ON INDEX "slice_den"."__sync_result_ix_step_g4pu37wr72" IS 'btree index SyncResult(step)';
+
+COMMENT ON INDEX "slice_den"."__sync_scope_ix_root_scope_giurmlcgtu" IS 'btree index SyncScope(root, scope) where "root" = "scope"';
 
 COMMENT ON INDEX "slice_den"."__sync_skipped_ix_by_ttq6dm55n2" IS 'btree index SyncSkipped(by)';
 
@@ -374,7 +404,9 @@ COMMENT ON INDEX "slice_den"."__writeback_claim_ix_root_step_until_zqzgmv43ml" I
 
 COMMENT ON INDEX "slice_den"."__writeback_claim_ix_step_pred_attempt_oey_4_tm_5_6cvrydc2i4" IS 'btree index WritebackClaim(step, __pred_attempt_oey4tm5xyl, __root_yewsvvtcyz)';
 
-COMMENT ON INDEX "slice_den"."__writeback_paused_ix_target_pred_turn_qryngij_6_c_4_j2yz63n2im" IS 'btree index WritebackPaused(target, __pred_turn_qryngij6c4)';
+COMMENT ON INDEX "slice_den"."__writeback_paused_ix_target_pred_turn_qryngij_6_c_j2yz63n2im" IS 'btree index WritebackPaused(target, __pred_turn_qryngij6c4)';
+
+COMMENT ON INDEX "slice_den"."__writeback_scope_ix_root_scope_ddh2o2soil" IS 'btree index WritebackScope(root, scope) where "root" = "scope"';
 
 COMMENT ON INDEX "slice_den"."__writeback_skipped_ix_by_3ei4k4fj53" IS 'btree index WritebackSkipped(by)';
 

@@ -656,10 +656,12 @@ REVOKE ALL ON FUNCTION "slice"."__writeback_root_kind_live_ifibfl2f7i"() FROM PU
 
 CREATE DOMAIN "slice"."__sha256" AS "pg_catalog"."bytea" CONSTRAINT "check" CHECK (VALUE IS NULL OR ("pg_catalog"."octet_length"(VALUE) = 32) IS TRUE);
 
+CREATE DOMAIN "slice"."__ledger_file_name" AS "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" CONSTRAINT "check" CHECK (VALUE IS NULL OR ("pg_catalog"."octet_length"(VALUE) <= 255) IS TRUE);
+
 CREATE TABLE "slice"."__ledger" (
-  "folder" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
+  "folder" "slice"."__ledger_file_name" NOT NULL,
   "ordinal" integer NOT NULL,
-  "file" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
+  "file" "slice"."__ledger_file_name" NOT NULL,
   "source" "slice"."__sha256" NOT NULL,
   "target" "slice"."__sha256" NOT NULL,
   "files" integer NOT NULL,
@@ -673,7 +675,7 @@ REVOKE ALL ON TABLE "slice"."__ledger" FROM PUBLIC;
 
 CREATE TABLE "slice"."__ledger_head" (
   "head" boolean NOT NULL,
-  "folder" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
+  "folder" "slice"."__ledger_file_name" NOT NULL,
   "target" "slice"."__sha256" NOT NULL,
   "complete" boolean NOT NULL,
   CONSTRAINT "__ledger_head_pk" PRIMARY KEY ("head"),

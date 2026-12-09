@@ -1801,10 +1801,10 @@ CREATE TABLE "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" (
   "feed" "slice"."feed" NOT NULL,
   "seq" bigint NOT NULL,
   "n" "slice"."__domain_azhscbpabj" NOT NULL,
-  "__next_items_32zkibnpeq" bigint NOT NULL,
+  "__next_items_g6humc2hyk" bigint NOT NULL,
   "__pred_at_xktcobhsti" bigint GENERATED ALWAYS AS (CASE WHEN "at" > 0::bigint THEN "at"::numeric - (1::bigint)::numeric END) STORED,
   CONSTRAINT "__chain_page_read_tree_items_pk_fay3dxulye" PRIMARY KEY ("digest", "at"),
-  CONSTRAINT "__chain_page_read_tree_items_key_digest_at_next_zwr7ept537" UNIQUE NULLS DISTINCT ("digest", "at", "__next_items_32zkibnpeq"),
+  CONSTRAINT "__chain_page_read_tree_items_key_digest_at_next_s2lhi66osc" UNIQUE NULLS DISTINCT ("digest", "at", "__next_items_g6humc2hyk"),
   CONSTRAINT "__chain_page_read_tree_items_key_digest_pred_at_ipnjzk4wne" UNIQUE NULLS DISTINCT ("digest", "__pred_at_xktcobhsti")
 );
 
@@ -2611,7 +2611,7 @@ ALTER TABLE "slice_den"."writeback_skipped"
 
 ALTER TABLE "slice_den"."__assign_assignment_input_jkityquzjz" ADD CONSTRAINT "__assign_assignment_input_fk_scope_tag_kind_646lzaw56q" FOREIGN KEY ("scope", "__tag_kind_assignment_q5nqvzv6jc") REFERENCES "slice_den"."assign_root" ("root", "kind") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
-ALTER TABLE "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" ADD CONSTRAINT "__assign_assignment_input_exclude_fk_root_scope_pred_xyfmadmy2x" FOREIGN KEY ("__root_yjobx7uyrd", "scope", "__pred_ordinal_e545zctcav") REFERENCES "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" ("root", "scope", "ordinal") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
+ALTER TABLE "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" ADD CONSTRAINT "__assign_assignment_input_exclude_fk_root_scope_xyfmadmy2x" FOREIGN KEY ("__root_yjobx7uyrd", "scope", "__pred_ordinal_e545zctcav") REFERENCES "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" ("root", "scope", "ordinal") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE "slice_den"."__assign_assignment_input_near_6teditkssg" ADD CONSTRAINT "__assign_assignment_input_near_fk_root_scope_pred_irjyvyphrh" FOREIGN KEY ("__root_yjobx7uyrd", "scope", "__pred_ordinal_e545zctcav") REFERENCES "slice_den"."__assign_assignment_input_near_6teditkssg" ("root", "scope", "ordinal") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
@@ -2639,9 +2639,9 @@ ALTER TABLE "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" ADD CONS
 
 ALTER TABLE "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"
   ADD CONSTRAINT "__chain_page_read_tree_items_fk_digest_myuh5xjhli" FOREIGN KEY ("digest") REFERENCES "slice_den"."__chain_page_read_tree_nd6esoa3d3" ("__digest_7nxtpg25rz") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED,
-  ADD CONSTRAINT "__chain_page_read_tree_items_fk_digest_pred_at_at_uuldtqtzh5" FOREIGN KEY ("digest", "__pred_at_xktcobhsti", "at") REFERENCES "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at", "__next_items_32zkibnpeq") MATCH SIMPLE;
+  ADD CONSTRAINT "__chain_page_read_tree_items_fk_digest_pred_at_at_p2a7xfb6g7" FOREIGN KEY ("digest", "__pred_at_xktcobhsti", "at") REFERENCES "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at", "__next_items_g6humc2hyk") MATCH SIMPLE;
 
-ALTER TABLE "slice_den"."__chain_page_read_tree_nd6esoa3d3" ADD CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_pred_ddbsxh3gq5" FOREIGN KEY ("digest", "__pred_items_3qltx5cx27", "__pred_items_3qltx5cx27") REFERENCES "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at", "__next_items_32zkibnpeq") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
+ALTER TABLE "slice_den"."__chain_page_read_tree_nd6esoa3d3" ADD CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_evgz7sp4yb" FOREIGN KEY ("digest", "__pred_items_3qltx5cx27", "__pred_items_3qltx5cx27") REFERENCES "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at", "__next_items_g6humc2hyk") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE "slice_den"."__chain_page_read_weights_fcely5x3ye" ADD CONSTRAINT "__chain_page_read_weights_fk_digest_73zfvhpwus" FOREIGN KEY ("digest") REFERENCES "slice_den"."__chain_page_read_weights_as4vhffas4" ("digest") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
@@ -3695,7 +3695,7 @@ COMMENT ON COLUMN "slice_den"."__chain_chain_run_input_bmdsmqbrk2"."__tag_kind_c
 
 COMMENT ON COLUMN "slice_den"."__chain_ordered_input_tlj4ihbubo"."__tag_kind_ordered_ms3hwzrkhl" IS 'tag ChainRoot.kind = Ordered';
 
-COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"."__next_items_32zkibnpeq" IS 'the successor of the family ChainPageReadTreeRow.items';
+COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"."__next_items_g6humc2hyk" IS 'the successor of the family ChainPageReadTreeRow.items';
 
 COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"."__pred_at_xktcobhsti" IS 'pred(at)';
 
@@ -3743,7 +3743,7 @@ COMMENT ON CONSTRAINT "__review_hold_key_root_step_attempt_at_next_holds_yiw42dj
 
 COMMENT ON CONSTRAINT "__review_hold_key_root_step_attempt_pred_at_adiit7mrkk" ON "slice_den"."review_hold" IS 'key ReviewHold(root, step, attempt, pred(at))';
 
-COMMENT ON CONSTRAINT "__chain_page_read_tree_items_key_digest_at_next_zwr7ept537" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'key ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
+COMMENT ON CONSTRAINT "__chain_page_read_tree_items_key_digest_at_next_s2lhi66osc" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'key ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
 
 COMMENT ON CONSTRAINT "__chain_page_read_tree_items_key_digest_pred_at_ipnjzk4wne" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'key ChainPageReadTreeItems(digest, pred(at))';
 
@@ -3879,7 +3879,7 @@ COMMENT ON CONSTRAINT "__writeback_skipped_fk_scope_4nuhyyemgw" ON "slice_den"."
 
 COMMENT ON CONSTRAINT "__assign_assignment_input_fk_scope_tag_kind_646lzaw56q" ON "slice_den"."__assign_assignment_input_jkityquzjz" IS 'foreign key AssignAssignmentInput(scope, tag AssignRoot.kind = Assignment) to AssignRoot(root, kind)';
 
-COMMENT ON CONSTRAINT "__assign_assignment_input_exclude_fk_root_scope_pred_xyfmadmy2x" ON "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" IS 'foreign key AssignAssignmentInputExclude(root where Logic.ge(ordinal, 1n), scope, pred(ordinal)) to AssignAssignmentInputExclude(root, scope, ordinal)';
+COMMENT ON CONSTRAINT "__assign_assignment_input_exclude_fk_root_scope_xyfmadmy2x" ON "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" IS 'foreign key AssignAssignmentInputExclude(root where Logic.ge(ordinal, 1n), scope, pred(ordinal)) to AssignAssignmentInputExclude(root, scope, ordinal)';
 
 COMMENT ON CONSTRAINT "__assign_assignment_input_near_fk_root_scope_pred_irjyvyphrh" ON "slice_den"."__assign_assignment_input_near_6teditkssg" IS 'foreign key AssignAssignmentInputNear(root where Logic.ge(ordinal, 1n), scope, pred(ordinal)) to AssignAssignmentInputNear(root, scope, ordinal)';
 
@@ -3907,9 +3907,9 @@ COMMENT ON CONSTRAINT "__chain_page_read_tree_first_fk_digest_at_mxnolu45np" ON 
 
 COMMENT ON CONSTRAINT "__chain_page_read_tree_items_fk_digest_myuh5xjhli" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'foreign key ChainPageReadTreeItems(digest) to ChainPageReadTreeRow(digest where Logic.gt(items, 0n))';
 
-COMMENT ON CONSTRAINT "__chain_page_read_tree_items_fk_digest_pred_at_at_uuldtqtzh5" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'foreign key ChainPageReadTreeItems(digest, pred(at), at) to ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
+COMMENT ON CONSTRAINT "__chain_page_read_tree_items_fk_digest_pred_at_at_p2a7xfb6g7" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'foreign key ChainPageReadTreeItems(digest, pred(at), at) to ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
 
-COMMENT ON CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_pred_ddbsxh3gq5" ON "slice_den"."__chain_page_read_tree_nd6esoa3d3" IS 'foreign key ChainPageReadTreeRow(digest, pred(items), pred(items)) to ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
+COMMENT ON CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_evgz7sp4yb" ON "slice_den"."__chain_page_read_tree_nd6esoa3d3" IS 'foreign key ChainPageReadTreeRow(digest, pred(items), pred(items)) to ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
 
 COMMENT ON CONSTRAINT "__chain_page_read_weights_fk_digest_73zfvhpwus" ON "slice_den"."__chain_page_read_weights_fcely5x3ye" IS 'foreign key ChainPageReadWeights(digest) to ChainPageReadWeightsRow(digest)';
 

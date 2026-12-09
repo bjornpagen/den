@@ -3204,6 +3204,8 @@ ALTER DEFAULT PRIVILEGES REVOKE ALL ON FUNCTIONS FROM PUBLIC;
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 ALTER DEFAULT PRIVILEGES REVOKE ALL ON TYPES FROM PUBLIC;
 
+REVOKE ALL ON DOMAIN "slice"."__ledger_file_name" FROM PUBLIC;
+
 COMMENT ON ROLE :"__live_wzkq6p2yii" IS 'live source of slice';
 
 COMMENT ON VIEW "__slice_den"."__assign_asked_5rexkaff4y" IS 'whole view of relation AssignAsked';
