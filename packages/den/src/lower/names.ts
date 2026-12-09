@@ -27,6 +27,16 @@ import { framedText } from "#runtime/identity.ts"
  */
 
 /**
+ * A claim's law den's runtime reads a refusal by (runtime/turn.ts lostRace), declared on the flow's fragment as
+ * `<P><Law>`, as its singletons are named: a claim's step is one of the flow's (`ClaimOfStep`), and a claim after its
+ * step's first follows its predecessor's end (`ClaimAfterEnd`).
+ */
+export const claimLaws = ["ClaimOfStep", "ClaimAfterEnd"] as const
+
+/** One of a claim's laws den's runtime reads a refusal by (claimLaws). */
+export type ClaimLaw = (typeof claimLaws)[number]
+
+/**
  * What a derived name names, the first part of its identity: a kind's or a join's input, output or error relation; one
  * of a value's arrays or variants; a column's roster; a derived root's key; an edge; a read's references, the
  * stem of its records.

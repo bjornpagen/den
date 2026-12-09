@@ -22,6 +22,7 @@ import {
 } from "#algebra/kinds.ts"
 import {
 	censusOf,
+	type ClaimLaw,
 	declared,
 	type Derived,
 	type DerivedKind,
@@ -140,11 +141,26 @@ export interface SideIR {
 }
 
 /**
+ * The catalog entry a law carries: the one grizzle derives, or a name den declares for a law its runtime reads a refusal
+ * by (runtime/ledger.ts refusedByLaw), `<P><Word>` as the flow's singletons are named.
+ */
+export type EntryIR =
+	| { readonly kind: "derived" }
+	| { readonly kind: "declared"; readonly name: string }
+
+/**
  * A law of the fragment: a containment, a key, a race, a row check holding a natural field to at least a constant, a
- * unit, a relation's rows mutable inside their unit, or an ordered family of an owner's members.
+ * unit, a relation's rows mutable inside their unit, or an ordered family of an owner's members. A relation's own key
+ * is named by its relation where the relation is a singleton (NamingIR `declared`), so the runtime reads a key race by
+ * the relation's name.
  */
 export type LawIR =
-	| { readonly kind: "contained"; readonly from: SideIR; readonly to: SideIR }
+	| {
+			readonly kind: "contained"
+			readonly from: SideIR
+			readonly to: SideIR
+			readonly entry: EntryIR
+	  }
 	| { readonly kind: "key"; readonly side: SideIR }
 	| { readonly kind: "race"; readonly relation: string }
 	| {
@@ -439,7 +455,12 @@ const sideOf = (relation: string, terms: ReadonlyArray<string>, selection: Selec
 })
 const side = (relation: string, terms: ReadonlyArray<string>): SideIR =>
 	sideOf(relation, terms, all)
-const into = (from: SideIR, to: SideIR): LawIR => ({ kind: "contained", from, to })
+const derivedEntry: EntryIR = { kind: "derived" }
+/** A containment carrying `entry`. */
+const contained =
+	(entry: EntryIR) =>
+	(from: SideIR, to: SideIR): LawIR => ({ kind: "contained", from, to, entry })
+const into = contained(derivedEntry)
 /** Whether two sides read alike: one relation, every row of it, at the same terms. */
 const sameSide = (a: SideIR, b: SideIR): boolean =>
 	a.relation === b.relation &&
@@ -484,6 +505,11 @@ export const lower = (flow: AnyFlow): Lowered => {
 		return derived
 	}
 	const declaredNaming: NamingIR = { kind: "declared" }
+	/**
+	 * The entry of one of the flow's laws den's runtime reads a refusal by, `<P><Law>` as its singletons are named. A
+	 * law's name is installed as no identifier, so it is bound by no PostgreSQL bytes and minted outside the census.
+	 */
+	const declaredEntry = (law: ClaimLaw): EntryIR => ({ kind: "declared", name: `${p}${law}` })
 	const derivedNaming = (d: Derived): NamingIR => ({ kind: "derived", ...d.naming })
 	const relations: Array<RelationIR> = []
 	const laws: Array<LawIR> = []
@@ -857,9 +883,9 @@ export const lower = (flow: AnyFlow): Lowered => {
 		into(side(Finish, ["scope"]), side(Admitted, ["scope"])),
 		into(side(Finish, ["step"]), side(Step, ["step"])),
 		keyOf(Finish, ["step"]),
-		into(side(Claim, ["step"]), side(Step, ["step"])),
+		contained(declaredEntry("ClaimOfStep"))(side(Claim, ["step"]), side(Step, ["step"])),
 		into(side(Ended, ["step", "attempt"]), side(Claim, ["step", "attempt"])),
-		into(
+		contained(declaredEntry("ClaimAfterEnd"))(
 			{
 				relation: Claim,
 				selection: { kind: "atLeast", field: "attempt", bound: 1n },
@@ -1386,6 +1412,7 @@ export const lower = (flow: AnyFlow): Lowered => {
 		const ends = relation({ name: ended, fields: [...coordinates, turn], key: turnKey })
 		laws.push(into(side(ends, turnKey), side(turns, turnKey)), {
 			kind: "contained",
+			entry: derivedEntry,
 			from: {
 				relation: turns,
 				selection: all,

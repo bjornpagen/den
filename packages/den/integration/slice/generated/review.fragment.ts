@@ -27,119 +27,146 @@ const ReviewSeats = g.closed.relation(
 	[{ resource: "Anthropic", seats: 2n }]
 )
 
-export const ReviewScope = g.relation("ReviewScope", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const ReviewRoot = g.relation(
-	"ReviewRoot",
-	{ root: g.sha256, kind: g.closedId(ReviewRootKind), key: Text, at: DenInstant },
-	["root"]
+export const ReviewScope = g.law(
+	{ name: "ReviewScope", source: "den lower/fragment.ts" },
+	g.relation("ReviewScope", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const ReviewRequestedWith = g.relation(
-	"ReviewRequestedWith",
-	{ root: g.sha256, fingerprint: g.sha256, input: g.sha256 },
-	["root"]
+export const ReviewRoot = g.law(
+	{ name: "ReviewRoot", source: "den lower/fragment.ts" },
+	g.relation(
+		"ReviewRoot",
+		{ root: g.sha256, kind: g.closedId(ReviewRootKind), key: Text, at: DenInstant },
+		["root"]
+	)
 )
-export const ReviewWithin = g.relation(
-	"ReviewWithin",
-	{ root: g.sha256, scope: g.sha256, parent: g.sha256, kind: g.closedId(ReviewChildKind) },
-	["root", "scope"]
+export const ReviewRequestedWith = g.law(
+	{ name: "ReviewRequestedWith", source: "den lower/fragment.ts" },
+	g.relation("ReviewRequestedWith", { root: g.sha256, fingerprint: g.sha256, input: g.sha256 }, [
+		"root"
+	])
 )
-export const ReviewAdmitted = g.relation("ReviewAdmitted", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const ReviewSkipped = g.relation(
-	"ReviewSkipped",
-	{ root: g.sha256, scope: g.sha256, by: g.sha256 },
-	["root", "scope"]
+export const ReviewWithin = g.law(
+	{ name: "ReviewWithin", source: "den lower/fragment.ts" },
+	g.relation(
+		"ReviewWithin",
+		{ root: g.sha256, scope: g.sha256, parent: g.sha256, kind: g.closedId(ReviewChildKind) },
+		["root", "scope"]
+	)
 )
-export const ReviewStep = g.relation(
-	"ReviewStep",
-	{
-		root: g.sha256,
-		step: g.sha256,
-		kind: g.closedId(ReviewKind),
-		scope: g.sha256,
-		due: DenInstant
-	},
-	["root", "step"]
+export const ReviewAdmitted = g.law(
+	{ name: "ReviewAdmitted", source: "den lower/fragment.ts" },
+	g.relation("ReviewAdmitted", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const ReviewStartStep = g.relation(
-	"ReviewStartStep",
-	{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
-	["root", "scope", "ordinal"]
+export const ReviewSkipped = g.law(
+	{ name: "ReviewSkipped", source: "den lower/fragment.ts" },
+	g.relation("ReviewSkipped", { root: g.sha256, scope: g.sha256, by: g.sha256 }, ["root", "scope"])
 )
-export const ReviewStartScope = g.relation(
-	"ReviewStartScope",
-	{ root: g.sha256, scope: g.sha256, ordinal: g.natural, child: g.sha256 },
-	["root", "scope", "ordinal"]
+export const ReviewStep = g.law(
+	{ name: "ReviewStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"ReviewStep",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			kind: g.closedId(ReviewKind),
+			scope: g.sha256,
+			due: DenInstant
+		},
+		["root", "step"]
+	)
 )
-export const ReviewFinish = g.relation(
-	"ReviewFinish",
-	{ root: g.sha256, scope: g.sha256, step: g.sha256 },
-	["root", "scope"]
+export const ReviewStartStep = g.law(
+	{ name: "ReviewStartStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"ReviewStartStep",
+		{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
+		["root", "scope", "ordinal"]
+	)
 )
-export const ReviewClaim = g.relation(
-	"ReviewClaim",
-	{
-		root: g.sha256,
-		step: g.sha256,
-		attempt: g.place,
-		until: DenInstant,
-		holds: g.drawn(g.natural)
-	},
-	["root", "step", "attempt"]
+export const ReviewStartScope = g.law(
+	{ name: "ReviewStartScope", source: "den lower/fragment.ts" },
+	g.relation(
+		"ReviewStartScope",
+		{ root: g.sha256, scope: g.sha256, ordinal: g.natural, child: g.sha256 },
+		["root", "scope", "ordinal"]
+	)
 )
-export const ReviewEnded = g.relation(
-	"ReviewEnded",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const ReviewFinish = g.law(
+	{ name: "ReviewFinish", source: "den lower/fragment.ts" },
+	g.relation("ReviewFinish", { root: g.sha256, scope: g.sha256, step: g.sha256 }, ["root", "scope"])
 )
-export const ReviewRetry = g.relation(
-	"ReviewRetry",
-	{
-		root: g.sha256,
-		step: g.sha256,
-		attempt: g.natural,
-		at: DenInstant,
-		why: g.closedId(ReviewRetryWhy)
-	},
-	["root", "step", "attempt"]
+export const ReviewClaim = g.law(
+	{ name: "ReviewClaim", source: "den lower/fragment.ts" },
+	g.relation(
+		"ReviewClaim",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			attempt: g.place,
+			until: DenInstant,
+			holds: g.drawn(g.natural)
+		},
+		["root", "step", "attempt"]
+	)
 )
-export const ReviewFenced = g.relation(
-	"ReviewFenced",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const ReviewEnded = g.law(
+	{ name: "ReviewEnded", source: "den lower/fragment.ts" },
+	g.relation("ReviewEnded", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const ReviewResult = g.relation(
-	"ReviewResult",
-	{ root: g.sha256, step: g.sha256, outcome: g.closedId(ReviewOutcome) },
-	["root", "step"]
+export const ReviewRetry = g.law(
+	{ name: "ReviewRetry", source: "den lower/fragment.ts" },
+	g.relation(
+		"ReviewRetry",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			attempt: g.natural,
+			at: DenInstant,
+			why: g.closedId(ReviewRetryWhy)
+		},
+		["root", "step", "attempt"]
+	)
 )
-export const ReviewDone = g.relation("ReviewDone", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const ReviewFailed = g.relation("ReviewFailed", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const ReviewHeld = g.relation(
-	"ReviewHeld",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step"]
+export const ReviewFenced = g.law(
+	{ name: "ReviewFenced", source: "den lower/fragment.ts" },
+	g.relation("ReviewFenced", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const ReviewRefusal = g.relation(
-	"ReviewRefusal",
-	{ root: g.sha256, step: g.sha256, law: Text },
-	["root", "step"]
+export const ReviewResult = g.law(
+	{ name: "ReviewResult", source: "den lower/fragment.ts" },
+	g.relation(
+		"ReviewResult",
+		{ root: g.sha256, step: g.sha256, outcome: g.closedId(ReviewOutcome) },
+		["root", "step"]
+	)
 )
-export const ReviewExhausted = g.relation("ReviewExhausted", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
+export const ReviewDone = g.law(
+	{ name: "ReviewDone", source: "den lower/fragment.ts" },
+	g.relation("ReviewDone", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const ReviewFailed = g.law(
+	{ name: "ReviewFailed", source: "den lower/fragment.ts" },
+	g.relation("ReviewFailed", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const ReviewHeld = g.law(
+	{ name: "ReviewHeld", source: "den lower/fragment.ts" },
+	g.relation("ReviewHeld", { root: g.sha256, step: g.sha256, attempt: g.natural }, ["root", "step"])
+)
+export const ReviewRefusal = g.law(
+	{ name: "ReviewRefusal", source: "den lower/fragment.ts" },
+	g.relation("ReviewRefusal", { root: g.sha256, step: g.sha256, law: Text }, ["root", "step"])
+)
+export const ReviewExhausted = g.law(
+	{ name: "ReviewExhausted", source: "den lower/fragment.ts" },
+	g.relation("ReviewExhausted", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
 export const ReviewAnalyzeInput = g
 	.derivedName({ stem: "Review", path: ["AnalyzeInput"] })
 	.relation(
@@ -227,32 +254,42 @@ export const ReviewSaved = g
 		"from",
 		"ordinal"
 	])
-const ReviewHold = g.relation(
-	"ReviewHold",
-	{
-		resource: g.closedId(ReviewResource),
-		root: g.sha256,
-		step: g.sha256,
-		attempt: g.natural,
-		at: g.drawn(g.natural),
-		seat: g.natural
-	},
-	["resource", "root", "step", "attempt"]
+const ReviewHold = g.law(
+	{ name: "ReviewHold", source: "den lower/fragment.ts" },
+	g.relation(
+		"ReviewHold",
+		{
+			resource: g.closedId(ReviewResource),
+			root: g.sha256,
+			step: g.sha256,
+			attempt: g.natural,
+			at: g.drawn(g.natural),
+			seat: g.natural
+		},
+		["resource", "root", "step", "attempt"]
+	)
 )
-export const ReviewPaused = g.relation(
-	"ReviewPaused",
-	{ target: g.closedId(ReviewPausable), turn: g.natural },
-	["target", "turn"]
+export const ReviewPaused = g.law(
+	{ name: "ReviewPaused", source: "den lower/fragment.ts" },
+	g.relation("ReviewPaused", { target: g.closedId(ReviewPausable), turn: g.natural }, [
+		"target",
+		"turn"
+	])
 )
-export const ReviewResumed = g.relation(
-	"ReviewResumed",
-	{ target: g.closedId(ReviewPausable), turn: g.natural },
-	["target", "turn"]
+export const ReviewResumed = g.law(
+	{ name: "ReviewResumed", source: "den lower/fragment.ts" },
+	g.relation("ReviewResumed", { target: g.closedId(ReviewPausable), turn: g.natural }, [
+		"target",
+		"turn"
+	])
 )
-export const ReviewServed = g.relation(
-	"ReviewServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "at"]
+export const ReviewServed = g.law(
+	{ name: "ReviewServed", source: "den lower/fragment.ts" },
+	g.relation(
+		"ReviewServed",
+		{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+		["environment", "at"]
+	)
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -321,19 +358,25 @@ export const reviewGraph = g.fragment(
 		g.contained(g.on(ReviewFinish, "root", "scope"), g.on(ReviewAdmitted, "root", "scope")),
 		g.contained(g.on(ReviewFinish, "root", "step"), g.on(ReviewStep, "root", "step")),
 		g.key(g.on(ReviewFinish, "root", "step")),
-		g.contained(g.on(ReviewClaim, "root", "step"), g.on(ReviewStep, "root", "step")),
+		g.law(
+			{ name: "ReviewClaimOfStep", source: "den lower/fragment.ts" },
+			g.contained(g.on(ReviewClaim, "root", "step"), g.on(ReviewStep, "root", "step"))
+		),
 		g.contained(
 			g.on(ReviewEnded, "root", "step", "attempt"),
 			g.on(ReviewClaim, "root", "step", "attempt")
 		),
-		g.contained(
-			g.on(
-				g.select(ReviewClaim, (row) => row.ge(row.attempt, 1n)),
-				"root",
-				"step",
-				g.pred("attempt")
-			),
-			g.on(ReviewEnded, "root", "step", "attempt")
+		g.law(
+			{ name: "ReviewClaimAfterEnd", source: "den lower/fragment.ts" },
+			g.contained(
+				g.on(
+					g.select(ReviewClaim, (row) => row.ge(row.attempt, 1n)),
+					"root",
+					"step",
+					g.pred("attempt")
+				),
+				g.on(ReviewEnded, "root", "step", "attempt")
+			)
 		),
 		g.contained(
 			g.on(ReviewRetry, "root", "step", "attempt"),
@@ -586,7 +629,10 @@ const ReviewLive = g.derived(
 export const reviewSeatLevel = {
 	relations: [ReviewLive],
 	laws: [
-		g.key(g.on(ReviewLive, "resource", "seat")),
+		g.law(
+			{ name: "ReviewLive", source: "den lower/fragment.ts" },
+			g.key(g.on(ReviewLive, "resource", "seat"))
+		),
 		g.check("ReviewSeatBelowCount", ReviewLive, (row) =>
 			row.lt(row.seat, ReviewSeats.at("seats", row.resource))
 		)

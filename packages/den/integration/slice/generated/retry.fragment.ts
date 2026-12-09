@@ -28,97 +28,123 @@ export const RetryPausable = g.closed.unordered("RetryPausable", [
 	"Unhurried"
 ])
 
-export const RetryScope = g.relation("RetryScope", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const RetryRoot = g.relation(
-	"RetryRoot",
-	{ root: g.sha256, kind: g.closedId(RetryRootKind), key: Text, at: DenInstant },
-	["root"]
+export const RetryScope = g.law(
+	{ name: "RetryScope", source: "den lower/fragment.ts" },
+	g.relation("RetryScope", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const RetryRequestedWith = g.relation(
-	"RetryRequestedWith",
-	{ root: g.sha256, fingerprint: g.sha256, input: g.sha256 },
-	["root"]
+export const RetryRoot = g.law(
+	{ name: "RetryRoot", source: "den lower/fragment.ts" },
+	g.relation(
+		"RetryRoot",
+		{ root: g.sha256, kind: g.closedId(RetryRootKind), key: Text, at: DenInstant },
+		["root"]
+	)
 )
-export const RetryAdmitted = g.relation("RetryAdmitted", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const RetrySkipped = g.relation(
-	"RetrySkipped",
-	{ root: g.sha256, scope: g.sha256, by: g.sha256 },
-	["root", "scope"]
+export const RetryRequestedWith = g.law(
+	{ name: "RetryRequestedWith", source: "den lower/fragment.ts" },
+	g.relation("RetryRequestedWith", { root: g.sha256, fingerprint: g.sha256, input: g.sha256 }, [
+		"root"
+	])
 )
-export const RetryStep = g.relation(
-	"RetryStep",
-	{ root: g.sha256, step: g.sha256, kind: g.closedId(RetryKind), scope: g.sha256, due: DenInstant },
-	["root", "step"]
+export const RetryAdmitted = g.law(
+	{ name: "RetryAdmitted", source: "den lower/fragment.ts" },
+	g.relation("RetryAdmitted", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const RetryStartStep = g.relation(
-	"RetryStartStep",
-	{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
-	["root", "scope", "ordinal"]
+export const RetrySkipped = g.law(
+	{ name: "RetrySkipped", source: "den lower/fragment.ts" },
+	g.relation("RetrySkipped", { root: g.sha256, scope: g.sha256, by: g.sha256 }, ["root", "scope"])
 )
-export const RetryFinish = g.relation(
-	"RetryFinish",
-	{ root: g.sha256, scope: g.sha256, step: g.sha256 },
-	["root", "scope"]
+export const RetryStep = g.law(
+	{ name: "RetryStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"RetryStep",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			kind: g.closedId(RetryKind),
+			scope: g.sha256,
+			due: DenInstant
+		},
+		["root", "step"]
+	)
 )
-export const RetryClaim = g.relation(
-	"RetryClaim",
-	{ root: g.sha256, step: g.sha256, attempt: g.place, until: DenInstant },
-	["root", "step", "attempt"]
+export const RetryStartStep = g.law(
+	{ name: "RetryStartStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"RetryStartStep",
+		{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
+		["root", "scope", "ordinal"]
+	)
 )
-export const RetryEnded = g.relation(
-	"RetryEnded",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const RetryFinish = g.law(
+	{ name: "RetryFinish", source: "den lower/fragment.ts" },
+	g.relation("RetryFinish", { root: g.sha256, scope: g.sha256, step: g.sha256 }, ["root", "scope"])
 )
-export const RetryRetry = g.relation(
-	"RetryRetry",
-	{
-		root: g.sha256,
-		step: g.sha256,
-		attempt: g.natural,
-		at: DenInstant,
-		why: g.closedId(RetryRetryWhy)
-	},
-	["root", "step", "attempt"]
+export const RetryClaim = g.law(
+	{ name: "RetryClaim", source: "den lower/fragment.ts" },
+	g.relation(
+		"RetryClaim",
+		{ root: g.sha256, step: g.sha256, attempt: g.place, until: DenInstant },
+		["root", "step", "attempt"]
+	)
 )
-export const RetryFenced = g.relation(
-	"RetryFenced",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const RetryEnded = g.law(
+	{ name: "RetryEnded", source: "den lower/fragment.ts" },
+	g.relation("RetryEnded", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const RetryResult = g.relation(
-	"RetryResult",
-	{ root: g.sha256, step: g.sha256, outcome: g.closedId(RetryOutcome) },
-	["root", "step"]
+export const RetryRetry = g.law(
+	{ name: "RetryRetry", source: "den lower/fragment.ts" },
+	g.relation(
+		"RetryRetry",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			attempt: g.natural,
+			at: DenInstant,
+			why: g.closedId(RetryRetryWhy)
+		},
+		["root", "step", "attempt"]
+	)
 )
-export const RetryDone = g.relation("RetryDone", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const RetryFailed = g.relation("RetryFailed", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const RetryHeld = g.relation(
-	"RetryHeld",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step"]
+export const RetryFenced = g.law(
+	{ name: "RetryFenced", source: "den lower/fragment.ts" },
+	g.relation("RetryFenced", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const RetryRefusal = g.relation(
-	"RetryRefusal",
-	{ root: g.sha256, step: g.sha256, law: Text },
-	["root", "step"]
+export const RetryResult = g.law(
+	{ name: "RetryResult", source: "den lower/fragment.ts" },
+	g.relation("RetryResult", { root: g.sha256, step: g.sha256, outcome: g.closedId(RetryOutcome) }, [
+		"root",
+		"step"
+	])
 )
-export const RetryExhausted = g.relation("RetryExhausted", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
+export const RetryDone = g.law(
+	{ name: "RetryDone", source: "den lower/fragment.ts" },
+	g.relation("RetryDone", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const RetryFailed = g.law(
+	{ name: "RetryFailed", source: "den lower/fragment.ts" },
+	g.relation("RetryFailed", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const RetryHeld = g.law(
+	{ name: "RetryHeld", source: "den lower/fragment.ts" },
+	g.relation("RetryHeld", { root: g.sha256, step: g.sha256, attempt: g.natural }, ["root", "step"])
+)
+export const RetryRefusal = g.law(
+	{ name: "RetryRefusal", source: "den lower/fragment.ts" },
+	g.relation("RetryRefusal", { root: g.sha256, step: g.sha256, law: Text }, ["root", "step"])
+)
+export const RetryExhausted = g.law(
+	{ name: "RetryExhausted", source: "den lower/fragment.ts" },
+	g.relation("RetryExhausted", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
 export const RetrySteadfastInput = g
 	.derivedName({ stem: "Retry", path: ["SteadfastInput"] })
 	.relation("RetrySteadfastInput", { root: g.sha256, step: g.sha256, key: Text }, ["root", "step"])
@@ -171,20 +197,27 @@ export const RetryThrottledFinishOutput = g
 export const RetryUnhurriedFinishOutput = g
 	.derivedName({ stem: "Retry", path: ["UnhurriedFinishOutput"] })
 	.relation("RetryUnhurriedFinishOutput", { root: g.sha256, step: g.sha256 }, ["root", "step"])
-export const RetryPaused = g.relation(
-	"RetryPaused",
-	{ target: g.closedId(RetryPausable), turn: g.natural },
-	["target", "turn"]
+export const RetryPaused = g.law(
+	{ name: "RetryPaused", source: "den lower/fragment.ts" },
+	g.relation("RetryPaused", { target: g.closedId(RetryPausable), turn: g.natural }, [
+		"target",
+		"turn"
+	])
 )
-export const RetryResumed = g.relation(
-	"RetryResumed",
-	{ target: g.closedId(RetryPausable), turn: g.natural },
-	["target", "turn"]
+export const RetryResumed = g.law(
+	{ name: "RetryResumed", source: "den lower/fragment.ts" },
+	g.relation("RetryResumed", { target: g.closedId(RetryPausable), turn: g.natural }, [
+		"target",
+		"turn"
+	])
 )
-export const RetryServed = g.relation(
-	"RetryServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "at"]
+export const RetryServed = g.law(
+	{ name: "RetryServed", source: "den lower/fragment.ts" },
+	g.relation(
+		"RetryServed",
+		{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+		["environment", "at"]
+	)
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -243,19 +276,25 @@ export const retryGraph = g.fragment(
 		g.contained(g.on(RetryFinish, "root", "scope"), g.on(RetryAdmitted, "root", "scope")),
 		g.contained(g.on(RetryFinish, "root", "step"), g.on(RetryStep, "root", "step")),
 		g.key(g.on(RetryFinish, "root", "step")),
-		g.contained(g.on(RetryClaim, "root", "step"), g.on(RetryStep, "root", "step")),
+		g.law(
+			{ name: "RetryClaimOfStep", source: "den lower/fragment.ts" },
+			g.contained(g.on(RetryClaim, "root", "step"), g.on(RetryStep, "root", "step"))
+		),
 		g.contained(
 			g.on(RetryEnded, "root", "step", "attempt"),
 			g.on(RetryClaim, "root", "step", "attempt")
 		),
-		g.contained(
-			g.on(
-				g.select(RetryClaim, (row) => row.ge(row.attempt, 1n)),
-				"root",
-				"step",
-				g.pred("attempt")
-			),
-			g.on(RetryEnded, "root", "step", "attempt")
+		g.law(
+			{ name: "RetryClaimAfterEnd", source: "den lower/fragment.ts" },
+			g.contained(
+				g.on(
+					g.select(RetryClaim, (row) => row.ge(row.attempt, 1n)),
+					"root",
+					"step",
+					g.pred("attempt")
+				),
+				g.on(RetryEnded, "root", "step", "attempt")
+			)
 		),
 		g.contained(
 			g.on(RetryRetry, "root", "step", "attempt"),

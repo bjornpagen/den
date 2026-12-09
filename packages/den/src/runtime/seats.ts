@@ -13,7 +13,7 @@ import type {
 	ScopeView,
 	SeatAt
 } from "#runtime/ledger.ts"
-import { refusedLaws, refusedOnKey } from "#runtime/ledger.ts"
+import { refusedByLaw } from "#runtime/ledger.ts"
 import type { Settled } from "#runtime/settled.ts"
 
 /**
@@ -80,11 +80,7 @@ export const seatsFor = (
 
 /** Whether a claim was refused because another live hold holds one of its seats: the live holds' key. */
 export const seatTaken = (flow: string, error: Settled): boolean =>
-	error._tag === "refused" &&
-	Arr.some(refusedLaws(error.refused), ({ law }) => {
-		const own = law.kind === "above" ? law.law : law
-		return own.kind === "key" && own.side.relation === `${flow}Live`
-	})
+	refusedByLaw(error, [`${flow}Live`])
 
 /** How a take of an exclusivity seat ended: `held`, a live turn of the taker's holds it; or `taken`, another's does. */
 export type Seated =
@@ -117,7 +113,7 @@ export const holdExclusive = <R>(
 			.pipe(
 				Effect.as<Seated>({ kind: "held" }),
 				Effect.catchIf(
-					(error: Settled) => refusedOnKey(error, [`${ledger.flow}Exclusive`]),
+					(error: Settled) => refusedByLaw(error, [`${ledger.flow}Exclusive`]),
 					() => holdExclusive(ledger, seat)
 				)
 			)
@@ -274,7 +270,7 @@ export const pauseIn =
 			)
 			yield* chains.pause({ target, turn }).pipe(
 				Effect.catchIf(
-					(error: Settled) => refusedOnKey(error, [`${chains.flow}Paused`]),
+					(error: Settled) => refusedByLaw(error, [`${chains.flow}Paused`]),
 					() => pauseIn(chains)(target)
 				)
 			)

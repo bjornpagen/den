@@ -34,114 +34,147 @@ const FanSeats = g.closed.relation(
 	[{ resource: "Pool", seats: 2n }]
 )
 
-export const FanScope = g.relation("FanScope", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const FanRoot = g.relation(
-	"FanRoot",
-	{ root: g.sha256, kind: g.closedId(FanRootKind), key: Text, at: DenInstant },
-	["root"]
+export const FanScope = g.law(
+	{ name: "FanScope", source: "den lower/fragment.ts" },
+	g.relation("FanScope", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const FanRequestedWith = g.relation(
-	"FanRequestedWith",
-	{ root: g.sha256, fingerprint: g.sha256, input: g.sha256 },
-	["root"]
+export const FanRoot = g.law(
+	{ name: "FanRoot", source: "den lower/fragment.ts" },
+	g.relation(
+		"FanRoot",
+		{ root: g.sha256, kind: g.closedId(FanRootKind), key: Text, at: DenInstant },
+		["root"]
+	)
 )
-export const FanWithin = g.relation(
-	"FanWithin",
-	{ root: g.sha256, scope: g.sha256, parent: g.sha256, kind: g.closedId(FanChildKind) },
-	["root", "scope"]
+export const FanRequestedWith = g.law(
+	{ name: "FanRequestedWith", source: "den lower/fragment.ts" },
+	g.relation("FanRequestedWith", { root: g.sha256, fingerprint: g.sha256, input: g.sha256 }, [
+		"root"
+	])
 )
-export const FanExclusiveKey = g.relation(
-	"FanExclusiveKey",
-	{ root: g.sha256, scope: g.sha256, key: Text, id: g.sha256, at: DenInstant },
-	["root", "scope"]
+export const FanWithin = g.law(
+	{ name: "FanWithin", source: "den lower/fragment.ts" },
+	g.relation(
+		"FanWithin",
+		{ root: g.sha256, scope: g.sha256, parent: g.sha256, kind: g.closedId(FanChildKind) },
+		["root", "scope"]
+	)
 )
-export const FanAdmitted = g.relation("FanAdmitted", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const FanSkipped = g.relation(
-	"FanSkipped",
-	{ root: g.sha256, scope: g.sha256, by: g.sha256 },
-	["root", "scope"]
+export const FanExclusiveKey = g.law(
+	{ name: "FanExclusiveKey", source: "den lower/fragment.ts" },
+	g.relation(
+		"FanExclusiveKey",
+		{ root: g.sha256, scope: g.sha256, key: Text, id: g.sha256, at: DenInstant },
+		["root", "scope"]
+	)
 )
-export const FanStep = g.relation(
-	"FanStep",
-	{ root: g.sha256, step: g.sha256, kind: g.closedId(FanKind), scope: g.sha256, due: DenInstant },
-	["root", "step"]
+export const FanAdmitted = g.law(
+	{ name: "FanAdmitted", source: "den lower/fragment.ts" },
+	g.relation("FanAdmitted", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const FanStartStep = g.relation(
-	"FanStartStep",
-	{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
-	["root", "scope", "ordinal"]
+export const FanSkipped = g.law(
+	{ name: "FanSkipped", source: "den lower/fragment.ts" },
+	g.relation("FanSkipped", { root: g.sha256, scope: g.sha256, by: g.sha256 }, ["root", "scope"])
 )
-export const FanStartScope = g.relation(
-	"FanStartScope",
-	{ root: g.sha256, scope: g.sha256, ordinal: g.natural, child: g.sha256 },
-	["root", "scope", "ordinal"]
+export const FanStep = g.law(
+	{ name: "FanStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"FanStep",
+		{ root: g.sha256, step: g.sha256, kind: g.closedId(FanKind), scope: g.sha256, due: DenInstant },
+		["root", "step"]
+	)
 )
-export const FanFinish = g.relation(
-	"FanFinish",
-	{ root: g.sha256, scope: g.sha256, step: g.sha256 },
-	["root", "scope"]
+export const FanStartStep = g.law(
+	{ name: "FanStartStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"FanStartStep",
+		{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
+		["root", "scope", "ordinal"]
+	)
 )
-export const FanClaim = g.relation(
-	"FanClaim",
-	{
-		root: g.sha256,
-		step: g.sha256,
-		attempt: g.place,
-		until: DenInstant,
-		holds: g.drawn(g.natural)
-	},
-	["root", "step", "attempt"]
+export const FanStartScope = g.law(
+	{ name: "FanStartScope", source: "den lower/fragment.ts" },
+	g.relation(
+		"FanStartScope",
+		{ root: g.sha256, scope: g.sha256, ordinal: g.natural, child: g.sha256 },
+		["root", "scope", "ordinal"]
+	)
 )
-export const FanEnded = g.relation(
-	"FanEnded",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const FanFinish = g.law(
+	{ name: "FanFinish", source: "den lower/fragment.ts" },
+	g.relation("FanFinish", { root: g.sha256, scope: g.sha256, step: g.sha256 }, ["root", "scope"])
 )
-export const FanRetry = g.relation(
-	"FanRetry",
-	{
-		root: g.sha256,
-		step: g.sha256,
-		attempt: g.natural,
-		at: DenInstant,
-		why: g.closedId(FanRetryWhy)
-	},
-	["root", "step", "attempt"]
+export const FanClaim = g.law(
+	{ name: "FanClaim", source: "den lower/fragment.ts" },
+	g.relation(
+		"FanClaim",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			attempt: g.place,
+			until: DenInstant,
+			holds: g.drawn(g.natural)
+		},
+		["root", "step", "attempt"]
+	)
 )
-export const FanFenced = g.relation(
-	"FanFenced",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const FanEnded = g.law(
+	{ name: "FanEnded", source: "den lower/fragment.ts" },
+	g.relation("FanEnded", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const FanResult = g.relation(
-	"FanResult",
-	{ root: g.sha256, step: g.sha256, outcome: g.closedId(FanOutcome) },
-	["root", "step"]
+export const FanRetry = g.law(
+	{ name: "FanRetry", source: "den lower/fragment.ts" },
+	g.relation(
+		"FanRetry",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			attempt: g.natural,
+			at: DenInstant,
+			why: g.closedId(FanRetryWhy)
+		},
+		["root", "step", "attempt"]
+	)
 )
-export const FanDone = g.relation("FanDone", { root: g.sha256, step: g.sha256 }, ["root", "step"])
-export const FanFailed = g.relation("FanFailed", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const FanHeld = g.relation(
-	"FanHeld",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step"]
+export const FanFenced = g.law(
+	{ name: "FanFenced", source: "den lower/fragment.ts" },
+	g.relation("FanFenced", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const FanRefusal = g.relation("FanRefusal", { root: g.sha256, step: g.sha256, law: Text }, [
-	"root",
-	"step"
-])
-export const FanExhausted = g.relation("FanExhausted", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
+export const FanResult = g.law(
+	{ name: "FanResult", source: "den lower/fragment.ts" },
+	g.relation("FanResult", { root: g.sha256, step: g.sha256, outcome: g.closedId(FanOutcome) }, [
+		"root",
+		"step"
+	])
+)
+export const FanDone = g.law(
+	{ name: "FanDone", source: "den lower/fragment.ts" },
+	g.relation("FanDone", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const FanFailed = g.law(
+	{ name: "FanFailed", source: "den lower/fragment.ts" },
+	g.relation("FanFailed", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const FanHeld = g.law(
+	{ name: "FanHeld", source: "den lower/fragment.ts" },
+	g.relation("FanHeld", { root: g.sha256, step: g.sha256, attempt: g.natural }, ["root", "step"])
+)
+export const FanRefusal = g.law(
+	{ name: "FanRefusal", source: "den lower/fragment.ts" },
+	g.relation("FanRefusal", { root: g.sha256, step: g.sha256, law: Text }, ["root", "step"])
+)
+export const FanExhausted = g.law(
+	{ name: "FanExhausted", source: "den lower/fragment.ts" },
+	g.relation("FanExhausted", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
 export const FanSquareInput = g
 	.derivedName({ stem: "Fan", path: ["SquareInput"] })
 	.relation("FanSquareInput", { root: g.sha256, step: g.sha256, batch: Text, n: g.int8 }, [
@@ -201,48 +234,58 @@ export const FanSweepFinishOutput = g
 export const FanWantedFinishOutput = g
 	.derivedName({ stem: "Fan", path: ["WantedFinishOutput"] })
 	.relation("FanWantedFinishOutput", { root: g.sha256, step: g.sha256 }, ["root", "step"])
-const FanHold = g.relation(
-	"FanHold",
-	{
-		resource: g.closedId(FanResource),
-		root: g.sha256,
-		step: g.sha256,
-		attempt: g.natural,
-		at: g.drawn(g.natural),
-		seat: g.natural
-	},
-	["resource", "root", "step", "attempt"]
+const FanHold = g.law(
+	{ name: "FanHold", source: "den lower/fragment.ts" },
+	g.relation(
+		"FanHold",
+		{
+			resource: g.closedId(FanResource),
+			root: g.sha256,
+			step: g.sha256,
+			attempt: g.natural,
+			at: g.drawn(g.natural),
+			seat: g.natural
+		},
+		["resource", "root", "step", "attempt"]
+	)
 )
-export const FanExclusive = g.relation(
-	"FanExclusive",
-	{
-		kind: g.closedId(FanRootKind),
-		key: g.sha256,
-		turn: g.natural,
-		scope: g.sha256,
-		at: DenInstant
-	},
-	["kind", "key", "turn"]
+export const FanExclusive = g.law(
+	{ name: "FanExclusive", source: "den lower/fragment.ts" },
+	g.relation(
+		"FanExclusive",
+		{
+			kind: g.closedId(FanRootKind),
+			key: g.sha256,
+			turn: g.natural,
+			scope: g.sha256,
+			at: DenInstant
+		},
+		["kind", "key", "turn"]
+	)
 )
-export const FanReleased = g.relation(
-	"FanReleased",
-	{ kind: g.closedId(FanRootKind), key: g.sha256, turn: g.natural },
-	["kind", "key", "turn"]
+export const FanReleased = g.law(
+	{ name: "FanReleased", source: "den lower/fragment.ts" },
+	g.relation("FanReleased", { kind: g.closedId(FanRootKind), key: g.sha256, turn: g.natural }, [
+		"kind",
+		"key",
+		"turn"
+	])
 )
-export const FanPaused = g.relation(
-	"FanPaused",
-	{ target: g.closedId(FanPausable), turn: g.natural },
-	["target", "turn"]
+export const FanPaused = g.law(
+	{ name: "FanPaused", source: "den lower/fragment.ts" },
+	g.relation("FanPaused", { target: g.closedId(FanPausable), turn: g.natural }, ["target", "turn"])
 )
-export const FanResumed = g.relation(
-	"FanResumed",
-	{ target: g.closedId(FanPausable), turn: g.natural },
-	["target", "turn"]
+export const FanResumed = g.law(
+	{ name: "FanResumed", source: "den lower/fragment.ts" },
+	g.relation("FanResumed", { target: g.closedId(FanPausable), turn: g.natural }, ["target", "turn"])
 )
-export const FanServed = g.relation(
-	"FanServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "at"]
+export const FanServed = g.law(
+	{ name: "FanServed", source: "den lower/fragment.ts" },
+	g.relation(
+		"FanServed",
+		{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+		["environment", "at"]
+	)
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -314,19 +357,25 @@ export const fanGraph = g.fragment(
 		g.contained(g.on(FanFinish, "root", "scope"), g.on(FanAdmitted, "root", "scope")),
 		g.contained(g.on(FanFinish, "root", "step"), g.on(FanStep, "root", "step")),
 		g.key(g.on(FanFinish, "root", "step")),
-		g.contained(g.on(FanClaim, "root", "step"), g.on(FanStep, "root", "step")),
+		g.law(
+			{ name: "FanClaimOfStep", source: "den lower/fragment.ts" },
+			g.contained(g.on(FanClaim, "root", "step"), g.on(FanStep, "root", "step"))
+		),
 		g.contained(
 			g.on(FanEnded, "root", "step", "attempt"),
 			g.on(FanClaim, "root", "step", "attempt")
 		),
-		g.contained(
-			g.on(
-				g.select(FanClaim, (row) => row.ge(row.attempt, 1n)),
-				"root",
-				"step",
-				g.pred("attempt")
-			),
-			g.on(FanEnded, "root", "step", "attempt")
+		g.law(
+			{ name: "FanClaimAfterEnd", source: "den lower/fragment.ts" },
+			g.contained(
+				g.on(
+					g.select(FanClaim, (row) => row.ge(row.attempt, 1n)),
+					"root",
+					"step",
+					g.pred("attempt")
+				),
+				g.on(FanEnded, "root", "step", "attempt")
+			)
 		),
 		g.contained(
 			g.on(FanRetry, "root", "step", "attempt"),
@@ -569,7 +618,10 @@ const FanLive = g.derived(
 export const fanSeatLevel = {
 	relations: [FanLive],
 	laws: [
-		g.key(g.on(FanLive, "resource", "seat")),
+		g.law(
+			{ name: "FanLive", source: "den lower/fragment.ts" },
+			g.key(g.on(FanLive, "resource", "seat"))
+		),
 		g.check("FanSeatBelowCount", FanLive, (row) =>
 			row.lt(row.seat, FanSeats.at("seats", row.resource))
 		)

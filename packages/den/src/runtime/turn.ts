@@ -1,9 +1,10 @@
 import * as g from "@bjornpagen/grizzle"
-import type * as gRuntime from "@bjornpagen/grizzle/runtime"
+import * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Cause, Duration, Effect, Exit, Option } from "effect"
 import type { Again, Resource, Use } from "#algebra/kinds.ts"
 import { censusPeriodSeconds, goesAgain, seatedOf } from "#algebra/kinds.ts"
 import { Later } from "#algebra/later.ts"
+import { claimLaws } from "#lower/names.ts"
 import { census } from "#runtime/census.ts"
 import { eligible, isOpen, lapsedAttempt, opensAt, pausedBy, standing } from "#runtime/eligible.ts"
 import {
@@ -33,7 +34,7 @@ import type {
 	StepRunner,
 	Turn
 } from "#runtime/ledger.ts"
-import { parentOf, refusedLaws, refusedOnKey } from "#runtime/ledger.ts"
+import { parentOf, refusedByLaw } from "#runtime/ledger.ts"
 import {
 	contendedSeat,
 	exclusiveOf,
@@ -307,30 +308,29 @@ interface Used {
 	readonly attempts: number
 }
 
+/** The laws a turn reads a lost race by (lostRace), each by the name den's fragment declares for it. */
+export const raceLaws = (flow: string): ReadonlyArray<string> => [
+	`${flow}Result`,
+	`${flow}Held`,
+	`${flow}Retry`,
+	`${flow}Fenced`,
+	`${flow}Admitted`,
+	`${flow}Step`,
+	...Arr.map(claimLaws, (law) => `${flow}${law}`)
+]
+
 /**
  * Whether a refusal is a key race this turn lost: the step's Result or Held already held by another attempt's commit,
  * the attempt before this one never claimed (a stale or forged wake), or an admission whose rows another admitter
- * already wrote. A claim at this attempt by another holder refuses nothing: Claim races its key, and the claim reports
- * the holder it met.
+ * already wrote, each read by the name den's fragment declares for its law (ledger.ts refusedByLaw). A claim at this
+ * attempt by another holder refuses nothing: Claim races its key, and the claim reports the holder it met.
  */
 export const lostRace = (flow: string, error: Settled): boolean =>
-	refusedOnKey(error, [
-		`${flow}Result`,
-		`${flow}Held`,
-		`${flow}Retry`,
-		`${flow}Fenced`,
-		`${flow}Admitted`,
-		`${flow}Step`
-	]) ||
-	(error._tag === "refused" &&
-		Arr.some(
-			refusedLaws(error.refused),
-			({ law }) => law.kind === "contained" && law.from.relation === `${flow}Claim`
-		))
+	refusedByLaw(error, raceLaws(flow))
 
 /** The law a refusal names first, by its identity, as a Refusal row records it. */
 const lawOf = (error: Extract<Settled, { readonly _tag: "refused" }>): string =>
-	String(refusedLaws(error.refused)[0].id)
+	String(gRuntime.namedLaws(error.refused)[0].id)
 
 /**
  * A write within `deadline`, judged at a reading of the database's instant `clock` takes: none where it was still

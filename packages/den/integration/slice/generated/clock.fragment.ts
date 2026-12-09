@@ -17,97 +17,123 @@ export const ClockOutcome = g.closed.unordered("ClockOutcome", ["done", "failed"
 export const ClockRetryWhy = g.closed.unordered("ClockRetryWhy", ["spent", "transient", "later"])
 export const ClockPausable = g.closed.unordered("ClockPausable", ["Hourly", "Sitting"])
 
-export const ClockScope = g.relation("ClockScope", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const ClockRoot = g.relation(
-	"ClockRoot",
-	{ root: g.sha256, kind: g.closedId(ClockRootKind), key: Text, at: DenInstant },
-	["root"]
+export const ClockScope = g.law(
+	{ name: "ClockScope", source: "den lower/fragment.ts" },
+	g.relation("ClockScope", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const ClockRequestedWith = g.relation(
-	"ClockRequestedWith",
-	{ root: g.sha256, fingerprint: g.sha256, input: g.sha256 },
-	["root"]
+export const ClockRoot = g.law(
+	{ name: "ClockRoot", source: "den lower/fragment.ts" },
+	g.relation(
+		"ClockRoot",
+		{ root: g.sha256, kind: g.closedId(ClockRootKind), key: Text, at: DenInstant },
+		["root"]
+	)
 )
-export const ClockAdmitted = g.relation("ClockAdmitted", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const ClockSkipped = g.relation(
-	"ClockSkipped",
-	{ root: g.sha256, scope: g.sha256, by: g.sha256 },
-	["root", "scope"]
+export const ClockRequestedWith = g.law(
+	{ name: "ClockRequestedWith", source: "den lower/fragment.ts" },
+	g.relation("ClockRequestedWith", { root: g.sha256, fingerprint: g.sha256, input: g.sha256 }, [
+		"root"
+	])
 )
-export const ClockStep = g.relation(
-	"ClockStep",
-	{ root: g.sha256, step: g.sha256, kind: g.closedId(ClockKind), scope: g.sha256, due: DenInstant },
-	["root", "step"]
+export const ClockAdmitted = g.law(
+	{ name: "ClockAdmitted", source: "den lower/fragment.ts" },
+	g.relation("ClockAdmitted", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const ClockStartStep = g.relation(
-	"ClockStartStep",
-	{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
-	["root", "scope", "ordinal"]
+export const ClockSkipped = g.law(
+	{ name: "ClockSkipped", source: "den lower/fragment.ts" },
+	g.relation("ClockSkipped", { root: g.sha256, scope: g.sha256, by: g.sha256 }, ["root", "scope"])
 )
-export const ClockFinish = g.relation(
-	"ClockFinish",
-	{ root: g.sha256, scope: g.sha256, step: g.sha256 },
-	["root", "scope"]
+export const ClockStep = g.law(
+	{ name: "ClockStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"ClockStep",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			kind: g.closedId(ClockKind),
+			scope: g.sha256,
+			due: DenInstant
+		},
+		["root", "step"]
+	)
 )
-export const ClockClaim = g.relation(
-	"ClockClaim",
-	{ root: g.sha256, step: g.sha256, attempt: g.place, until: DenInstant },
-	["root", "step", "attempt"]
+export const ClockStartStep = g.law(
+	{ name: "ClockStartStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"ClockStartStep",
+		{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
+		["root", "scope", "ordinal"]
+	)
 )
-export const ClockEnded = g.relation(
-	"ClockEnded",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const ClockFinish = g.law(
+	{ name: "ClockFinish", source: "den lower/fragment.ts" },
+	g.relation("ClockFinish", { root: g.sha256, scope: g.sha256, step: g.sha256 }, ["root", "scope"])
 )
-export const ClockRetry = g.relation(
-	"ClockRetry",
-	{
-		root: g.sha256,
-		step: g.sha256,
-		attempt: g.natural,
-		at: DenInstant,
-		why: g.closedId(ClockRetryWhy)
-	},
-	["root", "step", "attempt"]
+export const ClockClaim = g.law(
+	{ name: "ClockClaim", source: "den lower/fragment.ts" },
+	g.relation(
+		"ClockClaim",
+		{ root: g.sha256, step: g.sha256, attempt: g.place, until: DenInstant },
+		["root", "step", "attempt"]
+	)
 )
-export const ClockFenced = g.relation(
-	"ClockFenced",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const ClockEnded = g.law(
+	{ name: "ClockEnded", source: "den lower/fragment.ts" },
+	g.relation("ClockEnded", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const ClockResult = g.relation(
-	"ClockResult",
-	{ root: g.sha256, step: g.sha256, outcome: g.closedId(ClockOutcome) },
-	["root", "step"]
+export const ClockRetry = g.law(
+	{ name: "ClockRetry", source: "den lower/fragment.ts" },
+	g.relation(
+		"ClockRetry",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			attempt: g.natural,
+			at: DenInstant,
+			why: g.closedId(ClockRetryWhy)
+		},
+		["root", "step", "attempt"]
+	)
 )
-export const ClockDone = g.relation("ClockDone", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const ClockFailed = g.relation("ClockFailed", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const ClockHeld = g.relation(
-	"ClockHeld",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step"]
+export const ClockFenced = g.law(
+	{ name: "ClockFenced", source: "den lower/fragment.ts" },
+	g.relation("ClockFenced", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const ClockRefusal = g.relation(
-	"ClockRefusal",
-	{ root: g.sha256, step: g.sha256, law: Text },
-	["root", "step"]
+export const ClockResult = g.law(
+	{ name: "ClockResult", source: "den lower/fragment.ts" },
+	g.relation("ClockResult", { root: g.sha256, step: g.sha256, outcome: g.closedId(ClockOutcome) }, [
+		"root",
+		"step"
+	])
 )
-export const ClockExhausted = g.relation("ClockExhausted", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
+export const ClockDone = g.law(
+	{ name: "ClockDone", source: "den lower/fragment.ts" },
+	g.relation("ClockDone", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const ClockFailed = g.law(
+	{ name: "ClockFailed", source: "den lower/fragment.ts" },
+	g.relation("ClockFailed", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const ClockHeld = g.law(
+	{ name: "ClockHeld", source: "den lower/fragment.ts" },
+	g.relation("ClockHeld", { root: g.sha256, step: g.sha256, attempt: g.natural }, ["root", "step"])
+)
+export const ClockRefusal = g.law(
+	{ name: "ClockRefusal", source: "den lower/fragment.ts" },
+	g.relation("ClockRefusal", { root: g.sha256, step: g.sha256, law: Text }, ["root", "step"])
+)
+export const ClockExhausted = g.law(
+	{ name: "ClockExhausted", source: "den lower/fragment.ts" },
+	g.relation("ClockExhausted", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
 export const ClockChimeInput = g
 	.derivedName({ stem: "Clock", path: ["ChimeInput"] })
 	.relation("ClockChimeInput", { root: g.sha256, step: g.sha256, hour: g.int8, bell: Text }, [
@@ -158,20 +184,27 @@ export const ClockHourlyFinishOutput = g
 export const ClockSittingFinishOutput = g
 	.derivedName({ stem: "Clock", path: ["SittingFinishOutput"] })
 	.relation("ClockSittingFinishOutput", { root: g.sha256, step: g.sha256 }, ["root", "step"])
-export const ClockPaused = g.relation(
-	"ClockPaused",
-	{ target: g.closedId(ClockPausable), turn: g.natural },
-	["target", "turn"]
+export const ClockPaused = g.law(
+	{ name: "ClockPaused", source: "den lower/fragment.ts" },
+	g.relation("ClockPaused", { target: g.closedId(ClockPausable), turn: g.natural }, [
+		"target",
+		"turn"
+	])
 )
-export const ClockResumed = g.relation(
-	"ClockResumed",
-	{ target: g.closedId(ClockPausable), turn: g.natural },
-	["target", "turn"]
+export const ClockResumed = g.law(
+	{ name: "ClockResumed", source: "den lower/fragment.ts" },
+	g.relation("ClockResumed", { target: g.closedId(ClockPausable), turn: g.natural }, [
+		"target",
+		"turn"
+	])
 )
-export const ClockServed = g.relation(
-	"ClockServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "at"]
+export const ClockServed = g.law(
+	{ name: "ClockServed", source: "den lower/fragment.ts" },
+	g.relation(
+		"ClockServed",
+		{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+		["environment", "at"]
+	)
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -225,19 +258,25 @@ export const clockGraph = g.fragment(
 		g.contained(g.on(ClockFinish, "root", "scope"), g.on(ClockAdmitted, "root", "scope")),
 		g.contained(g.on(ClockFinish, "root", "step"), g.on(ClockStep, "root", "step")),
 		g.key(g.on(ClockFinish, "root", "step")),
-		g.contained(g.on(ClockClaim, "root", "step"), g.on(ClockStep, "root", "step")),
+		g.law(
+			{ name: "ClockClaimOfStep", source: "den lower/fragment.ts" },
+			g.contained(g.on(ClockClaim, "root", "step"), g.on(ClockStep, "root", "step"))
+		),
 		g.contained(
 			g.on(ClockEnded, "root", "step", "attempt"),
 			g.on(ClockClaim, "root", "step", "attempt")
 		),
-		g.contained(
-			g.on(
-				g.select(ClockClaim, (row) => row.ge(row.attempt, 1n)),
-				"root",
-				"step",
-				g.pred("attempt")
-			),
-			g.on(ClockEnded, "root", "step", "attempt")
+		g.law(
+			{ name: "ClockClaimAfterEnd", source: "den lower/fragment.ts" },
+			g.contained(
+				g.on(
+					g.select(ClockClaim, (row) => row.ge(row.attempt, 1n)),
+					"root",
+					"step",
+					g.pred("attempt")
+				),
+				g.on(ClockEnded, "root", "step", "attempt")
+			)
 		),
 		g.contained(
 			g.on(ClockRetry, "root", "step", "attempt"),

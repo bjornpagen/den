@@ -38,97 +38,123 @@ export const ChainPageOutputNext = g
 	.derivedName({ stem: "Chain", path: ["PageOutputNext"] })
 	.unordered("ChainPageOutputNext", ["Last", "Next"])
 
-export const ChainScope = g.relation("ChainScope", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const ChainRoot = g.relation(
-	"ChainRoot",
-	{ root: g.sha256, kind: g.closedId(ChainRootKind), key: Text, at: DenInstant },
-	["root"]
+export const ChainScope = g.law(
+	{ name: "ChainScope", source: "den lower/fragment.ts" },
+	g.relation("ChainScope", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const ChainRequestedWith = g.relation(
-	"ChainRequestedWith",
-	{ root: g.sha256, fingerprint: g.sha256, input: g.sha256 },
-	["root"]
+export const ChainRoot = g.law(
+	{ name: "ChainRoot", source: "den lower/fragment.ts" },
+	g.relation(
+		"ChainRoot",
+		{ root: g.sha256, kind: g.closedId(ChainRootKind), key: Text, at: DenInstant },
+		["root"]
+	)
 )
-export const ChainAdmitted = g.relation("ChainAdmitted", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const ChainSkipped = g.relation(
-	"ChainSkipped",
-	{ root: g.sha256, scope: g.sha256, by: g.sha256 },
-	["root", "scope"]
+export const ChainRequestedWith = g.law(
+	{ name: "ChainRequestedWith", source: "den lower/fragment.ts" },
+	g.relation("ChainRequestedWith", { root: g.sha256, fingerprint: g.sha256, input: g.sha256 }, [
+		"root"
+	])
 )
-export const ChainStep = g.relation(
-	"ChainStep",
-	{ root: g.sha256, step: g.sha256, kind: g.closedId(ChainKind), scope: g.sha256, due: DenInstant },
-	["root", "step"]
+export const ChainAdmitted = g.law(
+	{ name: "ChainAdmitted", source: "den lower/fragment.ts" },
+	g.relation("ChainAdmitted", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const ChainStartStep = g.relation(
-	"ChainStartStep",
-	{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
-	["root", "scope", "ordinal"]
+export const ChainSkipped = g.law(
+	{ name: "ChainSkipped", source: "den lower/fragment.ts" },
+	g.relation("ChainSkipped", { root: g.sha256, scope: g.sha256, by: g.sha256 }, ["root", "scope"])
 )
-export const ChainFinish = g.relation(
-	"ChainFinish",
-	{ root: g.sha256, scope: g.sha256, step: g.sha256 },
-	["root", "scope"]
+export const ChainStep = g.law(
+	{ name: "ChainStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"ChainStep",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			kind: g.closedId(ChainKind),
+			scope: g.sha256,
+			due: DenInstant
+		},
+		["root", "step"]
+	)
 )
-export const ChainClaim = g.relation(
-	"ChainClaim",
-	{ root: g.sha256, step: g.sha256, attempt: g.place, until: DenInstant },
-	["root", "step", "attempt"]
+export const ChainStartStep = g.law(
+	{ name: "ChainStartStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"ChainStartStep",
+		{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
+		["root", "scope", "ordinal"]
+	)
 )
-export const ChainEnded = g.relation(
-	"ChainEnded",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const ChainFinish = g.law(
+	{ name: "ChainFinish", source: "den lower/fragment.ts" },
+	g.relation("ChainFinish", { root: g.sha256, scope: g.sha256, step: g.sha256 }, ["root", "scope"])
 )
-export const ChainRetry = g.relation(
-	"ChainRetry",
-	{
-		root: g.sha256,
-		step: g.sha256,
-		attempt: g.natural,
-		at: DenInstant,
-		why: g.closedId(ChainRetryWhy)
-	},
-	["root", "step", "attempt"]
+export const ChainClaim = g.law(
+	{ name: "ChainClaim", source: "den lower/fragment.ts" },
+	g.relation(
+		"ChainClaim",
+		{ root: g.sha256, step: g.sha256, attempt: g.place, until: DenInstant },
+		["root", "step", "attempt"]
+	)
 )
-export const ChainFenced = g.relation(
-	"ChainFenced",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const ChainEnded = g.law(
+	{ name: "ChainEnded", source: "den lower/fragment.ts" },
+	g.relation("ChainEnded", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const ChainResult = g.relation(
-	"ChainResult",
-	{ root: g.sha256, step: g.sha256, outcome: g.closedId(ChainOutcome) },
-	["root", "step"]
+export const ChainRetry = g.law(
+	{ name: "ChainRetry", source: "den lower/fragment.ts" },
+	g.relation(
+		"ChainRetry",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			attempt: g.natural,
+			at: DenInstant,
+			why: g.closedId(ChainRetryWhy)
+		},
+		["root", "step", "attempt"]
+	)
 )
-export const ChainDone = g.relation("ChainDone", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const ChainFailed = g.relation("ChainFailed", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const ChainHeld = g.relation(
-	"ChainHeld",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step"]
+export const ChainFenced = g.law(
+	{ name: "ChainFenced", source: "den lower/fragment.ts" },
+	g.relation("ChainFenced", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const ChainRefusal = g.relation(
-	"ChainRefusal",
-	{ root: g.sha256, step: g.sha256, law: Text },
-	["root", "step"]
+export const ChainResult = g.law(
+	{ name: "ChainResult", source: "den lower/fragment.ts" },
+	g.relation("ChainResult", { root: g.sha256, step: g.sha256, outcome: g.closedId(ChainOutcome) }, [
+		"root",
+		"step"
+	])
 )
-export const ChainExhausted = g.relation("ChainExhausted", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
+export const ChainDone = g.law(
+	{ name: "ChainDone", source: "den lower/fragment.ts" },
+	g.relation("ChainDone", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const ChainFailed = g.law(
+	{ name: "ChainFailed", source: "den lower/fragment.ts" },
+	g.relation("ChainFailed", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const ChainHeld = g.law(
+	{ name: "ChainHeld", source: "den lower/fragment.ts" },
+	g.relation("ChainHeld", { root: g.sha256, step: g.sha256, attempt: g.natural }, ["root", "step"])
+)
+export const ChainRefusal = g.law(
+	{ name: "ChainRefusal", source: "den lower/fragment.ts" },
+	g.relation("ChainRefusal", { root: g.sha256, step: g.sha256, law: Text }, ["root", "step"])
+)
+export const ChainExhausted = g.law(
+	{ name: "ChainExhausted", source: "den lower/fragment.ts" },
+	g.relation("ChainExhausted", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
 export const ChainPageInput = g.derivedName({ stem: "Chain", path: ["PageInput"] }).relation(
 	"ChainPageInput",
 	{
@@ -219,20 +245,27 @@ export const ChainPageReadTree = g
 		{ root: g.sha256, step: g.sha256, ordinal: g.natural, digest: g.sha256 },
 		["root", "step", "ordinal"]
 	)
-export const ChainPaused = g.relation(
-	"ChainPaused",
-	{ target: g.closedId(ChainPausable), turn: g.natural },
-	["target", "turn"]
+export const ChainPaused = g.law(
+	{ name: "ChainPaused", source: "den lower/fragment.ts" },
+	g.relation("ChainPaused", { target: g.closedId(ChainPausable), turn: g.natural }, [
+		"target",
+		"turn"
+	])
 )
-export const ChainResumed = g.relation(
-	"ChainResumed",
-	{ target: g.closedId(ChainPausable), turn: g.natural },
-	["target", "turn"]
+export const ChainResumed = g.law(
+	{ name: "ChainResumed", source: "den lower/fragment.ts" },
+	g.relation("ChainResumed", { target: g.closedId(ChainPausable), turn: g.natural }, [
+		"target",
+		"turn"
+	])
 )
-export const ChainServed = g.relation(
-	"ChainServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "at"]
+export const ChainServed = g.law(
+	{ name: "ChainServed", source: "den lower/fragment.ts" },
+	g.relation(
+		"ChainServed",
+		{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+		["environment", "at"]
+	)
 )
 
 /** The records of the rows step Page's read `weights` found, grizzle's of its query: each column the query's own field, each attachment a relation under its owner, its name grizzle's, keyed by a row's digest alone, so every root that found a row shares it. */
@@ -326,19 +359,25 @@ export const chainGraph = g.fragment(
 		g.contained(g.on(ChainFinish, "root", "scope"), g.on(ChainAdmitted, "root", "scope")),
 		g.contained(g.on(ChainFinish, "root", "step"), g.on(ChainStep, "root", "step")),
 		g.key(g.on(ChainFinish, "root", "step")),
-		g.contained(g.on(ChainClaim, "root", "step"), g.on(ChainStep, "root", "step")),
+		g.law(
+			{ name: "ChainClaimOfStep", source: "den lower/fragment.ts" },
+			g.contained(g.on(ChainClaim, "root", "step"), g.on(ChainStep, "root", "step"))
+		),
 		g.contained(
 			g.on(ChainEnded, "root", "step", "attempt"),
 			g.on(ChainClaim, "root", "step", "attempt")
 		),
-		g.contained(
-			g.on(
-				g.select(ChainClaim, (row) => row.ge(row.attempt, 1n)),
-				"root",
-				"step",
-				g.pred("attempt")
-			),
-			g.on(ChainEnded, "root", "step", "attempt")
+		g.law(
+			{ name: "ChainClaimAfterEnd", source: "den lower/fragment.ts" },
+			g.contained(
+				g.on(
+					g.select(ChainClaim, (row) => row.ge(row.attempt, 1n)),
+					"root",
+					"step",
+					g.pred("attempt")
+				),
+				g.on(ChainEnded, "root", "step", "attempt")
+			)
 		),
 		g.contained(
 			g.on(ChainRetry, "root", "step", "attempt"),

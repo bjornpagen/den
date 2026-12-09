@@ -9,6 +9,7 @@ import {
 	type FieldType,
 	type JoinIR,
 	type KeyIR,
+	type EntryIR,
 	type LawIR,
 	type Lowered,
 	type NamingIR,
@@ -307,10 +308,36 @@ const sideExpr = (side: SideIR): string => {
 	return `g.on(${source}, ${commas(terms)})`
 }
 
+/** The source every law den names declares: den's lowering of a flow. */
+const lawSource = "den lower/fragment.ts"
+
+/**
+ * A law's declaration under its catalog entry: as it is, for an entry grizzle derives, or inside `g.law` for a name den
+ * declares, which its runtime reads a refusal by (runtime/ledger.ts refusedByLaw).
+ */
+const entered = (catalog: EntryIR, declaration: string): string => {
+	switch (catalog.kind) {
+		case "derived":
+			return declaration
+		case "declared":
+			return `g.law({ name: ${q(catalog.name)}, source: ${q(lawSource)} }, ${declaration})`
+	}
+}
+
+/** A relation's key's entry: a singleton's named by the relation itself, a derived relation's grizzle's. */
+const keyEntry = (relation: RelationIR): EntryIR => {
+	switch (relation.naming.kind) {
+		case "declared":
+			return { kind: "declared", name: relation.name }
+		case "derived":
+			return { kind: "derived" }
+	}
+}
+
 const lawExpr = (law: LawIR): string => {
 	switch (law.kind) {
 		case "contained":
-			return `g.contained(${sideExpr(law.from)}, ${sideExpr(law.to)})`
+			return entered(law.entry, `g.contained(${sideExpr(law.from)}, ${sideExpr(law.to)})`)
 		case "key":
 			return `g.key(${sideExpr(law.side)})`
 		case "race":
@@ -905,9 +932,12 @@ export const printFragment = (l: Lowered, place: Placement): string => {
 		...Arr.map(
 			l.relations,
 			(r) =>
-				`${Arr.contains(nested, r.name) ? "const" : "export const"} ${r.name} = ${Arr.isReadonlyArrayNonEmpty(digestsOf(l, r.name)) ? namedBy(r.naming, "g.relation.generated", "generated") : namedBy(r.naming, "g.relation", "relation")}(${q(r.name)}, { ${commas(
-					Arr.map(r.fields, (f) => `${f.name}: ${fieldExpr(f.type)}`)
-				)} }, [${commas(Arr.map(r.key, q))}]${Arr.match(digestsOf(l, r.name), { onEmpty: () => "", onNonEmpty: (digests) => `, (row) => ({ ${commas(Arr.map(digests, (d) => `${d.name}: g.generated(g.sha256, g.Crypto.sha256(row.${d.of}))`))} })` })})`
+				`${Arr.contains(nested, r.name) ? "const" : "export const"} ${r.name} = ${entered(
+					keyEntry(r),
+					`${Arr.isReadonlyArrayNonEmpty(digestsOf(l, r.name)) ? namedBy(r.naming, "g.relation.generated", "generated") : namedBy(r.naming, "g.relation", "relation")}(${q(r.name)}, { ${commas(
+						Arr.map(r.fields, (f) => `${f.name}: ${fieldExpr(f.type)}`)
+					)} }, [${commas(Arr.map(r.key, q))}]${Arr.match(digestsOf(l, r.name), { onEmpty: () => "", onNonEmpty: (digests) => `, (row) => ({ ${commas(Arr.map(digests, (d) => `${d.name}: g.generated(g.sha256, g.Crypto.sha256(row.${d.of}))`))} })` })})`
+				)}`
 		),
 		"",
 		...Arr.flatMap(readsOfFlow(l), ({ step, read }) => [
@@ -947,7 +977,7 @@ export const printFragment = (l: Lowered, place: Placement): string => {
 }))`,
 			"",
 			`/** The flow's seat level: its live holds, at most one a seat, each held below its resource's count. A fragment declares no derived relation, so the schema that lists \`${n.graph}\` states these on a level over itself, \`schema.extend([listing], name, [...${n.seatLevel}.relations], [...${n.seatLevel}.laws])\`. */`,
-			`export const ${n.seatLevel} = { relations: [${st.live}], laws: [g.key(g.on(${st.live}, "resource", "seat")), g.check(${q(st.bound)}, ${st.live}, (row) => row.lt(row.seat, ${st.counts.name}.at(${q(st.counts.count)}, row.${st.counts.key.field})))] } as const`,
+			`export const ${n.seatLevel} = { relations: [${st.live}], laws: [${entered({ kind: "declared", name: st.live }, `g.key(g.on(${st.live}, "resource", "seat"))`)}, g.check(${q(st.bound)}, ${st.live}, (row) => row.lt(row.seat, ${st.counts.name}.at(${q(st.counts.count)}, row.${st.counts.key.field})))] } as const`,
 			""
 		]),
 		`/** The den relations the flow's app role \`${l.writer}\` inserts into: each step's commit's, and each app root's request's. */`,
@@ -2055,7 +2085,7 @@ export const printRoster = (flows: Arr.NonEmptyReadonlyArray<string>): string =>
 		`import type { Ledgers } from "@bjornpagen/den/runtime/turn"`,
 		"",
 		`/** The app's flows, in the order its census ticks them. */`,
-		`const flows = [${commas(Arr.map(flows, q))}] as const`,
+		`export const flows = [${commas(Arr.map(flows, q))}] as const`,
 		"",
 		`/** A flow of the app's roster. */`,
 		`export type Flow = (typeof flows)[number]`,

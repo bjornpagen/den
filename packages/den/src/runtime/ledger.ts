@@ -1,5 +1,5 @@
 import type * as g from "@bjornpagen/grizzle"
-import type * as gRuntime from "@bjornpagen/grizzle/runtime"
+import * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, type Cron, Data, type Effect, Option, type Stream } from "effect"
 import type { Again, Exclusive, Precondition, Use, Window } from "#algebra/kinds.ts"
 import type { Delay, Instant } from "#runtime/identity.ts"
@@ -17,29 +17,14 @@ import type { DeploymentId, EnvironmentName } from "#transport.ts"
  */
 
 /**
- * Every law a refusal names, in its outcome's order: the laws of the levels above the Db's own that its refusing object
- * serves (`above`), then the Db's own where it judged them (`laws`).
+ * Whether a call was refused by one of the Db's own laws named one of `laws`, the catalog entries den's fragment
+ * declares (lower/print.ts): a singleton relation's key, named by its relation, so another fact already holds that
+ * key, or a claim's law (lower/names.ts ClaimLaw). A law the refusal names among others it may not have broken counts:
+ * the call wrote nothing either way, and a fresh read judges it again.
  */
-export const refusedLaws = (
-	refused: g.BrokenLaws
-): readonly [g.RefusedLaw<g.Law>, ...Array<g.RefusedLaw<g.Law>>] => {
-	switch (refused.kind) {
-		case "every":
-		case "first":
-		case "some":
-			return refused.laws
-		case "above":
-			return refused.own === "every" ? [...refused.above, ...refused.laws] : refused.above
-	}
-}
-
-/** Whether a call was refused on the primary key of one of `relations`: another fact already holds that key. */
-export const refusedOnKey = (error: Settled, relations: ReadonlyArray<string>): boolean =>
+export const refusedByLaw = (error: Settled, laws: ReadonlyArray<string>): boolean =>
 	error._tag === "refused" &&
-	Arr.some(
-		refusedLaws(error.refused),
-		({ law }) => law.kind === "primaryKey" && Arr.contains(relations, law.relation)
-	)
+	Arr.some(laws, (law) => gRuntime.refusedBy(error.refused, law) !== "unnamed")
 
 /** A step's outcome, its Result: done with its output, or failed. */
 export type Outcome = "done" | "failed"

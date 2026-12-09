@@ -3,7 +3,16 @@ import type { Ledger } from "@bjornpagen/den/runtime/ledger"
 import type { Ledgers } from "@bjornpagen/den/runtime/turn"
 
 /** The app's flows, in the order its census ticks them. */
-const flows = ["Chain", "Fan", "Sync", "Retry", "Assign", "Review", "Writeback", "Clock"] as const
+export const flows = [
+	"Chain",
+	"Fan",
+	"Sync",
+	"Retry",
+	"Assign",
+	"Review",
+	"Writeback",
+	"Clock"
+] as const
 
 /** A flow of the app's roster. */
 export type Flow = (typeof flows)[number]

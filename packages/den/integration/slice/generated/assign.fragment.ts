@@ -26,103 +26,124 @@ export const AssignDecideOutputStage = g
 	.derivedName({ stem: "Assign", path: ["DecideOutputStage"] })
 	.unordered("AssignDecideOutputStage", ["Serve", "Rest"])
 
-export const AssignScope = g.relation("AssignScope", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const AssignRoot = g.relation(
-	"AssignRoot",
-	{ root: g.sha256, kind: g.closedId(AssignRootKind), key: Text, at: DenInstant },
-	["root"]
+export const AssignScope = g.law(
+	{ name: "AssignScope", source: "den lower/fragment.ts" },
+	g.relation("AssignScope", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const AssignRequestedWith = g.relation(
-	"AssignRequestedWith",
-	{ root: g.sha256, fingerprint: g.sha256, input: g.sha256 },
-	["root"]
+export const AssignRoot = g.law(
+	{ name: "AssignRoot", source: "den lower/fragment.ts" },
+	g.relation(
+		"AssignRoot",
+		{ root: g.sha256, kind: g.closedId(AssignRootKind), key: Text, at: DenInstant },
+		["root"]
+	)
 )
-export const AssignAdmitted = g.relation("AssignAdmitted", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const AssignSkipped = g.relation(
-	"AssignSkipped",
-	{ root: g.sha256, scope: g.sha256, by: g.sha256 },
-	["root", "scope"]
+export const AssignRequestedWith = g.law(
+	{ name: "AssignRequestedWith", source: "den lower/fragment.ts" },
+	g.relation("AssignRequestedWith", { root: g.sha256, fingerprint: g.sha256, input: g.sha256 }, [
+		"root"
+	])
 )
-export const AssignStep = g.relation(
-	"AssignStep",
-	{
-		root: g.sha256,
-		step: g.sha256,
-		kind: g.closedId(AssignKind),
-		scope: g.sha256,
-		due: DenInstant
-	},
-	["root", "step"]
+export const AssignAdmitted = g.law(
+	{ name: "AssignAdmitted", source: "den lower/fragment.ts" },
+	g.relation("AssignAdmitted", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const AssignStartStep = g.relation(
-	"AssignStartStep",
-	{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
-	["root", "scope", "ordinal"]
+export const AssignSkipped = g.law(
+	{ name: "AssignSkipped", source: "den lower/fragment.ts" },
+	g.relation("AssignSkipped", { root: g.sha256, scope: g.sha256, by: g.sha256 }, ["root", "scope"])
 )
-export const AssignFinish = g.relation(
-	"AssignFinish",
-	{ root: g.sha256, scope: g.sha256, step: g.sha256 },
-	["root", "scope"]
+export const AssignStep = g.law(
+	{ name: "AssignStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"AssignStep",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			kind: g.closedId(AssignKind),
+			scope: g.sha256,
+			due: DenInstant
+		},
+		["root", "step"]
+	)
 )
-export const AssignClaim = g.relation(
-	"AssignClaim",
-	{ root: g.sha256, step: g.sha256, attempt: g.place, until: DenInstant },
-	["root", "step", "attempt"]
+export const AssignStartStep = g.law(
+	{ name: "AssignStartStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"AssignStartStep",
+		{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
+		["root", "scope", "ordinal"]
+	)
 )
-export const AssignEnded = g.relation(
-	"AssignEnded",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const AssignFinish = g.law(
+	{ name: "AssignFinish", source: "den lower/fragment.ts" },
+	g.relation("AssignFinish", { root: g.sha256, scope: g.sha256, step: g.sha256 }, ["root", "scope"])
 )
-export const AssignRetry = g.relation(
-	"AssignRetry",
-	{
-		root: g.sha256,
-		step: g.sha256,
-		attempt: g.natural,
-		at: DenInstant,
-		why: g.closedId(AssignRetryWhy)
-	},
-	["root", "step", "attempt"]
+export const AssignClaim = g.law(
+	{ name: "AssignClaim", source: "den lower/fragment.ts" },
+	g.relation(
+		"AssignClaim",
+		{ root: g.sha256, step: g.sha256, attempt: g.place, until: DenInstant },
+		["root", "step", "attempt"]
+	)
 )
-export const AssignFenced = g.relation(
-	"AssignFenced",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const AssignEnded = g.law(
+	{ name: "AssignEnded", source: "den lower/fragment.ts" },
+	g.relation("AssignEnded", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const AssignResult = g.relation(
-	"AssignResult",
-	{ root: g.sha256, step: g.sha256, outcome: g.closedId(AssignOutcome) },
-	["root", "step"]
+export const AssignRetry = g.law(
+	{ name: "AssignRetry", source: "den lower/fragment.ts" },
+	g.relation(
+		"AssignRetry",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			attempt: g.natural,
+			at: DenInstant,
+			why: g.closedId(AssignRetryWhy)
+		},
+		["root", "step", "attempt"]
+	)
 )
-export const AssignDone = g.relation("AssignDone", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const AssignFailed = g.relation("AssignFailed", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const AssignHeld = g.relation(
-	"AssignHeld",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step"]
+export const AssignFenced = g.law(
+	{ name: "AssignFenced", source: "den lower/fragment.ts" },
+	g.relation("AssignFenced", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const AssignRefusal = g.relation(
-	"AssignRefusal",
-	{ root: g.sha256, step: g.sha256, law: Text },
-	["root", "step"]
+export const AssignResult = g.law(
+	{ name: "AssignResult", source: "den lower/fragment.ts" },
+	g.relation(
+		"AssignResult",
+		{ root: g.sha256, step: g.sha256, outcome: g.closedId(AssignOutcome) },
+		["root", "step"]
+	)
 )
-export const AssignExhausted = g.relation("AssignExhausted", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
+export const AssignDone = g.law(
+	{ name: "AssignDone", source: "den lower/fragment.ts" },
+	g.relation("AssignDone", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const AssignFailed = g.law(
+	{ name: "AssignFailed", source: "den lower/fragment.ts" },
+	g.relation("AssignFailed", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const AssignHeld = g.law(
+	{ name: "AssignHeld", source: "den lower/fragment.ts" },
+	g.relation("AssignHeld", { root: g.sha256, step: g.sha256, attempt: g.natural }, ["root", "step"])
+)
+export const AssignRefusal = g.law(
+	{ name: "AssignRefusal", source: "den lower/fragment.ts" },
+	g.relation("AssignRefusal", { root: g.sha256, step: g.sha256, law: Text }, ["root", "step"])
+)
+export const AssignExhausted = g.law(
+	{ name: "AssignExhausted", source: "den lower/fragment.ts" },
+	g.relation("AssignExhausted", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
 export const AssignEmbedInput = g.derivedName({ stem: "Assign", path: ["EmbedInput"] }).relation(
 	"AssignEmbedInput",
 	{
@@ -291,20 +312,27 @@ export const AssignDecideReadSeen = g
 		{ root: g.sha256, step: g.sha256, ordinal: g.natural, digest: g.sha256 },
 		["root", "step", "ordinal"]
 	)
-export const AssignPaused = g.relation(
-	"AssignPaused",
-	{ target: g.closedId(AssignPausable), turn: g.natural },
-	["target", "turn"]
+export const AssignPaused = g.law(
+	{ name: "AssignPaused", source: "den lower/fragment.ts" },
+	g.relation("AssignPaused", { target: g.closedId(AssignPausable), turn: g.natural }, [
+		"target",
+		"turn"
+	])
 )
-export const AssignResumed = g.relation(
-	"AssignResumed",
-	{ target: g.closedId(AssignPausable), turn: g.natural },
-	["target", "turn"]
+export const AssignResumed = g.law(
+	{ name: "AssignResumed", source: "den lower/fragment.ts" },
+	g.relation("AssignResumed", { target: g.closedId(AssignPausable), turn: g.natural }, [
+		"target",
+		"turn"
+	])
 )
-export const AssignServed = g.relation(
-	"AssignServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "at"]
+export const AssignServed = g.law(
+	{ name: "AssignServed", source: "den lower/fragment.ts" },
+	g.relation(
+		"AssignServed",
+		{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+		["environment", "at"]
+	)
 )
 
 /** The records of the rows step Decide's read `nearest` found, grizzle's of its query: each column the query's own field, each attachment a relation under its owner, its name grizzle's, keyed by a row's digest alone, so every root that found a row shares it. */
@@ -396,19 +424,25 @@ export const assignGraph = g.fragment(
 		g.contained(g.on(AssignFinish, "root", "scope"), g.on(AssignAdmitted, "root", "scope")),
 		g.contained(g.on(AssignFinish, "root", "step"), g.on(AssignStep, "root", "step")),
 		g.key(g.on(AssignFinish, "root", "step")),
-		g.contained(g.on(AssignClaim, "root", "step"), g.on(AssignStep, "root", "step")),
+		g.law(
+			{ name: "AssignClaimOfStep", source: "den lower/fragment.ts" },
+			g.contained(g.on(AssignClaim, "root", "step"), g.on(AssignStep, "root", "step"))
+		),
 		g.contained(
 			g.on(AssignEnded, "root", "step", "attempt"),
 			g.on(AssignClaim, "root", "step", "attempt")
 		),
-		g.contained(
-			g.on(
-				g.select(AssignClaim, (row) => row.ge(row.attempt, 1n)),
-				"root",
-				"step",
-				g.pred("attempt")
-			),
-			g.on(AssignEnded, "root", "step", "attempt")
+		g.law(
+			{ name: "AssignClaimAfterEnd", source: "den lower/fragment.ts" },
+			g.contained(
+				g.on(
+					g.select(AssignClaim, (row) => row.ge(row.attempt, 1n)),
+					"root",
+					"step",
+					g.pred("attempt")
+				),
+				g.on(AssignEnded, "root", "step", "attempt")
+			)
 		),
 		g.contained(
 			g.on(AssignRetry, "root", "step", "attempt"),

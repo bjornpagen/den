@@ -16,104 +16,132 @@ export const WritebackRetryWhy = g.closed.unordered("WritebackRetryWhy", [
 ])
 export const WritebackPausable = g.closed.unordered("WritebackPausable", ["Writeback"])
 
-export const WritebackScope = g.relation("WritebackScope", { root: g.sha256, scope: g.sha256 }, [
-	"root",
-	"scope"
-])
-export const WritebackRoot = g.relation(
-	"WritebackRoot",
-	{ root: g.sha256, kind: g.closedId(WritebackRootKind), key: Text, at: DenInstant },
-	["root"]
+export const WritebackScope = g.law(
+	{ name: "WritebackScope", source: "den lower/fragment.ts" },
+	g.relation("WritebackScope", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const WritebackRequestedWith = g.relation(
-	"WritebackRequestedWith",
-	{ root: g.sha256, fingerprint: g.sha256, input: g.sha256 },
-	["root"]
+export const WritebackRoot = g.law(
+	{ name: "WritebackRoot", source: "den lower/fragment.ts" },
+	g.relation(
+		"WritebackRoot",
+		{ root: g.sha256, kind: g.closedId(WritebackRootKind), key: Text, at: DenInstant },
+		["root"]
+	)
 )
-export const WritebackAdmitted = g.relation(
-	"WritebackAdmitted",
-	{ root: g.sha256, scope: g.sha256 },
-	["root", "scope"]
+export const WritebackRequestedWith = g.law(
+	{ name: "WritebackRequestedWith", source: "den lower/fragment.ts" },
+	g.relation("WritebackRequestedWith", { root: g.sha256, fingerprint: g.sha256, input: g.sha256 }, [
+		"root"
+	])
 )
-export const WritebackSkipped = g.relation(
-	"WritebackSkipped",
-	{ root: g.sha256, scope: g.sha256, by: g.sha256 },
-	["root", "scope"]
+export const WritebackAdmitted = g.law(
+	{ name: "WritebackAdmitted", source: "den lower/fragment.ts" },
+	g.relation("WritebackAdmitted", { root: g.sha256, scope: g.sha256 }, ["root", "scope"])
 )
-export const WritebackStep = g.relation(
-	"WritebackStep",
-	{
-		root: g.sha256,
-		step: g.sha256,
-		kind: g.closedId(WritebackKind),
-		scope: g.sha256,
-		due: DenInstant
-	},
-	["root", "step"]
+export const WritebackSkipped = g.law(
+	{ name: "WritebackSkipped", source: "den lower/fragment.ts" },
+	g.relation("WritebackSkipped", { root: g.sha256, scope: g.sha256, by: g.sha256 }, [
+		"root",
+		"scope"
+	])
 )
-export const WritebackStartStep = g.relation(
-	"WritebackStartStep",
-	{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
-	["root", "scope", "ordinal"]
+export const WritebackStep = g.law(
+	{ name: "WritebackStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"WritebackStep",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			kind: g.closedId(WritebackKind),
+			scope: g.sha256,
+			due: DenInstant
+		},
+		["root", "step"]
+	)
 )
-export const WritebackFinish = g.relation(
-	"WritebackFinish",
-	{ root: g.sha256, scope: g.sha256, step: g.sha256 },
-	["root", "scope"]
+export const WritebackStartStep = g.law(
+	{ name: "WritebackStartStep", source: "den lower/fragment.ts" },
+	g.relation(
+		"WritebackStartStep",
+		{ root: g.sha256, scope: g.sha256, ordinal: g.natural, step: g.sha256 },
+		["root", "scope", "ordinal"]
+	)
 )
-export const WritebackClaim = g.relation(
-	"WritebackClaim",
-	{ root: g.sha256, step: g.sha256, attempt: g.place, until: DenInstant },
-	["root", "step", "attempt"]
+export const WritebackFinish = g.law(
+	{ name: "WritebackFinish", source: "den lower/fragment.ts" },
+	g.relation("WritebackFinish", { root: g.sha256, scope: g.sha256, step: g.sha256 }, [
+		"root",
+		"scope"
+	])
 )
-export const WritebackEnded = g.relation(
-	"WritebackEnded",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const WritebackClaim = g.law(
+	{ name: "WritebackClaim", source: "den lower/fragment.ts" },
+	g.relation(
+		"WritebackClaim",
+		{ root: g.sha256, step: g.sha256, attempt: g.place, until: DenInstant },
+		["root", "step", "attempt"]
+	)
 )
-export const WritebackRetry = g.relation(
-	"WritebackRetry",
-	{
-		root: g.sha256,
-		step: g.sha256,
-		attempt: g.natural,
-		at: DenInstant,
-		why: g.closedId(WritebackRetryWhy)
-	},
-	["root", "step", "attempt"]
+export const WritebackEnded = g.law(
+	{ name: "WritebackEnded", source: "den lower/fragment.ts" },
+	g.relation("WritebackEnded", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const WritebackFenced = g.relation(
-	"WritebackFenced",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step", "attempt"]
+export const WritebackRetry = g.law(
+	{ name: "WritebackRetry", source: "den lower/fragment.ts" },
+	g.relation(
+		"WritebackRetry",
+		{
+			root: g.sha256,
+			step: g.sha256,
+			attempt: g.natural,
+			at: DenInstant,
+			why: g.closedId(WritebackRetryWhy)
+		},
+		["root", "step", "attempt"]
+	)
 )
-export const WritebackResult = g.relation(
-	"WritebackResult",
-	{ root: g.sha256, step: g.sha256, outcome: g.closedId(WritebackOutcome) },
-	["root", "step"]
+export const WritebackFenced = g.law(
+	{ name: "WritebackFenced", source: "den lower/fragment.ts" },
+	g.relation("WritebackFenced", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step",
+		"attempt"
+	])
 )
-export const WritebackDone = g.relation("WritebackDone", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const WritebackFailed = g.relation("WritebackFailed", { root: g.sha256, step: g.sha256 }, [
-	"root",
-	"step"
-])
-export const WritebackHeld = g.relation(
-	"WritebackHeld",
-	{ root: g.sha256, step: g.sha256, attempt: g.natural },
-	["root", "step"]
+export const WritebackResult = g.law(
+	{ name: "WritebackResult", source: "den lower/fragment.ts" },
+	g.relation(
+		"WritebackResult",
+		{ root: g.sha256, step: g.sha256, outcome: g.closedId(WritebackOutcome) },
+		["root", "step"]
+	)
 )
-export const WritebackRefusal = g.relation(
-	"WritebackRefusal",
-	{ root: g.sha256, step: g.sha256, law: Text },
-	["root", "step"]
+export const WritebackDone = g.law(
+	{ name: "WritebackDone", source: "den lower/fragment.ts" },
+	g.relation("WritebackDone", { root: g.sha256, step: g.sha256 }, ["root", "step"])
 )
-export const WritebackExhausted = g.relation(
-	"WritebackExhausted",
-	{ root: g.sha256, step: g.sha256 },
-	["root", "step"]
+export const WritebackFailed = g.law(
+	{ name: "WritebackFailed", source: "den lower/fragment.ts" },
+	g.relation("WritebackFailed", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+)
+export const WritebackHeld = g.law(
+	{ name: "WritebackHeld", source: "den lower/fragment.ts" },
+	g.relation("WritebackHeld", { root: g.sha256, step: g.sha256, attempt: g.natural }, [
+		"root",
+		"step"
+	])
+)
+export const WritebackRefusal = g.law(
+	{ name: "WritebackRefusal", source: "den lower/fragment.ts" },
+	g.relation("WritebackRefusal", { root: g.sha256, step: g.sha256, law: Text }, ["root", "step"])
+)
+export const WritebackExhausted = g.law(
+	{ name: "WritebackExhausted", source: "den lower/fragment.ts" },
+	g.relation("WritebackExhausted", { root: g.sha256, step: g.sha256 }, ["root", "step"])
 )
 export const WritebackDeliverInput = g
 	.derivedName({ stem: "Writeback", path: ["DeliverInput"] })
@@ -136,20 +164,27 @@ export const WritebackDeliverOutput = g
 export const WritebackWritebackFinishOutput = g
 	.derivedName({ stem: "Writeback", path: ["WritebackFinishOutput"] })
 	.relation("WritebackWritebackFinishOutput", { root: g.sha256, step: g.sha256 }, ["root", "step"])
-export const WritebackPaused = g.relation(
-	"WritebackPaused",
-	{ target: g.closedId(WritebackPausable), turn: g.natural },
-	["target", "turn"]
+export const WritebackPaused = g.law(
+	{ name: "WritebackPaused", source: "den lower/fragment.ts" },
+	g.relation("WritebackPaused", { target: g.closedId(WritebackPausable), turn: g.natural }, [
+		"target",
+		"turn"
+	])
 )
-export const WritebackResumed = g.relation(
-	"WritebackResumed",
-	{ target: g.closedId(WritebackPausable), turn: g.natural },
-	["target", "turn"]
+export const WritebackResumed = g.law(
+	{ name: "WritebackResumed", source: "den lower/fragment.ts" },
+	g.relation("WritebackResumed", { target: g.closedId(WritebackPausable), turn: g.natural }, [
+		"target",
+		"turn"
+	])
 )
-export const WritebackServed = g.relation(
-	"WritebackServed",
-	{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
-	["environment", "at"]
+export const WritebackServed = g.law(
+	{ name: "WritebackServed", source: "den lower/fragment.ts" },
+	g.relation(
+		"WritebackServed",
+		{ environment: DenEnvironment, at: DenInstant, deployment: DenDeployment },
+		["environment", "at"]
+	)
 )
 
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
@@ -201,19 +236,25 @@ export const writebackGraph = g.fragment(
 		g.contained(g.on(WritebackFinish, "root", "scope"), g.on(WritebackAdmitted, "root", "scope")),
 		g.contained(g.on(WritebackFinish, "root", "step"), g.on(WritebackStep, "root", "step")),
 		g.key(g.on(WritebackFinish, "root", "step")),
-		g.contained(g.on(WritebackClaim, "root", "step"), g.on(WritebackStep, "root", "step")),
+		g.law(
+			{ name: "WritebackClaimOfStep", source: "den lower/fragment.ts" },
+			g.contained(g.on(WritebackClaim, "root", "step"), g.on(WritebackStep, "root", "step"))
+		),
 		g.contained(
 			g.on(WritebackEnded, "root", "step", "attempt"),
 			g.on(WritebackClaim, "root", "step", "attempt")
 		),
-		g.contained(
-			g.on(
-				g.select(WritebackClaim, (row) => row.ge(row.attempt, 1n)),
-				"root",
-				"step",
-				g.pred("attempt")
-			),
-			g.on(WritebackEnded, "root", "step", "attempt")
+		g.law(
+			{ name: "WritebackClaimAfterEnd", source: "den lower/fragment.ts" },
+			g.contained(
+				g.on(
+					g.select(WritebackClaim, (row) => row.ge(row.attempt, 1n)),
+					"root",
+					"step",
+					g.pred("attempt")
+				),
+				g.on(WritebackEnded, "root", "step", "attempt")
+			)
 		),
 		g.contained(
 			g.on(WritebackRetry, "root", "step", "attempt"),

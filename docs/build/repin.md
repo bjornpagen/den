@@ -164,10 +164,13 @@ for the coordination group, and DBCLOCK:
   root's `<p>AppRequests.<Root>(key, input)`, a module export of its binding, is its request's parameters (its rows
   among them, each relation's a relation parameter), no Effect.
 
-- **A refusal names its laws above apart (grizzle REDFIX2 453e6e0c6).** An `above` refusal's laws of the levels above
-  are `refused.above`, and its own `refused.laws` only where `own` is `every`: `runtime/ledger.ts` `refusedLaws` reads
-  every law a refusal names, above first, as the one list `refusedOnKey`, `seatTaken`, `lostRace` and a Refusal row's
-  law read.
+- **A refusal is read by the names its laws declare (grizzle LAW-NAME-TYPED eee40f08).** den's fragment declares a
+  catalog entry for every law its runtime reads a refusal by (`g.law({ name, source }, …)`, lower/print.ts): each
+  singleton relation's key by the relation's own name, the live holds' key by `<P>Live`, and a claim's two
+  containments by `<P>ClaimOfStep` and `<P>ClaimAfterEnd` (lower/names.ts claimLaws). `runtime/ledger.ts`
+  `refusedByLaw` asks grizzle's `refusedBy` of each name, so `lostRace` (its names `raceLaws`), `seatTaken` and the
+  seat and pause turns read no law's structure; a Refusal row records the first law grizzle's `namedLaws` lists.
+  test/law-names.test.ts holds every name to exactly the law it means on the slice's schema.
 
 - **A connection waits for its server's answer (grizzle CONNECTTIMEOUT afc83ecdb).** `DbConnection.connectTimeoutMs` is
   deleted, and with it the suites' `connectTimeoutMillis`; a suite login's pool closes an idle session after
