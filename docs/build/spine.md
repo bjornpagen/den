@@ -73,20 +73,6 @@ claims, stamped gap-free from 0, and each past 0 follows its predecessor's end (
 into `PEnded`); a finite number's column is finite; an edge's sides are contained in its kinds' input relations; an
 output in its kind's input and in its done result; a read's reference in its step's result and in its row.
 
-## What `grizzle generate` certified
-
-At `a226cbac`, every role of the slice: **`chain_worker`, `fan_worker` and the app's `auditor`, READ COMMITTED.**
-`certification.test.ts` holds it, and holds the auditor's level to the one `generate` gives the same installation
-without den's workers (also READ COMMITTED): den moves no app role.
-
-It took one change. The first draft had each edge's sides contained in a *selected* side of `PStep`
-(`select(PStep, kind = …)`), and `chain_worker` came out SERIALIZABLE (`snapshot 6, pivot 6`), which dragged the
-auditor too (`writers 1`): a foreign key check into a selection of rows *another call* wrote is no point read of a
-whole declared key (`packages/engine/src/analysis/isolation/certify.ts:302` "it reads rows of no one group",
-`:320`). Containing the edge's sides in the kinds' input relations by their plain primary keys keeps the same law and
-certifies. A containment into a selection of rows *the same call* inserts (an input into `select(PStep, kind)`, an
-output into `select(PResult, outcome = done)`) certifies.
-
 ## Shortfalls met
 
 **grizzle (`vendor/grizzle` at `a226cbac`)**
@@ -101,15 +87,10 @@ output into `select(PResult, outcome = done)`) certifies.
    The direct path: **den prints the programs over the app's concrete schema**, with the binding that calls them, and
    the app commits them beside the fragment (`den generate`). Everything then type-checks against grizzle's precise
    types, with no cast. This is the POROUS seam.
-2. **Certification shows counts, not places.** `generate` prints `snapshot 6, pivot 6`; finding the selected-side
-   foreign key took bisecting the fragment. The reasons exist (`certify.ts`), the CLI does not print them.
-3. **Every login that serves a read needs a live source**, even one that only calls `once`
-   (`packages/grizzle/src/adapter/types/layer.ts:222`): the suites build `LiveSource.layer` for the installation with a
-   credential that never connects.
-4. **A digest is no contract's base**: den's step, scope, exclusivity and row keys are all grizzle's `sha256`, one
+2. **A digest is no contract's base**: den's step, scope, exclusivity and row keys are all grizzle's `sha256`, one
    PostgreSQL domain of 32 bytes, told apart by nothing but their columns. As documented, not a defect; recorded because
    neither the database nor TypeScript tells a scope from a step.
-5. **A role prefix is converted** (`m1` installs as `m_1__…`): take every name from `roleNameOf`, as the harness does.
+3. **A role prefix is converted** (`m1` installs as `m_1__…`): take every name from `roleNameOf`, as the harness does.
 
 **Effect 4.1.4**
 

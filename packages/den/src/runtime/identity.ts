@@ -1,6 +1,6 @@
 import * as g from "@bjornpagen/grizzle"
 import { Array as Arr, Option, Result } from "effect"
-import type { Brand } from "effect"
+import { Brand } from "effect"
 import { type denDelayKey, type denInstantKey, mintDelay, mintInstant } from "#lower/keys.ts"
 
 /**
@@ -94,24 +94,23 @@ const PROBES: ReadonlyArray<ReadonlyArray<string>> = [
 /** An input digest's scheme (`schemeOf`): a digest's hex, which holds no NUL, so a fingerprint under it names it apart. */
 export type InputScheme = string & Brand.Brand<"DenInputScheme">
 
-/** The claim behind the scheme's one mint (`schemeOf`), unchecked: a value read here is a digest's hex. */
-const readScheme: (value: string) => asserts value is InputScheme = () => undefined
+/** The scheme's one mint (`schemeOf`): a value minted here is a digest's hex. */
+const mintScheme = Brand.nominal<InputScheme>()
 
 /**
  * The scheme of an input digest `digest`: what it answers over a fixed probe (`PROBES`, under a flow and a kind of two
  * names, so a digest that confuses them answers apart), digested, a known answer, so two digests that answer any probe
  * apart have two schemes, whatever loader or bundler ran them.
  */
-export const schemeOf = (digest: typeof inputDigest): InputScheme => {
-	const scheme = g.Sha256.toHex(
-		derive([
-			"scheme",
-			...Arr.map(PROBES, (texts) => g.Sha256.toHex(digest("ProbeFlow", "ProbeKind", texts)))
-		])
+export const schemeOf = (digest: typeof inputDigest): InputScheme =>
+	mintScheme(
+		g.Sha256.toHex(
+			derive([
+				"scheme",
+				...Arr.map(PROBES, (texts) => g.Sha256.toHex(digest("ProbeFlow", "ProbeKind", texts)))
+			])
+		)
 	)
-	readScheme(scheme)
-	return scheme
-}
 
 /** The running den's input digest scheme (`schemeOf` its `inputDigest`), taken when den loads. */
 export const inputScheme = schemeOf(inputDigest)
