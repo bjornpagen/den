@@ -1,6 +1,6 @@
 import net from "node:net"
 import * as g from "@bjornpagen/grizzle"
-import { Config, Effect } from "effect"
+import { Config, Effect, Redacted } from "effect"
 import pgDriver from "pg"
 
 /**
@@ -8,8 +8,10 @@ import pgDriver from "pg"
  * `grizzle uninstall`, which a suite runs for its own database, call it with the suite's database, role prefix,
  * cluster CA and owner password in the process's environment (support/slice.ts). Every installation of it is a suite's,
  * under its template's role prefix, `t` and the last twelve hex digits of its build's key (support/slice.ts
- * templatePrefixOf), so the longest prefix is 13 bytes (rolePrefixBytes). Its installations (installations.ts) are
- * imported only by the commands that compile them.
+ * templatePrefixOf), so the longest prefix is 13 bytes (rolePrefixBytes). Each login signs in by a password the owner's
+ * derives, the owner's password and then the login's role, so only who holds the owner's password knows it and each
+ * login's differs from every other's. Its installations (installations.ts) are imported only by the commands that
+ * compile them.
  */
 export default g.defineConfig({
 	installations: () => import("#integration/slice/installations.ts"),
@@ -32,6 +34,16 @@ export default g.defineConfig({
 			password: () =>
 				Config.Redacted("DEN_PG_PASSWORD").pipe(
 					Effect.mapError((cause) => new g.CredentialError({ cause }))
+				),
+			signIn: (login) =>
+				Config.Redacted("DEN_PG_PASSWORD").pipe(
+					Effect.mapBoth({
+						onSuccess: (owner): g.SignIn => ({
+							kind: "password",
+							password: Redacted.make(`${Redacted.value(owner)}:${login}`)
+						}),
+						onFailure: (cause) => new g.CredentialError({ cause })
+					})
 				)
 		}
 		return connection

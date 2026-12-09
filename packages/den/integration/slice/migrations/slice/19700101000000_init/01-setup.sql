@@ -664,8 +664,10 @@ CREATE TABLE "slice"."__ledger" (
   "target" "slice"."__sha256" NOT NULL,
   "files" integer NOT NULL,
   "meta" "slice"."__sha256" NOT NULL,
+  "started" integer NOT NULL,
   CONSTRAINT "__ledger_pk" PRIMARY KEY ("folder"),
-  CONSTRAINT "__ledger_files_check" CHECK (("files" >= 0) IS TRUE)
+  CONSTRAINT "__ledger_files_check" CHECK (("files" >= 0) IS TRUE),
+  CONSTRAINT "__ledger_started_check" CHECK (("started" >= 0) IS TRUE)
 );
 
 REVOKE ALL ON TABLE "slice"."__ledger" FROM PUBLIC;
@@ -2179,6 +2181,78 @@ CREATE TYPE "slice"."__delta_news_writeback_writeback_input_st5334ndnn" AS ("att
 
 REVOKE ALL ON TYPE "slice"."__delta_news_writeback_writeback_input_st5334ndnn" FROM PUBLIC;
 
+CREATE TYPE "slice"."__judge_netted_assign_root_bnx5ng6je2" AS ("__delta_news_assign_root_ngdfv2jhlh" "slice"."__delta_news_assign_root_ngdfv2jhlh"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_assign_root_bnx5ng6je2" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_chain_root_pvet3gjevp" AS ("__delta_news_chain_root_3ewygjzpes" "slice"."__delta_news_chain_root_3ewygjzpes"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_chain_root_pvet3gjevp" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_clock_hourly_key_4mykzj67qr" AS ("__delta_news_clock_hourly_key_nwdhfxlhjl" "slice"."__delta_news_clock_hourly_key_nwdhfxlhjl"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_clock_hourly_key_4mykzj67qr" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_clock_root_ublvn7gadp" AS ("__delta_news_clock_root_ydsssgtjkw" "slice"."__delta_news_clock_root_ydsssgtjkw"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_clock_root_ublvn7gadp" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_fan_claim_2brjshtvgv" AS ("__delta_news_fan_claim_ktpdxveage" "slice"."__delta_news_fan_claim_ktpdxveage"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_fan_claim_2brjshtvgv" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_fan_ended_dsiwdpmskf" AS ("__delta_olds_fan_ended_cceed6fape" "slice"."__delta_olds_fan_ended_cceed6fape"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_fan_ended_dsiwdpmskf" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_fan_held_fgdmqoh3fh" AS ("__delta_olds_fan_held_5e4t3bfhar" "slice"."__delta_olds_fan_held_5e4t3bfhar"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_fan_held_fgdmqoh3fh" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_fan_hold_nhfjq43kmi" AS ("__delta_news_fan_hold_3dfibkyse5" "slice"."__delta_news_fan_hold_3dfibkyse5"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_fan_hold_nhfjq43kmi" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_fan_root_hke7x76a3y" AS ("__delta_news_fan_root_5ff5unmdca" "slice"."__delta_news_fan_root_5ff5unmdca"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_fan_root_hke7x76a3y" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_fan_wanted_key_2sc6z5ckk5" AS ("__delta_news_fan_wanted_key_qwd77k2tti" "slice"."__delta_news_fan_wanted_key_qwd77k2tti"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_fan_wanted_key_2sc6z5ckk5" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_retry_root_x6kkgwxtra" AS ("__delta_news_retry_root_qn4q35cs73" "slice"."__delta_news_retry_root_qn4q35cs73"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_retry_root_x6kkgwxtra" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_review_claim_246kodphka" AS ("__delta_news_review_claim_xy3drspi3a" "slice"."__delta_news_review_claim_xy3drspi3a"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_review_claim_246kodphka" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_review_ended_oxtch3d7cg" AS ("__delta_olds_review_ended_cdoms36tue" "slice"."__delta_olds_review_ended_cdoms36tue"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_review_ended_oxtch3d7cg" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_review_held_gnlmft65h6" AS ("__delta_olds_review_held_n2dmf7vlrr" "slice"."__delta_olds_review_held_n2dmf7vlrr"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_review_held_gnlmft65h6" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_review_hold_sp3dcnfi63" AS ("__delta_news_review_hold_2m62tnphbr" "slice"."__delta_news_review_hold_2m62tnphbr"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_review_hold_sp3dcnfi63" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_review_root_dtwbc33hcr" AS ("__delta_news_review_root_c3pk3ohrf6" "slice"."__delta_news_review_root_c3pk3ohrf6"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_review_root_dtwbc33hcr" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_sync_root_cmubhdzdl7" AS ("__delta_news_sync_root_yujxnfaoaj" "slice"."__delta_news_sync_root_yujxnfaoaj"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_sync_root_cmubhdzdl7" FROM PUBLIC;
+
+CREATE TYPE "slice"."__judge_netted_writeback_root_fgaezjjh4v" AS ("__delta_news_writeback_root_q5trquwimo" "slice"."__delta_news_writeback_root_q5trquwimo"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_writeback_root_fgaezjjh4v" FROM PUBLIC;
+
 CREATE OR REPLACE FUNCTION "slice"."__refuse"("state" "pg_catalog"."text", "constraint_name" "pg_catalog"."text", "detail" "pg_catalog"."text") RETURNS boolean
 LANGUAGE plpgsql VOLATILE PARALLEL SAFE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
 AS $$
@@ -2190,7 +2264,7 @@ $$;
 REVOKE EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") FROM PUBLIC;
 
 CREATE OR REPLACE FUNCTION "slice"."__borrow"("ids" bigint[], "exclusive" boolean[]) RETURNS "pg_catalog"."void"
-LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'NO_GATHER(r1)'
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
 AS $$
 DECLARE
   "at" integer;
@@ -3175,3 +3249,39 @@ COMMENT ON TYPE "slice"."__delta_olds_writeback_step_n63zhd23gr" IS 'delta of ol
 COMMENT ON TYPE "slice"."__delta_news_writeback_writeback_finish_output_d2oybs7jx2" IS 'delta of news of WritebackWritebackFinishOutput';
 
 COMMENT ON TYPE "slice"."__delta_news_writeback_writeback_input_st5334ndnn" IS 'delta of news of WritebackWritebackInput';
+
+COMMENT ON TYPE "slice"."__judge_netted_assign_root_bnx5ng6je2" IS 'the netted deltas of AssignRoot its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_chain_root_pvet3gjevp" IS 'the netted deltas of ChainRoot its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_clock_hourly_key_4mykzj67qr" IS 'the netted deltas of ClockHourlyKey its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_clock_root_ublvn7gadp" IS 'the netted deltas of ClockRoot its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_fan_claim_2brjshtvgv" IS 'the netted deltas of FanClaim its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_fan_ended_dsiwdpmskf" IS 'the netted deltas of FanEnded its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_fan_held_fgdmqoh3fh" IS 'the netted deltas of FanHeld its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_fan_hold_nhfjq43kmi" IS 'the netted deltas of FanHold its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_fan_root_hke7x76a3y" IS 'the netted deltas of FanRoot its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_fan_wanted_key_2sc6z5ckk5" IS 'the netted deltas of FanWantedKey its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_retry_root_x6kkgwxtra" IS 'the netted deltas of RetryRoot its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_review_claim_246kodphka" IS 'the netted deltas of ReviewClaim its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_review_ended_oxtch3d7cg" IS 'the netted deltas of ReviewEnded its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_review_held_gnlmft65h6" IS 'the netted deltas of ReviewHeld its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_review_hold_sp3dcnfi63" IS 'the netted deltas of ReviewHold its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_review_root_dtwbc33hcr" IS 'the netted deltas of ReviewRoot its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_sync_root_cmubhdzdl7" IS 'the netted deltas of SyncRoot its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_writeback_root_fgaezjjh4v" IS 'the netted deltas of WritebackRoot its netting returns to the one rule judge part that reads them';
