@@ -7,17 +7,27 @@ import { testWorkers } from "@bjornpagen/testing/workers"
 import { assert, it } from "@effect/vitest"
 import { Array as Arr, Effect, Formatter, Schema } from "effect"
 import { App } from "#integration/slice/app.ts"
+import {
+	assign,
+	chain,
+	clock,
+	fan,
+	retry,
+	review,
+	sync,
+	writeback
+} from "#integration/slice/flows.ts"
 import { type Flow, flows } from "#integration/slice/generated/roster.ts"
+import { type Lowered, lower } from "#lower/fragment.ts"
 import { claimLaws } from "#lower/names.ts"
-import { raceLaws } from "#runtime/turn.ts"
 import { caseHangMillis } from "#test/support/suites.ts"
 
 /**
- * den's runtime reads a refusal by the names its fragment declares for the laws it means (runtime/ledger.ts
- * refusedByLaw): a turn's lost race by the keys of a flow's Result, Held, Retry, Fenced, Admitted and Step and by a
- * claim's two containments (runtime/turn.ts raceLaws), a claim's taken seat by the live holds' key (runtime/seats.ts
- * seatTaken), and a seat's or a pause's lost turn by the keys of `<P>Exclusive` and `<P>Paused`. Each name names
- * exactly the law the runtime means, on the schema the slice lists every flow on.
+ * A flow's binding reads a refusal by the names its fragment declares for the laws it means (runtime/bind.ts
+ * refusedOf, each name typed as one the app's schema declares): a turn's lost race (Ledger `lost`) by the keys of a
+ * flow's Result, Held, Retry, Fenced, Admitted and Step and by a claim's two containments (lower/fragment.ts Lowered
+ * `lost`), a claim's taken seat by the live holds' key, and a seat's or a pause's lost turn by the keys of
+ * `<P>Exclusive` and `<P>Paused`. Each name names exactly the law it means, on the schema the slice lists every flow on.
  *
  * Oracle (specification): grizzle's lawsOf over the slice's App: a singleton relation's name names its primary key
  * alone, wherever the relation stands, and nothing where it does not; `<P>Live` names the live holds' key alone; each
@@ -36,11 +46,23 @@ interface Read {
 	readonly meant: Meant
 }
 
+/** Every flow of the slice's roster, lowered. */
+const lowered: { readonly [F in Flow]: Lowered } = {
+	Chain: lower(chain),
+	Fan: lower(fan),
+	Sync: lower(sync),
+	Retry: lower(retry),
+	Assign: lower(assign),
+	Review: lower(review),
+	Writeback: lower(writeback),
+	Clock: lower(clock)
+}
+
 /** Every name the runtime reads a refusal of the flow `flow` by, with what each means. */
 const readsOf = (flow: Flow): ReadonlyArray<Read> => {
 	const claims = Arr.map(claimLaws, (law) => `${flow}${law}`)
 	return [
-		...Arr.map(raceLaws(flow), (name): Read => ({
+		...Arr.map(lowered[flow].lost, (name): Read => ({
 			name,
 			meant: Arr.contains(claims, name) ? "claim" : "primaryKey"
 		})),

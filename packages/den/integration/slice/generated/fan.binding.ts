@@ -10,6 +10,7 @@ import {
 	one,
 	only,
 	readingOf,
+	refusedOf,
 	rowsOf,
 	signals,
 	spawnedOf,
@@ -45,6 +46,7 @@ import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
 import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option, pipe, Result, Stream } from "effect"
+import type { App } from "#integration/slice/app.ts"
 import { fan } from "#integration/slice/flows.ts"
 import {
 	fanRostered,
@@ -73,6 +75,9 @@ import type {
 	fanRetirerPrograms,
 	fanCommitPrograms
 } from "#integration/slice/generated/fan.programs.ts"
+
+/** The names the app's schema declares for its laws, which every name the port reads a refusal by is one of. */
+type Laws = g.LawNameOf<typeof App>
 
 /** The codec text of each declared field of FanFanRunInput, a request's input row, bound once (grizzle's codecText). */
 const fanFanRunInputTexts = Object.freeze({
@@ -397,7 +402,7 @@ export const fanLedger = (h: FanHandles) => {
 			return Option.map(row, (found) => ({ batch: found.batch, size: found.size }))
 		})
 	const pauseChains: PauseChains<(typeof FanPausable)["handles"][number]> = {
-		flow: fanRostered,
+		taken: refusedOf<Laws>(["FanPaused"]),
 		turns: h.coordinator.fanPauseTurns.once({ params: {}, facts: {} }).pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
@@ -470,6 +475,7 @@ export const fanLedger = (h: FanHandles) => {
 					}
 				})
 				.pipe(settled, Effect.asVoid),
+		exclusiveTaken: refusedOf<Laws>(["FanExclusive"]),
 		releaseExclusive: (rows) =>
 			h.coordinator.fanReleaseExclusive
 				.once({ params: {}, facts: { insert: { FanReleased: exclusiveTurnsOf(rows) } } })
@@ -1111,6 +1117,17 @@ export const fanLedger = (h: FanHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof fan>, typeof fanRostered> = {
 		flow: fanRostered,
+		lost: refusedOf<Laws>([
+			"FanResult",
+			"FanHeld",
+			"FanRetry",
+			"FanFenced",
+			"FanAdmitted",
+			"FanStep",
+			"FanClaimOfStep",
+			"FanClaimAfterEnd"
+		]),
+		seatTaken: refusedOf<Laws>(["FanLive"]),
 		now: h.den.fanNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.fanReading

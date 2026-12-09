@@ -1,6 +1,6 @@
 import type * as g from "@bjornpagen/grizzle"
-import * as gRuntime from "@bjornpagen/grizzle/runtime"
-import { Array as Arr, type Cron, Data, type Effect, Option, type Stream } from "effect"
+import type * as gRuntime from "@bjornpagen/grizzle/runtime"
+import { type Cron, Data, type Effect, Option, type Stream } from "effect"
 import type { Again, Exclusive, Precondition, Use, Window } from "#algebra/kinds.ts"
 import type { Delay, Instant } from "#runtime/identity.ts"
 import type { Settled } from "#runtime/settled.ts"
@@ -15,16 +15,6 @@ import type { DeploymentId, EnvironmentName } from "#transport.ts"
  * coordinator role (the turns of seats, exclusivity seats and pauses: the seat module's) and the flow's app role (each
  * step's commit, with the app's writes).
  */
-
-/**
- * Whether a call was refused by one of the Db's own laws named one of `laws`, the catalog entries den's fragment
- * declares (lower/print.ts): a singleton relation's key, named by its relation, so another fact already holds that
- * key, or a claim's law (lower/names.ts ClaimLaw). A law the refusal names among others it may not have broken counts:
- * the call wrote nothing either way, and a fresh read judges it again.
- */
-export const refusedByLaw = (error: Settled, laws: ReadonlyArray<string>): boolean =>
-	error._tag === "refused" &&
-	Arr.some(laws, (law) => gRuntime.refusedBy(error.refused, law) !== "unnamed")
 
 /** A step's outcome, its Result: done with its output, or failed. */
 export type Outcome = "done" | "failed"
@@ -326,6 +316,8 @@ export interface Coordination {
 	readonly exclusives: Effect.Effect<ReadonlyArray<ExclusiveRow>, Settled>
 	readonly paused: Effect.Effect<ReadonlyArray<PauseRow>, Settled>
 	readonly holdExclusive: (row: ExclusiveRow) => Effect.Effect<void, Settled>
+	/** Whether a take of an exclusivity seat was refused because another took its turn first: its key, by its name. */
+	readonly exclusiveTaken: (error: Settled) => boolean
 	readonly releaseExclusive: (rows: ReadonlyArray<ExclusiveTurn>) => Effect.Effect<void, Settled>
 	/**
 	 * Pauses a resource, a pause handle or a root kind by its name (seats.ts pauseIn over the flow's chains of pauses),
@@ -355,6 +347,16 @@ export interface Reading {
  */
 export interface Ledger<R, F extends string> {
 	readonly flow: F
+	/**
+	 * Whether a refusal is a race a turn lost: the step's Result or Held already held by another attempt's commit, the
+	 * attempt before this one never claimed (a stale or forged wake), or an admission whose rows another admitter already
+	 * wrote, each read by the name the flow's fragment declares for its law (bind.ts refusedOf, lower/fragment.ts
+	 * Lowered `lost`). A claim at this attempt by another holder refuses nothing: Claim races its key, and the claim
+	 * reports the holder it met.
+	 */
+	readonly lost: (error: Settled) => boolean
+	/** Whether a claim was refused because another live hold holds one of its seats: the live holds' key, by its name. */
+	readonly seatTaken: (error: Settled) => boolean
 	/**
 	 * The database's instant, a clocked read of `transaction_timestamp()` in milliseconds, one reading per call: every
 	 * lease, due instant and window is judged at a reading of it, and a claim's lease and a retry's due instant are

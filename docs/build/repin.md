@@ -165,12 +165,17 @@ for the coordination group, and DBCLOCK:
   among them, each relation's a relation parameter), no Effect.
 
 - **A refusal is read by the names its laws declare (grizzle LAW-NAME-TYPED eee40f08).** den's fragment declares a
-  catalog entry for every law its runtime reads a refusal by (`g.law({ name, source }, …)`, lower/print.ts): each
+  catalog entry for every law a flow's binding reads a refusal by (`g.law({ name, source }, …)`, lower/print.ts): each
   singleton relation's key by the relation's own name, the live holds' key by `<P>Live`, and a claim's two
-  containments by `<P>ClaimOfStep` and `<P>ClaimAfterEnd` (lower/names.ts claimLaws). `runtime/ledger.ts`
-  `refusedByLaw` asks grizzle's `refusedBy` of each name, so `lostRace` (its names `raceLaws`), `seatTaken` and the
-  seat and pause turns read no law's structure; a Refusal row records the first law grizzle's `namedLaws` lists.
-  test/law-names.test.ts holds every name to exactly the law it means on the slice's schema.
+  containments by `<P>ClaimOfStep` and `<P>ClaimAfterEnd` (lower/names.ts claimLaws). The binding answers the port's
+  `lost`, `seatTaken`, `exclusiveTaken` and its pause chains' `taken` by `refusedOf<Laws>([...])` (runtime/bind.ts,
+  grizzle's `refusedBy` of each name), `Laws` the app schema's `g.LawNameOf`, so a name the schema does not declare
+  fails to compile in the binding; the runtime reads no law's structure and spells no name. The port's failure stays
+  one `Settled` (`CallError` over every name): a ledger port serves the runtime for every flow and app alike, so its
+  failure cannot carry one schema's names, and TypeScript states no lower bound that would let the runtime demand the
+  names it reads of an app's; the names are typed where they are spelled, in the binding of the schema they are of.
+  A Refusal row records the first law grizzle's `namedLaws` lists. test/law-names.test.ts holds every name to exactly
+  the law it means on the slice's schema.
 
 - **A connection waits for its server's answer (grizzle CONNECTTIMEOUT afc83ecdb).** `DbConnection.connectTimeoutMs` is
   deleted, and with it the suites' `connectTimeoutMillis`; a suite login's pool closes an idle session after

@@ -1,6 +1,6 @@
 import type * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
-import type * as gRuntime from "@bjornpagen/grizzle/runtime"
+import * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option, Order, Predicate, Result, Stream } from "effect"
 import type { Due, Exclusive } from "#algebra/kinds.ts"
 import { mintInstant } from "#lower/keys.ts"
@@ -21,6 +21,18 @@ import type { Settled } from "#runtime/settled.ts"
  * unions, a spawn's due instant, a scope's exclusivity key and a derived root's key, and a watch's events as the
  * relay's signals.
  */
+
+/**
+ * Whether a call was refused by one of the laws `laws` names, each a name the schema the binding runs declares (N, its
+ * LawNameOf), so a name it does not declare fails to compile where the binding is printed: the races a flow's turn
+ * loses (Ledger `lost`), its seats' and exclusivity seats' taken turns and its pauses'. A law the refusal names among
+ * others it may not have broken counts: the call wrote nothing either way, and a fresh read judges it again.
+ */
+export const refusedOf =
+	<N extends string>(laws: readonly [N, ...Array<N>]) =>
+	(error: Settled): boolean =>
+		error._tag === "refused" &&
+		Arr.some(laws, (law) => gRuntime.refusedBy(error.refused, law) !== "unnamed")
 
 /** The one row a key member found, if it found one. */
 export const one = <A>(rows: Iterable<A>): Option.Option<A> => Arr.head(Arr.fromIterable(rows))

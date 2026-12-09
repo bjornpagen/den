@@ -27,7 +27,7 @@ import { framedText } from "#runtime/identity.ts"
  */
 
 /**
- * A claim's law den's runtime reads a refusal by (runtime/turn.ts lostRace), declared on the flow's fragment as
+ * A claim's law den's runtime reads a refusal by (its binding's Ledger `lost`), declared on the flow's fragment as
  * `<P><Law>`, as its singletons are named: a claim's step is one of the flow's (`ClaimOfStep`), and a claim after its
  * step's first follows its predecessor's end (`ClaimAfterEnd`).
  */

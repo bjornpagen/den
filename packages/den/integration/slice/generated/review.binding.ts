@@ -9,6 +9,7 @@ import {
 	only,
 	ordered,
 	readingOf,
+	refusedOf,
 	rowsOf,
 	signals,
 	spawnedOf,
@@ -44,6 +45,7 @@ import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
 import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option, pipe, Result, Stream } from "effect"
+import type { App } from "#integration/slice/app.ts"
 import { review } from "#integration/slice/flows.ts"
 import {
 	reviewRostered,
@@ -75,6 +77,9 @@ import type {
 	reviewRetirerPrograms,
 	reviewCommitPrograms
 } from "#integration/slice/generated/review.programs.ts"
+
+/** The names the app's schema declares for its laws, which every name the port reads a refusal by is one of. */
+type Laws = g.LawNameOf<typeof App>
 
 /** The codec text of each declared field of ReviewReviewRunInput, a request's input row, bound once (grizzle's codecText). */
 const reviewReviewRunInputTexts = Object.freeze({
@@ -321,7 +326,7 @@ export const reviewLedger = (h: ReviewHandles) => {
 			}))
 		})
 	const pauseChains: PauseChains<(typeof ReviewPausable)["handles"][number]> = {
-		flow: reviewRostered,
+		taken: refusedOf<Laws>(["ReviewPaused"]),
 		turns: h.coordinator.reviewPauseTurns.once({ params: {}, facts: {} }).pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
@@ -345,6 +350,7 @@ export const reviewLedger = (h: ReviewHandles) => {
 		exclusives: Effect.succeed([]),
 		paused: pauseChains.live,
 		holdExclusive: () => Effect.void,
+		exclusiveTaken: () => false,
 		releaseExclusive: () => Effect.void,
 		pause: (target) => Effect.flatMap(pausableOf(target), pauseIn(pauseChains)),
 		resume: (target) => Effect.flatMap(pausableOf(target), resumeIn(pauseChains))
@@ -893,6 +899,17 @@ export const reviewLedger = (h: ReviewHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof review>, typeof reviewRostered> = {
 		flow: reviewRostered,
+		lost: refusedOf<Laws>([
+			"ReviewResult",
+			"ReviewHeld",
+			"ReviewRetry",
+			"ReviewFenced",
+			"ReviewAdmitted",
+			"ReviewStep",
+			"ReviewClaimOfStep",
+			"ReviewClaimAfterEnd"
+		]),
+		seatTaken: refusedOf<Laws>(["ReviewLive"]),
 		now: h.den.reviewNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.reviewReading

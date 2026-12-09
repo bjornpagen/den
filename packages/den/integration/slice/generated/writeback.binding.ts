@@ -7,6 +7,7 @@ import {
 	one,
 	only,
 	readingOf,
+	refusedOf,
 	rowsOf,
 	signals,
 	spawnedOf,
@@ -39,6 +40,7 @@ import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
 import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option, pipe, Result, Stream } from "effect"
+import type { App } from "#integration/slice/app.ts"
 import { writeback } from "#integration/slice/flows.ts"
 import {
 	writebackRostered,
@@ -60,6 +62,9 @@ import type {
 	writebackRetirerPrograms,
 	writebackCommitPrograms
 } from "#integration/slice/generated/writeback.programs.ts"
+
+/** The names the app's schema declares for its laws, which every name the port reads a refusal by is one of. */
+type Laws = g.LawNameOf<typeof App>
 
 /** The codec text of each declared field of WritebackWritebackInput, a request's input row, bound once (grizzle's codecText). */
 const writebackWritebackInputTexts = Object.freeze({
@@ -185,7 +190,7 @@ export const writebackLedger = (h: WritebackHandles) => {
 			return Option.map(row, (found) => ({ attempt: found.attempt }))
 		})
 	const pauseChains: PauseChains<(typeof WritebackPausable)["handles"][number]> = {
-		flow: writebackRostered,
+		taken: refusedOf<Laws>(["WritebackPaused"]),
 		turns: h.coordinator.writebackPauseTurns.once({ params: {}, facts: {} }).pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
@@ -209,6 +214,7 @@ export const writebackLedger = (h: WritebackHandles) => {
 		exclusives: Effect.succeed([]),
 		paused: pauseChains.live,
 		holdExclusive: () => Effect.void,
+		exclusiveTaken: () => false,
 		releaseExclusive: () => Effect.void,
 		pause: (target) => Effect.flatMap(pausableOf(target), pauseIn(pauseChains)),
 		resume: (target) => Effect.flatMap(pausableOf(target), resumeIn(pauseChains))
@@ -394,6 +400,17 @@ export const writebackLedger = (h: WritebackHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof writeback>, typeof writebackRostered> = {
 		flow: writebackRostered,
+		lost: refusedOf<Laws>([
+			"WritebackResult",
+			"WritebackHeld",
+			"WritebackRetry",
+			"WritebackFenced",
+			"WritebackAdmitted",
+			"WritebackStep",
+			"WritebackClaimOfStep",
+			"WritebackClaimAfterEnd"
+		]),
+		seatTaken: () => false,
 		now: h.den.writebackNow
 			.once({ params: {}, facts: {} })
 			.pipe(settled, Effect.flatMap(readingOf)),

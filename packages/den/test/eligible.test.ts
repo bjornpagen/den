@@ -119,6 +119,9 @@ const other = flow("Other", {
 /** A fake ledger: the declarations eligibility reads, and nothing else, which no case calls. */
 const unread = () => Effect.die("eligibility reads only the snapshot")
 
+/** A refusal eligibility never judges: it writes nothing. */
+const unjudged = (): never => assert.fail("eligibility judges no refusal")
+
 const runnerOf = (
 	kind: string,
 	uses: ReadonlyArray<Resource>,
@@ -157,6 +160,8 @@ const ledger: Ledger<never, string> = {
 	flow: flowName,
 	now: Effect.die("eligibility judges the instant it is given"),
 	authenticated: Effect.die("the census asks after the deployment, never eligibility"),
+	lost: unjudged,
+	seatTaken: unjudged,
 	reading: () => Effect.die("a turn's first reading is invoke's, never eligibility's"),
 	promote: () => Effect.die("a deploy step promotes, never eligibility"),
 	stepOf: unread,
@@ -190,6 +195,7 @@ const ledger: Ledger<never, string> = {
 		exclusives: Effect.die("unread"),
 		paused: Effect.die("unread"),
 		holdExclusive: unread,
+		exclusiveTaken: unjudged,
 		releaseExclusive: unread,
 		pause: unread,
 		resume: unread

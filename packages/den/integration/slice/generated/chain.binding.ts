@@ -9,6 +9,7 @@ import {
 	only,
 	readingOf,
 	recordText,
+	refusedOf,
 	rowsOf,
 	signals,
 	spawnedOf,
@@ -43,6 +44,7 @@ import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
 import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Brand, Effect, Option, pipe, Result, Stream } from "effect"
+import type { App } from "#integration/slice/app.ts"
 import { chain } from "#integration/slice/flows.ts"
 import {
 	chainRostered,
@@ -73,6 +75,9 @@ import type {
 	chainRetirerPrograms,
 	chainCommitPrograms
 } from "#integration/slice/generated/chain.programs.ts"
+
+/** The names the app's schema declares for its laws, which every name the port reads a refusal by is one of. */
+type Laws = g.LawNameOf<typeof App>
 
 /** The text of a row step Page's read `weights` found, its digest's input. */
 const ChainPageReadWeightsText = recordText(chain.kinds[0].reads.named.weights)
@@ -342,7 +347,7 @@ export const chainLedger = (h: ChainHandles) => {
 			return Option.map(row, (found) => ({ feed: found.feed, pages: found.pages }))
 		})
 	const pauseChains: PauseChains<(typeof ChainPausable)["handles"][number]> = {
-		flow: chainRostered,
+		taken: refusedOf<Laws>(["ChainPaused"]),
 		turns: h.coordinator.chainPauseTurns.once({ params: {}, facts: {} }).pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
@@ -366,6 +371,7 @@ export const chainLedger = (h: ChainHandles) => {
 		exclusives: Effect.succeed([]),
 		paused: pauseChains.live,
 		holdExclusive: () => Effect.void,
+		exclusiveTaken: () => false,
 		releaseExclusive: () => Effect.void,
 		pause: (target) => Effect.flatMap(pausableOf(target), pauseIn(pauseChains)),
 		resume: (target) => Effect.flatMap(pausableOf(target), resumeIn(pauseChains))
@@ -983,6 +989,17 @@ export const chainLedger = (h: ChainHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof chain>, typeof chainRostered> = {
 		flow: chainRostered,
+		lost: refusedOf<Laws>([
+			"ChainResult",
+			"ChainHeld",
+			"ChainRetry",
+			"ChainFenced",
+			"ChainAdmitted",
+			"ChainStep",
+			"ChainClaimOfStep",
+			"ChainClaimAfterEnd"
+		]),
+		seatTaken: () => false,
 		now: h.den.chainNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.chainReading

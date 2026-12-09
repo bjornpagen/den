@@ -23,6 +23,7 @@ import {
 import {
 	censusOf,
 	type ClaimLaw,
+	claimLaws,
 	declared,
 	type Derived,
 	type DerivedKind,
@@ -142,7 +143,7 @@ export interface SideIR {
 
 /**
  * The catalog entry a law carries: the one grizzle derives, or a name den declares for a law its runtime reads a refusal
- * by (runtime/ledger.ts refusedByLaw), `<P><Word>` as the flow's singletons are named.
+ * by (runtime/bind.ts refusedOf, in its binding), `<P><Word>` as the flow's singletons are named.
  */
 export type EntryIR =
 	| { readonly kind: "derived" }
@@ -420,6 +421,11 @@ export interface Lowered {
 	readonly seats: Option.Option<SeatsIR>
 	readonly relations: ReadonlyArray<RelationIR>
 	readonly laws: ReadonlyArray<LawIR>
+	/**
+	 * The names of the laws whose refusal is a race a turn lost (its binding's `lost`): the keys of the flow's Result,
+	 * Held, Retry, Fenced, Admitted and Step, each named by its relation, and the claim's two laws (ClaimLaw).
+	 */
+	readonly lost: readonly [string, ...Array<string>]
 	readonly steps: ReadonlyArray<StepIR>
 	readonly joins: ReadonlyArray<JoinIR>
 	readonly edges: ReadonlyArray<EdgeIR>
@@ -506,10 +512,11 @@ export const lower = (flow: AnyFlow): Lowered => {
 	}
 	const declaredNaming: NamingIR = { kind: "declared" }
 	/**
-	 * The entry of one of the flow's laws den's runtime reads a refusal by, `<P><Law>` as its singletons are named. A
+	 * The name of one of the claim's laws a turn reads a lost race by, `<P><Law>` as the flow's singletons are named. A
 	 * law's name is installed as no identifier, so it is bound by no PostgreSQL bytes and minted outside the census.
 	 */
-	const declaredEntry = (law: ClaimLaw): EntryIR => ({ kind: "declared", name: `${p}${law}` })
+	const claimLawName = (law: ClaimLaw): string => `${p}${law}`
+	const declaredEntry = (law: ClaimLaw): EntryIR => ({ kind: "declared", name: claimLawName(law) })
 	const derivedNaming = (d: Derived): NamingIR => ({ kind: "derived", ...d.naming })
 	const relations: Array<RelationIR> = []
 	const laws: Array<LawIR> = []
@@ -1671,6 +1678,7 @@ export const lower = (flow: AnyFlow): Lowered => {
 		seats,
 		relations: rooted,
 		laws: rootedLaws,
+		lost: [Result, Held, Retry, Fenced, Admitted, Step, ...Arr.map(claimLaws, claimLawName)],
 		cleared: Array.from(bodies),
 		held,
 		steps: stepsIR,

@@ -8,6 +8,7 @@ import {
 	one,
 	only,
 	readingOf,
+	refusedOf,
 	rowsOf,
 	signals,
 	spawnedOf,
@@ -41,6 +42,7 @@ import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
 import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option, pipe, Result, Stream } from "effect"
+import type { App } from "#integration/slice/app.ts"
 import { sync } from "#integration/slice/flows.ts"
 import {
 	syncRostered,
@@ -64,6 +66,9 @@ import type {
 	syncRetirerPrograms,
 	syncCommitPrograms
 } from "#integration/slice/generated/sync.programs.ts"
+
+/** The names the app's schema declares for its laws, which every name the port reads a refusal by is one of. */
+type Laws = g.LawNameOf<typeof App>
 
 /** The codec text of each declared field of SyncSyncRunInput, a request's input row, bound once (grizzle's codecText). */
 const syncSyncRunInputTexts = Object.freeze({
@@ -244,7 +249,7 @@ export const syncLedger = (h: SyncHandles) => {
 			return Option.map(row, (found) => ({ build: found.build }))
 		})
 	const pauseChains: PauseChains<(typeof SyncPausable)["handles"][number]> = {
-		flow: syncRostered,
+		taken: refusedOf<Laws>(["SyncPaused"]),
 		turns: h.coordinator.syncPauseTurns.once({ params: {}, facts: {} }).pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
@@ -317,6 +322,7 @@ export const syncLedger = (h: SyncHandles) => {
 					}
 				})
 				.pipe(settled, Effect.asVoid),
+		exclusiveTaken: refusedOf<Laws>(["SyncExclusive"]),
 		releaseExclusive: (rows) =>
 			h.coordinator.syncReleaseExclusive
 				.once({ params: {}, facts: { insert: { SyncReleased: exclusiveTurnsOf(rows) } } })
@@ -679,6 +685,17 @@ export const syncLedger = (h: SyncHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof sync>, typeof syncRostered> = {
 		flow: syncRostered,
+		lost: refusedOf<Laws>([
+			"SyncResult",
+			"SyncHeld",
+			"SyncRetry",
+			"SyncFenced",
+			"SyncAdmitted",
+			"SyncStep",
+			"SyncClaimOfStep",
+			"SyncClaimAfterEnd"
+		]),
+		seatTaken: () => false,
 		now: h.den.syncNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.syncReading

@@ -13,7 +13,6 @@ import type {
 	ScopeView,
 	SeatAt
 } from "#runtime/ledger.ts"
-import { refusedByLaw } from "#runtime/ledger.ts"
 import type { Settled } from "#runtime/settled.ts"
 
 /**
@@ -78,10 +77,6 @@ export const seatsFor = (
 		})
 	)
 
-/** Whether a claim was refused because another live hold holds one of its seats: the live holds' key. */
-export const seatTaken = (flow: string, error: Settled): boolean =>
-	refusedByLaw(error, [`${flow}Live`])
-
 /** How a take of an exclusivity seat ended: `held`, a live turn of the taker's holds it; or `taken`, another's does. */
 export type Seated =
 	| { readonly kind: "held" }
@@ -112,10 +107,7 @@ export const holdExclusive = <R>(
 			.holdExclusive({ kind: seat.kind, key: seat.key, turn, scope: seat.scope, at: seat.at })
 			.pipe(
 				Effect.as<Seated>({ kind: "held" }),
-				Effect.catchIf(
-					(error: Settled) => refusedByLaw(error, [`${ledger.flow}Exclusive`]),
-					() => holdExclusive(ledger, seat)
-				)
+				Effect.catchIf(ledger.coordination.exclusiveTaken, () => holdExclusive(ledger, seat))
 			)
 	})
 
@@ -237,7 +229,8 @@ export const exclusiveOf = <R>(
  * pause's turn taken and a live turn resumed.
  */
 export interface PauseChains<T extends string> {
-	readonly flow: string
+	/** Whether a pause was refused because another pauser took its turn first: the pauses' key, by its name. */
+	readonly taken: (error: Settled) => boolean
 	readonly turns: Effect.Effect<ReadonlyArray<PauseOf<T>>, Settled>
 	readonly live: Effect.Effect<ReadonlyArray<PauseOf<T>>, Settled>
 	readonly pause: (row: PauseOf<T>) => Effect.Effect<void, Settled>
@@ -268,12 +261,9 @@ export const pauseIn =
 				Option.map((t) => t.turn),
 				nextTurn
 			)
-			yield* chains.pause({ target, turn }).pipe(
-				Effect.catchIf(
-					(error: Settled) => refusedByLaw(error, [`${chains.flow}Paused`]),
-					() => pauseIn(chains)(target)
-				)
-			)
+			yield* chains
+				.pause({ target, turn })
+				.pipe(Effect.catchIf(chains.taken, () => pauseIn(chains)(target)))
 		})
 
 /**

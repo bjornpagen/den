@@ -8,6 +8,7 @@ import {
 	one,
 	only,
 	readingOf,
+	refusedOf,
 	rowsOf,
 	signals,
 	spawnedOf,
@@ -41,6 +42,7 @@ import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
 import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Brand, Effect, Option, pipe, Result, Stream } from "effect"
+import type { App } from "#integration/slice/app.ts"
 import { clock } from "#integration/slice/flows.ts"
 import {
 	clockRostered,
@@ -63,6 +65,9 @@ import type {
 	clockRetirerPrograms,
 	clockCommitPrograms
 } from "#integration/slice/generated/clock.programs.ts"
+
+/** The names the app's schema declares for its laws, which every name the port reads a refusal by is one of. */
+type Laws = g.LawNameOf<typeof App>
 
 /** The codec text of each declared field of ClockSittingInput, a request's input row, bound once (grizzle's codecText). */
 const clockSittingInputTexts = Object.freeze({
@@ -243,7 +248,7 @@ export const clockLedger = (h: ClockHandles) => {
 			}))
 		})
 	const pauseChains: PauseChains<(typeof ClockPausable)["handles"][number]> = {
-		flow: clockRostered,
+		taken: refusedOf<Laws>(["ClockPaused"]),
 		turns: h.coordinator.clockPauseTurns.once({ params: {}, facts: {} }).pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
@@ -267,6 +272,7 @@ export const clockLedger = (h: ClockHandles) => {
 		exclusives: Effect.succeed([]),
 		paused: pauseChains.live,
 		holdExclusive: () => Effect.void,
+		exclusiveTaken: () => false,
 		releaseExclusive: () => Effect.void,
 		pause: (target) => Effect.flatMap(pausableOf(target), pauseIn(pauseChains)),
 		resume: (target) => Effect.flatMap(pausableOf(target), resumeIn(pauseChains))
@@ -628,6 +634,17 @@ export const clockLedger = (h: ClockHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof clock>, typeof clockRostered> = {
 		flow: clockRostered,
+		lost: refusedOf<Laws>([
+			"ClockResult",
+			"ClockHeld",
+			"ClockRetry",
+			"ClockFenced",
+			"ClockAdmitted",
+			"ClockStep",
+			"ClockClaimOfStep",
+			"ClockClaimAfterEnd"
+		]),
+		seatTaken: () => false,
 		now: h.den.clockNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.clockReading

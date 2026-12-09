@@ -8,6 +8,7 @@ import {
 	one,
 	only,
 	readingOf,
+	refusedOf,
 	rowsOf,
 	signals,
 	spawnedOf,
@@ -40,6 +41,7 @@ import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
 import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option, pipe, Result, Stream } from "effect"
+import type { App } from "#integration/slice/app.ts"
 import { retry } from "#integration/slice/flows.ts"
 import {
 	retryRostered,
@@ -66,6 +68,9 @@ import type {
 	retryRetirerPrograms,
 	retryCommitPrograms
 } from "#integration/slice/generated/retry.programs.ts"
+
+/** The names the app's schema declares for its laws, which every name the port reads a refusal by is one of. */
+type Laws = g.LawNameOf<typeof App>
 
 /** The codec text of each declared field of RetryLaddersInput, a request's input row, bound once (grizzle's codecText). */
 const retryLaddersInputTexts = Object.freeze({
@@ -311,7 +316,7 @@ export const retryLedger = (h: RetryHandles) => {
 			return Option.map(row, (found) => ({ key: found.key }))
 		})
 	const pauseChains: PauseChains<(typeof RetryPausable)["handles"][number]> = {
-		flow: retryRostered,
+		taken: refusedOf<Laws>(["RetryPaused"]),
 		turns: h.coordinator.retryPauseTurns.once({ params: {}, facts: {} }).pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
@@ -335,6 +340,7 @@ export const retryLedger = (h: RetryHandles) => {
 		exclusives: Effect.succeed([]),
 		paused: pauseChains.live,
 		holdExclusive: () => Effect.void,
+		exclusiveTaken: () => false,
 		releaseExclusive: () => Effect.void,
 		pause: (target) => Effect.flatMap(pausableOf(target), pauseIn(pauseChains)),
 		resume: (target) => Effect.flatMap(pausableOf(target), resumeIn(pauseChains))
@@ -1028,6 +1034,17 @@ export const retryLedger = (h: RetryHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof retry>, typeof retryRostered> = {
 		flow: retryRostered,
+		lost: refusedOf<Laws>([
+			"RetryResult",
+			"RetryHeld",
+			"RetryRetry",
+			"RetryFenced",
+			"RetryAdmitted",
+			"RetryStep",
+			"RetryClaimOfStep",
+			"RetryClaimAfterEnd"
+		]),
+		seatTaken: () => false,
 		now: h.den.retryNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.retryReading

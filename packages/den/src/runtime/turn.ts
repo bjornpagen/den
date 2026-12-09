@@ -4,7 +4,6 @@ import { Array as Arr, Cause, Duration, Effect, Exit, Option } from "effect"
 import type { Again, Resource, Use } from "#algebra/kinds.ts"
 import { censusPeriodSeconds, goesAgain, seatedOf } from "#algebra/kinds.ts"
 import { Later } from "#algebra/later.ts"
-import { claimLaws } from "#lower/names.ts"
 import { census } from "#runtime/census.ts"
 import { eligible, isOpen, lapsedAttempt, opensAt, pausedBy, standing } from "#runtime/eligible.ts"
 import {
@@ -34,15 +33,14 @@ import type {
 	StepRunner,
 	Turn
 } from "#runtime/ledger.ts"
-import { parentOf, refusedByLaw } from "#runtime/ledger.ts"
+import { parentOf } from "#runtime/ledger.ts"
 import {
 	contendedSeat,
 	exclusiveOf,
 	holdExclusive,
 	queueHeadOf,
 	releaseExclusive,
-	seatsFor,
-	seatTaken
+	seatsFor
 } from "#runtime/seats.ts"
 import type { Settled } from "#runtime/settled.ts"
 import { AttemptNumber, Host, type Ring, Transport, type Wake } from "#transport.ts"
@@ -308,26 +306,6 @@ interface Used {
 	readonly attempts: number
 }
 
-/** The laws a turn reads a lost race by (lostRace), each by the name den's fragment declares for it. */
-export const raceLaws = (flow: string): ReadonlyArray<string> => [
-	`${flow}Result`,
-	`${flow}Held`,
-	`${flow}Retry`,
-	`${flow}Fenced`,
-	`${flow}Admitted`,
-	`${flow}Step`,
-	...Arr.map(claimLaws, (law) => `${flow}${law}`)
-]
-
-/**
- * Whether a refusal is a key race this turn lost: the step's Result or Held already held by another attempt's commit,
- * the attempt before this one never claimed (a stale or forged wake), or an admission whose rows another admitter
- * already wrote, each read by the name den's fragment declares for its law (ledger.ts refusedByLaw). A claim at this
- * attempt by another holder refuses nothing: Claim races its key, and the claim reports the holder it met.
- */
-export const lostRace = (flow: string, error: Settled): boolean =>
-	refusedByLaw(error, raceLaws(flow))
-
 /** The law a refusal names first, by its identity, as a Refusal row records it. */
 const lawOf = (error: Extract<Settled, { readonly _tag: "refused" }>): string =>
 	String(gRuntime.namedLaws(error.refused)[0].id)
@@ -459,11 +437,15 @@ const readOr = <A, F extends string>(
  * The ending of a write that failed: fenced on the deployment's fault, lost when another fact already holds its key,
  * and otherwise a wait with no attempt spent.
  */
-const unwritten = <F extends string>(flow: string, error: Settled, wake: Wake<F>): Ending<F> =>
+const unwritten = <F extends string>(
+	lost: (error: Settled) => boolean,
+	error: Settled,
+	wake: Wake<F>
+): Ending<F> =>
 	fencedOr(
 		error,
 		wake,
-		lostRace(flow, error)
+		lost(error)
 			? { kind: "lost", wake }
 			: { kind: "waiting", wake, why: "unread", until: Option.none() }
 	)
@@ -713,7 +695,7 @@ const recorded = <R, F extends string>(
 	ok: Ending<F>
 ): Effect.Effect<Ending<F>> =>
 	Effect.match(write, {
-		onFailure: (error) => unwritten(ledger.flow, error, wake),
+		onFailure: (error) => unwritten(ledger.lost, error, wake),
 		onSuccess: (): Ending<F> => ok
 	})
 
@@ -745,7 +727,7 @@ const endingOf = <R, F extends string>(
 				case "credentialRefused":
 					return ended(ledger, runner, turn, used, { kind: "fenced", fault: error }, wake)
 				case "refused":
-					return lostRace(ledger.flow, error)
+					return ledger.lost(error)
 						? Effect.succeed({ kind: "lost", wake })
 						: recorded(ledger, ledger.refuse(turn, lawOf(error)), wake, {
 								kind: "failed",
@@ -828,12 +810,12 @@ const claimSeated = <R, F extends string>(
 				seats: taken.value.seats
 			} satisfies Claimed<F>
 		}
-		if (seatTaken(ledger.flow, outcome.failure)) {
+		if (ledger.seatTaken(outcome.failure)) {
 			return yield* claimSeated(ledger, at, wake, claim, seated)
 		}
 		return {
 			kind: "ended",
-			ending: unwritten(ledger.flow, outcome.failure, wake)
+			ending: unwritten(ledger.lost, outcome.failure, wake)
 		} satisfies Claimed<F>
 	})
 
@@ -1160,7 +1142,7 @@ const serveAdmit = <R, F extends string>(
 		}
 		const admitted = yield* Effect.result(root.admit(scope))
 		if (admitted._tag === "Failure") {
-			return served(unwritten(ledger.flow, admitted.failure, wake))
+			return served(unwritten(ledger.lost, admitted.failure, wake))
 		}
 		if (Option.isNone(admitted.success)) {
 			return served({ kind: "lost", wake })

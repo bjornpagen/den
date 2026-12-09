@@ -313,7 +313,7 @@ const lawSource = "den lower/fragment.ts"
 
 /**
  * A law's declaration under its catalog entry: as it is, for an entry grizzle derives, or inside `g.law` for a name den
- * declares, which its runtime reads a refusal by (runtime/ledger.ts refusedByLaw).
+ * declares, which its binding reads a refusal by (runtime/bind.ts refusedOf).
  */
 const entered = (catalog: EntryIR, declaration: string): string => {
 	switch (catalog.kind) {
@@ -2541,7 +2541,7 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		call(program, `{ params: {}, facts: { insert: { ${facts} } } }`, "Effect.asVoid")
 	const pauseChains = lines([
 		`{`,
-		`\tflow: ${n.rostered},`,
+		`\ttaken: refusedOf<Laws>([${q(r("Paused"))}]),`,
 		`\tturns: ${read("PauseTurns", "{ target: row.target, turn: row.turn }")},`,
 		`\tlive: ${read("PausedAll", "{ target: row.target, turn: row.turn }")},`,
 		`\tpause: (row) => ${write("Pause", `${r("Paused")}: [row]`)},`,
@@ -2563,6 +2563,9 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		exclusives
 			? `\tholdExclusive: (row) => ${write("HoldExclusive", `${r("Exclusive")}: Arr.flatMap(exclusiveTurnsOf([row]), (turn) => [{ ...turn, scope: row.scope, at: row.at }])`)},`
 			: "\tholdExclusive: () => Effect.void,",
+		exclusives
+			? `\texclusiveTaken: refusedOf<Laws>([${q(r("Exclusive"))}]),`
+			: "\texclusiveTaken: () => false,",
 		exclusives
 			? `\treleaseExclusive: (rows) => ${write("ReleaseExclusive", `${r("Released")}: exclusiveTurnsOf(rows)`)},`
 			: "\treleaseExclusive: () => Effect.void,",
@@ -2687,7 +2690,7 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 			? [`import * as gCompile from "@bjornpagen/grizzle/compile"`]
 			: []),
 		`import type * as gRuntime from "@bjornpagen/grizzle/runtime"`,
-		`import { ${commas(["any", ...(throughs ? ["committedFacts"] : []), ...(Arr.some(roots, isDerived) ? ["derivedKey"] : []), "dueOf", ...(exclusiveKeys ? ["exclusiveRows"] : []), ...(Arr.isReadonlyArrayNonEmpty(denRoots) ? ["fresh"] : []), ...(finishReads ? ["held"] : []), "one", "only", ...(families ? ["ordered"] : []), "readingOf", ...(Arr.isReadonlyArrayNonEmpty(recordsValues) ? ["recordText"] : []), "rowsOf", "signals", "spawnedOf", "type SpawnRows"])} } from "@bjornpagen/den/runtime/bind"`,
+		`import { ${commas(["any", ...(throughs ? ["committedFacts"] : []), ...(Arr.some(roots, isDerived) ? ["derivedKey"] : []), "dueOf", ...(exclusiveKeys ? ["exclusiveRows"] : []), ...(Arr.isReadonlyArrayNonEmpty(denRoots) ? ["fresh"] : []), ...(finishReads ? ["held"] : []), "one", "only", ...(families ? ["ordered"] : []), "readingOf", ...(Arr.isReadonlyArrayNonEmpty(recordsValues) ? ["recordText"] : []), "refusedOf", "rowsOf", "signals", "spawnedOf", "type SpawnRows"])} } from "@bjornpagen/den/runtime/bind"`,
 		`import { ${commas(identity)} } from "@bjornpagen/den/runtime/identity"`,
 		`import type { ${commas(["FlowNeeds", ...(exclusives ? ["ExclusiveTurn"] : []), "Admission", "Ledger", "RootRunner", "ScopeView", ...(resources ? ["SeatAt"] : []), "Snapshot", "Spawned"])} } from "@bjornpagen/den/runtime/ledger"`,
 		`import { UnknownPauseTarget } from "@bjornpagen/den/runtime/ledger"`,
@@ -2700,6 +2703,10 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		`import { ${commas(fragmentValues)} } from ${q(place.fragment)}`,
 		`import type { ${commas(fragmentTypes)} } from ${q(place.fragment)}`,
 		`import type { ${commas([n.denPrograms, n.coordinatorPrograms, n.retirerPrograms, n.commitPrograms])} } from ${q(place.programs)}`,
+		`import type { ${place.schema.name} } from ${q(place.schema.from)}`,
+		"",
+		`/** The names the app's schema declares for its laws, which every name the port reads a refusal by is one of. */`,
+		`type Laws = g.LawNameOf<typeof ${place.schema.name}>`,
 		"",
 		...Arr.flatMap(l.steps, (st) =>
 			Arr.map(
@@ -2787,6 +2794,11 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		"\t}",
 		`\tconst ledger: Ledger<FlowNeeds<typeof ${F}>, typeof ${n.rostered}> = {`,
 		`\t\tflow: ${n.rostered},`,
+		`\t\tlost: refusedOf<Laws>([${commas(Arr.map(l.lost, q))}]),`,
+		Option.match(l.seats, {
+			onNone: () => "\t\tseatTaken: () => false,",
+			onSome: (st) => `\t\tseatTaken: refusedOf<Laws>([${q(st.live)}]),`
+		}),
 		`\t\tnow: h.den.${n.program("Now")}.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),`,
 		`\t\treading: (environment) => h.den.${n.program("Reading")}.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} }).pipe(settled, Effect.flatMap((rows) => Effect.flatMap(only(rows), (row) => Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))))),`,
 		`\t\tpromote: (host, over) => over.pipe(Option.match({ onNone: () => settled(h.coordinator.${n.program("PromoteFirst")}.once({ params: { environment: mintEnvironment(host.environment), deployment: mintDeployment(host.deployment) }, facts: {} })), onSome: (after) => settled(h.coordinator.${n.program("PromoteAfter")}.once({ params: { environment: mintEnvironment(host.environment), deployment: mintDeployment(host.deployment), after }, facts: {} })) }), Effect.asVoid),`,

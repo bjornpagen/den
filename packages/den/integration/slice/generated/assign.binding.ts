@@ -10,6 +10,7 @@ import {
 	ordered,
 	readingOf,
 	recordText,
+	refusedOf,
 	rowsOf,
 	signals,
 	spawnedOf,
@@ -44,6 +45,7 @@ import * as g from "@bjornpagen/grizzle"
 import * as gCompile from "@bjornpagen/grizzle/compile"
 import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option, pipe, Result, Stream } from "effect"
+import type { App } from "#integration/slice/app.ts"
 import { assign } from "#integration/slice/flows.ts"
 import {
 	assignRostered,
@@ -80,6 +82,9 @@ import type {
 	assignRetirerPrograms,
 	assignCommitPrograms
 } from "#integration/slice/generated/assign.programs.ts"
+
+/** The names the app's schema declares for its laws, which every name the port reads a refusal by is one of. */
+type Laws = g.LawNameOf<typeof App>
 
 /** The text of a row step Decide's read `nearest` found, its digest's input. */
 const AssignDecideReadNearestText = recordText(assign.kinds[1].reads.named.nearest)
@@ -387,7 +392,7 @@ export const assignLedger = (h: AssignHandles) => {
 			)
 		})
 	const pauseChains: PauseChains<(typeof AssignPausable)["handles"][number]> = {
-		flow: assignRostered,
+		taken: refusedOf<Laws>(["AssignPaused"]),
 		turns: h.coordinator.assignPauseTurns.once({ params: {}, facts: {} }).pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
@@ -411,6 +416,7 @@ export const assignLedger = (h: AssignHandles) => {
 		exclusives: Effect.succeed([]),
 		paused: pauseChains.live,
 		holdExclusive: () => Effect.void,
+		exclusiveTaken: () => false,
 		releaseExclusive: () => Effect.void,
 		pause: (target) => Effect.flatMap(pausableOf(target), pauseIn(pauseChains)),
 		resume: (target) => Effect.flatMap(pausableOf(target), resumeIn(pauseChains))
@@ -969,6 +975,17 @@ export const assignLedger = (h: AssignHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof assign>, typeof assignRostered> = {
 		flow: assignRostered,
+		lost: refusedOf<Laws>([
+			"AssignResult",
+			"AssignHeld",
+			"AssignRetry",
+			"AssignFenced",
+			"AssignAdmitted",
+			"AssignStep",
+			"AssignClaimOfStep",
+			"AssignClaimAfterEnd"
+		]),
+		seatTaken: () => false,
 		now: h.den.assignNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.assignReading
