@@ -20,11 +20,13 @@ export class ProductionAlias extends Context.Service<
 >()("@bjornpagen/den-vercel/alias/ProductionAlias") {}
 
 /** The production alias, read once from the environment Vercel gives every deployment of the project. */
-export const productionAlias: Layer.Layer<ProductionAlias, Config.ConfigError> = Layer.effect(
-	ProductionAlias,
-	Config.map(Config.String("VERCEL_PROJECT_PRODUCTION_URL"), (domain) => ({
+export const productionAlias: Layer.Layer<ProductionAlias, Config.ConfigError> = Config.String(
+	"VERCEL_PROJECT_PRODUCTION_URL"
+).pipe(
+	Config.map((domain) => ({
 		origin: `https://${domain}`
-	}))
+	})),
+	Layer.effect(ProductionAlias)
 )
 
 /**

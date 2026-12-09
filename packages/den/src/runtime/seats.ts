@@ -108,7 +108,10 @@ export const holdExclusive = <R>(
 				? { kind: "held" as const }
 				: { kind: "taken" as const, by: latest.value }
 		}
-		const turn = nextTurn(Option.map(latest, (t) => t.turn))
+		const turn = latest.pipe(
+			Option.map((t) => t.turn),
+			nextTurn
+		)
 		return yield* ledger.coordination
 			.holdExclusive({ kind: seat.kind, key: seat.key, turn, scope: seat.scope, at: seat.at })
 			.pipe(
@@ -207,28 +210,28 @@ export const exclusiveOf = <R>(
 	at: ScopeKey
 ): Effect.Effect<ReadonlyArray<ExclusiveRow>, Settled> =>
 	Effect.flatMap(ledger.scopeOf(at), (viewed) =>
-		Option.match(
-			Option.flatMap(viewed, (view) =>
+		viewed.pipe(
+			Option.flatMap((view) =>
 				view.place === "root"
 					? Option.map(view.exclusive, (key) => ({ kind: view.kind, key }))
 					: Option.none()
 			),
-			{
+			Option.match({
 				onNone: () => Effect.succeed([]),
 				onSome: (seat) =>
 					Effect.flatMap(ledger.coordination.seatTurn(seat), (latest) =>
-						Option.match(
-							Option.filter(latest, (turn) => g.Sha256.equals(turn.scope, at.scope)),
-							{
+						latest.pipe(
+							Option.filter((turn) => g.Sha256.equals(turn.scope, at.scope)),
+							Option.match({
 								onNone: () => Effect.succeed([]),
 								onSome: (turn) =>
 									Effect.map(ledger.coordination.released(turn), (released) =>
 										released ? [] : [turn]
 									)
-							}
+							})
 						)
 					)
-			}
+			})
 		)
 	)
 
@@ -265,11 +268,9 @@ export const pauseIn =
 				return
 			}
 			const turns = yield* chains.turns
-			const turn = nextTurn(
-				Option.map(
-					Arr.findFirst(turns, (t) => t.target === target),
-					(t) => t.turn
-				)
+			const turn = Arr.findFirst(turns, (t) => t.target === target).pipe(
+				Option.map((t) => t.turn),
+				nextTurn
 			)
 			yield* chains.pause({ target, turn }).pipe(
 				Effect.catchIf(

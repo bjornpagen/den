@@ -412,9 +412,9 @@ export const runnerOf = <I, Rows, D, E, R>(
 			return { kind: "error", error: found.failure } satisfies Ran
 		}
 		const rows = found.success
-		const exit = yield* Effect.exit(
-			Effect.timeoutOption(runnable.body(read, rows), delayTo(at, turn.deadline))
-		)
+		const exit = yield* runnable
+			.body(read, rows)
+			.pipe(Effect.timeoutOption(delayTo(at, turn.deadline)), Effect.exit)
 		if (Exit.isFailure(exit)) {
 			const typed = Exit.findErrorOption(exit)
 			if (Option.isNone(typed)) {
@@ -753,14 +753,17 @@ const endingOf = <R, F extends string>(
 								why: "law"
 							})
 				case "commitUnknown":
-					return Effect.flatMap(Effect.option(ledger.heldOf(turn)), (held) =>
-						Option.contains(Option.flatten(held), turn.attempt)
-							? Effect.succeed<Ending<F>>({
-									kind: "done",
-									wake,
-									spawned: { steps: [], finishes: [] }
-								})
-							: ended(ledger, runner, turn, used, { kind: "spent" }, wake)
+					return ledger.heldOf(turn).pipe(
+						Effect.option,
+						Effect.flatMap((held) =>
+							held.pipe(Option.flatten, Option.contains(turn.attempt))
+								? Effect.succeed<Ending<F>>({
+										kind: "done",
+										wake,
+										spawned: { steps: [], finishes: [] }
+									})
+								: ended(ledger, runner, turn, used, { kind: "spent" }, wake)
+						)
 					)
 				case "unavailable":
 				case "transport":
@@ -883,10 +886,13 @@ const serveStep = <R, F extends string>(
 		if (Option.isSome(shut)) {
 			return {
 				ending: { kind: "waiting", wake, why: shut.value.why, until: shut.value.until },
-				onward: Arr.map(Option.toArray(shut.value.until), (until) => ({
-					wake,
-					delay: delayTo(at, until)
-				}))
+				onward: shut.value.until.pipe(
+					Option.toArray,
+					Arr.map((until) => ({
+						wake,
+						delay: delayTo(at, until)
+					}))
+				)
 			} satisfies Served<F>
 		}
 		if (Option.isSome(runner.finishes)) {
@@ -905,13 +911,13 @@ const serveStep = <R, F extends string>(
 		const deadline = instantOf(Number(ends) - leaseMarginMillis)
 		const budget = delayOf(Number(ends) - Number(at))
 		const exhausted = used.attempts > 0 && !goesAgain(runner.retry)
-		const lapsed = Arr.map(
-			Option.toArray(lapsedAttempt(claims, retries, fenced, at)),
-			(attempt) => ({
+		const lapsed = lapsedAttempt(claims, retries, fenced, at).pipe(
+			Option.toArray,
+			Arr.map((attempt) => ({
 				step,
 				root,
 				attempt
-			})
+			}))
 		)
 		const claimed = yield* claimSeated(
 			ledger,
@@ -1027,10 +1033,13 @@ const queuedOn = <R, F extends string>(
 	Effect.map(
 		Effect.forEach(freed, (f) =>
 			Effect.map(ledger.queueHead({ key: f.key, from: f.at }), (head): ReadonlyArray<Onward<F>> =>
-				Arr.map(Option.toArray(head), (h) => ({
-					wake: { _tag: "Admit", flow: ledger.flow, scope: h.scope },
-					delay: Duration.zero
-				}))
+				head.pipe(
+					Option.toArray,
+					Arr.map((h) => ({
+						wake: { _tag: "Admit", flow: ledger.flow, scope: h.scope },
+						delay: Duration.zero
+					}))
+				)
 			).pipe(Effect.orElseSucceed((): ReadonlyArray<Onward<F>> => []))
 		),
 		Arr.flatten
@@ -1106,10 +1115,13 @@ const serveAdmit = <R, F extends string>(
 		if (Option.isSome(shut)) {
 			return {
 				ending: { kind: "waiting", wake, why: shut.value.why, until: shut.value.until },
-				onward: Arr.map(Option.toArray(shut.value.until), (until) => ({
-					wake,
-					delay: delayTo(at, until)
-				}))
+				onward: shut.value.until.pipe(
+					Option.toArray,
+					Arr.map((until) => ({
+						wake,
+						delay: delayTo(at, until)
+					}))
+				)
 			} satisfies Served<F>
 		}
 		const precondition = root.precondition

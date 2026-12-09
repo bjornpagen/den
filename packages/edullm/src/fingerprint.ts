@@ -50,10 +50,13 @@ export type Print = HashMap.HashMap<number, Tally>
 export const printOf = (marks: Iterable<Mark>): Print => {
 	let print = HashMap.empty<number, Tally>()
 	for (const mark of marks) {
-		const before = Option.getOrElse(HashMap.get(print, mark.bucket), (): Tally => ({
-			keys: 0,
-			sums: 0
-		}))
+		const before = print.pipe(
+			HashMap.get(mark.bucket),
+			Option.getOrElse((): Tally => ({
+				keys: 0,
+				sums: 0
+			}))
+		)
 		print = HashMap.set(print, mark.bucket, {
 			keys: before.keys + 1,
 			sums: before.sums + mark.fingerprint
@@ -72,8 +75,9 @@ const inRange = (range: Range) => (bucket: number) => bucket >= range.lo && buck
  * delete, so Silver's buckets drive, and a bucket the source lacks is a source tally of none. Ordered by bucket.
  */
 export const differingOf = (silver: Print, source: Print, range: Range): ReadonlyArray<Differing> =>
-	Arr.sort(
-		Arr.filterMap(Arr.fromIterable(silver), ([bucket, ours]): Result.Result<Differing, void> => {
+	silver.pipe(
+		Arr.fromIterable,
+		Arr.filterMap(([bucket, ours]): Result.Result<Differing, void> => {
 			const theirs = HashMap.get(source, bucket)
 			const same = Option.exists(
 				theirs,
@@ -86,7 +90,7 @@ export const differingOf = (silver: Print, source: Print, range: Range): Readonl
 					})
 				: Result.failVoid
 		}),
-		Order.mapInput(Order.Number, (row: Differing) => row.bucket)
+		Arr.sortWith((row: Differing) => row.bucket, Order.Number)
 	)
 
 /**

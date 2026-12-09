@@ -82,7 +82,7 @@ export const Chimed = g.relation("Chimed", { hour: g.int8, bell: Name }, ["hour"
 export const builtAtKey = Symbol("BuiltAt")
 
 /** The instant the Gold step recorded a build, the database's reading in milliseconds: a contract of the app's own. */
-const BuiltAt = g.domain<typeof builtAtKey>()("BuiltAt", g.int8)
+const BuiltAt = g.domain(builtAtKey, "BuiltAt", g.int8)
 
 /**
  * BuildNumber's key: the app's capability to mint a build's number, which this module and its checked mint's
@@ -94,7 +94,7 @@ export const buildNumberKey = Symbol("BuildNumber")
  * A build's number: any nonnegative int8, a contract of the app's own, as qti-pie's SittingKey is metis's: the Gold
  * root's and its Build step's input hold one, so den's column of it is the contract itself (domainInput).
  */
-export const BuildNumber = g.domain<typeof buildNumberKey>()("BuildNumber", g.int8, (n) =>
+export const BuildNumber = g.domain(buildNumberKey, "BuildNumber", g.int8, (n) =>
 	g.Num.within(n, 0n, 2n ** 63n - 1n)
 )
 

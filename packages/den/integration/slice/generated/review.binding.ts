@@ -139,16 +139,17 @@ interface Grown extends SpawnRows<(typeof ReviewKind)["handles"][number]> {
 const pausableOf = (
 	target: string
 ): Effect.Effect<(typeof ReviewPausable)["handles"][number], UnknownPauseTarget> =>
-	Effect.mapError(
-		Effect.fromOption(Arr.findFirst(ReviewPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: reviewRostered, target })
+	Arr.findFirst(ReviewPausable.handles, (handle) => handle === target).pipe(
+		Effect.fromOption,
+		Effect.mapError(() => new UnknownPauseTarget({ flow: reviewRostered, target }))
 	)
 const resourceOf = (name: string): Option.Option<(typeof ReviewResource)["handles"][number]> =>
 	Arr.findFirst(ReviewResource.handles, (handle) => handle === name)
 const holdsOf = (seats: ReadonlyArray<SeatAt>) =>
 	Arr.flatMap(seats, (taken) =>
-		Option.toArray(
-			Option.map(resourceOf(taken.resource), (resource) => ({ resource, seat: taken.seat }))
+		resourceOf(taken.resource).pipe(
+			Option.map((resource) => ({ resource, seat: taken.seat })),
+			Option.toArray
 		)
 	)
 
@@ -261,10 +262,9 @@ export const reviewLedger = (h: ReviewHandles) => {
 		)
 	const readReviewAnalyzeInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.reviewReadReviewAnalyzeInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.reviewReadReviewAnalyzeInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({
 				review: found.review,
 				group: found.group,
@@ -273,14 +273,12 @@ export const reviewLedger = (h: ReviewHandles) => {
 		})
 	const readReviewGatherInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.reviewReadReviewGatherInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
-			const family0 = yield* Effect.map(
-				settled(h.den.reviewReadReviewGatherInputSizes.once({ params: { root, step }, facts: {} })),
-				rowsOf
-			)
+			const row = yield* h.den.reviewReadReviewGatherInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
+			const family0 = yield* h.den.reviewReadReviewGatherInputSizes
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf))
 			return Option.map(row, (found) => ({
 				review: found.review,
 				sizes: Arr.map(ordered(family0), (e) => e.value)
@@ -288,10 +286,9 @@ export const reviewLedger = (h: ReviewHandles) => {
 		})
 	const readReviewSaveInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.reviewReadReviewSaveInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.reviewReadReviewSaveInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({
 				review: found.review,
 				group: found.group,
@@ -301,10 +298,9 @@ export const reviewLedger = (h: ReviewHandles) => {
 		})
 	const readReviewQuestionsInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.reviewReadReviewQuestionsInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.reviewReadReviewQuestionsInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({
 				review: found.review,
 				group: found.group,
@@ -313,16 +309,12 @@ export const reviewLedger = (h: ReviewHandles) => {
 		})
 	const readReviewReviewRunInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.reviewReadReviewReviewRunInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
-			const family0 = yield* Effect.map(
-				settled(
-					h.den.reviewReadReviewReviewRunInputSizes.once({ params: { root, scope }, facts: {} })
-				),
-				rowsOf
-			)
+			const row = yield* h.den.reviewReadReviewReviewRunInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
+			const family0 = yield* h.den.reviewReadReviewReviewRunInputSizes
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf))
 			return Option.map(row, (found) => ({
 				review: found.review,
 				sizes: Arr.map(ordered(family0), (e) => e.value)
@@ -330,29 +322,22 @@ export const reviewLedger = (h: ReviewHandles) => {
 		})
 	const pauseChains: PauseChains<(typeof ReviewPausable)["handles"][number]> = {
 		flow: reviewRostered,
-		turns: Effect.map(
-			settled(h.coordinator.reviewPauseTurns.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		turns: h.coordinator.reviewPauseTurns.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: Effect.map(
-			settled(h.coordinator.reviewPausedAll.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		live: h.coordinator.reviewPausedAll.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
 		pause: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.reviewPause.once({ params: {}, facts: { insert: { ReviewPaused: [row] } } })
-				)
-			),
+			h.coordinator.reviewPause
+				.once({ params: {}, facts: { insert: { ReviewPaused: [row] } } })
+				.pipe(settled, Effect.asVoid),
 		resume: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.reviewResume.once({
-						params: {},
-						facts: { insert: { ReviewResumed: [row] } }
-					})
-				)
-			)
+			h.coordinator.reviewResume
+				.once({ params: {}, facts: { insert: { ReviewResumed: [row] } } })
+				.pipe(settled, Effect.asVoid)
 	}
 	const coordination: Ledger<never, typeof reviewRostered>["coordination"] = {
 		seatTurn: () => Effect.succeedNone,
@@ -382,36 +367,34 @@ export const reviewLedger = (h: ReviewHandles) => {
 								ordinal: BigInt(index),
 								value: element
 							})),
-							reviewReviewRunReviewRequestedWith: Option.toArray(
-								Option.map(
-									codecTextsOf([
-										...pipe(
-											[{ scope: scope, root: scope, review: input.review }],
-											Arr.flatMap((row) => [
-												Result.succeed("ReviewReviewRunInput"),
-												reviewReviewRunInputTexts.review(row.review)
-											])
-										),
-										...pipe(
-											Arr.map(input.sizes, (element, index) => ({
-												scope: scope,
-												root: scope,
-												ordinal: BigInt(index),
-												value: element
-											})),
-											Arr.flatMap((row) => [
-												Result.succeed("ReviewReviewRunInputSizes"),
-												reviewReviewRunInputSizesTexts.ordinal(row.ordinal),
-												reviewReviewRunInputSizesTexts.value(row.value)
-											])
-										)
-									]),
-									(texts) => ({
+							reviewReviewRunReviewRequestedWith: codecTextsOf([
+								...pipe(
+									[{ scope: scope, root: scope, review: input.review }],
+									Arr.flatMap((row) => [
+										Result.succeed("ReviewReviewRunInput"),
+										reviewReviewRunInputTexts.review(row.review)
+									])
+								),
+								...pipe(
+									Arr.map(input.sizes, (element, index) => ({
+										scope: scope,
 										root: scope,
-										fingerprint: reviewReviewRunHeading,
-										input: inputDigest("Review", "ReviewRun", texts)
-									})
+										ordinal: BigInt(index),
+										value: element
+									})),
+									Arr.flatMap((row) => [
+										Result.succeed("ReviewReviewRunInputSizes"),
+										reviewReviewRunInputSizesTexts.ordinal(row.ordinal),
+										reviewReviewRunInputSizesTexts.value(row.value)
+									])
 								)
+							]).pipe(
+								Option.map((texts) => ({
+									root: scope,
+									fingerprint: reviewReviewRunHeading,
+									input: inputDigest("Review", "ReviewRun", texts)
+								})),
+								Option.toArray
 							)
 						},
 						facts: {}
@@ -596,10 +579,9 @@ export const reviewLedger = (h: ReviewHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.reviewStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.reviewStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -608,37 +590,29 @@ export const reviewLedger = (h: ReviewHandles) => {
 						if (Option.isNone(input)) {
 							return Option.none()
 						}
-						const within = yield* Effect.map(
-							settled(h.den.reviewWithinOf.once({ params: { root, scope }, facts: {} })),
-							one
-						)
+						const within = yield* h.den.reviewWithinOf
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(within)) {
 							return Option.none()
 						}
-						const outputAnalyzeRows = yield* Effect.map(
-							settled(
-								h.den.reviewOutputsQuestionsAnalyze.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const inputAnalyzeRows = yield* Effect.map(
-							settled(
-								h.den.reviewInputsQuestionsAnalyze.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const failuresAnalyze = yield* Effect.map(
-							settled(
-								h.den.reviewFailuresQuestionsAnalyze.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
+						const outputAnalyzeRows = yield* h.den.reviewOutputsQuestionsAnalyze
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputAnalyzeRows = yield* h.den.reviewInputsQuestionsAnalyze
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresAnalyze = yield* h.den.reviewFailuresQuestionsAnalyze
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputAnalyze = (child: (typeof inputAnalyzeRows)[number]["step"]) =>
-							held(
-								Option.map(
-									Arr.findFirst(inputAnalyzeRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) => ({ review: row.review, group: row.group, question: row.question })
-								)
+							Arr.findFirst(inputAnalyzeRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.map((row) => ({
+									review: row.review,
+									group: row.group,
+									question: row.question
+								})),
+								held
 							)
 						const Analyze = [
 							...(yield* Effect.forEach(outputAnalyzeRows, (row) =>
@@ -751,10 +725,9 @@ export const reviewLedger = (h: ReviewHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.reviewStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.reviewStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -763,30 +736,19 @@ export const reviewLedger = (h: ReviewHandles) => {
 						if (Option.isNone(input)) {
 							return Option.none()
 						}
-						const outputQuestionsRows = yield* Effect.map(
-							settled(
-								h.den.reviewOutputsReviewRunQuestions.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const inputQuestionsRows = yield* Effect.map(
-							settled(
-								h.den.reviewInputsReviewRunQuestions.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const failuresQuestions = yield* Effect.map(
-							settled(
-								h.den.reviewFailuresReviewRunQuestions.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
+						const outputQuestionsRows = yield* h.den.reviewOutputsReviewRunQuestions
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputQuestionsRows = yield* h.den.reviewInputsReviewRunQuestions
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresQuestions = yield* h.den.reviewFailuresReviewRunQuestions
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputQuestions = (child: (typeof inputQuestionsRows)[number]["step"]) =>
-							held(
-								Option.map(
-									Arr.findFirst(inputQuestionsRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) => ({ review: row.review, group: row.group, size: row.size })
-								)
+							Arr.findFirst(inputQuestionsRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.map((row) => ({ review: row.review, group: row.group, size: row.size })),
+								held
 							)
 						const Questions = [
 							...(yield* Effect.forEach(outputQuestionsRows, (row) =>
@@ -805,33 +767,24 @@ export const reviewLedger = (h: ReviewHandles) => {
 								}))
 							))
 						]
-						const outputSaveRows = yield* Effect.map(
-							settled(
-								h.den.reviewOutputsReviewRunSave.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const inputSaveRows = yield* Effect.map(
-							settled(h.den.reviewInputsReviewRunSave.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
-						const failuresSave = yield* Effect.map(
-							settled(
-								h.den.reviewFailuresReviewRunSave.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
+						const outputSaveRows = yield* h.den.reviewOutputsReviewRunSave
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputSaveRows = yield* h.den.reviewInputsReviewRunSave
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresSave = yield* h.den.reviewFailuresReviewRunSave
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputSave = (child: (typeof inputSaveRows)[number]["step"]) =>
-							held(
-								Option.map(
-									Arr.findFirst(inputSaveRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) => ({
-										review: row.review,
-										group: row.group,
-										count: row.count,
-										total: row.total
-									})
-								)
+							Arr.findFirst(inputSaveRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.map((row) => ({
+									review: row.review,
+									group: row.group,
+									count: row.count,
+									total: row.total
+								})),
+								held
 							)
 						const Save = [
 							...(yield* Effect.forEach(outputSaveRows, (row) =>
@@ -940,23 +893,21 @@ export const reviewLedger = (h: ReviewHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof review>, typeof reviewRostered> = {
 		flow: reviewRostered,
-		now: Effect.flatMap(settled(h.den.reviewNow.once({ params: {}, facts: {} })), readingOf),
+		now: h.den.reviewNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
-			Effect.flatMap(
-				settled(
-					h.den.reviewReading.once({
-						params: { "serving.environment": mintEnvironment(environment) },
-						facts: {}
-					})
-				),
-				(rows) =>
-					Effect.flatMap(only(rows), (row) =>
-						Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+			h.den.reviewReading
+				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
+				.pipe(
+					settled,
+					Effect.flatMap((rows) =>
+						Effect.flatMap(only(rows), (row) =>
+							Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+						)
 					)
-			),
+				),
 		promote: (host, over) =>
-			Effect.asVoid(
-				Option.match(over, {
+			over.pipe(
+				Option.match({
 					onNone: () =>
 						settled(
 							h.coordinator.reviewPromoteFirst.once({
@@ -978,56 +929,52 @@ export const reviewLedger = (h: ReviewHandles) => {
 								facts: {}
 							})
 						)
-				})
+				}),
+				Effect.asVoid
 			),
-		authenticated: Effect.asVoid(
-			settled(h.commits.reviewAuthenticated.once({ params: {}, facts: {} }))
-		),
-		holds: Effect.map(settled(h.den.reviewHolds.once({ params: {}, facts: {} })), rowsOf),
+		authenticated: h.commits.reviewAuthenticated
+			.once({ params: {}, facts: {} })
+			.pipe(settled, Effect.asVoid),
+		holds: h.den.reviewHolds.once({ params: {}, facts: {} }).pipe(settled, Effect.map(rowsOf)),
 		stepOf: (at) =>
-			Effect.map(
-				settled(h.den.reviewStepOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) =>
+			h.den.reviewStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) =>
 					Option.map(one(rows), (row) => ({
 						runner: runners[row.kind],
 						scope: row.scope,
 						due: row.due
 					}))
+				)
 			),
 		resultOf: (at) =>
-			Effect.map(
-				settled(h.den.reviewResultOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.outcome)
+			h.den.reviewResultOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.outcome))
 			),
 		heldOf: (at) =>
-			Effect.map(
-				settled(h.den.reviewHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.attempt)
+			h.den.reviewHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.attempt))
 			),
 		claimsOf: (at) =>
-			Effect.map(
-				settled(h.den.reviewClaimsOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.reviewClaimsOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		retriesOf: (at) =>
-			Effect.map(
-				settled(
-					h.den.reviewRetriesOf.once({ params: { root: at.root, step: at.step }, facts: {} })
-				),
-				rowsOf
-			),
+			h.den.reviewRetriesOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		fencedOf: (at) =>
-			Effect.map(
-				settled(h.den.reviewFencedOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.reviewFencedOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		scopeOf: ({ root, scope }) =>
 			Effect.gen(function* () {
 				if (!g.Sha256.equals(root, scope)) {
-					const within = yield* Effect.map(
-						settled(h.den.reviewWithinOf.once({ params: { root, scope }, facts: {} })),
-						one
-					)
+					const within = yield* h.den.reviewWithinOf
+						.once({ params: { root, scope }, facts: {} })
+						.pipe(settled, Effect.map(one))
 					return Option.map(within, (w): ScopeView => ({
 						place: "child",
 						scope,
@@ -1035,21 +982,18 @@ export const reviewLedger = (h: ReviewHandles) => {
 						parent: w.parent
 					}))
 				}
-				const standing = yield* Effect.map(
-					settled(h.den.reviewRootOf.once({ params: { root }, facts: {} })),
-					one
-				)
+				const standing = yield* h.den.reviewRootOf
+					.once({ params: { root }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				if (Option.isNone(standing)) {
 					return Option.none()
 				}
-				const admitted = yield* Effect.map(
-					settled(h.den.reviewAdmittedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
-				const skipped = yield* Effect.map(
-					settled(h.den.reviewSkippedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
+				const admitted = yield* h.den.reviewAdmittedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
+				const skipped = yield* h.den.reviewSkippedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				const admission: Admission = Option.isSome(admitted)
 					? "admitted"
 					: Option.isSome(skipped)
@@ -1082,24 +1026,27 @@ export const reviewLedger = (h: ReviewHandles) => {
 		awaits: ["Delivered"],
 		awaiting: ({ root, step }) =>
 			h.den.reviewAwaitingOf.once({ params: { root, step }, facts: {} }).pipe(settled, any),
-		ready: Effect.map(settled(h.den.reviewReady.once({ params: {}, facts: {} })), (rows) =>
-			Arr.map(rowsOf(rows), (row) => ({ root: row.root, step: row.step }))
+		ready: h.den.reviewReady.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ root: row.root, step: row.step })))
 		),
 		claim: (row) =>
-			Effect.flatMap(
-				settled(
-					h.den.reviewClaim.once({
-						params: { budget: row.budget },
-						facts: {
-							insert: {
-								ReviewClaim: [{ step: row.step, root: row.root, holds: holdsOf(row.seats) }],
-								ReviewEnded: row.lapsed
-							}
+			h.den.reviewClaim
+				.once({
+					params: { budget: row.budget },
+					facts: {
+						insert: {
+							ReviewClaim: [{ step: row.step, root: row.root, holds: holdsOf(row.seats) }],
+							ReviewEnded: row.lapsed
 						}
-					})
+					}
+				})
+				.pipe(
+					settled,
+					Effect.flatMap((outcome) =>
+						Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
+					)
 				),
-				(outcome) => Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
-			),
 		retry: (row) =>
 			settled(
 				h.den.reviewRetry.once({
@@ -1163,14 +1110,14 @@ export const reviewLedger = (h: ReviewHandles) => {
 				})
 			),
 		queueHead: () => Effect.succeedNone,
-		finishedRoots: Effect.map(
-			settled(h.den.reviewFinishedRoots.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => row.scope)
+		finishedRoots: h.den.reviewFinishedRoots.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.reviewRetire.once({ params: { root }, facts: {} })),
-		snapshot: Effect.flatMap(
-			settled(h.den.reviewSnapshot.once({ params: {}, facts: {} })),
-			(rows) =>
+		snapshot: h.den.reviewSnapshot.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.flatMap((rows) =>
 				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof review>> => {
 					const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
 						Option.match(
@@ -1189,11 +1136,14 @@ export const reviewLedger = (h: ReviewHandles) => {
 									}
 								],
 								onNone: () =>
-									Arr.map(
-										Option.toArray(
-											Arr.findFirst(read.withins, (w) => g.Sha256.equals(w.scope, scope))
-										),
-										(w): ScopeView => ({ place: "child", scope, kind: w.kind, parent: w.parent })
+									Arr.findFirst(read.withins, (w) => g.Sha256.equals(w.scope, scope)).pipe(
+										Option.toArray,
+										Arr.map((w): ScopeView => ({
+											place: "child",
+											scope,
+											kind: w.kind,
+											parent: w.parent
+										}))
 									)
 							}
 						)
@@ -1219,6 +1169,7 @@ export const reviewLedger = (h: ReviewHandles) => {
 						awaiting: Arr.map(read.awaiting, (row) => row.step)
 					}
 				})
+			)
 		),
 		changes: Stream.mergeAll(
 			[

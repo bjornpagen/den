@@ -675,11 +675,11 @@ CREATE TABLE "slice_den"."fan_hold" (
   "attempt" "slice"."__domain_azhscbpabj" NOT NULL,
   "at" "slice"."__domain_azhscbpabj" NOT NULL,
   "seat" "slice"."__domain_azhscbpabj" NOT NULL,
-  "__next_holds_qe2ylbyjxu" bigint NOT NULL,
+  "__next_holds_62qp3e5gsh" bigint NOT NULL,
   "__pred_at_xktcobhsti" bigint GENERATED ALWAYS AS (CASE WHEN "at" > 0::bigint THEN "at"::numeric - (1::bigint)::numeric END) STORED,
   CONSTRAINT "__fan_hold_pk_avuqdkljvb" PRIMARY KEY ("resource", "root", "step", "attempt"),
   CONSTRAINT "__fan_hold_key_root_step_attempt_at_vy3k4db54f" UNIQUE NULLS DISTINCT ("root", "step", "attempt", "at"),
-  CONSTRAINT "__fan_hold_key_root_step_attempt_at_next_holds_2jq65xeeeq" UNIQUE NULLS DISTINCT ("root", "step", "attempt", "at", "__next_holds_qe2ylbyjxu"),
+  CONSTRAINT "__fan_hold_key_root_step_attempt_at_next_holds_tqunobacqw" UNIQUE NULLS DISTINCT ("root", "step", "attempt", "at", "__next_holds_62qp3e5gsh"),
   CONSTRAINT "__fan_hold_key_root_step_attempt_pred_at_pr3hqe44bn" UNIQUE NULLS DISTINCT ("root", "step", "attempt", "__pred_at_xktcobhsti")
 );
 
@@ -1026,11 +1026,11 @@ CREATE TABLE "slice_den"."review_hold" (
   "attempt" "slice"."__domain_azhscbpabj" NOT NULL,
   "at" "slice"."__domain_azhscbpabj" NOT NULL,
   "seat" "slice"."__domain_azhscbpabj" NOT NULL,
-  "__next_holds_7j7ynyqmw6" bigint NOT NULL,
+  "__next_holds_hd2pqy6tbd" bigint NOT NULL,
   "__pred_at_xktcobhsti" bigint GENERATED ALWAYS AS (CASE WHEN "at" > 0::bigint THEN "at"::numeric - (1::bigint)::numeric END) STORED,
   CONSTRAINT "__review_hold_pk_uhb6w3fp5v" PRIMARY KEY ("resource", "root", "step", "attempt"),
   CONSTRAINT "__review_hold_key_root_step_attempt_at_6p3v4lr6zi" UNIQUE NULLS DISTINCT ("root", "step", "attempt", "at"),
-  CONSTRAINT "__review_hold_key_root_step_attempt_at_next_holds_yiw42djdl7" UNIQUE NULLS DISTINCT ("root", "step", "attempt", "at", "__next_holds_7j7ynyqmw6"),
+  CONSTRAINT "__review_hold_key_root_step_attempt_at_next_holds_ixjuwjpmbg" UNIQUE NULLS DISTINCT ("root", "step", "attempt", "at", "__next_holds_hd2pqy6tbd"),
   CONSTRAINT "__review_hold_key_root_step_attempt_pred_at_adiit7mrkk" UNIQUE NULLS DISTINCT ("root", "step", "attempt", "__pred_at_xktcobhsti")
 );
 
@@ -1801,10 +1801,10 @@ CREATE TABLE "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" (
   "feed" "slice"."feed" NOT NULL,
   "seq" bigint NOT NULL,
   "n" "slice"."__domain_azhscbpabj" NOT NULL,
-  "__next_items_g6humc2hyk" bigint NOT NULL,
+  "__next_items_5tl7oia6yv" bigint NOT NULL,
   "__pred_at_xktcobhsti" bigint GENERATED ALWAYS AS (CASE WHEN "at" > 0::bigint THEN "at"::numeric - (1::bigint)::numeric END) STORED,
   CONSTRAINT "__chain_page_read_tree_items_pk_fay3dxulye" PRIMARY KEY ("digest", "at"),
-  CONSTRAINT "__chain_page_read_tree_items_key_digest_at_next_s2lhi66osc" UNIQUE NULLS DISTINCT ("digest", "at", "__next_items_g6humc2hyk"),
+  CONSTRAINT "__chain_page_read_tree_items_key_digest_at_next_fzbc5t6qus" UNIQUE NULLS DISTINCT ("digest", "at", "__next_items_5tl7oia6yv"),
   CONSTRAINT "__chain_page_read_tree_items_key_digest_pred_at_ipnjzk4wne" UNIQUE NULLS DISTINCT ("digest", "__pred_at_xktcobhsti")
 );
 
@@ -2321,6 +2321,15 @@ REVOKE ALL ON TABLE "slice"."__live_secret" FROM PUBLIC;
 
 ALTER TABLE "slice"."passage" REPLICA IDENTITY FULL;
 
+CREATE TABLE "slice"."__sessions" (
+  "__pid" integer NOT NULL,
+  "__started" bigint NOT NULL,
+  "__secret" "pg_catalog"."uuid" NOT NULL,
+  CONSTRAINT "__sessions_pk" PRIMARY KEY ("__pid")
+);
+
+REVOKE ALL ON TABLE "slice"."__sessions" FROM PUBLIC;
+
 CREATE TABLE "slice_den"."__head_assign_claim_attempt_h744pvqs3v" (
   "root" "slice"."__sha256" NOT NULL,
   "step" "slice"."__sha256" NOT NULL,
@@ -2524,12 +2533,12 @@ ALTER TABLE "slice_den"."clock_skipped"
   ADD CONSTRAINT "__clock_skipped_fk_scope_oi3a3bn4yj" FOREIGN KEY ("scope") REFERENCES "slice_den"."clock_root" ("root") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE "slice_den"."fan_claim"
-  ADD CONSTRAINT "__fan_claim_fk_root_step_attempt_pred_holds_pred_7lusubqoow" FOREIGN KEY ("root", "step", "attempt", "__pred_holds_lq7itfruzz", "__pred_holds_lq7itfruzz") REFERENCES "slice_den"."fan_hold" ("root", "step", "attempt", "at", "__next_holds_qe2ylbyjxu") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED,
+  ADD CONSTRAINT "__fan_claim_fk_root_step_attempt_pred_holds_pred_32qdc2urld" FOREIGN KEY ("root", "step", "attempt", "__pred_holds_lq7itfruzz", "__pred_holds_lq7itfruzz") REFERENCES "slice_den"."fan_hold" ("root", "step", "attempt", "at", "__next_holds_62qp3e5gsh") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED,
   ADD CONSTRAINT "__fan_claim_fk_root_step_pred_attempt_thlj3gkwmg" FOREIGN KEY ("__root_yewsvvtcyz", "step", "__pred_attempt_oey4tm5xyl") REFERENCES "slice_den"."fan_ended" ("root", "step", "attempt") MATCH SIMPLE;
 
 ALTER TABLE "slice_den"."fan_exclusive" ADD CONSTRAINT "__fan_exclusive_fk_kind_key_pred_turn_dyvewabv75" FOREIGN KEY ("kind", "key", "__pred_turn_qryngij6c4") REFERENCES "slice_den"."fan_released" ("kind", "key", "turn") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
-ALTER TABLE "slice_den"."fan_hold" ADD CONSTRAINT "__fan_hold_fk_root_step_attempt_pred_at_at_h5rmevrkns" FOREIGN KEY ("root", "step", "attempt", "__pred_at_xktcobhsti", "at") REFERENCES "slice_den"."fan_hold" ("root", "step", "attempt", "at", "__next_holds_qe2ylbyjxu") MATCH SIMPLE;
+ALTER TABLE "slice_den"."fan_hold" ADD CONSTRAINT "__fan_hold_fk_root_step_attempt_pred_at_at_fgjqjcfapp" FOREIGN KEY ("root", "step", "attempt", "__pred_at_xktcobhsti", "at") REFERENCES "slice_den"."fan_hold" ("root", "step", "attempt", "at", "__next_holds_62qp3e5gsh") MATCH SIMPLE;
 
 ALTER TABLE "slice_den"."fan_paused" ADD CONSTRAINT "__fan_paused_fk_target_pred_turn_flvtnhgqoq" FOREIGN KEY ("target", "__pred_turn_qryngij6c4") REFERENCES "slice_den"."fan_resumed" ("target", "turn") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
@@ -2560,10 +2569,10 @@ ALTER TABLE "slice_den"."retry_skipped"
   ADD CONSTRAINT "__retry_skipped_fk_scope_my57tu4oty" FOREIGN KEY ("scope") REFERENCES "slice_den"."retry_root" ("root") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE "slice_den"."review_claim"
-  ADD CONSTRAINT "__review_claim_fk_root_step_attempt_pred_holds_pred_m435qghyae" FOREIGN KEY ("root", "step", "attempt", "__pred_holds_lq7itfruzz", "__pred_holds_lq7itfruzz") REFERENCES "slice_den"."review_hold" ("root", "step", "attempt", "at", "__next_holds_7j7ynyqmw6") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED,
+  ADD CONSTRAINT "__review_claim_fk_root_step_attempt_pred_holds_pred_ogrssb3myq" FOREIGN KEY ("root", "step", "attempt", "__pred_holds_lq7itfruzz", "__pred_holds_lq7itfruzz") REFERENCES "slice_den"."review_hold" ("root", "step", "attempt", "at", "__next_holds_hd2pqy6tbd") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED,
   ADD CONSTRAINT "__review_claim_fk_root_step_pred_attempt_77xjl3onsd" FOREIGN KEY ("__root_yewsvvtcyz", "step", "__pred_attempt_oey4tm5xyl") REFERENCES "slice_den"."review_ended" ("root", "step", "attempt") MATCH SIMPLE;
 
-ALTER TABLE "slice_den"."review_hold" ADD CONSTRAINT "__review_hold_fk_root_step_attempt_pred_at_at_w5cftoczlu" FOREIGN KEY ("root", "step", "attempt", "__pred_at_xktcobhsti", "at") REFERENCES "slice_den"."review_hold" ("root", "step", "attempt", "at", "__next_holds_7j7ynyqmw6") MATCH SIMPLE;
+ALTER TABLE "slice_den"."review_hold" ADD CONSTRAINT "__review_hold_fk_root_step_attempt_pred_at_at_celzxhtvtr" FOREIGN KEY ("root", "step", "attempt", "__pred_at_xktcobhsti", "at") REFERENCES "slice_den"."review_hold" ("root", "step", "attempt", "at", "__next_holds_hd2pqy6tbd") MATCH SIMPLE;
 
 ALTER TABLE "slice_den"."review_paused" ADD CONSTRAINT "__review_paused_fk_target_pred_turn_rig5fmgcvc" FOREIGN KEY ("target", "__pred_turn_qryngij6c4") REFERENCES "slice_den"."review_resumed" ("target", "turn") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
@@ -2639,9 +2648,9 @@ ALTER TABLE "slice_den"."__chain_page_read_tree_items_first_noxho2nj7m" ADD CONS
 
 ALTER TABLE "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"
   ADD CONSTRAINT "__chain_page_read_tree_items_fk_digest_myuh5xjhli" FOREIGN KEY ("digest") REFERENCES "slice_den"."__chain_page_read_tree_nd6esoa3d3" ("__digest_7nxtpg25rz") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED,
-  ADD CONSTRAINT "__chain_page_read_tree_items_fk_digest_pred_at_at_p2a7xfb6g7" FOREIGN KEY ("digest", "__pred_at_xktcobhsti", "at") REFERENCES "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at", "__next_items_g6humc2hyk") MATCH SIMPLE;
+  ADD CONSTRAINT "__chain_page_read_tree_items_fk_digest_pred_at_at_ezqrnfzxva" FOREIGN KEY ("digest", "__pred_at_xktcobhsti", "at") REFERENCES "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at", "__next_items_5tl7oia6yv") MATCH SIMPLE;
 
-ALTER TABLE "slice_den"."__chain_page_read_tree_nd6esoa3d3" ADD CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_evgz7sp4yb" FOREIGN KEY ("digest", "__pred_items_3qltx5cx27", "__pred_items_3qltx5cx27") REFERENCES "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at", "__next_items_g6humc2hyk") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
+ALTER TABLE "slice_den"."__chain_page_read_tree_nd6esoa3d3" ADD CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_te532yfbhd" FOREIGN KEY ("digest", "__pred_items_3qltx5cx27", "__pred_items_3qltx5cx27") REFERENCES "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" ("digest", "at", "__next_items_5tl7oia6yv") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE "slice_den"."__chain_page_read_weights_fcely5x3ye" ADD CONSTRAINT "__chain_page_read_weights_fk_digest_73zfvhpwus" FOREIGN KEY ("digest") REFERENCES "slice_den"."__chain_page_read_weights_as4vhffas4" ("digest") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
@@ -3627,7 +3636,7 @@ COMMENT ON COLUMN "slice_den"."fan_claim"."__pred_holds_lq7itfruzz" IS 'pred(hol
 
 COMMENT ON COLUMN "slice_den"."fan_exclusive"."__pred_turn_qryngij6c4" IS 'pred(turn)';
 
-COMMENT ON COLUMN "slice_den"."fan_hold"."__next_holds_qe2ylbyjxu" IS 'the successor of the family FanClaim.holds';
+COMMENT ON COLUMN "slice_den"."fan_hold"."__next_holds_62qp3e5gsh" IS 'the successor of the family FanClaim.holds';
 
 COMMENT ON COLUMN "slice_den"."fan_hold"."__pred_at_xktcobhsti" IS 'pred(at)';
 
@@ -3645,7 +3654,7 @@ COMMENT ON COLUMN "slice_den"."review_claim"."__pred_attempt_oey4tm5xyl" IS 'pre
 
 COMMENT ON COLUMN "slice_den"."review_claim"."__pred_holds_lq7itfruzz" IS 'pred(holds)';
 
-COMMENT ON COLUMN "slice_den"."review_hold"."__next_holds_7j7ynyqmw6" IS 'the successor of the family ReviewClaim.holds';
+COMMENT ON COLUMN "slice_den"."review_hold"."__next_holds_hd2pqy6tbd" IS 'the successor of the family ReviewClaim.holds';
 
 COMMENT ON COLUMN "slice_den"."review_hold"."__pred_at_xktcobhsti" IS 'pred(at)';
 
@@ -3695,7 +3704,7 @@ COMMENT ON COLUMN "slice_den"."__chain_chain_run_input_bmdsmqbrk2"."__tag_kind_c
 
 COMMENT ON COLUMN "slice_den"."__chain_ordered_input_tlj4ihbubo"."__tag_kind_ordered_ms3hwzrkhl" IS 'tag ChainRoot.kind = Ordered';
 
-COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"."__next_items_g6humc2hyk" IS 'the successor of the family ChainPageReadTreeRow.items';
+COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"."__next_items_5tl7oia6yv" IS 'the successor of the family ChainPageReadTreeRow.items';
 
 COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_items_57d6r2rrdd"."__pred_at_xktcobhsti" IS 'pred(at)';
 
@@ -3735,15 +3744,15 @@ COMMENT ON COLUMN "slice_den"."__sync_sync_run_input_qo4lf3kyiy"."__tag_kind_syn
 
 COMMENT ON COLUMN "slice_den"."__writeback_writeback_input_zalrrn5ggs"."__tag_kind_writeback_7zc6o24iqm" IS 'tag WritebackRoot.kind = Writeback';
 
-COMMENT ON CONSTRAINT "__fan_hold_key_root_step_attempt_at_next_holds_2jq65xeeeq" ON "slice_den"."fan_hold" IS 'key FanHold(root, step, attempt, at, the successor of the family FanClaim.holds)';
+COMMENT ON CONSTRAINT "__fan_hold_key_root_step_attempt_at_next_holds_tqunobacqw" ON "slice_den"."fan_hold" IS 'key FanHold(root, step, attempt, at, the successor of the family FanClaim.holds)';
 
 COMMENT ON CONSTRAINT "__fan_hold_key_root_step_attempt_pred_at_pr3hqe44bn" ON "slice_den"."fan_hold" IS 'key FanHold(root, step, attempt, pred(at))';
 
-COMMENT ON CONSTRAINT "__review_hold_key_root_step_attempt_at_next_holds_yiw42djdl7" ON "slice_den"."review_hold" IS 'key ReviewHold(root, step, attempt, at, the successor of the family ReviewClaim.holds)';
+COMMENT ON CONSTRAINT "__review_hold_key_root_step_attempt_at_next_holds_ixjuwjpmbg" ON "slice_den"."review_hold" IS 'key ReviewHold(root, step, attempt, at, the successor of the family ReviewClaim.holds)';
 
 COMMENT ON CONSTRAINT "__review_hold_key_root_step_attempt_pred_at_adiit7mrkk" ON "slice_den"."review_hold" IS 'key ReviewHold(root, step, attempt, pred(at))';
 
-COMMENT ON CONSTRAINT "__chain_page_read_tree_items_key_digest_at_next_s2lhi66osc" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'key ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
+COMMENT ON CONSTRAINT "__chain_page_read_tree_items_key_digest_at_next_fzbc5t6qus" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'key ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
 
 COMMENT ON CONSTRAINT "__chain_page_read_tree_items_key_digest_pred_at_ipnjzk4wne" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'key ChainPageReadTreeItems(digest, pred(at))';
 
@@ -3791,13 +3800,13 @@ COMMENT ON CONSTRAINT "__clock_skipped_fk_by_nuxpfr6rlt" ON "slice_den"."clock_s
 
 COMMENT ON CONSTRAINT "__clock_skipped_fk_scope_oi3a3bn4yj" ON "slice_den"."clock_skipped" IS 'foreign key ClockSkipped(scope) to ClockRoot(root)';
 
-COMMENT ON CONSTRAINT "__fan_claim_fk_root_step_attempt_pred_holds_pred_7lusubqoow" ON "slice_den"."fan_claim" IS 'foreign key FanClaim(root, step, attempt, pred(holds), pred(holds)) to FanHold(root, step, attempt, at, the successor of the family FanClaim.holds)';
+COMMENT ON CONSTRAINT "__fan_claim_fk_root_step_attempt_pred_holds_pred_32qdc2urld" ON "slice_den"."fan_claim" IS 'foreign key FanClaim(root, step, attempt, pred(holds), pred(holds)) to FanHold(root, step, attempt, at, the successor of the family FanClaim.holds)';
 
 COMMENT ON CONSTRAINT "__fan_claim_fk_root_step_pred_attempt_thlj3gkwmg" ON "slice_den"."fan_claim" IS 'foreign key FanClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to FanEnded(root, step, attempt)';
 
 COMMENT ON CONSTRAINT "__fan_exclusive_fk_kind_key_pred_turn_dyvewabv75" ON "slice_den"."fan_exclusive" IS 'foreign key FanExclusive(kind, key, pred(turn)) to FanReleased(kind, key, turn)';
 
-COMMENT ON CONSTRAINT "__fan_hold_fk_root_step_attempt_pred_at_at_h5rmevrkns" ON "slice_den"."fan_hold" IS 'foreign key FanHold(root, step, attempt, pred(at), at) to FanHold(root, step, attempt, at, the successor of the family FanClaim.holds)';
+COMMENT ON CONSTRAINT "__fan_hold_fk_root_step_attempt_pred_at_at_fgjqjcfapp" ON "slice_den"."fan_hold" IS 'foreign key FanHold(root, step, attempt, pred(at), at) to FanHold(root, step, attempt, at, the successor of the family FanClaim.holds)';
 
 COMMENT ON CONSTRAINT "__fan_paused_fk_target_pred_turn_flvtnhgqoq" ON "slice_den"."fan_paused" IS 'foreign key FanPaused(target, pred(turn)) to FanResumed(target, turn)';
 
@@ -3827,11 +3836,11 @@ COMMENT ON CONSTRAINT "__retry_skipped_fk_by_jf24rn5sep" ON "slice_den"."retry_s
 
 COMMENT ON CONSTRAINT "__retry_skipped_fk_scope_my57tu4oty" ON "slice_den"."retry_skipped" IS 'foreign key RetrySkipped(scope) to RetryRoot(root)';
 
-COMMENT ON CONSTRAINT "__review_claim_fk_root_step_attempt_pred_holds_pred_m435qghyae" ON "slice_den"."review_claim" IS 'foreign key ReviewClaim(root, step, attempt, pred(holds), pred(holds)) to ReviewHold(root, step, attempt, at, the successor of the family ReviewClaim.holds)';
+COMMENT ON CONSTRAINT "__review_claim_fk_root_step_attempt_pred_holds_pred_ogrssb3myq" ON "slice_den"."review_claim" IS 'foreign key ReviewClaim(root, step, attempt, pred(holds), pred(holds)) to ReviewHold(root, step, attempt, at, the successor of the family ReviewClaim.holds)';
 
 COMMENT ON CONSTRAINT "__review_claim_fk_root_step_pred_attempt_77xjl3onsd" ON "slice_den"."review_claim" IS 'foreign key ReviewClaim(root where Logic.ge(attempt, 1n), step, pred(attempt)) to ReviewEnded(root, step, attempt)';
 
-COMMENT ON CONSTRAINT "__review_hold_fk_root_step_attempt_pred_at_at_w5cftoczlu" ON "slice_den"."review_hold" IS 'foreign key ReviewHold(root, step, attempt, pred(at), at) to ReviewHold(root, step, attempt, at, the successor of the family ReviewClaim.holds)';
+COMMENT ON CONSTRAINT "__review_hold_fk_root_step_attempt_pred_at_at_celzxhtvtr" ON "slice_den"."review_hold" IS 'foreign key ReviewHold(root, step, attempt, pred(at), at) to ReviewHold(root, step, attempt, at, the successor of the family ReviewClaim.holds)';
 
 COMMENT ON CONSTRAINT "__review_paused_fk_target_pred_turn_rig5fmgcvc" ON "slice_den"."review_paused" IS 'foreign key ReviewPaused(target, pred(turn)) to ReviewResumed(target, turn)';
 
@@ -3907,9 +3916,9 @@ COMMENT ON CONSTRAINT "__chain_page_read_tree_first_fk_digest_at_mxnolu45np" ON 
 
 COMMENT ON CONSTRAINT "__chain_page_read_tree_items_fk_digest_myuh5xjhli" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'foreign key ChainPageReadTreeItems(digest) to ChainPageReadTreeRow(digest where Logic.gt(items, 0n))';
 
-COMMENT ON CONSTRAINT "__chain_page_read_tree_items_fk_digest_pred_at_at_p2a7xfb6g7" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'foreign key ChainPageReadTreeItems(digest, pred(at), at) to ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
+COMMENT ON CONSTRAINT "__chain_page_read_tree_items_fk_digest_pred_at_at_ezqrnfzxva" ON "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" IS 'foreign key ChainPageReadTreeItems(digest, pred(at), at) to ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
 
-COMMENT ON CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_evgz7sp4yb" ON "slice_den"."__chain_page_read_tree_nd6esoa3d3" IS 'foreign key ChainPageReadTreeRow(digest, pred(items), pred(items)) to ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
+COMMENT ON CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_te532yfbhd" ON "slice_den"."__chain_page_read_tree_nd6esoa3d3" IS 'foreign key ChainPageReadTreeRow(digest, pred(items), pred(items)) to ChainPageReadTreeItems(digest, at, the successor of the family ChainPageReadTreeRow.items)';
 
 COMMENT ON CONSTRAINT "__chain_page_read_weights_fk_digest_73zfvhpwus" ON "slice_den"."__chain_page_read_weights_fcely5x3ye" IS 'foreign key ChainPageReadWeights(digest) to ChainPageReadWeightsRow(digest)';
 

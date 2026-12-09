@@ -116,9 +116,9 @@ interface Grown extends SpawnRows<(typeof ClockKind)["handles"][number]> {
 const pausableOf = (
 	target: string
 ): Effect.Effect<(typeof ClockPausable)["handles"][number], UnknownPauseTarget> =>
-	Effect.mapError(
-		Effect.fromOption(Arr.findFirst(ClockPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: clockRostered, target })
+	Arr.findFirst(ClockPausable.handles, (handle) => handle === target).pipe(
+		Effect.fromOption,
+		Effect.mapError(() => new UnknownPauseTarget({ flow: clockRostered, target }))
 	)
 
 /** The ledger of the flow Clock over its handles, with the requests of the roots den requests. */
@@ -210,18 +210,16 @@ export const clockLedger = (h: ClockHandles) => {
 		)
 	const readClockChimeInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.clockReadClockChimeInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.clockReadClockChimeInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ hour: found.hour, bell: found.bell }))
 		})
 	const readClockCloseInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.clockReadClockCloseInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.clockReadClockCloseInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({
 				sitting: found.sitting,
 				deadline: Brand.nominal<bigint & Brand.Brand<"DenInstant">>()(found.deadline)
@@ -229,18 +227,16 @@ export const clockLedger = (h: ClockHandles) => {
 		})
 	const readClockHourlyInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.clockReadClockHourlyInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.clockReadClockHourlyInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ hour: found.hour, bell: found.bell }))
 		})
 	const readClockSittingInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.clockReadClockSittingInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.clockReadClockSittingInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({
 				sitting: found.sitting,
 				deadline: Brand.nominal<bigint & Brand.Brand<"DenInstant">>()(found.deadline)
@@ -248,26 +244,22 @@ export const clockLedger = (h: ClockHandles) => {
 		})
 	const pauseChains: PauseChains<(typeof ClockPausable)["handles"][number]> = {
 		flow: clockRostered,
-		turns: Effect.map(
-			settled(h.coordinator.clockPauseTurns.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		turns: h.coordinator.clockPauseTurns.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: Effect.map(
-			settled(h.coordinator.clockPausedAll.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		live: h.coordinator.clockPausedAll.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
 		pause: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.clockPause.once({ params: {}, facts: { insert: { ClockPaused: [row] } } })
-				)
-			),
+			h.coordinator.clockPause
+				.once({ params: {}, facts: { insert: { ClockPaused: [row] } } })
+				.pipe(settled, Effect.asVoid),
 		resume: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.clockResume.once({ params: {}, facts: { insert: { ClockResumed: [row] } } })
-				)
-			)
+			h.coordinator.clockResume
+				.once({ params: {}, facts: { insert: { ClockResumed: [row] } } })
+				.pipe(settled, Effect.asVoid)
 	}
 	const coordination: Ledger<never, typeof clockRostered>["coordination"] = {
 		seatTurn: () => Effect.succeedNone,
@@ -318,31 +310,29 @@ export const clockLedger = (h: ClockHandles) => {
 									deadline: mintInstant(input.deadline)
 								}
 							],
-							clockSittingClockRequestedWith: Option.toArray(
-								Option.map(
-									codecTextsOf([
-										...pipe(
-											[
-												{
-													scope: scope,
-													root: scope,
-													sitting: input.sitting,
-													deadline: mintInstant(input.deadline)
-												}
-											],
-											Arr.flatMap((row) => [
-												Result.succeed("ClockSittingInput"),
-												clockSittingInputTexts.sitting(row.sitting),
-												clockSittingInputTexts.deadline(row.deadline)
-											])
-										)
-									]),
-									(texts) => ({
-										root: scope,
-										fingerprint: clockSittingHeading,
-										input: inputDigest("Clock", "Sitting", texts)
-									})
+							clockSittingClockRequestedWith: codecTextsOf([
+								...pipe(
+									[
+										{
+											scope: scope,
+											root: scope,
+											sitting: input.sitting,
+											deadline: mintInstant(input.deadline)
+										}
+									],
+									Arr.flatMap((row) => [
+										Result.succeed("ClockSittingInput"),
+										clockSittingInputTexts.sitting(row.sitting),
+										clockSittingInputTexts.deadline(row.deadline)
+									])
 								)
+							]).pipe(
+								Option.map((texts) => ({
+									root: scope,
+									fingerprint: clockSittingHeading,
+									input: inputDigest("Clock", "Sitting", texts)
+								})),
+								Option.toArray
 							)
 						},
 						facts: {}
@@ -446,10 +436,9 @@ export const clockLedger = (h: ClockHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.clockStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.clockStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -500,10 +489,9 @@ export const clockLedger = (h: ClockHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.clockStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.clockStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -640,23 +628,21 @@ export const clockLedger = (h: ClockHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof clock>, typeof clockRostered> = {
 		flow: clockRostered,
-		now: Effect.flatMap(settled(h.den.clockNow.once({ params: {}, facts: {} })), readingOf),
+		now: h.den.clockNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
-			Effect.flatMap(
-				settled(
-					h.den.clockReading.once({
-						params: { "serving.environment": mintEnvironment(environment) },
-						facts: {}
-					})
-				),
-				(rows) =>
-					Effect.flatMap(only(rows), (row) =>
-						Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+			h.den.clockReading
+				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
+				.pipe(
+					settled,
+					Effect.flatMap((rows) =>
+						Effect.flatMap(only(rows), (row) =>
+							Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+						)
 					)
-			),
+				),
 		promote: (host, over) =>
-			Effect.asVoid(
-				Option.match(over, {
+			over.pipe(
+				Option.match({
 					onNone: () =>
 						settled(
 							h.coordinator.clockPromoteFirst.once({
@@ -678,67 +664,63 @@ export const clockLedger = (h: ClockHandles) => {
 								facts: {}
 							})
 						)
-				})
+				}),
+				Effect.asVoid
 			),
-		authenticated: Effect.asVoid(
-			settled(h.commits.clockAuthenticated.once({ params: {}, facts: {} }))
-		),
+		authenticated: h.commits.clockAuthenticated
+			.once({ params: {}, facts: {} })
+			.pipe(settled, Effect.asVoid),
 		holds: Effect.succeed([]),
 		stepOf: (at) =>
-			Effect.map(
-				settled(h.den.clockStepOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) =>
+			h.den.clockStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) =>
 					Option.map(one(rows), (row) => ({
 						runner: runners[row.kind],
 						scope: row.scope,
 						due: row.due
 					}))
+				)
 			),
 		resultOf: (at) =>
-			Effect.map(
-				settled(h.den.clockResultOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.outcome)
+			h.den.clockResultOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.outcome))
 			),
 		heldOf: (at) =>
-			Effect.map(
-				settled(h.den.clockHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.attempt)
+			h.den.clockHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.attempt))
 			),
 		claimsOf: (at) =>
-			Effect.map(
-				settled(h.den.clockClaimsOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.clockClaimsOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		retriesOf: (at) =>
-			Effect.map(
-				settled(h.den.clockRetriesOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.clockRetriesOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		fencedOf: (at) =>
-			Effect.map(
-				settled(h.den.clockFencedOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.clockFencedOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		scopeOf: ({ root, scope }) =>
 			Effect.gen(function* () {
 				if (!g.Sha256.equals(root, scope)) {
 					return Option.none()
 				}
-				const standing = yield* Effect.map(
-					settled(h.den.clockRootOf.once({ params: { root }, facts: {} })),
-					one
-				)
+				const standing = yield* h.den.clockRootOf
+					.once({ params: { root }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				if (Option.isNone(standing)) {
 					return Option.none()
 				}
-				const admitted = yield* Effect.map(
-					settled(h.den.clockAdmittedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
-				const skipped = yield* Effect.map(
-					settled(h.den.clockSkippedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
+				const admitted = yield* h.den.clockAdmittedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
+				const skipped = yield* h.den.clockSkippedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				const admission: Admission = Option.isSome(admitted)
 					? "admitted"
 					: Option.isSome(skipped)
@@ -764,17 +746,19 @@ export const clockLedger = (h: ClockHandles) => {
 		awaiting: () => Effect.succeed(false),
 		ready: Effect.succeed([]),
 		claim: (row) =>
-			Effect.flatMap(
-				settled(
-					h.den.clockClaim.once({
-						params: { budget: row.budget },
-						facts: {
-							insert: { ClockClaim: [{ step: row.step, root: row.root }], ClockEnded: row.lapsed }
-						}
-					})
+			h.den.clockClaim
+				.once({
+					params: { budget: row.budget },
+					facts: {
+						insert: { ClockClaim: [{ step: row.step, root: row.root }], ClockEnded: row.lapsed }
+					}
+				})
+				.pipe(
+					settled,
+					Effect.flatMap((outcome) =>
+						Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
+					)
 				),
-				(outcome) => Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
-			),
 		retry: (row) =>
 			settled(
 				h.den.clockRetry.once({
@@ -838,54 +822,57 @@ export const clockLedger = (h: ClockHandles) => {
 				})
 			),
 		queueHead: () => Effect.succeedNone,
-		finishedRoots: Effect.map(
-			settled(h.den.clockFinishedRoots.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => row.scope)
+		finishedRoots: h.den.clockFinishedRoots.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.clockRetire.once({ params: { root }, facts: {} })),
-		snapshot: Effect.flatMap(settled(h.den.clockSnapshot.once({ params: {}, facts: {} })), (rows) =>
-			Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof clock>> => {
-				const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
-					Option.match(
-						Arr.findFirst(read.roots, (o) => g.Sha256.equals(o.scope, scope)),
-						{
-							onSome: (o): ReadonlyArray<ScopeView> => [
-								{
-									place: "root",
-									scope,
-									kind: o.kind,
-									key: o.key,
-									at: o.at,
-									admission,
-									exclusive: Option.none(),
-									runner: roots[o.kind]
-								}
-							],
-							onNone: (): ReadonlyArray<ScopeView> => []
-						}
-					)
-				return {
-					steps: Arr.map(read.steps, (s) => ({
-						step: s.step,
-						root: s.root,
-						runner: runners[s.kind],
-						scope: s.scope,
-						due: s.due
-					})),
-					claims: read.claims,
-					retries: read.retries,
-					fenced: read.fenced,
-					scopes: [
-						...Arr.flatMap(read.requested, (s) => view(s.scope, "requested")),
-						...Arr.flatMap(read.running, (s) => view(s.scope, "admitted"))
-					],
-					holds: [],
-					exclusives: [],
-					paused: Arr.map(read.paused, (row) => row.target),
-					busy: [],
-					awaiting: []
-				}
-			})
+		snapshot: h.den.clockSnapshot.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.flatMap((rows) =>
+				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof clock>> => {
+					const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
+						Option.match(
+							Arr.findFirst(read.roots, (o) => g.Sha256.equals(o.scope, scope)),
+							{
+								onSome: (o): ReadonlyArray<ScopeView> => [
+									{
+										place: "root",
+										scope,
+										kind: o.kind,
+										key: o.key,
+										at: o.at,
+										admission,
+										exclusive: Option.none(),
+										runner: roots[o.kind]
+									}
+								],
+								onNone: (): ReadonlyArray<ScopeView> => []
+							}
+						)
+					return {
+						steps: Arr.map(read.steps, (s) => ({
+							step: s.step,
+							root: s.root,
+							runner: runners[s.kind],
+							scope: s.scope,
+							due: s.due
+						})),
+						claims: read.claims,
+						retries: read.retries,
+						fenced: read.fenced,
+						scopes: [
+							...Arr.flatMap(read.requested, (s) => view(s.scope, "requested")),
+							...Arr.flatMap(read.running, (s) => view(s.scope, "admitted"))
+						],
+						holds: [],
+						exclusives: [],
+						paused: Arr.map(read.paused, (row) => row.target),
+						busy: [],
+						awaiting: []
+					}
+				})
+			)
 		),
 		changes: Stream.mergeAll(
 			[

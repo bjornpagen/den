@@ -1561,7 +1561,10 @@ export const lower = (flow: AnyFlow): Lowered => {
 	 * declared statistics, its dependencies), and each row's own containment in its root's record follows, through its
 	 * holder's.
 	 */
-	const held = Arr.map(Option.toArray(seats), (st) => st.hold)
+	const held = seats.pipe(
+		Option.toArray,
+		Arr.map((st) => st.hold)
+	)
 	const bodies = new Set(
 		Arr.filter(
 			Arr.map(relations, (r) => r.name),
@@ -1612,9 +1615,9 @@ export const lower = (flow: AnyFlow): Lowered => {
 		body: RelationIR
 	): Option.Option<{ readonly field: string; readonly identity: Identity }> =>
 		Arr.findFirst(body.fields, (f) =>
-			Option.filter(
-				Option.map(identityOf(f.type), (identity) => ({ field: f.name, identity })),
-				(owner) => holders[owner.identity] !== body.name
+			identityOf(f.type).pipe(
+				Option.map((identity) => ({ field: f.name, identity })),
+				Option.filter((owner) => holders[owner.identity] !== body.name)
 			)
 		)
 	/** A body's containment in its owner's holder by its root and its owner, or Scope's in its root's record by its root. */

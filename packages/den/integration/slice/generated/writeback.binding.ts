@@ -111,9 +111,9 @@ interface Grown extends SpawnRows<(typeof WritebackKind)["handles"][number]> {
 const pausableOf = (
 	target: string
 ): Effect.Effect<(typeof WritebackPausable)["handles"][number], UnknownPauseTarget> =>
-	Effect.mapError(
-		Effect.fromOption(Arr.findFirst(WritebackPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: writebackRostered, target })
+	Arr.findFirst(WritebackPausable.handles, (handle) => handle === target).pipe(
+		Effect.fromOption,
+		Effect.mapError(() => new UnknownPauseTarget({ flow: writebackRostered, target }))
 	)
 
 /** The ledger of the flow Writeback over its handles, with the requests of the roots den requests. */
@@ -172,52 +172,36 @@ export const writebackLedger = (h: WritebackHandles) => {
 		)
 	const readWritebackDeliverInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(
-					h.den.writebackReadWritebackDeliverInput.once({ params: { root, step }, facts: {} })
-				),
-				one
-			)
+			const row = yield* h.den.writebackReadWritebackDeliverInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ attempt: found.attempt }))
 		})
 	const readWritebackWritebackInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(
-					h.den.writebackReadWritebackWritebackInput.once({ params: { root, scope }, facts: {} })
-				),
-				one
-			)
+			const row = yield* h.den.writebackReadWritebackWritebackInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ attempt: found.attempt }))
 		})
 	const pauseChains: PauseChains<(typeof WritebackPausable)["handles"][number]> = {
 		flow: writebackRostered,
-		turns: Effect.map(
-			settled(h.coordinator.writebackPauseTurns.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		turns: h.coordinator.writebackPauseTurns.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: Effect.map(
-			settled(h.coordinator.writebackPausedAll.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		live: h.coordinator.writebackPausedAll.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
 		pause: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.writebackPause.once({
-						params: {},
-						facts: { insert: { WritebackPaused: [row] } }
-					})
-				)
-			),
+			h.coordinator.writebackPause
+				.once({ params: {}, facts: { insert: { WritebackPaused: [row] } } })
+				.pipe(settled, Effect.asVoid),
 		resume: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.writebackResume.once({
-						params: {},
-						facts: { insert: { WritebackResumed: [row] } }
-					})
-				)
-			)
+			h.coordinator.writebackResume
+				.once({ params: {}, facts: { insert: { WritebackResumed: [row] } } })
+				.pipe(settled, Effect.asVoid)
 	}
 	const coordination: Ledger<never, typeof writebackRostered>["coordination"] = {
 		seatTurn: () => Effect.succeedNone,
@@ -241,23 +225,21 @@ export const writebackLedger = (h: WritebackHandles) => {
 							writebackWritebackWritebackWritebackInput: [
 								{ scope: scope, root: scope, attempt: input.attempt }
 							],
-							writebackWritebackWritebackRequestedWith: Option.toArray(
-								Option.map(
-									codecTextsOf([
-										...pipe(
-											[{ scope: scope, root: scope, attempt: input.attempt }],
-											Arr.flatMap((row) => [
-												Result.succeed("WritebackWritebackInput"),
-												writebackWritebackInputTexts.attempt(row.attempt)
-											])
-										)
-									]),
-									(texts) => ({
-										root: scope,
-										fingerprint: writebackWritebackHeading,
-										input: inputDigest("Writeback", "Writeback", texts)
-									})
+							writebackWritebackWritebackRequestedWith: codecTextsOf([
+								...pipe(
+									[{ scope: scope, root: scope, attempt: input.attempt }],
+									Arr.flatMap((row) => [
+										Result.succeed("WritebackWritebackInput"),
+										writebackWritebackInputTexts.attempt(row.attempt)
+									])
 								)
+							]).pipe(
+								Option.map((texts) => ({
+									root: scope,
+									fingerprint: writebackWritebackHeading,
+									input: inputDigest("Writeback", "Writeback", texts)
+								})),
+								Option.toArray
 							)
 						},
 						facts: {}
@@ -320,10 +302,9 @@ export const writebackLedger = (h: WritebackHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.writebackStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.writebackStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -413,23 +394,23 @@ export const writebackLedger = (h: WritebackHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof writeback>, typeof writebackRostered> = {
 		flow: writebackRostered,
-		now: Effect.flatMap(settled(h.den.writebackNow.once({ params: {}, facts: {} })), readingOf),
+		now: h.den.writebackNow
+			.once({ params: {}, facts: {} })
+			.pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
-			Effect.flatMap(
-				settled(
-					h.den.writebackReading.once({
-						params: { "serving.environment": mintEnvironment(environment) },
-						facts: {}
-					})
-				),
-				(rows) =>
-					Effect.flatMap(only(rows), (row) =>
-						Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+			h.den.writebackReading
+				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
+				.pipe(
+					settled,
+					Effect.flatMap((rows) =>
+						Effect.flatMap(only(rows), (row) =>
+							Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+						)
 					)
-			),
+				),
 		promote: (host, over) =>
-			Effect.asVoid(
-				Option.match(over, {
+			over.pipe(
+				Option.match({
 					onNone: () =>
 						settled(
 							h.coordinator.writebackPromoteFirst.once({
@@ -451,79 +432,63 @@ export const writebackLedger = (h: WritebackHandles) => {
 								facts: {}
 							})
 						)
-				})
+				}),
+				Effect.asVoid
 			),
-		authenticated: Effect.asVoid(
-			settled(h.commits.writebackAuthenticated.once({ params: {}, facts: {} }))
-		),
+		authenticated: h.commits.writebackAuthenticated
+			.once({ params: {}, facts: {} })
+			.pipe(settled, Effect.asVoid),
 		holds: Effect.succeed([]),
 		stepOf: (at) =>
-			Effect.map(
-				settled(
-					h.den.writebackStepOf.once({ params: { root: at.root, step: at.step }, facts: {} })
-				),
-				(rows) =>
+			h.den.writebackStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) =>
 					Option.map(one(rows), (row) => ({
 						runner: runners[row.kind],
 						scope: row.scope,
 						due: row.due
 					}))
+				)
 			),
 		resultOf: (at) =>
-			Effect.map(
-				settled(
-					h.den.writebackResultOf.once({ params: { root: at.root, step: at.step }, facts: {} })
-				),
-				(rows) => Option.map(one(rows), (row) => row.outcome)
+			h.den.writebackResultOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.outcome))
 			),
 		heldOf: (at) =>
-			Effect.map(
-				settled(
-					h.den.writebackHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} })
-				),
-				(rows) => Option.map(one(rows), (row) => row.attempt)
+			h.den.writebackHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.attempt))
 			),
 		claimsOf: (at) =>
-			Effect.map(
-				settled(
-					h.den.writebackClaimsOf.once({ params: { root: at.root, step: at.step }, facts: {} })
-				),
-				rowsOf
-			),
+			h.den.writebackClaimsOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		retriesOf: (at) =>
-			Effect.map(
-				settled(
-					h.den.writebackRetriesOf.once({ params: { root: at.root, step: at.step }, facts: {} })
-				),
-				rowsOf
-			),
+			h.den.writebackRetriesOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		fencedOf: (at) =>
-			Effect.map(
-				settled(
-					h.den.writebackFencedOf.once({ params: { root: at.root, step: at.step }, facts: {} })
-				),
-				rowsOf
-			),
+			h.den.writebackFencedOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		scopeOf: ({ root, scope }) =>
 			Effect.gen(function* () {
 				if (!g.Sha256.equals(root, scope)) {
 					return Option.none()
 				}
-				const standing = yield* Effect.map(
-					settled(h.den.writebackRootOf.once({ params: { root }, facts: {} })),
-					one
-				)
+				const standing = yield* h.den.writebackRootOf
+					.once({ params: { root }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				if (Option.isNone(standing)) {
 					return Option.none()
 				}
-				const admitted = yield* Effect.map(
-					settled(h.den.writebackAdmittedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
-				const skipped = yield* Effect.map(
-					settled(h.den.writebackSkippedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
+				const admitted = yield* h.den.writebackAdmittedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
+				const skipped = yield* h.den.writebackSkippedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				const admission: Admission = Option.isSome(admitted)
 					? "admitted"
 					: Option.isSome(skipped)
@@ -549,20 +514,22 @@ export const writebackLedger = (h: WritebackHandles) => {
 		awaiting: () => Effect.succeed(false),
 		ready: Effect.succeed([]),
 		claim: (row) =>
-			Effect.flatMap(
-				settled(
-					h.den.writebackClaim.once({
-						params: { budget: row.budget },
-						facts: {
-							insert: {
-								WritebackClaim: [{ step: row.step, root: row.root }],
-								WritebackEnded: row.lapsed
-							}
+			h.den.writebackClaim
+				.once({
+					params: { budget: row.budget },
+					facts: {
+						insert: {
+							WritebackClaim: [{ step: row.step, root: row.root }],
+							WritebackEnded: row.lapsed
 						}
-					})
+					}
+				})
+				.pipe(
+					settled,
+					Effect.flatMap((outcome) =>
+						Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
+					)
 				),
-				(outcome) => Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
-			),
 		retry: (row) =>
 			settled(
 				h.den.writebackRetry.once({
@@ -626,14 +593,14 @@ export const writebackLedger = (h: WritebackHandles) => {
 				})
 			),
 		queueHead: () => Effect.succeedNone,
-		finishedRoots: Effect.map(
-			settled(h.den.writebackFinishedRoots.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => row.scope)
+		finishedRoots: h.den.writebackFinishedRoots.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.writebackRetire.once({ params: { root }, facts: {} })),
-		snapshot: Effect.flatMap(
-			settled(h.den.writebackSnapshot.once({ params: {}, facts: {} })),
-			(rows) =>
+		snapshot: h.den.writebackSnapshot.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.flatMap((rows) =>
 				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof writeback>> => {
 					const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
 						Option.match(
@@ -676,6 +643,7 @@ export const writebackLedger = (h: WritebackHandles) => {
 						awaiting: []
 					}
 				})
+			)
 		),
 		changes: Stream.mergeAll(
 			[

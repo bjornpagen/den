@@ -32,7 +32,8 @@ export const webCrypto: Need<Digest.Digest["Service"]> = {
 	key: "den:digest:web-crypto",
 	budget: webCryptoBudgetMillis,
 	runNeeds: [],
-	open: Effect.map(Layer.build(Digest.layerWebCrypto), (built) =>
-		Effect.succeed(Context.get(built, Digest.Digest))
+	open: Digest.layerWebCrypto.pipe(
+		Layer.build,
+		Effect.map((built) => built.pipe(Context.get(Digest.Digest), Effect.succeed))
 	)
 }

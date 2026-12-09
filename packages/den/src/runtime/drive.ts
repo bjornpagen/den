@@ -38,10 +38,9 @@ export const drain = <R, F extends string>(
 				if (Option.isNone(due)) {
 					return done
 				}
-				const wake = yield* Effect.orDie(
-					Effect.flatMap(decode(wireOf(due.value.h.wake)), (wire) =>
-						Effect.fromResult(wakeOf(wire))
-					)
+				const wake = yield* decode(wireOf(due.value.h.wake)).pipe(
+					Effect.flatMap((wire) => Effect.fromResult(wakeOf(wire))),
+					Effect.orDie
 				)
 				yield* Ref.set(held, Arr.remove(list, due.value.index))
 				const endings = yield* invoke(ledgers, wake, budget)

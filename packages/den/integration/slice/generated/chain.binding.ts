@@ -141,9 +141,9 @@ interface Grown extends SpawnRows<(typeof ChainKind)["handles"][number]> {
 const pausableOf = (
 	target: string
 ): Effect.Effect<(typeof ChainPausable)["handles"][number], UnknownPauseTarget> =>
-	Effect.mapError(
-		Effect.fromOption(Arr.findFirst(ChainPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: chainRostered, target })
+	Arr.findFirst(ChainPausable.handles, (handle) => handle === target).pipe(
+		Effect.fromOption,
+		Effect.mapError(() => new UnknownPauseTarget({ flow: chainRostered, target }))
 	)
 
 /** Each app root's request as a host names it, by the root: the flow, the root's scope, and the parameters of its printed request (`chainRequests`), which the app's write commits beside its own and rings once committed, with no ledger opened. */
@@ -159,24 +159,22 @@ export const chainAppRequests = Object.freeze({
 				chainOrderedChainOrderedInput: [
 					{ scope: scope, root: scope, feed: input.feed, pages: input.pages }
 				],
-				chainOrderedChainRequestedWith: Option.toArray(
-					Option.map(
-						codecTextsOf([
-							...pipe(
-								[{ scope: scope, root: scope, feed: input.feed, pages: input.pages }],
-								Arr.flatMap((row) => [
-									Result.succeed("ChainOrderedInput"),
-									chainOrderedInputTexts.feed(row.feed),
-									chainOrderedInputTexts.pages(row.pages)
-								])
-							)
-						]),
-						(texts) => ({
-							root: scope,
-							fingerprint: chainOrderedHeading,
-							input: inputDigest("Chain", "Ordered", texts)
-						})
+				chainOrderedChainRequestedWith: codecTextsOf([
+					...pipe(
+						[{ scope: scope, root: scope, feed: input.feed, pages: input.pages }],
+						Arr.flatMap((row) => [
+							Result.succeed("ChainOrderedInput"),
+							chainOrderedInputTexts.feed(row.feed),
+							chainOrderedInputTexts.pages(row.pages)
+						])
 					)
+				]).pipe(
+					Option.map((texts) => ({
+						root: scope,
+						fingerprint: chainOrderedHeading,
+						input: inputDigest("Chain", "Ordered", texts)
+					})),
+					Option.toArray
 				)
 			}
 		}))
@@ -238,8 +236,9 @@ export const chainLedger = (h: ChainHandles) => {
 								pages: spawn.input.pages
 							}
 						],
-						ChainPageInputAfter: Option.toArray(
-							Option.map(spawn.input.after, (value) => ({ step: key, root: root, value: value }))
+						ChainPageInputAfter: spawn.input.after.pipe(
+							Option.map((value) => ({ step: key, root: root, value: value })),
+							Option.toArray
 						)
 					},
 					...spawnedOf(
@@ -271,8 +270,9 @@ export const chainLedger = (h: ChainHandles) => {
 								pages: spawn.input.pages
 							}
 						],
-						ChainPageInputAfter: Option.toArray(
-							Option.map(spawn.input.after, (value) => ({ step: key, root: root, value: value }))
+						ChainPageInputAfter: spawn.input.after.pipe(
+							Option.map((value) => ({ step: key, root: root, value: value })),
+							Option.toArray
 						)
 					},
 					...spawnedOf(
@@ -286,14 +286,12 @@ export const chainLedger = (h: ChainHandles) => {
 		)
 	const readChainPageInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.chainReadChainPageInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
-			const side0 = yield* Effect.map(
-				settled(h.den.chainReadChainPageInputAfter.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.chainReadChainPageInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
+			const side0 = yield* h.den.chainReadChainPageInputAfter
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({
 				feed: found.feed,
 				seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(found.seq),
@@ -303,42 +301,36 @@ export const chainLedger = (h: ChainHandles) => {
 		})
 	const readChainChainRunInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.chainReadChainChainRunInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.chainReadChainChainRunInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ feed: found.feed, pages: found.pages }))
 		})
 	const readChainOrderedInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.chainReadChainOrderedInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.chainReadChainOrderedInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ feed: found.feed, pages: found.pages }))
 		})
 	const pauseChains: PauseChains<(typeof ChainPausable)["handles"][number]> = {
 		flow: chainRostered,
-		turns: Effect.map(
-			settled(h.coordinator.chainPauseTurns.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		turns: h.coordinator.chainPauseTurns.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: Effect.map(
-			settled(h.coordinator.chainPausedAll.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		live: h.coordinator.chainPausedAll.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
 		pause: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.chainPause.once({ params: {}, facts: { insert: { ChainPaused: [row] } } })
-				)
-			),
+			h.coordinator.chainPause
+				.once({ params: {}, facts: { insert: { ChainPaused: [row] } } })
+				.pipe(settled, Effect.asVoid),
 		resume: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.chainResume.once({ params: {}, facts: { insert: { ChainResumed: [row] } } })
-				)
-			)
+			h.coordinator.chainResume
+				.once({ params: {}, facts: { insert: { ChainResumed: [row] } } })
+				.pipe(settled, Effect.asVoid)
 	}
 	const coordination: Ledger<never, typeof chainRostered>["coordination"] = {
 		seatTurn: () => Effect.succeedNone,
@@ -362,24 +354,22 @@ export const chainLedger = (h: ChainHandles) => {
 							chainChainRunChainChainRunInput: [
 								{ scope: scope, root: scope, feed: input.feed, pages: input.pages }
 							],
-							chainChainRunChainRequestedWith: Option.toArray(
-								Option.map(
-									codecTextsOf([
-										...pipe(
-											[{ scope: scope, root: scope, feed: input.feed, pages: input.pages }],
-											Arr.flatMap((row) => [
-												Result.succeed("ChainChainRunInput"),
-												chainChainRunInputTexts.feed(row.feed),
-												chainChainRunInputTexts.pages(row.pages)
-											])
-										)
-									]),
-									(texts) => ({
-										root: scope,
-										fingerprint: chainChainRunHeading,
-										input: inputDigest("Chain", "ChainRun", texts)
-									})
+							chainChainRunChainRequestedWith: codecTextsOf([
+								...pipe(
+									[{ scope: scope, root: scope, feed: input.feed, pages: input.pages }],
+									Arr.flatMap((row) => [
+										Result.succeed("ChainChainRunInput"),
+										chainChainRunInputTexts.feed(row.feed),
+										chainChainRunInputTexts.pages(row.pages)
+									])
 								)
+							]).pipe(
+								Option.map((texts) => ({
+									root: scope,
+									fingerprint: chainChainRunHeading,
+									input: inputDigest("Chain", "ChainRun", texts)
+								})),
+								Option.toArray
 							)
 						},
 						facts: {}
@@ -396,15 +386,9 @@ export const chainLedger = (h: ChainHandles) => {
 			{
 				input: ({ root, step }) => readChainPageInput(root, step),
 				read: (input) =>
-					Effect.flatMap(
-						settled(
-							h.commits.chainReadPage.once({
-								params: chain.kinds[0].reads.params(input),
-								facts: {}
-							})
-						),
-						only
-					),
+					h.commits.chainReadPage
+						.once({ params: chain.kinds[0].reads.params(input), facts: {} })
+						.pipe(settled, Effect.flatMap(only)),
 				commit: (done) =>
 					Effect.gen(function* () {
 						const grown = Arr.reduce(
@@ -431,12 +415,13 @@ export const chainLedger = (h: ChainHandles) => {
 														pages: input.pages
 													}
 												],
-												ChainPageInputAfter: Option.toArray(
-													Option.map(input.after, (value) => ({
+												ChainPageInputAfter: input.after.pipe(
+													Option.map((value) => ({
 														step: key,
 														root: done.turn.root,
 														value: value
-													}))
+													})),
+													Option.toArray
 												)
 											},
 											...spawnedOf(
@@ -502,12 +487,13 @@ export const chainLedger = (h: ChainHandles) => {
 													earlier: done.output.earlier
 												}
 											],
-											ChainPageOutputNext: Option.toArray(
-												Option.map(done.output.next, (value) => ({
+											ChainPageOutputNext: done.output.next.pipe(
+												Option.map((value) => ({
 													step: done.turn.step,
 													root: done.turn.root,
 													value: value
-												}))
+												})),
+												Option.toArray
 											),
 											...g.recordsFacts(
 												chainGraph,
@@ -581,10 +567,9 @@ export const chainLedger = (h: ChainHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.chainStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.chainStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -593,44 +578,33 @@ export const chainLedger = (h: ChainHandles) => {
 						if (Option.isNone(input)) {
 							return Option.none()
 						}
-						const outputPageRows = yield* Effect.map(
-							settled(h.den.chainOutputsChainRunPage.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
-						const outputPageSide0 = yield* Effect.map(
-							settled(
-								h.den.chainOutputsChainRunPageNext.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const inputPageRows = yield* Effect.map(
-							settled(h.den.chainInputsChainRunPage.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
-						const inputPageSide0 = yield* Effect.map(
-							settled(
-								h.den.chainInputsChainRunPageAfter.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const failuresPage = yield* Effect.map(
-							settled(h.den.chainFailuresChainRunPage.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
+						const outputPageRows = yield* h.den.chainOutputsChainRunPage
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const outputPageSide0 = yield* h.den.chainOutputsChainRunPageNext
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputPageRows = yield* h.den.chainInputsChainRunPage
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputPageSide0 = yield* h.den.chainInputsChainRunPageAfter
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresPage = yield* h.den.chainFailuresChainRunPage
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputPage = (child: (typeof inputPageRows)[number]["step"]) =>
-							held(
-								Option.map(
-									Arr.findFirst(inputPageRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) => ({
-										feed: row.feed,
-										seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(row.seq),
-										pages: row.pages,
-										after: Option.map(
-											Arr.findFirst(inputPageSide0, (o) => g.Sha256.equals(o.step, row.step)),
-											(o) => o.value
-										)
-									})
-								)
+							Arr.findFirst(inputPageRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.map((row) => ({
+									feed: row.feed,
+									seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(row.seq),
+									pages: row.pages,
+									after: Option.map(
+										Arr.findFirst(inputPageSide0, (o) => g.Sha256.equals(o.step, row.step)),
+										(o) => o.value
+									)
+								})),
+								held
 							)
 						const Page = [
 							...(yield* Effect.forEach(outputPageRows, (row) =>
@@ -704,10 +678,9 @@ export const chainLedger = (h: ChainHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.chainStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.chainStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -716,44 +689,33 @@ export const chainLedger = (h: ChainHandles) => {
 						if (Option.isNone(input)) {
 							return Option.none()
 						}
-						const outputPageRows = yield* Effect.map(
-							settled(h.den.chainOutputsOrderedPage.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
-						const outputPageSide0 = yield* Effect.map(
-							settled(
-								h.den.chainOutputsOrderedPageNext.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const inputPageRows = yield* Effect.map(
-							settled(h.den.chainInputsOrderedPage.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
-						const inputPageSide0 = yield* Effect.map(
-							settled(
-								h.den.chainInputsOrderedPageAfter.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const failuresPage = yield* Effect.map(
-							settled(h.den.chainFailuresOrderedPage.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
+						const outputPageRows = yield* h.den.chainOutputsOrderedPage
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const outputPageSide0 = yield* h.den.chainOutputsOrderedPageNext
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputPageRows = yield* h.den.chainInputsOrderedPage
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputPageSide0 = yield* h.den.chainInputsOrderedPageAfter
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresPage = yield* h.den.chainFailuresOrderedPage
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputPage = (child: (typeof inputPageRows)[number]["step"]) =>
-							held(
-								Option.map(
-									Arr.findFirst(inputPageRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) => ({
-										feed: row.feed,
-										seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(row.seq),
-										pages: row.pages,
-										after: Option.map(
-											Arr.findFirst(inputPageSide0, (o) => g.Sha256.equals(o.step, row.step)),
-											(o) => o.value
-										)
-									})
-								)
+							Arr.findFirst(inputPageRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.map((row) => ({
+									feed: row.feed,
+									seq: Brand.nominal<bigint & Brand.Brand<"Seq">>()(row.seq),
+									pages: row.pages,
+									after: Option.map(
+										Arr.findFirst(inputPageSide0, (o) => g.Sha256.equals(o.step, row.step)),
+										(o) => o.value
+									)
+								})),
+								held
 							)
 						const Page = [
 							...(yield* Effect.forEach(outputPageRows, (row) =>
@@ -913,23 +875,21 @@ export const chainLedger = (h: ChainHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof chain>, typeof chainRostered> = {
 		flow: chainRostered,
-		now: Effect.flatMap(settled(h.den.chainNow.once({ params: {}, facts: {} })), readingOf),
+		now: h.den.chainNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
-			Effect.flatMap(
-				settled(
-					h.den.chainReading.once({
-						params: { "serving.environment": mintEnvironment(environment) },
-						facts: {}
-					})
-				),
-				(rows) =>
-					Effect.flatMap(only(rows), (row) =>
-						Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+			h.den.chainReading
+				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
+				.pipe(
+					settled,
+					Effect.flatMap((rows) =>
+						Effect.flatMap(only(rows), (row) =>
+							Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+						)
 					)
-			),
+				),
 		promote: (host, over) =>
-			Effect.asVoid(
-				Option.match(over, {
+			over.pipe(
+				Option.match({
 					onNone: () =>
 						settled(
 							h.coordinator.chainPromoteFirst.once({
@@ -951,67 +911,63 @@ export const chainLedger = (h: ChainHandles) => {
 								facts: {}
 							})
 						)
-				})
+				}),
+				Effect.asVoid
 			),
-		authenticated: Effect.asVoid(
-			settled(h.commits.chainAuthenticated.once({ params: {}, facts: {} }))
-		),
+		authenticated: h.commits.chainAuthenticated
+			.once({ params: {}, facts: {} })
+			.pipe(settled, Effect.asVoid),
 		holds: Effect.succeed([]),
 		stepOf: (at) =>
-			Effect.map(
-				settled(h.den.chainStepOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) =>
+			h.den.chainStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) =>
 					Option.map(one(rows), (row) => ({
 						runner: runners[row.kind],
 						scope: row.scope,
 						due: row.due
 					}))
+				)
 			),
 		resultOf: (at) =>
-			Effect.map(
-				settled(h.den.chainResultOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.outcome)
+			h.den.chainResultOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.outcome))
 			),
 		heldOf: (at) =>
-			Effect.map(
-				settled(h.den.chainHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.attempt)
+			h.den.chainHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.attempt))
 			),
 		claimsOf: (at) =>
-			Effect.map(
-				settled(h.den.chainClaimsOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.chainClaimsOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		retriesOf: (at) =>
-			Effect.map(
-				settled(h.den.chainRetriesOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.chainRetriesOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		fencedOf: (at) =>
-			Effect.map(
-				settled(h.den.chainFencedOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.chainFencedOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		scopeOf: ({ root, scope }) =>
 			Effect.gen(function* () {
 				if (!g.Sha256.equals(root, scope)) {
 					return Option.none()
 				}
-				const standing = yield* Effect.map(
-					settled(h.den.chainRootOf.once({ params: { root }, facts: {} })),
-					one
-				)
+				const standing = yield* h.den.chainRootOf
+					.once({ params: { root }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				if (Option.isNone(standing)) {
 					return Option.none()
 				}
-				const admitted = yield* Effect.map(
-					settled(h.den.chainAdmittedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
-				const skipped = yield* Effect.map(
-					settled(h.den.chainSkippedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
+				const admitted = yield* h.den.chainAdmittedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
+				const skipped = yield* h.den.chainSkippedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				const admission: Admission = Option.isSome(admitted)
 					? "admitted"
 					: Option.isSome(skipped)
@@ -1037,17 +993,19 @@ export const chainLedger = (h: ChainHandles) => {
 		awaiting: () => Effect.succeed(false),
 		ready: Effect.succeed([]),
 		claim: (row) =>
-			Effect.flatMap(
-				settled(
-					h.den.chainClaim.once({
-						params: { budget: row.budget },
-						facts: {
-							insert: { ChainClaim: [{ step: row.step, root: row.root }], ChainEnded: row.lapsed }
-						}
-					})
+			h.den.chainClaim
+				.once({
+					params: { budget: row.budget },
+					facts: {
+						insert: { ChainClaim: [{ step: row.step, root: row.root }], ChainEnded: row.lapsed }
+					}
+				})
+				.pipe(
+					settled,
+					Effect.flatMap((outcome) =>
+						Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
+					)
 				),
-				(outcome) => Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
-			),
 		retry: (row) =>
 			settled(
 				h.den.chainRetry.once({
@@ -1111,54 +1069,57 @@ export const chainLedger = (h: ChainHandles) => {
 				})
 			),
 		queueHead: () => Effect.succeedNone,
-		finishedRoots: Effect.map(
-			settled(h.den.chainFinishedRoots.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => row.scope)
+		finishedRoots: h.den.chainFinishedRoots.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.chainRetire.once({ params: { root }, facts: {} })),
-		snapshot: Effect.flatMap(settled(h.den.chainSnapshot.once({ params: {}, facts: {} })), (rows) =>
-			Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof chain>> => {
-				const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
-					Option.match(
-						Arr.findFirst(read.roots, (o) => g.Sha256.equals(o.scope, scope)),
-						{
-							onSome: (o): ReadonlyArray<ScopeView> => [
-								{
-									place: "root",
-									scope,
-									kind: o.kind,
-									key: o.key,
-									at: o.at,
-									admission,
-									exclusive: Option.none(),
-									runner: roots[o.kind]
-								}
-							],
-							onNone: (): ReadonlyArray<ScopeView> => []
-						}
-					)
-				return {
-					steps: Arr.map(read.steps, (s) => ({
-						step: s.step,
-						root: s.root,
-						runner: runners[s.kind],
-						scope: s.scope,
-						due: s.due
-					})),
-					claims: read.claims,
-					retries: read.retries,
-					fenced: read.fenced,
-					scopes: [
-						...Arr.flatMap(read.requested, (s) => view(s.scope, "requested")),
-						...Arr.flatMap(read.running, (s) => view(s.scope, "admitted"))
-					],
-					holds: [],
-					exclusives: [],
-					paused: Arr.map(read.paused, (row) => row.target),
-					busy: [],
-					awaiting: []
-				}
-			})
+		snapshot: h.den.chainSnapshot.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.flatMap((rows) =>
+				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof chain>> => {
+					const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
+						Option.match(
+							Arr.findFirst(read.roots, (o) => g.Sha256.equals(o.scope, scope)),
+							{
+								onSome: (o): ReadonlyArray<ScopeView> => [
+									{
+										place: "root",
+										scope,
+										kind: o.kind,
+										key: o.key,
+										at: o.at,
+										admission,
+										exclusive: Option.none(),
+										runner: roots[o.kind]
+									}
+								],
+								onNone: (): ReadonlyArray<ScopeView> => []
+							}
+						)
+					return {
+						steps: Arr.map(read.steps, (s) => ({
+							step: s.step,
+							root: s.root,
+							runner: runners[s.kind],
+							scope: s.scope,
+							due: s.due
+						})),
+						claims: read.claims,
+						retries: read.retries,
+						fenced: read.fenced,
+						scopes: [
+							...Arr.flatMap(read.requested, (s) => view(s.scope, "requested")),
+							...Arr.flatMap(read.running, (s) => view(s.scope, "admitted"))
+						],
+						holds: [],
+						exclusives: [],
+						paused: Arr.map(read.paused, (row) => row.target),
+						busy: [],
+						awaiting: []
+					}
+				})
+			)
 		),
 		changes: Stream.mergeAll(
 			[

@@ -166,9 +166,9 @@ interface Grown extends SpawnRows<(typeof AssignKind)["handles"][number]> {
 const pausableOf = (
 	target: string
 ): Effect.Effect<(typeof AssignPausable)["handles"][number], UnknownPauseTarget> =>
-	Effect.mapError(
-		Effect.fromOption(Arr.findFirst(AssignPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: assignRostered, target })
+	Arr.findFirst(AssignPausable.handles, (handle) => handle === target).pipe(
+		Effect.fromOption,
+		Effect.mapError(() => new UnknownPauseTarget({ flow: assignRostered, target }))
 	)
 
 /** The ledger of the flow Assign over its handles, with the requests of the roots den requests. */
@@ -289,180 +289,121 @@ export const assignLedger = (h: AssignHandles) => {
 		)
 	const readAssignEmbedInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.assignReadAssignEmbedInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
-			const family0 = yield* Effect.map(
-				settled(h.den.assignReadAssignEmbedInputNear.once({ params: { root, step }, facts: {} })),
-				rowsOf
-			)
-			const family1 = yield* Effect.map(
-				settled(
-					h.den.assignReadAssignEmbedInputExclude.once({ params: { root, step }, facts: {} })
-				),
-				rowsOf
-			)
-			const variant0_0 = yield* Effect.map(
-				settled(
-					h.den.assignReadAssignEmbedInputModeNearest.once({ params: { root, step }, facts: {} })
-				),
-				one
-			)
-			const variant0_1 = yield* Effect.map(
-				settled(
-					h.den.assignReadAssignEmbedInputModeWithin.once({ params: { root, step }, facts: {} })
-				),
-				one
-			)
+			const row = yield* h.den.assignReadAssignEmbedInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
+			const family0 = yield* h.den.assignReadAssignEmbedInputNear
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf))
+			const family1 = yield* h.den.assignReadAssignEmbedInputExclude
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf))
+			const variant0_0 = yield* h.den.assignReadAssignEmbedInputModeNearest
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
+			const variant0_1 = yield* h.den.assignReadAssignEmbedInputModeWithin
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.flatMap(row, (found) =>
-				Option.map(
-					Option.all({
-						mode:
-							found.mode === "Nearest"
-								? Option.map(variant0_0, () => ({ _tag: "Nearest" as const }))
-								: Option.map(variant0_1, (part) => ({
-										_tag: "Within" as const,
-										radius: part.radius
-									}))
-					}),
-					(unions) => ({
+				Option.all({
+					mode:
+						found.mode === "Nearest"
+							? Option.map(variant0_0, () => ({ _tag: "Nearest" as const }))
+							: Option.map(variant0_1, (part) => ({ _tag: "Within" as const, radius: part.radius }))
+				}).pipe(
+					Option.map((unions) => ({
 						learner: found.learner,
 						topic: found.topic,
 						near: Arr.map(ordered(family0), (e) => e.value),
 						exclude: Arr.map(ordered(family1), (e) => e.value),
 						mode: unions.mode
-					})
+					}))
 				)
 			)
 		})
 	const readAssignDecideInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.assignReadAssignDecideInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
-			const family0 = yield* Effect.map(
-				settled(
-					h.den.assignReadAssignDecideInputExclude.once({ params: { root, step }, facts: {} })
-				),
-				rowsOf
-			)
-			const variant0_0 = yield* Effect.map(
-				settled(
-					h.den.assignReadAssignDecideInputModeNearest.once({ params: { root, step }, facts: {} })
-				),
-				one
-			)
-			const variant0_1 = yield* Effect.map(
-				settled(
-					h.den.assignReadAssignDecideInputModeWithin.once({ params: { root, step }, facts: {} })
-				),
-				one
-			)
+			const row = yield* h.den.assignReadAssignDecideInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
+			const family0 = yield* h.den.assignReadAssignDecideInputExclude
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf))
+			const variant0_0 = yield* h.den.assignReadAssignDecideInputModeNearest
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
+			const variant0_1 = yield* h.den.assignReadAssignDecideInputModeWithin
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.flatMap(row, (found) =>
-				Option.map(
-					Option.all({
-						mode:
-							found.mode === "Nearest"
-								? Option.map(variant0_0, () => ({ _tag: "Nearest" as const }))
-								: Option.map(variant0_1, (part) => ({
-										_tag: "Within" as const,
-										radius: part.radius
-									}))
-					}),
-					(unions) => ({
+				Option.all({
+					mode:
+						found.mode === "Nearest"
+							? Option.map(variant0_0, () => ({ _tag: "Nearest" as const }))
+							: Option.map(variant0_1, (part) => ({ _tag: "Within" as const, radius: part.radius }))
+				}).pipe(
+					Option.map((unions) => ({
 						learner: found.learner,
 						topic: found.topic,
 						vector: found.vector,
 						exclude: Arr.map(ordered(family0), (e) => e.value),
 						mode: unions.mode
-					})
+					}))
 				)
 			)
 		})
 	const readAssignAssignmentInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.assignReadAssignAssignmentInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
-			const family0 = yield* Effect.map(
-				settled(
-					h.den.assignReadAssignAssignmentInputNear.once({ params: { root, scope }, facts: {} })
-				),
-				rowsOf
-			)
-			const family1 = yield* Effect.map(
-				settled(
-					h.den.assignReadAssignAssignmentInputExclude.once({ params: { root, scope }, facts: {} })
-				),
-				rowsOf
-			)
-			const variant0_0 = yield* Effect.map(
-				settled(
-					h.den.assignReadAssignAssignmentInputModeNearest.once({
-						params: { root, scope },
-						facts: {}
-					})
-				),
-				one
-			)
-			const variant0_1 = yield* Effect.map(
-				settled(
-					h.den.assignReadAssignAssignmentInputModeWithin.once({
-						params: { root, scope },
-						facts: {}
-					})
-				),
-				one
-			)
+			const row = yield* h.den.assignReadAssignAssignmentInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
+			const family0 = yield* h.den.assignReadAssignAssignmentInputNear
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf))
+			const family1 = yield* h.den.assignReadAssignAssignmentInputExclude
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf))
+			const variant0_0 = yield* h.den.assignReadAssignAssignmentInputModeNearest
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
+			const variant0_1 = yield* h.den.assignReadAssignAssignmentInputModeWithin
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.flatMap(row, (found) =>
-				Option.map(
-					Option.all({
-						mode:
-							found.mode === "Nearest"
-								? Option.map(variant0_0, () => ({ _tag: "Nearest" as const }))
-								: Option.map(variant0_1, (part) => ({
-										_tag: "Within" as const,
-										radius: part.radius
-									}))
-					}),
-					(unions) => ({
+				Option.all({
+					mode:
+						found.mode === "Nearest"
+							? Option.map(variant0_0, () => ({ _tag: "Nearest" as const }))
+							: Option.map(variant0_1, (part) => ({ _tag: "Within" as const, radius: part.radius }))
+				}).pipe(
+					Option.map((unions) => ({
 						learner: found.learner,
 						topic: found.topic,
 						near: Arr.map(ordered(family0), (e) => e.value),
 						exclude: Arr.map(ordered(family1), (e) => e.value),
 						mode: unions.mode
-					})
+					}))
 				)
 			)
 		})
 	const pauseChains: PauseChains<(typeof AssignPausable)["handles"][number]> = {
 		flow: assignRostered,
-		turns: Effect.map(
-			settled(h.coordinator.assignPauseTurns.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		turns: h.coordinator.assignPauseTurns.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: Effect.map(
-			settled(h.coordinator.assignPausedAll.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		live: h.coordinator.assignPausedAll.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
 		pause: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.assignPause.once({ params: {}, facts: { insert: { AssignPaused: [row] } } })
-				)
-			),
+			h.coordinator.assignPause
+				.once({ params: {}, facts: { insert: { AssignPaused: [row] } } })
+				.pipe(settled, Effect.asVoid),
 		resume: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.assignResume.once({
-						params: {},
-						facts: { insert: { AssignResumed: [row] } }
-					})
-				)
-			)
+			h.coordinator.assignResume
+				.once({ params: {}, facts: { insert: { AssignResumed: [row] } } })
+				.pipe(settled, Effect.asVoid)
 	}
 	const coordination: Ledger<never, typeof assignRostered>["coordination"] = {
 		seatTurn: () => Effect.succeedNone,
@@ -518,76 +459,74 @@ export const assignLedger = (h: AssignHandles) => {
 										? [{ scope: scope, root: scope, radius: variant.radius }]
 										: []
 							),
-							assignAssignmentAssignRequestedWith: Option.toArray(
-								Option.map(
-									codecTextsOf([
-										...pipe(
-											[
-												{
-													scope: scope,
-													root: scope,
-													learner: input.learner,
-													topic: input.topic,
-													mode: input.mode._tag
-												}
-											],
-											Arr.flatMap((row) => [
-												Result.succeed("AssignAssignmentInput"),
-												assignAssignmentInputTexts.learner(row.learner),
-												assignAssignmentInputTexts.topic(row.topic),
-												assignAssignmentInputTexts.mode(row.mode)
-											])
-										),
-										...pipe(
-											Arr.map(input.near, (element, index) => ({
-												scope: scope,
-												root: scope,
-												ordinal: BigInt(index),
-												value: element
-											})),
-											Arr.flatMap((row) => [
-												Result.succeed("AssignAssignmentInputNear"),
-												assignAssignmentInputNearTexts.ordinal(row.ordinal),
-												assignAssignmentInputNearTexts.value(row.value)
-											])
-										),
-										...pipe(
-											Arr.map(input.exclude, (element, index) => ({
-												scope: scope,
-												root: scope,
-												ordinal: BigInt(index),
-												value: element
-											})),
-											Arr.flatMap((row) => [
-												Result.succeed("AssignAssignmentInputExclude"),
-												assignAssignmentInputExcludeTexts.ordinal(row.ordinal),
-												assignAssignmentInputExcludeTexts.value(row.value)
-											])
-										),
-										...Arr.map(
-											Arr.flatMap([input.mode], (variant) =>
-												variant._tag === "Nearest" ? [{ scope: scope, root: scope }] : []
-											),
-											() => Result.succeed("AssignAssignmentInputModeNearest")
-										),
-										...pipe(
-											Arr.flatMap([input.mode], (variant) =>
-												variant._tag === "Within"
-													? [{ scope: scope, root: scope, radius: variant.radius }]
-													: []
-											),
-											Arr.flatMap((row) => [
-												Result.succeed("AssignAssignmentInputModeWithin"),
-												assignAssignmentInputModeWithinTexts.radius(row.radius)
-											])
-										)
-									]),
-									(texts) => ({
+							assignAssignmentAssignRequestedWith: codecTextsOf([
+								...pipe(
+									[
+										{
+											scope: scope,
+											root: scope,
+											learner: input.learner,
+											topic: input.topic,
+											mode: input.mode._tag
+										}
+									],
+									Arr.flatMap((row) => [
+										Result.succeed("AssignAssignmentInput"),
+										assignAssignmentInputTexts.learner(row.learner),
+										assignAssignmentInputTexts.topic(row.topic),
+										assignAssignmentInputTexts.mode(row.mode)
+									])
+								),
+								...pipe(
+									Arr.map(input.near, (element, index) => ({
+										scope: scope,
 										root: scope,
-										fingerprint: assignAssignmentHeading,
-										input: inputDigest("Assign", "Assignment", texts)
-									})
+										ordinal: BigInt(index),
+										value: element
+									})),
+									Arr.flatMap((row) => [
+										Result.succeed("AssignAssignmentInputNear"),
+										assignAssignmentInputNearTexts.ordinal(row.ordinal),
+										assignAssignmentInputNearTexts.value(row.value)
+									])
+								),
+								...pipe(
+									Arr.map(input.exclude, (element, index) => ({
+										scope: scope,
+										root: scope,
+										ordinal: BigInt(index),
+										value: element
+									})),
+									Arr.flatMap((row) => [
+										Result.succeed("AssignAssignmentInputExclude"),
+										assignAssignmentInputExcludeTexts.ordinal(row.ordinal),
+										assignAssignmentInputExcludeTexts.value(row.value)
+									])
+								),
+								...Arr.map(
+									Arr.flatMap([input.mode], (variant) =>
+										variant._tag === "Nearest" ? [{ scope: scope, root: scope }] : []
+									),
+									() => Result.succeed("AssignAssignmentInputModeNearest")
+								),
+								...pipe(
+									Arr.flatMap([input.mode], (variant) =>
+										variant._tag === "Within"
+											? [{ scope: scope, root: scope, radius: variant.radius }]
+											: []
+									),
+									Arr.flatMap((row) => [
+										Result.succeed("AssignAssignmentInputModeWithin"),
+										assignAssignmentInputModeWithinTexts.radius(row.radius)
+									])
 								)
+							]).pipe(
+								Option.map((texts) => ({
+									root: scope,
+									fingerprint: assignAssignmentHeading,
+									input: inputDigest("Assign", "Assignment", texts)
+								})),
+								Option.toArray
 							)
 						},
 						facts: {}
@@ -688,15 +627,9 @@ export const assignLedger = (h: AssignHandles) => {
 			{
 				input: ({ root, step }) => readAssignDecideInput(root, step),
 				read: (input) =>
-					Effect.flatMap(
-						settled(
-							h.commits.assignReadDecide.once({
-								params: assign.kinds[1].reads.params(input),
-								facts: {}
-							})
-						),
-						only
-					),
+					h.commits.assignReadDecide
+						.once({ params: assign.kinds[1].reads.params(input), facts: {} })
+						.pipe(settled, Effect.flatMap(only)),
 				commit: (done) =>
 					Effect.gen(function* () {
 						const grown = nothingGrown
@@ -821,10 +754,9 @@ export const assignLedger = (h: AssignHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.assignStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.assignStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -833,155 +765,106 @@ export const assignLedger = (h: AssignHandles) => {
 						if (Option.isNone(input)) {
 							return Option.none()
 						}
-						const outputDecideRows = yield* Effect.map(
-							settled(
-								h.den.assignOutputsAssignmentDecide.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const outputDecideFamily0 = yield* Effect.map(
-							settled(
-								h.den.assignOutputsAssignmentDecideWeighed.once({
-									params: { root, scope },
-									facts: {}
-								})
-							),
-							rowsOf
-						)
-						const outputDecideVariant0_0 = yield* Effect.map(
-							settled(
-								h.den.assignOutputsAssignmentDecideStageServe.once({
-									params: { root, scope },
-									facts: {}
-								})
-							),
-							rowsOf
-						)
-						const outputDecideVariant0_1 = yield* Effect.map(
-							settled(
-								h.den.assignOutputsAssignmentDecideStageRest.once({
-									params: { root, scope },
-									facts: {}
-								})
-							),
-							rowsOf
-						)
-						const inputDecideRows = yield* Effect.map(
-							settled(
-								h.den.assignInputsAssignmentDecide.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const inputDecideFamily0 = yield* Effect.map(
-							settled(
-								h.den.assignInputsAssignmentDecideExclude.once({
-									params: { root, scope },
-									facts: {}
-								})
-							),
-							rowsOf
-						)
-						const inputDecideVariant0_0 = yield* Effect.map(
-							settled(
-								h.den.assignInputsAssignmentDecideModeNearest.once({
-									params: { root, scope },
-									facts: {}
-								})
-							),
-							rowsOf
-						)
-						const inputDecideVariant0_1 = yield* Effect.map(
-							settled(
-								h.den.assignInputsAssignmentDecideModeWithin.once({
-									params: { root, scope },
-									facts: {}
-								})
-							),
-							rowsOf
-						)
-						const failuresDecide = yield* Effect.map(
-							settled(
-								h.den.assignFailuresAssignmentDecide.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
+						const outputDecideRows = yield* h.den.assignOutputsAssignmentDecide
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const outputDecideFamily0 = yield* h.den.assignOutputsAssignmentDecideWeighed
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const outputDecideVariant0_0 = yield* h.den.assignOutputsAssignmentDecideStageServe
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const outputDecideVariant0_1 = yield* h.den.assignOutputsAssignmentDecideStageRest
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputDecideRows = yield* h.den.assignInputsAssignmentDecide
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputDecideFamily0 = yield* h.den.assignInputsAssignmentDecideExclude
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputDecideVariant0_0 = yield* h.den.assignInputsAssignmentDecideModeNearest
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputDecideVariant0_1 = yield* h.den.assignInputsAssignmentDecideModeWithin
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresDecide = yield* h.den.assignFailuresAssignmentDecide
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputDecide = (child: (typeof inputDecideRows)[number]["step"]) =>
-							held(
-								Option.flatMap(
-									Arr.findFirst(inputDecideRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) =>
-										Option.map(
-											Option.all({
-												mode:
-													row.mode === "Nearest"
-														? Option.map(
-																Arr.findFirst(inputDecideVariant0_0, (o) =>
-																	g.Sha256.equals(o.step, row.step)
-																),
-																() => ({ _tag: "Nearest" as const })
-															)
-														: Option.map(
-																Arr.findFirst(inputDecideVariant0_1, (o) =>
-																	g.Sha256.equals(o.step, row.step)
-																),
-																(part) => ({ _tag: "Within" as const, radius: part.radius })
-															)
-											}),
-											(unions) => ({
-												learner: row.learner,
-												topic: row.topic,
-												vector: row.vector,
-												exclude: Arr.map(
-													ordered(
-														Arr.filter(inputDecideFamily0, (o) => g.Sha256.equals(o.step, row.step))
-													),
-													(e) => e.value
+							Arr.findFirst(inputDecideRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.flatMap((row) =>
+									Option.all({
+										mode:
+											row.mode === "Nearest"
+												? Option.map(
+														Arr.findFirst(inputDecideVariant0_0, (o) =>
+															g.Sha256.equals(o.step, row.step)
+														),
+														() => ({ _tag: "Nearest" as const })
+													)
+												: Option.map(
+														Arr.findFirst(inputDecideVariant0_1, (o) =>
+															g.Sha256.equals(o.step, row.step)
+														),
+														(part) => ({ _tag: "Within" as const, radius: part.radius })
+													)
+									}).pipe(
+										Option.map((unions) => ({
+											learner: row.learner,
+											topic: row.topic,
+											vector: row.vector,
+											exclude: Arr.map(
+												ordered(
+													Arr.filter(inputDecideFamily0, (o) => g.Sha256.equals(o.step, row.step))
 												),
-												mode: unions.mode
-											})
-										)
-								)
+												(e) => e.value
+											),
+											mode: unions.mode
+										}))
+									)
+								),
+								held
 							)
 						const Decide = [
 							...(yield* Effect.forEach(outputDecideRows, (row) =>
 								Effect.map(
 									Effect.all({
 										input: inputDecide(row.step),
-										output: held(
-											Option.map(
-												Option.all({
-													stage:
-														row.stage === "Serve"
-															? Option.map(
-																	Arr.findFirst(outputDecideVariant0_0, (o) =>
-																		g.Sha256.equals(o.step, row.step)
-																	),
-																	(part) => ({
-																		_tag: "Serve" as const,
-																		passage: part.passage,
-																		distance: part.distance
-																	})
-																)
-															: Option.map(
-																	Arr.findFirst(outputDecideVariant0_1, (o) =>
-																		g.Sha256.equals(o.step, row.step)
-																	),
-																	() => ({ _tag: "Rest" as const })
-																)
-												}),
-												(unions) => ({
-													confidence: row.confidence,
-													weighed: Arr.map(
-														ordered(
-															Arr.filter(outputDecideFamily0, (o) =>
+										output: Option.all({
+											stage:
+												row.stage === "Serve"
+													? Option.map(
+															Arr.findFirst(outputDecideVariant0_0, (o) =>
 																g.Sha256.equals(o.step, row.step)
-															)
-														),
-														(e) => ({ passage: e.passage, distance: e.distance, passed: e.passed })
+															),
+															(part) => ({
+																_tag: "Serve" as const,
+																passage: part.passage,
+																distance: part.distance
+															})
+														)
+													: Option.map(
+															Arr.findFirst(outputDecideVariant0_1, (o) =>
+																g.Sha256.equals(o.step, row.step)
+															),
+															() => ({ _tag: "Rest" as const })
+														)
+										}).pipe(
+											Option.map((unions) => ({
+												confidence: row.confidence,
+												weighed: Arr.map(
+													ordered(
+														Arr.filter(outputDecideFamily0, (o) =>
+															g.Sha256.equals(o.step, row.step)
+														)
 													),
-													stage: unions.stage
-												})
-											)
+													(e) => ({ passage: e.passage, distance: e.distance, passed: e.passed })
+												),
+												stage: unions.stage
+											})),
+											held
 										)
 									}),
 									(ended) => ({ _tag: "Done" as const, ...ended })
@@ -1086,23 +969,21 @@ export const assignLedger = (h: AssignHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof assign>, typeof assignRostered> = {
 		flow: assignRostered,
-		now: Effect.flatMap(settled(h.den.assignNow.once({ params: {}, facts: {} })), readingOf),
+		now: h.den.assignNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
-			Effect.flatMap(
-				settled(
-					h.den.assignReading.once({
-						params: { "serving.environment": mintEnvironment(environment) },
-						facts: {}
-					})
-				),
-				(rows) =>
-					Effect.flatMap(only(rows), (row) =>
-						Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+			h.den.assignReading
+				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
+				.pipe(
+					settled,
+					Effect.flatMap((rows) =>
+						Effect.flatMap(only(rows), (row) =>
+							Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+						)
 					)
-			),
+				),
 		promote: (host, over) =>
-			Effect.asVoid(
-				Option.match(over, {
+			over.pipe(
+				Option.match({
 					onNone: () =>
 						settled(
 							h.coordinator.assignPromoteFirst.once({
@@ -1124,69 +1005,63 @@ export const assignLedger = (h: AssignHandles) => {
 								facts: {}
 							})
 						)
-				})
+				}),
+				Effect.asVoid
 			),
-		authenticated: Effect.asVoid(
-			settled(h.commits.assignAuthenticated.once({ params: {}, facts: {} }))
-		),
+		authenticated: h.commits.assignAuthenticated
+			.once({ params: {}, facts: {} })
+			.pipe(settled, Effect.asVoid),
 		holds: Effect.succeed([]),
 		stepOf: (at) =>
-			Effect.map(
-				settled(h.den.assignStepOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) =>
+			h.den.assignStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) =>
 					Option.map(one(rows), (row) => ({
 						runner: runners[row.kind],
 						scope: row.scope,
 						due: row.due
 					}))
+				)
 			),
 		resultOf: (at) =>
-			Effect.map(
-				settled(h.den.assignResultOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.outcome)
+			h.den.assignResultOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.outcome))
 			),
 		heldOf: (at) =>
-			Effect.map(
-				settled(h.den.assignHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.attempt)
+			h.den.assignHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.attempt))
 			),
 		claimsOf: (at) =>
-			Effect.map(
-				settled(h.den.assignClaimsOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.assignClaimsOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		retriesOf: (at) =>
-			Effect.map(
-				settled(
-					h.den.assignRetriesOf.once({ params: { root: at.root, step: at.step }, facts: {} })
-				),
-				rowsOf
-			),
+			h.den.assignRetriesOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		fencedOf: (at) =>
-			Effect.map(
-				settled(h.den.assignFencedOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.assignFencedOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		scopeOf: ({ root, scope }) =>
 			Effect.gen(function* () {
 				if (!g.Sha256.equals(root, scope)) {
 					return Option.none()
 				}
-				const standing = yield* Effect.map(
-					settled(h.den.assignRootOf.once({ params: { root }, facts: {} })),
-					one
-				)
+				const standing = yield* h.den.assignRootOf
+					.once({ params: { root }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				if (Option.isNone(standing)) {
 					return Option.none()
 				}
-				const admitted = yield* Effect.map(
-					settled(h.den.assignAdmittedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
-				const skipped = yield* Effect.map(
-					settled(h.den.assignSkippedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
+				const admitted = yield* h.den.assignAdmittedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
+				const skipped = yield* h.den.assignSkippedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				const admission: Admission = Option.isSome(admitted)
 					? "admitted"
 					: Option.isSome(skipped)
@@ -1212,17 +1087,19 @@ export const assignLedger = (h: AssignHandles) => {
 		awaiting: () => Effect.succeed(false),
 		ready: Effect.succeed([]),
 		claim: (row) =>
-			Effect.flatMap(
-				settled(
-					h.den.assignClaim.once({
-						params: { budget: row.budget },
-						facts: {
-							insert: { AssignClaim: [{ step: row.step, root: row.root }], AssignEnded: row.lapsed }
-						}
-					})
+			h.den.assignClaim
+				.once({
+					params: { budget: row.budget },
+					facts: {
+						insert: { AssignClaim: [{ step: row.step, root: row.root }], AssignEnded: row.lapsed }
+					}
+				})
+				.pipe(
+					settled,
+					Effect.flatMap((outcome) =>
+						Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
+					)
 				),
-				(outcome) => Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
-			),
 		retry: (row) =>
 			settled(
 				h.den.assignRetry.once({
@@ -1286,14 +1163,14 @@ export const assignLedger = (h: AssignHandles) => {
 				})
 			),
 		queueHead: () => Effect.succeedNone,
-		finishedRoots: Effect.map(
-			settled(h.den.assignFinishedRoots.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => row.scope)
+		finishedRoots: h.den.assignFinishedRoots.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.assignRetire.once({ params: { root }, facts: {} })),
-		snapshot: Effect.flatMap(
-			settled(h.den.assignSnapshot.once({ params: {}, facts: {} })),
-			(rows) =>
+		snapshot: h.den.assignSnapshot.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.flatMap((rows) =>
 				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof assign>> => {
 					const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
 						Option.match(
@@ -1336,6 +1213,7 @@ export const assignLedger = (h: AssignHandles) => {
 						awaiting: []
 					}
 				})
+			)
 		),
 		changes: Stream.mergeAll(
 			[

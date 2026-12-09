@@ -158,11 +158,14 @@ export const exclusiveRows = <I>(
 	input: I,
 	scope: g.Sha256
 ): ReadonlyArray<{ readonly scope: g.Sha256; readonly key: string; readonly id: g.Sha256 }> =>
-	Arr.map(Option.toArray(exclusiveKey(exclusive, input)), (key) => ({
-		scope,
-		key,
-		id: exclusiveId(flow, kind, key)
-	}))
+	exclusiveKey(exclusive, input).pipe(
+		Option.toArray,
+		Arr.map((key) => ({
+			scope,
+			key,
+			id: exclusiveId(flow, kind, key)
+		}))
+	)
 
 /**
  * The idempotency key of a derived root, its key's fields `fields` named by a request (`key`): each field's name and

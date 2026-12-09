@@ -106,7 +106,7 @@ export class VercelConfigStale extends Schema.TaggedError<
 /** A host's function as den reads it: the two keys den sets, as written, whatever else the host sets beside them. */
 const HostFunction = Schema.Struct({
 	maxDuration: Schema.optionalKey(Schema.Unknown),
-	experimentalTriggers: Schema.optionalKey(Schema.Array(Schema.Unknown))
+	experimentalTriggers: Schema.Unknown.pipe(Schema.Array, Schema.optionalKey)
 })
 
 /** A trigger on a queue topic, as a function of the host's names it. */

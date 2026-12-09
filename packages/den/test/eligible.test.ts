@@ -328,7 +328,7 @@ const indexed = <A>(items: ReadonlyArray<A>) => Arr.map(items, (value, index) =>
 
 const built = (w: World): Built => {
 	const day = DateTime.makeUnsafe({ year: 2026, month: 11, day: 11 })
-	const now = instantOf(DateTime.toEpochMillis(DateTime.add(day, { hours: w.hour })))
+	const now = day.pipe(DateTime.add({ hours: w.hour }), DateTime.toEpochMillis, instantOf)
 	const at = (delta: number) => instantOf(Number(now) + delta)
 	const window = Option.match(w.window, {
 		onNone: () => always,
@@ -431,9 +431,9 @@ const built = (w: World): Built => {
 			kind: "Sync",
 			key: keyOf(e.key),
 			turn: 0n,
-			scope: Option.getOrElse(
-				Option.flatMap(e.holder, (h) => Arr.get(syncs, h)),
-				() => dead
+			scope: e.holder.pipe(
+				Option.flatMap((h) => Arr.get(syncs, h)),
+				Option.getOrElse(() => dead)
 			),
 			at: now
 		})),
@@ -483,11 +483,9 @@ const specified = (
 			s.place === "root" ? Option.some(s) : rootViewOf(s.parent)
 		)
 	const ageOf = (scope: g.Sha256) =>
-		Option.getOrElse(
-			Option.flatMap(rootViewOf(scope), (s) =>
-				s.place === "root" ? Option.some(s.at) : Option.none()
-			),
-			() => now
+		rootViewOf(scope).pipe(
+			Option.flatMap((s) => (s.place === "root" ? Option.some(s.at) : Option.none())),
+			Option.getOrElse(() => now)
 		)
 	const open = (scope: g.Sha256) =>
 		Option.exists(rootViewOf(scope), (r) => (r.kind === "Run" ? isOpen(b.window, now) : true))
@@ -543,9 +541,9 @@ const specified = (
 			onSome: (c) =>
 				fenced
 					? now
-					: Option.getOrElse(
-							Option.map(retryOf(c.attempt), (r) => r.at),
-							() => instantOf(Number(c.until) + 1)
+					: retryOf(c.attempt).pipe(
+							Option.map((r) => r.at),
+							Option.getOrElse(() => instantOf(Number(c.until) + 1))
 						)
 		})
 		if (
@@ -853,8 +851,10 @@ describe("windows", () => {
 					Effect.sync(() => {
 						const window = utcHours(wc.opens, Math.min(24, wc.opens + wc.length))
 						const day = DateTime.makeUnsafe({ year: 2026, month: 11, day: 11 })
-						const at = instantOf(
-							DateTime.toEpochMillis(DateTime.add(day, { hours: wc.hour, minutes: wc.minute }))
+						const at = day.pipe(
+							DateTime.add({ hours: wc.hour, minutes: wc.minute }),
+							DateTime.toEpochMillis,
+							instantOf
 						)
 						const next = opensAt(window, at)
 						assert.isTrue(isOpen(window, next))
@@ -942,8 +942,8 @@ describe("the retry ladder", () => {
 								until: instantOf(0)
 							}))
 							const retries: ReadonlyArray<RetryRow> = Arr.flatMap(l.claims, (cl, i) =>
-								Option.toArray(
-									Option.flatMap(cl.ended, (ended) =>
+								cl.ended.pipe(
+									Option.flatMap((ended) =>
 										ended === "fenced"
 											? Option.none()
 											: Option.some({
@@ -952,7 +952,8 @@ describe("the retry ladder", () => {
 													at: instantOf(0),
 													why: ended
 												})
-									)
+									),
+									Option.toArray
 								)
 							)
 							const fenced: ReadonlyArray<FencedRow> = Arr.flatMap(l.claims, (cl, i) =>

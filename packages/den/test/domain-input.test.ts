@@ -61,7 +61,7 @@ import { caseHangMillis } from "#test/support/suites.ts"
 const sittingKeyKey = Symbol("SittingKey")
 
 /** qti-pie's sitting key: any nonnegative int8, a sitting's stage in its ledger and in metis's essay binding. */
-const SittingKey = g.domain<typeof sittingKeyKey>()("SittingKey", g.int8, (k) =>
+const SittingKey = g.domain(sittingKeyKey, "SittingKey", g.int8, (k) =>
 	g.Num.within(k, 0n, 2n ** 63n - 1n)
 )
 

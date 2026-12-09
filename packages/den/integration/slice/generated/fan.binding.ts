@@ -136,22 +136,24 @@ const rootKindOf = (name: string): Option.Option<(typeof FanRootKind)["handles"]
 const pausableOf = (
 	target: string
 ): Effect.Effect<(typeof FanPausable)["handles"][number], UnknownPauseTarget> =>
-	Effect.mapError(
-		Effect.fromOption(Arr.findFirst(FanPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: fanRostered, target })
+	Arr.findFirst(FanPausable.handles, (handle) => handle === target).pipe(
+		Effect.fromOption,
+		Effect.mapError(() => new UnknownPauseTarget({ flow: fanRostered, target }))
 	)
 const resourceOf = (name: string): Option.Option<(typeof FanResource)["handles"][number]> =>
 	Arr.findFirst(FanResource.handles, (handle) => handle === name)
 const holdsOf = (seats: ReadonlyArray<SeatAt>) =>
 	Arr.flatMap(seats, (taken) =>
-		Option.toArray(
-			Option.map(resourceOf(taken.resource), (resource) => ({ resource, seat: taken.seat }))
+		resourceOf(taken.resource).pipe(
+			Option.map((resource) => ({ resource, seat: taken.seat })),
+			Option.toArray
 		)
 	)
 const exclusiveTurnsOf = (turns: ReadonlyArray<ExclusiveTurn>) =>
 	Arr.flatMap(turns, (turn) =>
-		Option.toArray(
-			Option.map(rootKindOf(turn.kind), (kind) => ({ kind, key: turn.key, turn: turn.turn }))
+		rootKindOf(turn.kind).pipe(
+			Option.map((kind) => ({ kind, key: turn.key, turn: turn.turn })),
+			Option.toArray
 		)
 	)
 
@@ -347,90 +349,80 @@ export const fanLedger = (h: FanHandles) => {
 		)
 	const readFanSquareInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.fanReadFanSquareInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.fanReadFanSquareInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ batch: found.batch, n: found.n }))
 		})
 	const readFanDustInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.fanReadFanDustInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.fanReadFanDustInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ sweep: found.sweep }))
 		})
 	const readFanMopInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.fanReadFanMopInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.fanReadFanMopInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ sweep: found.sweep }))
 		})
 	const readFanBatchInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.fanReadFanBatchInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.fanReadFanBatchInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ batch: found.batch, size: found.size }))
 		})
 	const readFanFanRunInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.fanReadFanFanRunInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.fanReadFanFanRunInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ batch: found.batch, size: found.size }))
 		})
 	const readFanSweepInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.fanReadFanSweepInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.fanReadFanSweepInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ sweep: found.sweep }))
 		})
 	const readFanWantedInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.fanReadFanWantedInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.fanReadFanWantedInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ batch: found.batch, size: found.size }))
 		})
 	const pauseChains: PauseChains<(typeof FanPausable)["handles"][number]> = {
 		flow: fanRostered,
-		turns: Effect.map(
-			settled(h.coordinator.fanPauseTurns.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		turns: h.coordinator.fanPauseTurns.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: Effect.map(settled(h.coordinator.fanPausedAll.once({ params: {}, facts: {} })), (rows) =>
-			Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		live: h.coordinator.fanPausedAll.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
 		pause: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.fanPause.once({ params: {}, facts: { insert: { FanPaused: [row] } } })
-				)
-			),
+			h.coordinator.fanPause
+				.once({ params: {}, facts: { insert: { FanPaused: [row] } } })
+				.pipe(settled, Effect.asVoid),
 		resume: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.fanResume.once({ params: {}, facts: { insert: { FanResumed: [row] } } })
-				)
-			)
+			h.coordinator.fanResume
+				.once({ params: {}, facts: { insert: { FanResumed: [row] } } })
+				.pipe(settled, Effect.asVoid)
 	}
 	const coordination: Ledger<never, typeof fanRostered>["coordination"] = {
 		seatTurn: (seat) =>
 			Option.match(rootKindOf(seat.kind), {
 				onNone: () => Effect.succeedNone,
 				onSome: (kind) =>
-					Effect.map(
-						settled(h.coordinator.fanSeatTurn.once({ params: { kind, key: seat.key }, facts: {} })),
-						(rows) =>
+					h.coordinator.fanSeatTurn.once({ params: { kind, key: seat.key }, facts: {} }).pipe(
+						settled,
+						Effect.map((rows) =>
 							Option.map(one(rows), (row) => ({
 								kind: seat.kind,
 								key: seat.key,
@@ -438,25 +430,23 @@ export const fanLedger = (h: FanHandles) => {
 								scope: row.scope,
 								at: row.at
 							}))
+						)
 					)
 			}),
 		released: (turn) =>
 			Option.match(rootKindOf(turn.kind), {
 				onNone: () => Effect.succeed(false),
 				onSome: (kind) =>
-					Effect.map(
-						settled(
-							h.coordinator.fanReleasedOf.once({
-								params: { kind, key: turn.key, turn: turn.turn },
-								facts: {}
-							})
-						),
-						(rows) => Option.isSome(one(rows))
-					)
+					h.coordinator.fanReleasedOf
+						.once({ params: { kind, key: turn.key, turn: turn.turn }, facts: {} })
+						.pipe(
+							settled,
+							Effect.map((rows) => Option.isSome(one(rows)))
+						)
 			}),
-		exclusives: Effect.map(
-			settled(h.coordinator.fanExclusives.once({ params: {}, facts: {} })),
-			(rows) =>
+		exclusives: h.coordinator.fanExclusives.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) =>
 				Arr.map(rowsOf(rows), (row) => ({
 					kind: row.kind,
 					key: row.key,
@@ -464,32 +454,26 @@ export const fanLedger = (h: FanHandles) => {
 					scope: row.scope,
 					at: row.at
 				}))
+			)
 		),
 		paused: pauseChains.live,
 		holdExclusive: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.fanHoldExclusive.once({
-						params: {},
-						facts: {
-							insert: {
-								FanExclusive: Arr.flatMap(exclusiveTurnsOf([row]), (turn) => [
-									{ ...turn, scope: row.scope, at: row.at }
-								])
-							}
+			h.coordinator.fanHoldExclusive
+				.once({
+					params: {},
+					facts: {
+						insert: {
+							FanExclusive: Arr.flatMap(exclusiveTurnsOf([row]), (turn) => [
+								{ ...turn, scope: row.scope, at: row.at }
+							])
 						}
-					})
-				)
-			),
+					}
+				})
+				.pipe(settled, Effect.asVoid),
 		releaseExclusive: (rows) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.fanReleaseExclusive.once({
-						params: {},
-						facts: { insert: { FanReleased: exclusiveTurnsOf(rows) } }
-					})
-				)
-			),
+			h.coordinator.fanReleaseExclusive
+				.once({ params: {}, facts: { insert: { FanReleased: exclusiveTurnsOf(rows) } } })
+				.pipe(settled, Effect.asVoid),
 		pause: (target) => Effect.flatMap(pausableOf(target), pauseIn(pauseChains)),
 		resume: (target) => Effect.flatMap(pausableOf(target), resumeIn(pauseChains))
 	}
@@ -505,24 +489,22 @@ export const fanLedger = (h: FanHandles) => {
 							fanFanRunFanFanRunInput: [
 								{ scope: scope, root: scope, batch: input.batch, size: input.size }
 							],
-							fanFanRunFanRequestedWith: Option.toArray(
-								Option.map(
-									codecTextsOf([
-										...pipe(
-											[{ scope: scope, root: scope, batch: input.batch, size: input.size }],
-											Arr.flatMap((row) => [
-												Result.succeed("FanFanRunInput"),
-												fanFanRunInputTexts.batch(row.batch),
-												fanFanRunInputTexts.size(row.size)
-											])
-										)
-									]),
-									(texts) => ({
-										root: scope,
-										fingerprint: fanFanRunHeading,
-										input: inputDigest("Fan", "FanRun", texts)
-									})
+							fanFanRunFanRequestedWith: codecTextsOf([
+								...pipe(
+									[{ scope: scope, root: scope, batch: input.batch, size: input.size }],
+									Arr.flatMap((row) => [
+										Result.succeed("FanFanRunInput"),
+										fanFanRunInputTexts.batch(row.batch),
+										fanFanRunInputTexts.size(row.size)
+									])
 								)
+							]).pipe(
+								Option.map((texts) => ({
+									root: scope,
+									fingerprint: fanFanRunHeading,
+									input: inputDigest("Fan", "FanRun", texts)
+								})),
+								Option.toArray
 							)
 						},
 						facts: {}
@@ -541,23 +523,21 @@ export const fanLedger = (h: FanHandles) => {
 							fanSweepKey: key,
 							fanSweepFanScope: [{ scope, root: scope }],
 							fanSweepFanSweepInput: [{ scope: scope, root: scope, sweep: input.sweep }],
-							fanSweepFanRequestedWith: Option.toArray(
-								Option.map(
-									codecTextsOf([
-										...pipe(
-											[{ scope: scope, root: scope, sweep: input.sweep }],
-											Arr.flatMap((row) => [
-												Result.succeed("FanSweepInput"),
-												fanSweepInputTexts.sweep(row.sweep)
-											])
-										)
-									]),
-									(texts) => ({
-										root: scope,
-										fingerprint: fanSweepHeading,
-										input: inputDigest("Fan", "Sweep", texts)
-									})
+							fanSweepFanRequestedWith: codecTextsOf([
+								...pipe(
+									[{ scope: scope, root: scope, sweep: input.sweep }],
+									Arr.flatMap((row) => [
+										Result.succeed("FanSweepInput"),
+										fanSweepInputTexts.sweep(row.sweep)
+									])
 								)
+							]).pipe(
+								Option.map((texts) => ({
+									root: scope,
+									fingerprint: fanSweepHeading,
+									input: inputDigest("Fan", "Sweep", texts)
+								})),
+								Option.toArray
 							)
 						},
 						facts: {}
@@ -677,10 +657,9 @@ export const fanLedger = (h: FanHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.fanStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.fanStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -689,24 +668,19 @@ export const fanLedger = (h: FanHandles) => {
 						if (Option.isNone(input)) {
 							return Option.none()
 						}
-						const outputSquareRows = yield* Effect.map(
-							settled(h.den.fanOutputsBatchSquare.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
-						const inputSquareRows = yield* Effect.map(
-							settled(h.den.fanInputsBatchSquare.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
-						const failuresSquare = yield* Effect.map(
-							settled(h.den.fanFailuresBatchSquare.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
+						const outputSquareRows = yield* h.den.fanOutputsBatchSquare
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputSquareRows = yield* h.den.fanInputsBatchSquare
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresSquare = yield* h.den.fanFailuresBatchSquare
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputSquare = (child: (typeof inputSquareRows)[number]["step"]) =>
-							held(
-								Option.map(
-									Arr.findFirst(inputSquareRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) => ({ batch: row.batch, n: row.n })
-								)
+							Arr.findFirst(inputSquareRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.map((row) => ({ batch: row.batch, n: row.n })),
+								held
 							)
 						const Square = [
 							...(yield* Effect.forEach(outputSquareRows, (row) =>
@@ -770,10 +744,9 @@ export const fanLedger = (h: FanHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.fanStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.fanStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -782,24 +755,19 @@ export const fanLedger = (h: FanHandles) => {
 						if (Option.isNone(input)) {
 							return Option.none()
 						}
-						const outputBatchRows = yield* Effect.map(
-							settled(h.den.fanOutputsFanRunBatch.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
-						const inputBatchRows = yield* Effect.map(
-							settled(h.den.fanInputsFanRunBatch.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
-						const failuresBatch = yield* Effect.map(
-							settled(h.den.fanFailuresFanRunBatch.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
+						const outputBatchRows = yield* h.den.fanOutputsFanRunBatch
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputBatchRows = yield* h.den.fanInputsFanRunBatch
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresBatch = yield* h.den.fanFailuresFanRunBatch
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputBatch = (child: (typeof inputBatchRows)[number]["step"]) =>
-							held(
-								Option.map(
-									Arr.findFirst(inputBatchRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) => ({ batch: row.batch, size: row.size })
-								)
+							Arr.findFirst(inputBatchRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.map((row) => ({ batch: row.batch, size: row.size })),
+								held
 							)
 						const Batch = [
 							...(yield* Effect.forEach(outputBatchRows, (row) =>
@@ -860,10 +828,9 @@ export const fanLedger = (h: FanHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.fanStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.fanStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -914,10 +881,9 @@ export const fanLedger = (h: FanHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.fanStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.fanStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -926,24 +892,19 @@ export const fanLedger = (h: FanHandles) => {
 						if (Option.isNone(input)) {
 							return Option.none()
 						}
-						const outputBatchRows = yield* Effect.map(
-							settled(h.den.fanOutputsWantedBatch.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
-						const inputBatchRows = yield* Effect.map(
-							settled(h.den.fanInputsWantedBatch.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
-						const failuresBatch = yield* Effect.map(
-							settled(h.den.fanFailuresWantedBatch.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
+						const outputBatchRows = yield* h.den.fanOutputsWantedBatch
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputBatchRows = yield* h.den.fanInputsWantedBatch
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresBatch = yield* h.den.fanFailuresWantedBatch
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputBatch = (child: (typeof inputBatchRows)[number]["step"]) =>
-							held(
-								Option.map(
-									Arr.findFirst(inputBatchRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) => ({ batch: row.batch, size: row.size })
-								)
+							Arr.findFirst(inputBatchRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.map((row) => ({ batch: row.batch, size: row.size })),
+								held
 							)
 						const Batch = [
 							...(yield* Effect.forEach(outputBatchRows, (row) =>
@@ -1150,23 +1111,21 @@ export const fanLedger = (h: FanHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof fan>, typeof fanRostered> = {
 		flow: fanRostered,
-		now: Effect.flatMap(settled(h.den.fanNow.once({ params: {}, facts: {} })), readingOf),
+		now: h.den.fanNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
-			Effect.flatMap(
-				settled(
-					h.den.fanReading.once({
-						params: { "serving.environment": mintEnvironment(environment) },
-						facts: {}
-					})
-				),
-				(rows) =>
-					Effect.flatMap(only(rows), (row) =>
-						Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+			h.den.fanReading
+				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
+				.pipe(
+					settled,
+					Effect.flatMap((rows) =>
+						Effect.flatMap(only(rows), (row) =>
+							Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+						)
 					)
-			),
+				),
 		promote: (host, over) =>
-			Effect.asVoid(
-				Option.match(over, {
+			over.pipe(
+				Option.match({
 					onNone: () =>
 						settled(
 							h.coordinator.fanPromoteFirst.once({
@@ -1188,54 +1147,52 @@ export const fanLedger = (h: FanHandles) => {
 								facts: {}
 							})
 						)
-				})
+				}),
+				Effect.asVoid
 			),
-		authenticated: Effect.asVoid(
-			settled(h.commits.fanAuthenticated.once({ params: {}, facts: {} }))
-		),
-		holds: Effect.map(settled(h.den.fanHolds.once({ params: {}, facts: {} })), rowsOf),
+		authenticated: h.commits.fanAuthenticated
+			.once({ params: {}, facts: {} })
+			.pipe(settled, Effect.asVoid),
+		holds: h.den.fanHolds.once({ params: {}, facts: {} }).pipe(settled, Effect.map(rowsOf)),
 		stepOf: (at) =>
-			Effect.map(
-				settled(h.den.fanStepOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) =>
+			h.den.fanStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) =>
 					Option.map(one(rows), (row) => ({
 						runner: runners[row.kind],
 						scope: row.scope,
 						due: row.due
 					}))
+				)
 			),
 		resultOf: (at) =>
-			Effect.map(
-				settled(h.den.fanResultOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.outcome)
+			h.den.fanResultOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.outcome))
 			),
 		heldOf: (at) =>
-			Effect.map(
-				settled(h.den.fanHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.attempt)
+			h.den.fanHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.attempt))
 			),
 		claimsOf: (at) =>
-			Effect.map(
-				settled(h.den.fanClaimsOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.fanClaimsOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		retriesOf: (at) =>
-			Effect.map(
-				settled(h.den.fanRetriesOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.fanRetriesOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		fencedOf: (at) =>
-			Effect.map(
-				settled(h.den.fanFencedOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.fanFencedOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		scopeOf: ({ root, scope }) =>
 			Effect.gen(function* () {
 				if (!g.Sha256.equals(root, scope)) {
-					const within = yield* Effect.map(
-						settled(h.den.fanWithinOf.once({ params: { root, scope }, facts: {} })),
-						one
-					)
+					const within = yield* h.den.fanWithinOf
+						.once({ params: { root, scope }, facts: {} })
+						.pipe(settled, Effect.map(one))
 					return Option.map(within, (w): ScopeView => ({
 						place: "child",
 						scope,
@@ -1243,25 +1200,21 @@ export const fanLedger = (h: FanHandles) => {
 						parent: w.parent
 					}))
 				}
-				const standing = yield* Effect.map(
-					settled(h.den.fanRootOf.once({ params: { root }, facts: {} })),
-					one
-				)
+				const standing = yield* h.den.fanRootOf
+					.once({ params: { root }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				if (Option.isNone(standing)) {
 					return Option.none()
 				}
-				const admitted = yield* Effect.map(
-					settled(h.den.fanAdmittedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
-				const skipped = yield* Effect.map(
-					settled(h.den.fanSkippedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
-				const key = yield* Effect.map(
-					settled(h.den.fanExclusiveKeyOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
+				const admitted = yield* h.den.fanAdmittedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
+				const skipped = yield* h.den.fanSkippedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
+				const key = yield* h.den.fanExclusiveKeyOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				const admission: Admission = Option.isSome(admitted)
 					? "admitted"
 					: Option.isSome(skipped)
@@ -1293,20 +1246,22 @@ export const fanLedger = (h: FanHandles) => {
 		awaiting: () => Effect.succeed(false),
 		ready: Effect.succeed([]),
 		claim: (row) =>
-			Effect.flatMap(
-				settled(
-					h.den.fanClaim.once({
-						params: { budget: row.budget },
-						facts: {
-							insert: {
-								FanClaim: [{ step: row.step, root: row.root, holds: holdsOf(row.seats) }],
-								FanEnded: row.lapsed
-							}
+			h.den.fanClaim
+				.once({
+					params: { budget: row.budget },
+					facts: {
+						insert: {
+							FanClaim: [{ step: row.step, root: row.root, holds: holdsOf(row.seats) }],
+							FanEnded: row.lapsed
 						}
-					})
+					}
+				})
+				.pipe(
+					settled,
+					Effect.flatMap((outcome) =>
+						Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
+					)
 				),
-				(outcome) => Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
-			),
 		retry: (row) =>
 			settled(
 				h.den.fanRetry.once({
@@ -1370,67 +1325,73 @@ export const fanLedger = (h: FanHandles) => {
 				})
 			),
 		queueHead: (seat) =>
-			Effect.map(
-				settled(h.den.fanQueueHead.once({ params: { id: seat.key, from: seat.from }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => ({ scope: row.root, at: row.at }))
+			h.den.fanQueueHead.once({ params: { id: seat.key, from: seat.from }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => ({ scope: row.root, at: row.at })))
 			),
-		finishedRoots: Effect.map(
-			settled(h.den.fanFinishedRoots.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => row.scope)
+		finishedRoots: h.den.fanFinishedRoots.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.fanRetire.once({ params: { root }, facts: {} })),
-		snapshot: Effect.flatMap(settled(h.den.fanSnapshot.once({ params: {}, facts: {} })), (rows) =>
-			Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof fan>> => {
-				const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
-					Option.match(
-						Arr.findFirst(read.roots, (o) => g.Sha256.equals(o.scope, scope)),
-						{
-							onSome: (o): ReadonlyArray<ScopeView> => [
-								{
-									place: "root",
-									scope,
-									kind: o.kind,
-									key: o.key,
-									at: o.at,
-									admission,
-									exclusive: Option.map(
-										Arr.findFirst(read.keys, (k) => g.Sha256.equals(k.scope, scope)),
-										(k) => k.id
-									),
-									runner: roots[o.kind]
-								}
-							],
-							onNone: () =>
-								Arr.map(
-									Option.toArray(
-										Arr.findFirst(read.withins, (w) => g.Sha256.equals(w.scope, scope))
-									),
-									(w): ScopeView => ({ place: "child", scope, kind: w.kind, parent: w.parent })
-								)
-						}
-					)
-				return {
-					steps: Arr.map(read.steps, (s) => ({
-						step: s.step,
-						root: s.root,
-						runner: runners[s.kind],
-						scope: s.scope,
-						due: s.due
-					})),
-					claims: read.claims,
-					retries: read.retries,
-					fenced: read.fenced,
-					scopes: [
-						...Arr.flatMap(read.requested, (s) => view(s.scope, "requested")),
-						...Arr.flatMap(read.running, (s) => view(s.scope, "admitted"))
-					],
-					holds: read.holds,
-					exclusives: read.exclusives,
-					paused: Arr.map(read.paused, (row) => row.target),
-					busy: [],
-					awaiting: []
-				}
-			})
+		snapshot: h.den.fanSnapshot.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.flatMap((rows) =>
+				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof fan>> => {
+					const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
+						Option.match(
+							Arr.findFirst(read.roots, (o) => g.Sha256.equals(o.scope, scope)),
+							{
+								onSome: (o): ReadonlyArray<ScopeView> => [
+									{
+										place: "root",
+										scope,
+										kind: o.kind,
+										key: o.key,
+										at: o.at,
+										admission,
+										exclusive: Option.map(
+											Arr.findFirst(read.keys, (k) => g.Sha256.equals(k.scope, scope)),
+											(k) => k.id
+										),
+										runner: roots[o.kind]
+									}
+								],
+								onNone: () =>
+									Arr.findFirst(read.withins, (w) => g.Sha256.equals(w.scope, scope)).pipe(
+										Option.toArray,
+										Arr.map((w): ScopeView => ({
+											place: "child",
+											scope,
+											kind: w.kind,
+											parent: w.parent
+										}))
+									)
+							}
+						)
+					return {
+						steps: Arr.map(read.steps, (s) => ({
+							step: s.step,
+							root: s.root,
+							runner: runners[s.kind],
+							scope: s.scope,
+							due: s.due
+						})),
+						claims: read.claims,
+						retries: read.retries,
+						fenced: read.fenced,
+						scopes: [
+							...Arr.flatMap(read.requested, (s) => view(s.scope, "requested")),
+							...Arr.flatMap(read.running, (s) => view(s.scope, "admitted"))
+						],
+						holds: read.holds,
+						exclusives: read.exclusives,
+						paused: Arr.map(read.paused, (row) => row.target),
+						busy: [],
+						awaiting: []
+					}
+				})
+			)
 		),
 		changes: Stream.mergeAll(
 			[

@@ -202,8 +202,14 @@ const adopt = (graph: Graph, owner: string, child: string): Graph => ({
 })
 
 const childEnded = (graph: Graph, child: string): boolean =>
-	Option.exists(HashMap.get(graph.steps, child), (row) => row.ended) ||
-	Option.exists(HashMap.get(graph.scopes, child), (row) => row.finished)
+	graph.steps.pipe(
+		HashMap.get(child),
+		Option.exists((row) => row.ended)
+	) ||
+	graph.scopes.pipe(
+		HashMap.get(child),
+		Option.exists((row) => row.finished)
+	)
 
 const stepRoot = (step: StepId) => rootText(rootOfStep(step))
 const scopeRoot = (scope: ScopeId) => rootText(rootOfScope(scope))
@@ -284,26 +290,29 @@ export const scopeOnce = (evidence: Evidence): Option.Option<LawBroken> =>
 			return Option.none()
 		}
 		const scope = scopeText(fact.scope)
-		return Option.match(HashMap.get(graph.scopes, scope), {
-			onNone: () =>
-				broken("scope-once", `${scope} finished without being opened, ${whereOf(entry)}`),
-			onSome: (row) => {
-				if (row.finished) {
-					return broken("scope-once", `${scope} finished twice, ${whereOf(entry)}`)
-				}
-				return Option.match(
-					Arr.findFirst(row.children, (child) => !childEnded(graph, child)),
-					{
-						onNone: () => Option.none(),
-						onSome: (child) =>
-							broken(
-								"scope-once",
-								`${scope} finished before its child ${child} ended, ${whereOf(entry)}`
-							)
+		return graph.scopes.pipe(
+			HashMap.get(scope),
+			Option.match({
+				onNone: () =>
+					broken("scope-once", `${scope} finished without being opened, ${whereOf(entry)}`),
+				onSome: (row) => {
+					if (row.finished) {
+						return broken("scope-once", `${scope} finished twice, ${whereOf(entry)}`)
 					}
-				)
-			}
-		})
+					return Option.match(
+						Arr.findFirst(row.children, (child) => !childEnded(graph, child)),
+						{
+							onNone: () => Option.none(),
+							onSome: (child) =>
+								broken(
+									"scope-once",
+									`${scope} finished before its child ${child} ended, ${whereOf(entry)}`
+								)
+						}
+					)
+				}
+			})
+		)
 	}).broke
 
 /**
@@ -313,20 +322,23 @@ export const scopeOnce = (evidence: Evidence): Option.Option<LawBroken> =>
 export const owned = (evidence: Evidence): Option.Option<LawBroken> =>
 	walkGraph(evidence.trace, (graph, fact, entry) => {
 		const inside = (owner: ScopeId, what: string) =>
-			Option.match(HashMap.get(graph.scopes, scopeText(owner)), {
-				onNone: () =>
-					broken(
-						"owned",
-						`${what} was opened in ${scopeText(owner)}, which is not open, ${whereOf(entry)}`
-					),
-				onSome: (row) =>
-					row.finished || HashSet.has(graph.retired, row.root)
-						? broken(
-								"owned",
-								`${what} was opened in ${scopeText(owner)} after it ended, so nothing joins it, ${whereOf(entry)}`
-							)
-						: Option.none()
-			})
+			graph.scopes.pipe(
+				HashMap.get(scopeText(owner)),
+				Option.match({
+					onNone: () =>
+						broken(
+							"owned",
+							`${what} was opened in ${scopeText(owner)}, which is not open, ${whereOf(entry)}`
+						),
+					onSome: (row) =>
+						row.finished || HashSet.has(graph.retired, row.root)
+							? broken(
+									"owned",
+									`${what} was opened in ${scopeText(owner)} after it ended, so nothing joins it, ${whereOf(entry)}`
+								)
+							: Option.none()
+				})
+			)
 		switch (fact._tag) {
 			case "Spawned":
 				return inside(fact.scope, stepText(fact.step))
@@ -334,19 +346,17 @@ export const owned = (evidence: Evidence): Option.Option<LawBroken> =>
 				return inside(fact.owner, scopeText(fact.scope))
 			case "Retired": {
 				const root = rootText(fact.root)
-				return Option.match(
-					Arr.findFirst(
-						HashMap.toEntries(graph.steps),
-						([, row]) => row.root === root && !row.ended
-					),
-					{
+				return graph.steps.pipe(
+					HashMap.toEntries,
+					Arr.findFirst(([, row]) => row.root === root && !row.ended),
+					Option.match({
 						onNone: () => Option.none(),
 						onSome: ([step]) =>
 							broken(
 								"owned",
 								`${root} retired with ${step} still pending, so nothing joins it, ${whereOf(entry)}`
 							)
-					}
+					})
 				)
 			}
 			case "Admitted":
@@ -540,8 +550,9 @@ const heldAfter = (held: Held, fact: Fact): Held => {
 		return { ...held, pending: HashMap.remove(held.pending, stepText(fact.step)) }
 	}
 	if (fact._tag === "Wrote") {
-		const relation = Option.getOrElse(HashMap.get(held.app, fact.write.relation), () =>
-			HashMap.empty<string, Datum>()
+		const relation = held.app.pipe(
+			HashMap.get(fact.write.relation),
+			Option.getOrElse(() => HashMap.empty<string, Datum>())
 		)
 		return {
 			...held,
@@ -571,16 +582,12 @@ const rowsAt = (
 				BY_KEY
 			)
 		case "Rows": {
-			const rows = Arr.sort(
-				Arr.map(
-					HashMap.toEntries(
-						Option.getOrElse(HashMap.get(held.app, query.relation), () =>
-							HashMap.empty<string, Datum>()
-						)
-					),
-					([key, value]) => ({ key, value })
-				),
-				BY_KEY
+			const rows = held.app.pipe(
+				HashMap.get(query.relation),
+				Option.getOrElse(() => HashMap.empty<string, Datum>()),
+				HashMap.toEntries,
+				Arr.map(([key, value]) => ({ key, value })),
+				Arr.sortBy(BY_KEY)
 			)
 			return Option.match(query.key, {
 				onNone: () => rows,

@@ -65,7 +65,11 @@ export const makeBronze = (weather: Gen<Weather>, nature: Nature) =>
 				)
 				return met === "lost-answer" ? yield* BronzeUnanswered.make() : { key, put }
 			}),
-			get: (key) => Effect.map(Ref.get(objects), (held) => HashMap.get(held, key)),
+			get: (key) =>
+				objects.pipe(
+					Ref.get,
+					Effect.map((held) => HashMap.get(held, key))
+				),
 			objects: Ref.get(objects)
 		})
 	})

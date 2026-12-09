@@ -9,7 +9,7 @@ import { PageReads } from "#integration/slice/reads.ts"
 export const chainRostered = "Chain" satisfies Flow
 
 const seqKey = Symbol("Seq")
-const Seq = g.domain<typeof seqKey>()("Seq", g.int8)
+const Seq = g.domain(seqKey, "Seq", g.int8)
 /** The mint of Seq's host type, which the flow's binding writes a value of the brand Seq by. */
 export const seqMint = g.mintOf(seqKey)
 

@@ -815,1357 +815,1357 @@ CREATE DOMAIN "slice_den"."__chain_ordered_input_feed_mnwz7hkicc" AS smallint CO
 
 CREATE DOMAIN "slice_den"."__chain_page_input_feed_3lfpnabckm" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__chain_page_input_feed_live_zxgp5dub6j"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
 
-CREATE TYPE "slice"."__delta_news_assign_admitted_f7n5gxctmf" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_admitted_yt2tyqblsh" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_admitted_f7n5gxctmf" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_admitted_yt2tyqblsh" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_admitted_s7p4nctvin" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_admitted_kvkvfulkd5" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_admitted_s7p4nctvin" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_admitted_kvkvfulkd5" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_asked_ntophsjull" AS ("from" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "to" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_asked_c544frviea" AS ("from" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "to" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_asked_ntophsjull" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_asked_c544frviea" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_assignment_finish_output_rorqu2iers" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_assignment_finish_output_3bflmoxv6j" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_assignment_finish_output_rorqu2iers" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_assignment_finish_output_3bflmoxv6j" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_assignment_input_ygnhvqewxu" AS ("learner" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "mode" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "topic" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_assignment_input_5fa3g3jm4h" AS ("learner" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "mode" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "topic" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_assignment_input_ygnhvqewxu" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_assignment_input_5fa3g3jm4h" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_assignment_input_j6bpslocbl" AS ("learner" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "mode" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "topic" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8");
+CREATE TYPE "slice"."__delta_olds_assign_assignment_input_tdjdqy5yuj" AS ("learner" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "mode" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "topic" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_assignment_input_j6bpslocbl" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_assignment_input_tdjdqy5yuj" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_assignment_input_exclude_cjupug6mex" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "value" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_assignment_input_exclude_ojhq3rpft3" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "value" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_assignment_input_exclude_cjupug6mex" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_assignment_input_exclude_ojhq3rpft3" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_assignment_input_mode_nearest_222ouzrr6m" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_assignment_input_mode_nearest_lr52hmix4f" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_assignment_input_mode_nearest_222ouzrr6m" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_assignment_input_mode_nearest_lr52hmix4f" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_assignment_input_mode_nearest_mpkwruylrr" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_assignment_input_mode_nearest_sfroisaxri" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_assignment_input_mode_nearest_mpkwruylrr" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_assignment_input_mode_nearest_sfroisaxri" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_assignment_input_mode_within_dp7gguljme" AS ("radius" double precision, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_assignment_input_mode_within_npy3642yh7" AS ("radius" double precision, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_assignment_input_mode_within_dp7gguljme" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_assignment_input_mode_within_npy3642yh7" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_assignment_input_mode_within_vjraiix3dm" AS ("radius" double precision, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_assignment_input_mode_within_y6t6lv354a" AS ("radius" double precision, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_assignment_input_mode_within_vjraiix3dm" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_assignment_input_mode_within_y6t6lv354a" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_assignment_input_near_zf2nzgtnvs" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "value" double precision, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_assignment_input_near_oezrmiugal" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "value" double precision, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_assignment_input_near_zf2nzgtnvs" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_assignment_input_near_oezrmiugal" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_claim_kxsrz43cxw" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_claim_bt3g2v66u2" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_claim_kxsrz43cxw" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_claim_bt3g2v66u2" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_claim_d66uk457yj" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
+CREATE TYPE "slice"."__delta_olds_assign_claim_4pgjodpks3" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_claim_d66uk457yj" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_claim_4pgjodpks3" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_decide_input_jfl5ysmwsy" AS ("learner" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "mode" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "topic" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "vector" "vector_ext"."vector"(4), "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_decide_input_nbxu4us2ca" AS ("learner" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "mode" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "topic" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "vector" "vector_ext"."vector"(4), "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_input_jfl5ysmwsy" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_input_nbxu4us2ca" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_decide_input_bwguu4gncv" AS ("learner" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "mode" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "topic" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "vector" "vector_ext"."vector"(4));
+CREATE TYPE "slice"."__delta_olds_assign_decide_input_wwrbuzsl5o" AS ("learner" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "mode" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "topic" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "vector" "vector_ext"."vector"(4));
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_decide_input_bwguu4gncv" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_decide_input_wwrbuzsl5o" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_decide_input_exclude_5tmlolhggi" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "value" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_decide_input_exclude_7ogtaupadm" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "value" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_input_exclude_5tmlolhggi" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_input_exclude_7ogtaupadm" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_decide_input_mode_nearest_hbq5ebmzm7" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_decide_input_mode_nearest_4hxhubkvfo" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_input_mode_nearest_hbq5ebmzm7" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_input_mode_nearest_4hxhubkvfo" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_decide_input_mode_nearest_opbi3ubof4" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_decide_input_mode_nearest_ico35dohs4" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_decide_input_mode_nearest_opbi3ubof4" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_decide_input_mode_nearest_ico35dohs4" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_decide_input_mode_within_5serdc7z7y" AS ("radius" double precision, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_decide_input_mode_within_mvgrmfzed2" AS ("radius" double precision, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_input_mode_within_5serdc7z7y" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_input_mode_within_mvgrmfzed2" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_decide_input_mode_within_swtn3ffz4v" AS ("radius" double precision, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_decide_input_mode_within_dyvo2j6su7" AS ("radius" double precision, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_decide_input_mode_within_swtn3ffz4v" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_decide_input_mode_within_dyvo2j6su7" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_decide_output_3ac6vlflix" AS ("confidence" double precision, "root" "pg_catalog"."bytea", "stage" smallint, "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_decide_output_ddtojqjcnv" AS ("confidence" double precision, "root" "pg_catalog"."bytea", "stage" smallint, "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_output_3ac6vlflix" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_output_ddtojqjcnv" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_decide_output_hry5fplupx" AS ("confidence" double precision, "root" "pg_catalog"."bytea", "stage" smallint, "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_decide_output_bbno44q3sq" AS ("confidence" double precision, "root" "pg_catalog"."bytea", "stage" smallint, "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_decide_output_hry5fplupx" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_decide_output_bbno44q3sq" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_decide_output_stage_rest_64yda3fhlj" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_decide_output_stage_rest_j5am4nojsx" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_output_stage_rest_64yda3fhlj" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_output_stage_rest_j5am4nojsx" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_decide_output_stage_rest_wdhpmli5l2" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_decide_output_stage_rest_eego36qjlj" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_decide_output_stage_rest_wdhpmli5l2" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_decide_output_stage_rest_eego36qjlj" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_decide_output_stage_serve_srpacrfigs" AS ("distance" double precision, "passage" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_decide_output_stage_serve_6tdoghkgji" AS ("distance" double precision, "passage" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_output_stage_serve_srpacrfigs" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_output_stage_serve_6tdoghkgji" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_decide_output_stage_serve_bak2tw2piy" AS ("distance" double precision, "passage" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_decide_output_stage_serve_kx5jkvl4bs" AS ("distance" double precision, "passage" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_decide_output_stage_serve_bak2tw2piy" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_decide_output_stage_serve_kx5jkvl4bs" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_decide_output_weighed_5ah7ccscya" AS ("distance" double precision, "ordinal" bigint, "passage" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "passed" boolean, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_decide_output_weighed_noajjbzt2v" AS ("distance" double precision, "ordinal" bigint, "passage" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "passed" boolean, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_output_weighed_5ah7ccscya" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_output_weighed_noajjbzt2v" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_decide_read_nearest_gkko5cbxf6" AS ("digest" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_decide_read_nearest_gnsugeopyy" AS ("digest" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_read_nearest_gkko5cbxf6" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_read_nearest_gnsugeopyy" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_decide_read_seen_kxbhdhcukm" AS ("digest" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_decide_read_seen_x6j47cwwzs" AS ("digest" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_read_seen_kxbhdhcukm" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_decide_read_seen_x6j47cwwzs" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_done_4jyjm5vsyi" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_done_u6nmondqsi" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_done_4jyjm5vsyi" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_done_u6nmondqsi" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_done_u6w3nrby4e" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_done_2eyeiio44w" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_done_u6w3nrby4e" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_done_2eyeiio44w" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_embed_input_zmdovgoj33" AS ("learner" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "mode" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "topic" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_embed_input_j3kqwhszy5" AS ("learner" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "mode" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "topic" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_embed_input_zmdovgoj33" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_embed_input_j3kqwhszy5" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_embed_input_f5ve3ejiir" AS ("learner" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "mode" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "topic" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8");
+CREATE TYPE "slice"."__delta_olds_assign_embed_input_hyr232lw4x" AS ("learner" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "mode" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "topic" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_embed_input_f5ve3ejiir" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_embed_input_hyr232lw4x" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_embed_input_exclude_7kd7mhfqlc" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "value" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_embed_input_exclude_5s2wzz3xhs" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "value" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_embed_input_exclude_7kd7mhfqlc" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_embed_input_exclude_5s2wzz3xhs" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_embed_input_mode_nearest_cdfjwsvhka" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_embed_input_mode_nearest_7wntdyrslp" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_embed_input_mode_nearest_cdfjwsvhka" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_embed_input_mode_nearest_7wntdyrslp" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_embed_input_mode_nearest_ajulpavw4t" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_embed_input_mode_nearest_lbs77lt6lk" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_embed_input_mode_nearest_ajulpavw4t" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_embed_input_mode_nearest_lbs77lt6lk" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_embed_input_mode_within_t6ykk53tkb" AS ("radius" double precision, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_embed_input_mode_within_2ghmvjp7fl" AS ("radius" double precision, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_embed_input_mode_within_t6ykk53tkb" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_embed_input_mode_within_2ghmvjp7fl" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_embed_input_mode_within_mj4usjhefl" AS ("radius" double precision, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_embed_input_mode_within_jdk2nedf5k" AS ("radius" double precision, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_embed_input_mode_within_mj4usjhefl" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_embed_input_mode_within_jdk2nedf5k" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_embed_input_near_usltiml7bi" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "value" double precision, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_embed_input_near_jfzqyxzfqh" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "value" double precision, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_embed_input_near_usltiml7bi" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_embed_input_near_jfzqyxzfqh" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_embed_output_bmb353y5lf" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "vector" "vector_ext"."vector"(4), "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_embed_output_wlljlqniui" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "vector" "vector_ext"."vector"(4), "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_embed_output_bmb353y5lf" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_embed_output_wlljlqniui" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_embed_output_ayfffr5y36" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "vector" "vector_ext"."vector"(4));
+CREATE TYPE "slice"."__delta_olds_assign_embed_output_mrelsxhtxw" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "vector" "vector_ext"."vector"(4));
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_embed_output_ayfffr5y36" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_embed_output_mrelsxhtxw" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_ended_q5vcxzyrtp" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_ended_uf4xugw7jj" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_ended_q5vcxzyrtp" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_ended_uf4xugw7jj" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_ended_4fzzgwz366" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_ended_hqjwlv3qft" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_ended_4fzzgwz366" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_ended_hqjwlv3qft" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_exhausted_wgkwzddy3l" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_exhausted_aozbck4lfe" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_exhausted_wgkwzddy3l" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_exhausted_aozbck4lfe" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_failed_syt7inbxn7" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_failed_s564rvc4th" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_failed_syt7inbxn7" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_failed_s564rvc4th" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_failed_nwbugkhp43" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_failed_fnmk2yu44d" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_failed_nwbugkhp43" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_failed_fnmk2yu44d" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_fenced_bjwonnru74" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_fenced_btkwc6i7ct" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_fenced_bjwonnru74" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_fenced_btkwc6i7ct" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_finish_2jtmbnrgyu" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_finish_o5tbgmsu75" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_finish_2jtmbnrgyu" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_finish_o5tbgmsu75" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_held_2i5ti6ux3f" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_held_m4dmascy3w" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_held_2i5ti6ux3f" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_held_m4dmascy3w" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_refusal_zw74v6etsm" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_refusal_4pwiockpdu" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_refusal_zw74v6etsm" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_refusal_4pwiockpdu" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_result_7ispl3zkui" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_result_5dvrxr4gvr" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_result_7ispl3zkui" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_result_5dvrxr4gvr" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_result_xxr4tvfqbc" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_result_yz7oeef7ic" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_result_xxr4tvfqbc" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_result_yz7oeef7ic" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_retry_a3s5j2h4xf" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_retry_faczmfk5t6" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_retry_a3s5j2h4xf" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_retry_faczmfk5t6" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_root_n3e573yuho" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_root_ngdfv2jhlh" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_root_n3e573yuho" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_root_ngdfv2jhlh" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_scope_lwangvjhno" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_scope_skauzhwa2r" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_scope_lwangvjhno" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_scope_skauzhwa2r" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_skipped_36eaxs5xee" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_skipped_coikxmoaui" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_skipped_36eaxs5xee" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_skipped_coikxmoaui" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_start_step_hvvolttexl" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_start_step_4wrtp7onm5" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_start_step_hvvolttexl" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_start_step_4wrtp7onm5" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_assign_step_blvc2cz4wt" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_assign_step_sdzxd4gofi" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_assign_step_blvc2cz4wt" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_assign_step_sdzxd4gofi" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_assign_step_dw2t2wqhtv" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_assign_step_bfrspcpyly" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_assign_step_dw2t2wqhtv" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_assign_step_bfrspcpyly" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_audit_ssqmk45qin" AS ("note" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_audit_j3lbavyqpv" AS ("note" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_audit_ssqmk45qin" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_audit_j3lbavyqpv" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_admitted_tvj3ml2nyg" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_admitted_cximosn3bu" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_admitted_tvj3ml2nyg" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_admitted_cximosn3bu" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_chain_admitted_qpafk2u7m5" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_chain_admitted_luztjr2jvf" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_chain_admitted_qpafk2u7m5" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_chain_admitted_luztjr2jvf" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_chain_run_finish_output_oeosxyvrqb" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_chain_run_finish_output_ocyagnqs35" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_chain_run_finish_output_oeosxyvrqb" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_chain_run_finish_output_ocyagnqs35" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_chain_run_input_u4p2343dz7" AS ("feed" smallint, "pages" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_chain_run_input_53cugezr2g" AS ("feed" smallint, "pages" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_chain_run_input_u4p2343dz7" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_chain_run_input_53cugezr2g" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_claim_kfumnjqufd" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_claim_g36xoqbcw4" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_claim_kfumnjqufd" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_claim_g36xoqbcw4" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_chain_claim_cdrbtomb2o" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
+CREATE TYPE "slice"."__delta_olds_chain_claim_lqiicvcctn" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_chain_claim_cdrbtomb2o" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_chain_claim_lqiicvcctn" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_done_h2rwbjw5s6" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_done_5uf4476m5l" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_done_h2rwbjw5s6" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_done_5uf4476m5l" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_chain_done_tnpm2mtelu" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_chain_done_egvn4xcu5n" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_chain_done_tnpm2mtelu" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_chain_done_egvn4xcu5n" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_ended_yknbmtitk6" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_ended_qktloefi4r" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_ended_yknbmtitk6" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_ended_qktloefi4r" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_chain_ended_q4ebew37hh" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_chain_ended_fbzqrh7rq5" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_chain_ended_q4ebew37hh" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_chain_ended_fbzqrh7rq5" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_exhausted_sf64i7j53k" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_exhausted_iesq273sir" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_exhausted_sf64i7j53k" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_exhausted_iesq273sir" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_failed_qd3opuak3m" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_failed_vtcbrv4gtc" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_failed_qd3opuak3m" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_failed_vtcbrv4gtc" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_chain_failed_ot3zi2fqhk" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_chain_failed_5a5fb7g7wt" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_chain_failed_ot3zi2fqhk" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_chain_failed_5a5fb7g7wt" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_fenced_2al55bv3or" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_fenced_uvm2q63e3r" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_fenced_2al55bv3or" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_fenced_uvm2q63e3r" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_finish_4rzxevmrwr" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_finish_mrtwpoujes" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_finish_4rzxevmrwr" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_finish_mrtwpoujes" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_held_bkgst256m2" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_held_bgnu4kffmy" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_held_bkgst256m2" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_held_bgnu4kffmy" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_next_evrg5lomr3" AS ("from" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "to" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_next_bvplejpezq" AS ("from" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "to" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_next_evrg5lomr3" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_next_bvplejpezq" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_ordered_finish_output_kx6sklvoio" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_ordered_finish_output_af5xpix4hx" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_ordered_finish_output_kx6sklvoio" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_ordered_finish_output_af5xpix4hx" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_ordered_input_5d67vi3oc5" AS ("feed" smallint, "pages" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_ordered_input_odyipw3aoy" AS ("feed" smallint, "pages" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_ordered_input_5d67vi3oc5" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_ordered_input_odyipw3aoy" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_page_input_asn3qao3vx" AS ("feed" smallint, "pages" bigint, "root" "pg_catalog"."bytea", "seq" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_page_input_nwzx7cb4wq" AS ("feed" smallint, "pages" bigint, "root" "pg_catalog"."bytea", "seq" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_input_asn3qao3vx" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_input_nwzx7cb4wq" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_chain_page_input_ee43nbljzz" AS ("feed" smallint, "pages" bigint, "root" "pg_catalog"."bytea", "seq" bigint, "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_chain_page_input_6yd7puxaqt" AS ("feed" smallint, "pages" bigint, "root" "pg_catalog"."bytea", "seq" bigint, "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_chain_page_input_ee43nbljzz" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_chain_page_input_6yd7puxaqt" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_page_input_after_pkat2zzsdp" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "value" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_page_input_after_hfsbnz37n3" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "value" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_input_after_pkat2zzsdp" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_input_after_hfsbnz37n3" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_page_output_npknkddggw" AS ("earlier" bigint, "items" bigint, "root" "pg_catalog"."bytea", "seq" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_page_output_pujplvatbp" AS ("earlier" bigint, "items" bigint, "root" "pg_catalog"."bytea", "seq" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_output_npknkddggw" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_output_pujplvatbp" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_chain_page_output_25oij2m2js" AS ("earlier" bigint, "items" bigint, "root" "pg_catalog"."bytea", "seq" bigint, "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_chain_page_output_nra4li4ryn" AS ("earlier" bigint, "items" bigint, "root" "pg_catalog"."bytea", "seq" bigint, "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_chain_page_output_25oij2m2js" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_chain_page_output_nra4li4ryn" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_page_output_next_qhby5skeh6" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "value" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_page_output_next_okkmr4vagi" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "value" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_output_next_qhby5skeh6" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_output_next_okkmr4vagi" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_page_read_earlier_kvo3lxtyvo" AS ("digest" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_page_read_earlier_edwnweedca" AS ("digest" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_read_earlier_kvo3lxtyvo" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_read_earlier_edwnweedca" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_page_read_tree_rog7avsyka" AS ("digest" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_page_read_tree_vd3qxdl27o" AS ("digest" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_read_tree_rog7avsyka" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_read_tree_vd3qxdl27o" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_page_read_weights_u365mhzrmz" AS ("digest" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_page_read_weights_7moz2b5jlx" AS ("digest" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_read_weights_u365mhzrmz" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_page_read_weights_7moz2b5jlx" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_refusal_xiwarrxgno" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_refusal_7upc447zmm" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_refusal_xiwarrxgno" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_refusal_7upc447zmm" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_result_g65yjwycz5" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_result_g7ykuocfav" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_result_g65yjwycz5" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_result_g7ykuocfav" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_chain_result_hsvvk6io2f" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_chain_result_sonwow6evc" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_chain_result_hsvvk6io2f" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_chain_result_sonwow6evc" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_retry_6djzdyrhlr" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_retry_5vi6plq6mu" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_retry_6djzdyrhlr" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_retry_5vi6plq6mu" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_root_qgd7zuqnft" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_root_3ewygjzpes" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_root_qgd7zuqnft" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_root_3ewygjzpes" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_chain_scope_pybaok37kx" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_chain_scope_mlvbjo2rg7" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_chain_scope_pybaok37kx" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_chain_scope_mlvbjo2rg7" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_skipped_5ec2voyuc3" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_skipped_eqy4tb2oxv" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_skipped_5ec2voyuc3" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_skipped_eqy4tb2oxv" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_start_step_atkhgl77mv" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_start_step_wohok2vj5k" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_start_step_atkhgl77mv" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_start_step_wohok2vj5k" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_chain_step_36gpl3wris" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_chain_step_bippkw4dla" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_chain_step_36gpl3wris" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_chain_step_bippkw4dla" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_chain_step_dv23izheod" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_chain_step_e3zpzwhwwg" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_chain_step_dv23izheod" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_chain_step_e3zpzwhwwg" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_admitted_cic3bbhfof" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_admitted_ubadcefygp" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_admitted_cic3bbhfof" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_admitted_ubadcefygp" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_clock_admitted_nmpqy3qigo" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_clock_admitted_vehgbotd2f" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_clock_admitted_nmpqy3qigo" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_clock_admitted_vehgbotd2f" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_chime_input_cj2pmaeqnw" AS ("bell" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "hour" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_chime_input_psq6bb3pid" AS ("bell" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "hour" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_chime_input_cj2pmaeqnw" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_chime_input_psq6bb3pid" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_clock_chime_input_mum3lkrars" AS ("bell" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "hour" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_clock_chime_input_k24ky4apti" AS ("bell" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "hour" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_clock_chime_input_mum3lkrars" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_clock_chime_input_k24ky4apti" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_chime_output_fh6k47cki6" AS ("bell" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "hour" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_chime_output_x4ml5hgzse" AS ("bell" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "hour" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_chime_output_fh6k47cki6" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_chime_output_x4ml5hgzse" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_claim_ipdtub4uyy" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_claim_phi6e2buhz" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_claim_ipdtub4uyy" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_claim_phi6e2buhz" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_clock_claim_ntd4s2lakw" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
+CREATE TYPE "slice"."__delta_olds_clock_claim_syqx3y7ev5" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_clock_claim_ntd4s2lakw" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_clock_claim_syqx3y7ev5" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_close_input_dxs6jckwgz" AS ("deadline" bigint, "root" "pg_catalog"."bytea", "sitting" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_close_input_enkvysze2z" AS ("deadline" bigint, "root" "pg_catalog"."bytea", "sitting" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_close_input_dxs6jckwgz" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_close_input_enkvysze2z" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_clock_close_input_ywixc3ey3e" AS ("deadline" bigint, "root" "pg_catalog"."bytea", "sitting" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_clock_close_input_gkql2myrbl" AS ("deadline" bigint, "root" "pg_catalog"."bytea", "sitting" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_clock_close_input_ywixc3ey3e" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_clock_close_input_gkql2myrbl" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_close_output_jajaksb64j" AS ("deadline" bigint, "root" "pg_catalog"."bytea", "sitting" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_close_output_tetlxga2yc" AS ("deadline" bigint, "root" "pg_catalog"."bytea", "sitting" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_close_output_jajaksb64j" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_close_output_tetlxga2yc" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_done_dteey6qagz" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_done_e2te27b5la" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_done_dteey6qagz" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_done_e2te27b5la" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_clock_done_mifrlmcvou" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_clock_done_rznncczf3u" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_clock_done_mifrlmcvou" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_clock_done_rznncczf3u" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_ended_gu54iyxalw" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_ended_6kmvyx5hxt" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_ended_gu54iyxalw" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_ended_6kmvyx5hxt" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_clock_ended_3s74yplnjn" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_clock_ended_gkgxjpni4y" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_clock_ended_3s74yplnjn" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_clock_ended_gkgxjpni4y" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_exhausted_mkcr2dowae" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_exhausted_slpbkons6c" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_exhausted_mkcr2dowae" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_exhausted_slpbkons6c" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_failed_nmp5du74hb" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_failed_rz5f5rbjho" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_failed_nmp5du74hb" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_failed_rz5f5rbjho" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_clock_failed_dkyuuyawx7" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_clock_failed_72hqqwh2re" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_clock_failed_dkyuuyawx7" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_clock_failed_72hqqwh2re" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_fenced_reipwbtk64" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_fenced_rb3j3xrbmo" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_fenced_reipwbtk64" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_fenced_rb3j3xrbmo" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_finish_7ptycnntih" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_finish_l3d4fhcie5" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_finish_7ptycnntih" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_finish_l3d4fhcie5" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_held_wm47aiavlj" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_held_as2iht7vax" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_held_wm47aiavlj" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_held_as2iht7vax" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_hourly_finish_output_trt725zn4i" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_hourly_finish_output_qzgumggcik" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_hourly_finish_output_trt725zn4i" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_hourly_finish_output_qzgumggcik" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_hourly_input_asfbgwg7az" AS ("bell" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "hour" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_hourly_input_zg4zf3xewt" AS ("bell" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "hour" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_hourly_input_asfbgwg7az" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_hourly_input_zg4zf3xewt" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_hourly_key_5ltiorkpp5" AS ("at" bigint, "member" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "member_digest" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_hourly_key_nwdhfxlhjl" AS ("at" bigint, "member" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "member_digest" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_hourly_key_5ltiorkpp5" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_hourly_key_nwdhfxlhjl" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_refusal_moxiix6zfc" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_refusal_ftc7g2cfma" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_refusal_moxiix6zfc" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_refusal_ftc7g2cfma" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_result_ftpdxywtem" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_result_dqf5lredmq" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_result_ftpdxywtem" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_result_dqf5lredmq" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_clock_result_rmzu3jtfxn" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_clock_result_upjoetlma7" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_clock_result_rmzu3jtfxn" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_clock_result_upjoetlma7" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_retry_y6syhh62hs" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_retry_mtz53ivmue" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_retry_y6syhh62hs" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_retry_mtz53ivmue" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_root_ph4g3ulltv" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_root_ydsssgtjkw" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_root_ph4g3ulltv" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_root_ydsssgtjkw" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_clock_scope_xime2syqwo" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_clock_scope_ma2qbyapwa" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_clock_scope_xime2syqwo" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_clock_scope_ma2qbyapwa" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_sitting_finish_output_57thgncm4y" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_sitting_finish_output_5bdhpwkbnq" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_sitting_finish_output_57thgncm4y" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_sitting_finish_output_5bdhpwkbnq" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_sitting_input_mbxgr4dina" AS ("deadline" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "sitting" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_sitting_input_roz2u6szbr" AS ("deadline" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "sitting" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_sitting_input_mbxgr4dina" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_sitting_input_roz2u6szbr" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_skipped_44qndooade" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_skipped_tpva5qt7at" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_skipped_44qndooade" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_skipped_tpva5qt7at" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_start_step_osq7ugaujm" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_start_step_lqta5knr6b" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_start_step_osq7ugaujm" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_start_step_lqta5knr6b" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_clock_step_wipy6lyxqm" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_clock_step_quq55mdykm" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_clock_step_wipy6lyxqm" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_step_quq55mdykm" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_clock_step_tvgthtoae7" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_clock_step_btgejzjss6" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_clock_step_tvgthtoae7" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_clock_step_btgejzjss6" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_admitted_oqjze5trsh" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_admitted_5tysawsfxs" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_admitted_oqjze5trsh" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_admitted_5tysawsfxs" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_admitted_rfjwqhfsjk" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_fan_admitted_y5exbtajt3" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_admitted_rfjwqhfsjk" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_admitted_y5exbtajt3" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_batch_finish_output_gvh3rmotij" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_batch_finish_output_cui454k3pg" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_batch_finish_output_gvh3rmotij" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_batch_finish_output_cui454k3pg" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_batch_input_xjl4ee6vcj" AS ("batch" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "size" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_batch_input_77hhaartfn" AS ("batch" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "size" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_batch_input_xjl4ee6vcj" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_batch_input_77hhaartfn" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_claim_t5q4supubm" AS ("attempt" bigint, "holds" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_claim_ktpdxveage" AS ("attempt" bigint, "holds" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_claim_t5q4supubm" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_claim_ktpdxveage" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_claim_i63l26zylp" AS ("attempt" bigint, "holds" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
+CREATE TYPE "slice"."__delta_olds_fan_claim_vvrp427iri" AS ("attempt" bigint, "holds" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_claim_i63l26zylp" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_claim_vvrp427iri" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_done_7ceojovz3x" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_done_2bz7dobqm4" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_done_7ceojovz3x" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_done_2bz7dobqm4" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_done_kjxylfurdr" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_fan_done_a4h6ng7bzo" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_done_kjxylfurdr" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_done_a4h6ng7bzo" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_dust_input_b5utugp46z" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_dust_input_hpzya72poe" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_dust_input_b5utugp46z" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_dust_input_hpzya72poe" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_dust_input_cub6t4f5ep" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8");
+CREATE TYPE "slice"."__delta_olds_fan_dust_input_pby7r74oye" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_dust_input_cub6t4f5ep" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_dust_input_pby7r74oye" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_dust_output_ibpljiwag7" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_dust_output_d3jf2w7znh" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_dust_output_ibpljiwag7" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_dust_output_d3jf2w7znh" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_ended_4yqc7gkrhg" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_ended_jyshel5iiy" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_ended_4yqc7gkrhg" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_ended_jyshel5iiy" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_ended_43ljvcgfjg" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_fan_ended_cceed6fape" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_ended_43ljvcgfjg" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_ended_cceed6fape" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_exclusive_key_wbubt52egc" AS ("at" bigint, "id" "pg_catalog"."bytea", "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_exclusive_key_rf7t6riokp" AS ("at" bigint, "id" "pg_catalog"."bytea", "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_exclusive_key_wbubt52egc" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_exclusive_key_rf7t6riokp" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_exhausted_xzqhlpqv43" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_exhausted_kyxjl3d3zy" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_exhausted_xzqhlpqv43" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_exhausted_kyxjl3d3zy" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_failed_jx6nkel2hf" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_failed_hrx5jlyqd6" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_failed_jx6nkel2hf" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_failed_hrx5jlyqd6" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_failed_5nifgbgtzv" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_fan_failed_uurfy4pfec" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_failed_5nifgbgtzv" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_failed_uurfy4pfec" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_fan_run_finish_output_lwgwaze3hg" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_fan_run_finish_output_nnrvkhwqg3" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_fan_run_finish_output_lwgwaze3hg" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_fan_run_finish_output_nnrvkhwqg3" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_fan_run_input_rr2vhrfk7o" AS ("batch" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "size" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_fan_run_input_xpswhwlmhi" AS ("batch" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "size" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_fan_run_input_rr2vhrfk7o" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_fan_run_input_xpswhwlmhi" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_fenced_e37gj5n3yp" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_fenced_xjxiossv6t" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_fenced_e37gj5n3yp" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_fenced_xjxiossv6t" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_finish_zctzh6t5of" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_finish_yjhjjb3ken" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_finish_zctzh6t5of" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_finish_yjhjjb3ken" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_held_lnoruotpj3" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_held_qiyjvxkssn" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_held_lnoruotpj3" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_held_qiyjvxkssn" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_held_o7bjksce5l" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_fan_held_5e4t3bfhar" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_held_o7bjksce5l" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_held_5e4t3bfhar" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_hold_dkrbgb234w" AS ("at" bigint, "attempt" bigint, "resource" smallint, "root" "pg_catalog"."bytea", "seat" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_hold_3dfibkyse5" AS ("at" bigint, "attempt" bigint, "resource" smallint, "root" "pg_catalog"."bytea", "seat" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_hold_dkrbgb234w" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_hold_3dfibkyse5" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_mop_input_p56rkq2zzm" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_mop_input_v5byxjrjkd" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_mop_input_p56rkq2zzm" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_mop_input_v5byxjrjkd" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_mop_input_k7xz6gyqur" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8");
+CREATE TYPE "slice"."__delta_olds_fan_mop_input_4tfqxjqd5l" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_mop_input_k7xz6gyqur" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_mop_input_4tfqxjqd5l" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_mop_output_7wjfst2n2j" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_mop_output_t4nwljzbmt" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_mop_output_7wjfst2n2j" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_mop_output_t4nwljzbmt" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_refusal_n7etwhkhx7" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_refusal_hrrowazzxy" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_refusal_n7etwhkhx7" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_refusal_hrrowazzxy" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_result_zolntgj2gt" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_result_dzr6qqjytf" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_result_zolntgj2gt" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_result_dzr6qqjytf" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_result_az3luw73vx" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_fan_result_7l2wmkvbzv" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_result_az3luw73vx" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_result_7l2wmkvbzv" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_retry_376qcecmgl" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_retry_lpgchweh6g" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_retry_376qcecmgl" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_retry_lpgchweh6g" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_root_huyxhfzerb" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_root_5ff5unmdca" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_root_huyxhfzerb" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_root_5ff5unmdca" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_scope_y6ategky5x" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_fan_scope_dpi2m2v7c5" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_scope_y6ategky5x" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_scope_dpi2m2v7c5" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_skipped_3a6cgddsvu" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_skipped_6b2zfg5msk" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_skipped_3a6cgddsvu" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_skipped_6b2zfg5msk" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_square_input_hcz3x475s5" AS ("batch" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "n" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_square_input_w4cnlifkgm" AS ("batch" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "n" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_square_input_hcz3x475s5" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_square_input_w4cnlifkgm" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_square_input_wpykpdxgzs" AS ("batch" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "n" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_fan_square_input_d5j4jqmepg" AS ("batch" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "n" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_square_input_wpykpdxgzs" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_square_input_d5j4jqmepg" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_square_output_e7uxcxs5z2" AS ("root" "pg_catalog"."bytea", "square" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_square_output_y3z7s6mjzu" AS ("root" "pg_catalog"."bytea", "square" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_square_output_e7uxcxs5z2" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_square_output_y3z7s6mjzu" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_start_scope_43pko26h5w" AS ("child" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_start_scope_l2wecbln6g" AS ("child" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_start_scope_43pko26h5w" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_start_scope_l2wecbln6g" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_start_step_i5jdeaxpqf" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_start_step_a3m57wlkky" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_start_step_i5jdeaxpqf" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_start_step_a3m57wlkky" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_step_4gjwku3ynh" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_step_7l42dpipig" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_step_4gjwku3ynh" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_step_7l42dpipig" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_step_hfsu7elc3c" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_fan_step_khiej5he7n" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_step_hfsu7elc3c" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_step_khiej5he7n" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_sweep_finish_output_73n27plrdi" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_sweep_finish_output_knkd53vurv" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_sweep_finish_output_73n27plrdi" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_sweep_finish_output_knkd53vurv" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_sweep_input_zzutyplzlw" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_sweep_input_zdaxbgy4dd" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "sweep" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_sweep_input_zzutyplzlw" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_sweep_input_zdaxbgy4dd" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_wanted_finish_output_ibyrc7yeum" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_wanted_finish_output_bljuzrarcc" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_wanted_finish_output_ibyrc7yeum" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_wanted_finish_output_bljuzrarcc" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_wanted_input_5k7kyly57s" AS ("batch" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "size" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_wanted_input_4f4womxuy6" AS ("batch" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "size" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_wanted_input_5k7kyly57s" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_wanted_input_4f4womxuy6" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_wanted_key_ej5sixx6sb" AS ("batch" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "batch_digest" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_wanted_key_qwd77k2tti" AS ("batch" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "batch_digest" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_wanted_key_ej5sixx6sb" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_wanted_key_qwd77k2tti" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_fan_within_aqwx6wlvgt" AS ("kind" smallint, "parent" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_fan_within_d7fj2vcimf" AS ("kind" smallint, "parent" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_fan_within_aqwx6wlvgt" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_within_d7fj2vcimf" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_fan_within_3bi3ex3oid" AS ("kind" smallint, "parent" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_fan_within_bmkvlc5hnv" AS ("kind" smallint, "parent" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_fan_within_3bi3ex3oid" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_fan_within_bmkvlc5hnv" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_admitted_phbkkidaz6" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_admitted_iro2tud4n4" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_admitted_phbkkidaz6" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_admitted_iro2tud4n4" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_retry_admitted_ca64so6klr" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_retry_admitted_od76mjrhqu" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_retry_admitted_ca64so6klr" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_retry_admitted_od76mjrhqu" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_brittle_input_bu3us45qwc" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_brittle_input_iucd6tme65" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_brittle_input_bu3us45qwc" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_brittle_input_iucd6tme65" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_retry_brittle_input_bsvx7tuxgk" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_retry_brittle_input_4hslohfyji" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_retry_brittle_input_bsvx7tuxgk" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_retry_brittle_input_4hslohfyji" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_brittle_output_7dn5gejlsy" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_brittle_output_tzzjdekfdq" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_brittle_output_7dn5gejlsy" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_brittle_output_tzzjdekfdq" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_claim_eifznxljjs" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_claim_ym4uefe4nq" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_claim_eifznxljjs" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_claim_ym4uefe4nq" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_retry_claim_oh5niul3k5" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
+CREATE TYPE "slice"."__delta_olds_retry_claim_slzfps7cli" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_retry_claim_oh5niul3k5" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_retry_claim_slzfps7cli" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_done_6p5rgadurk" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_done_7f63ha5cwl" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_done_6p5rgadurk" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_done_7f63ha5cwl" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_retry_done_siwtfqzh7e" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_retry_done_btm3ekwr5j" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_retry_done_siwtfqzh7e" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_retry_done_btm3ekwr5j" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_ended_eq4argubnl" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_ended_ob2hst466e" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_ended_eq4argubnl" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_ended_ob2hst466e" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_retry_ended_wweep65amj" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_retry_ended_roemhi67hk" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_retry_ended_wweep65amj" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_retry_ended_roemhi67hk" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_exhausted_xceagov5gu" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_exhausted_zxtfnsevg2" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_exhausted_xceagov5gu" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_exhausted_zxtfnsevg2" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_failed_fg24jstmmn" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_failed_2txwjq4fr4" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_failed_fg24jstmmn" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_failed_2txwjq4fr4" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_retry_failed_x6mc63koxj" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_retry_failed_tmbctbdvdh" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_retry_failed_x6mc63koxj" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_retry_failed_tmbctbdvdh" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_fenced_loqsifiyt5" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_fenced_el2slmmaqc" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_fenced_loqsifiyt5" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_fenced_el2slmmaqc" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_finish_wb7hfehpuc" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_finish_tb3omu7oeo" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_finish_wb7hfehpuc" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_finish_tb3omu7oeo" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_held_sjpqb26x7i" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_held_x2oelrekvh" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_held_sjpqb26x7i" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_held_x2oelrekvh" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_ladders_finish_output_rz53oz6nnl" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_ladders_finish_output_bifo4il7dw" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_ladders_finish_output_rz53oz6nnl" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_ladders_finish_output_bifo4il7dw" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_ladders_input_ebwgfflhwv" AS ("brittle" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "steadfast" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_ladders_input_bjaseluh7d" AS ("brittle" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "steadfast" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_ladders_input_ebwgfflhwv" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_ladders_input_bjaseluh7d" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_patient_input_qjh5q7yr6r" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_patient_input_qey5osk6an" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_patient_input_qjh5q7yr6r" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_patient_input_qey5osk6an" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_retry_patient_input_7xs55p6tuu" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_retry_patient_input_cjpqzjs4oe" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_retry_patient_input_7xs55p6tuu" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_retry_patient_input_cjpqzjs4oe" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_patient_output_sxtgz36y7j" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_patient_output_xhuoo7uasu" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_patient_output_sxtgz36y7j" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_patient_output_xhuoo7uasu" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_polite_input_la2wessehu" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_polite_input_4dfowgps7a" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_polite_input_la2wessehu" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_polite_input_4dfowgps7a" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_retry_polite_input_dq6hbuczhu" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_retry_polite_input_2owywurl5p" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_retry_polite_input_dq6hbuczhu" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_retry_polite_input_2owywurl5p" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_polite_output_lxn52lqk7q" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_polite_output_zd7rea3kmg" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_polite_output_lxn52lqk7q" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_polite_output_zd7rea3kmg" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_refusal_mmm72splik" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_refusal_wxh2z7bfd3" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_refusal_mmm72splik" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_refusal_wxh2z7bfd3" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_result_vfugt5yt6p" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_result_fb5kmjbjoj" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_result_vfugt5yt6p" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_result_fb5kmjbjoj" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_retry_result_mrab6zb5av" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_retry_result_e2ulmeeh43" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_retry_result_mrab6zb5av" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_retry_result_e2ulmeeh43" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_retry_vtqycucbsx" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_retry_te7isrsxax" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_retry_vtqycucbsx" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_retry_te7isrsxax" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_root_imqbne2vnh" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_root_qn4q35cs73" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_root_imqbne2vnh" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_root_qn4q35cs73" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_retry_scope_xy5dpk5mae" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_retry_scope_bl372atuxo" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_retry_scope_xy5dpk5mae" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_retry_scope_bl372atuxo" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_skipped_24frlayoyy" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_skipped_enkg3okapb" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_skipped_24frlayoyy" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_skipped_enkg3okapb" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_start_step_2vlaa6kuwo" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_start_step_u4xlpnicv3" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_start_step_2vlaa6kuwo" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_start_step_u4xlpnicv3" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_steadfast_input_q5r4gph4gf" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_steadfast_input_7ed3iecpx2" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_steadfast_input_q5r4gph4gf" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_steadfast_input_7ed3iecpx2" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_retry_steadfast_input_ny37im75po" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_retry_steadfast_input_ao6dpx62iu" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_retry_steadfast_input_ny37im75po" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_retry_steadfast_input_ao6dpx62iu" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_steadfast_output_wlvdgrwc2p" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_steadfast_output_cgjgwjtcev" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_steadfast_output_wlvdgrwc2p" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_steadfast_output_cgjgwjtcev" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_step_mycxdfp3vl" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_step_l25a7zaxhx" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_step_mycxdfp3vl" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_step_l25a7zaxhx" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_retry_step_debu2zit5q" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_retry_step_u5hpuxz3xd" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_retry_step_debu2zit5q" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_retry_step_u5hpuxz3xd" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_throttled_finish_output_5ebofzkol6" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_throttled_finish_output_p6rciduign" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_throttled_finish_output_5ebofzkol6" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_throttled_finish_output_p6rciduign" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_throttled_input_fn7a4zsv4o" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_throttled_input_kuesubyfek" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_throttled_input_fn7a4zsv4o" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_throttled_input_kuesubyfek" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_unhurried_finish_output_yd4xz4g6xy" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_unhurried_finish_output_sxsiey2tq6" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_unhurried_finish_output_yd4xz4g6xy" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_unhurried_finish_output_sxsiey2tq6" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_retry_unhurried_input_rigmm564al" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_retry_unhurried_input_lhxbjhagpx" AS ("key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_retry_unhurried_input_rigmm564al" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_retry_unhurried_input_lhxbjhagpx" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_admitted_plnzwgovcb" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_admitted_6qnyvuqsla" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_admitted_plnzwgovcb" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_admitted_6qnyvuqsla" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_admitted_3zka4qsbop" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_admitted_yvofsukxgr" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_admitted_3zka4qsbop" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_admitted_yvofsukxgr" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_analyze_input_iosstcyu4k" AS ("group" bigint, "question" bigint, "review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_analyze_input_jcn3au6uvx" AS ("group" bigint, "question" bigint, "review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_analyze_input_iosstcyu4k" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_analyze_input_jcn3au6uvx" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_analyze_input_g3vtm2ujir" AS ("group" bigint, "question" bigint, "review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_analyze_input_7hh6dgytuw" AS ("group" bigint, "question" bigint, "review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_analyze_input_g3vtm2ujir" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_analyze_input_7hh6dgytuw" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_analyze_output_pfzrmhz3ct" AS ("root" "pg_catalog"."bytea", "score" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_analyze_output_n7eolyvykk" AS ("root" "pg_catalog"."bytea", "score" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_analyze_output_pfzrmhz3ct" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_analyze_output_n7eolyvykk" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_claim_um2kgybpli" AS ("attempt" bigint, "holds" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_claim_xy3drspi3a" AS ("attempt" bigint, "holds" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_claim_um2kgybpli" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_claim_xy3drspi3a" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_claim_k3mr6uxfaj" AS ("attempt" bigint, "holds" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
+CREATE TYPE "slice"."__delta_olds_review_claim_mugkt7wz5n" AS ("attempt" bigint, "holds" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_claim_k3mr6uxfaj" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_claim_mugkt7wz5n" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_done_blesqrzd4q" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_done_bmsqyhrf4b" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_done_blesqrzd4q" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_done_bmsqyhrf4b" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_done_d3wae662r6" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_done_aiftrnmoin" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_done_d3wae662r6" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_done_aiftrnmoin" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_ended_wba437kgfv" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_ended_xsmx6vfizo" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_ended_wba437kgfv" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_ended_xsmx6vfizo" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_ended_xkcklzn5p4" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_ended_cdoms36tue" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_ended_xkcklzn5p4" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_ended_cdoms36tue" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_exhausted_knbjo7lvwt" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_exhausted_qp4ejm2kz4" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_exhausted_knbjo7lvwt" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_exhausted_qp4ejm2kz4" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_failed_rxnwx25da4" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_failed_ugq26d2bjo" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_failed_rxnwx25da4" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_failed_ugq26d2bjo" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_failed_b2xxeampkd" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_failed_n23qgthmsy" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_failed_b2xxeampkd" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_failed_n23qgthmsy" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_fenced_lhfmc5yycx" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_fenced_f2kdkszqnd" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_fenced_lhfmc5yycx" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_fenced_f2kdkszqnd" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_finish_72hp7jak4w" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_finish_4n2trevjme" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_finish_72hp7jak4w" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_finish_4n2trevjme" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_gather_input_v7hjuahx5v" AS ("review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_gather_input_gtfm7nztqx" AS ("review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_gather_input_v7hjuahx5v" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_gather_input_gtfm7nztqx" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_gather_input_wudufguhed" AS ("review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_gather_input_wjlehop6b2" AS ("review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_gather_input_wudufguhed" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_gather_input_wjlehop6b2" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_gather_input_sizes_gw6aayxcvj" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "value" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_gather_input_sizes_vimmliiy2j" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "value" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_gather_input_sizes_gw6aayxcvj" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_gather_input_sizes_vimmliiy2j" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_gather_output_qxifx7zll2" AS ("groups" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_gather_output_65awdbe736" AS ("groups" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_gather_output_qxifx7zll2" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_gather_output_65awdbe736" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_gather_output_6hrkpnea4h" AS ("groups" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_gather_output_jhiu7raqlc" AS ("groups" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_gather_output_6hrkpnea4h" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_gather_output_jhiu7raqlc" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_held_6d2is342ao" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_held_nbloahnpds" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_held_6d2is342ao" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_held_nbloahnpds" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_held_hyjlqphj5e" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_held_n2dmf7vlrr" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_held_hyjlqphj5e" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_held_n2dmf7vlrr" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_hold_ui5fpfekfn" AS ("at" bigint, "attempt" bigint, "resource" smallint, "root" "pg_catalog"."bytea", "seat" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_hold_2m62tnphbr" AS ("at" bigint, "attempt" bigint, "resource" smallint, "root" "pg_catalog"."bytea", "seat" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_hold_ui5fpfekfn" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_hold_2m62tnphbr" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_questions_finish_output_d6hsxjexzz" AS ("count" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "total" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_questions_finish_output_6ohy4pigig" AS ("count" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "total" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_questions_finish_output_d6hsxjexzz" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_questions_finish_output_6ohy4pigig" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_questions_finish_output_mrsfyjbrk3" AS ("count" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "total" bigint);
+CREATE TYPE "slice"."__delta_olds_review_questions_finish_output_7ko2etx2hw" AS ("count" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "total" bigint);
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_questions_finish_output_mrsfyjbrk3" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_questions_finish_output_7ko2etx2hw" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_questions_input_k2edcuthcf" AS ("group" bigint, "review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "size" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_questions_input_qz5xjqgz3l" AS ("group" bigint, "review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "size" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_questions_input_k2edcuthcf" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_questions_input_qz5xjqgz3l" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_questions_input_3abkbmfzqn" AS ("group" bigint, "review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "size" bigint);
+CREATE TYPE "slice"."__delta_olds_review_questions_input_ya4oczh2nb" AS ("group" bigint, "review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "size" bigint);
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_questions_input_3abkbmfzqn" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_questions_input_ya4oczh2nb" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_refusal_bzbcbyfqmk" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_refusal_s5dlb45yvu" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_refusal_bzbcbyfqmk" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_refusal_s5dlb45yvu" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_result_7taxqzmrxs" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_result_m4ppykzypt" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_result_7taxqzmrxs" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_result_m4ppykzypt" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_result_2ph262c37o" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_result_h4umv2nvgg" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_result_2ph262c37o" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_result_h4umv2nvgg" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_retry_kimdf4v6u2" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_retry_cor5rhdy7m" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_retry_kimdf4v6u2" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_retry_cor5rhdy7m" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_review_run_finish_output_bhbtjrdjzk" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_review_run_finish_output_pqz4fcc3v3" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_review_run_finish_output_bhbtjrdjzk" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_review_run_finish_output_pqz4fcc3v3" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_review_run_input_rprudsbb4m" AS ("review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_review_run_input_25mz4jsnl6" AS ("review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_review_run_input_rprudsbb4m" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_review_run_input_25mz4jsnl6" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_review_run_input_4sdvrslmpa" AS ("review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_review_run_input_r7lwozdoju" AS ("review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_review_run_input_4sdvrslmpa" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_review_run_input_r7lwozdoju" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_review_run_input_sizes_awwgnqjy26" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "value" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_review_run_input_sizes_fmzmis7ina" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "value" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_review_run_input_sizes_awwgnqjy26" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_review_run_input_sizes_fmzmis7ina" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_root_iwdy5aju6i" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_root_c3pk3ohrf6" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_root_iwdy5aju6i" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_root_c3pk3ohrf6" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_save_input_e3m6d7oh7g" AS ("count" bigint, "group" bigint, "review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "total" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_save_input_zgy4caunbk" AS ("count" bigint, "group" bigint, "review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "total" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_save_input_e3m6d7oh7g" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_save_input_zgy4caunbk" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_save_input_dhvzl76lkl" AS ("count" bigint, "group" bigint, "review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "total" bigint);
+CREATE TYPE "slice"."__delta_olds_review_save_input_3fniwbhphm" AS ("count" bigint, "group" bigint, "review" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "total" bigint);
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_save_input_dhvzl76lkl" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_save_input_3fniwbhphm" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_save_output_uesurm2ycw" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "total" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_save_output_7xyk6cjwei" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "total" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_save_output_uesurm2ycw" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_save_output_7xyk6cjwei" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_saved_twoog3ljgw" AS ("from" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "to" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_saved_mxbo3c3kb5" AS ("from" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "to" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_saved_twoog3ljgw" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_saved_mxbo3c3kb5" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_scope_3pgzubitiv" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_scope_dd32cv7psk" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_scope_3pgzubitiv" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_scope_dd32cv7psk" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_skipped_a4ewwn6iaz" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_skipped_22ilo3cm7m" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_skipped_a4ewwn6iaz" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_skipped_22ilo3cm7m" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_split_sopioujcor" AS ("from" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "to" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_split_qltjylzzbn" AS ("from" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "to" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_split_sopioujcor" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_split_qltjylzzbn" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_start_scope_vggm3n7xna" AS ("child" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_start_scope_6w7lxj5zkj" AS ("child" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_start_scope_vggm3n7xna" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_start_scope_6w7lxj5zkj" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_start_step_sdkvhem2pc" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_start_step_2akcf3bypn" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_start_step_sdkvhem2pc" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_start_step_2akcf3bypn" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_step_s463qkvvuu" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_step_lqc2puosyf" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_step_s463qkvvuu" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_step_lqc2puosyf" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_step_lh3csopksr" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_step_jduqkczjy5" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_step_lh3csopksr" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_step_jduqkczjy5" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_review_within_tgucgg424m" AS ("kind" smallint, "parent" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_review_within_pdgn2qawez" AS ("kind" smallint, "parent" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_review_within_tgucgg424m" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_review_within_pdgn2qawez" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_review_within_btoalxjcwi" AS ("kind" smallint, "parent" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_review_within_jmjyz7dfbk" AS ("kind" smallint, "parent" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_review_within_btoalxjcwi" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_review_within_jmjyz7dfbk" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_admitted_g65tyfhpjb" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_admitted_clnzw4i4lg" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_admitted_g65tyfhpjb" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_admitted_clnzw4i4lg" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_sync_admitted_dmxcq4y32t" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_sync_admitted_jur4gmczmt" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_sync_admitted_dmxcq4y32t" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_sync_admitted_jur4gmczmt" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_build_input_dchfnojkw3" AS ("build" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_build_input_iu6hwdwr57" AS ("build" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_build_input_dchfnojkw3" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_build_input_iu6hwdwr57" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_sync_build_input_tnnttqz4zg" AS ("build" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_sync_build_input_67n6jn4igd" AS ("build" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_sync_build_input_tnnttqz4zg" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_sync_build_input_67n6jn4igd" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_build_output_ipcnt5vghb" AS ("build" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_build_output_qsowmodo2m" AS ("build" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_build_output_ipcnt5vghb" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_build_output_qsowmodo2m" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_claim_fxgrkkev5f" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_claim_pic4dyg55f" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_claim_fxgrkkev5f" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_claim_pic4dyg55f" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_sync_claim_mngtwtyh2v" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
+CREATE TYPE "slice"."__delta_olds_sync_claim_cfupt455xf" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_sync_claim_mngtwtyh2v" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_sync_claim_cfupt455xf" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_copy_input_gb73i54bd2" AS ("relation" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "run" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_copy_input_2raotoujvf" AS ("relation" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "run" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_copy_input_gb73i54bd2" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_copy_input_2raotoujvf" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_sync_copy_input_hcefjfhi7p" AS ("relation" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "run" bigint, "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_sync_copy_input_imec4uuyda" AS ("relation" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "run" bigint, "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_sync_copy_input_hcefjfhi7p" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_sync_copy_input_imec4uuyda" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_copy_output_imfipw6eqk" AS ("root" "pg_catalog"."bytea", "run" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_copy_output_odaoznwefz" AS ("root" "pg_catalog"."bytea", "run" bigint, "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_copy_output_imfipw6eqk" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_copy_output_odaoznwefz" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_done_bzfotc3ioa" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_done_yif2ripblh" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_done_bzfotc3ioa" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_done_yif2ripblh" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_sync_done_z3yuopnv5f" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_sync_done_5v724d465t" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_sync_done_z3yuopnv5f" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_sync_done_5v724d465t" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_ended_k65tyajmzs" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_ended_sd2sl4spn2" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_ended_k65tyajmzs" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_ended_sd2sl4spn2" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_sync_ended_rghto3vli4" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_sync_ended_yan22qfglp" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_sync_ended_rghto3vli4" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_sync_ended_yan22qfglp" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_exclusive_key_7u5neb4r7n" AS ("at" bigint, "id" "pg_catalog"."bytea", "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_exclusive_key_wrjtuuz7cr" AS ("at" bigint, "id" "pg_catalog"."bytea", "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_exclusive_key_7u5neb4r7n" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_exclusive_key_wrjtuuz7cr" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_exhausted_et7f36qois" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_exhausted_2tte5k4mkw" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_exhausted_et7f36qois" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_exhausted_2tte5k4mkw" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_failed_ktwjp7vbbg" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_failed_uu6apy5wym" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_failed_ktwjp7vbbg" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_failed_uu6apy5wym" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_sync_failed_tgvpigjujj" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_sync_failed_64zycaaapi" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_sync_failed_tgvpigjujj" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_sync_failed_64zycaaapi" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_fenced_sso4lf23ui" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_fenced_tuop67kueh" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_fenced_sso4lf23ui" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_fenced_tuop67kueh" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_finish_cyy57ornwi" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_finish_sa2m2l2ygs" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_finish_cyy57ornwi" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_finish_sa2m2l2ygs" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_gold_finish_output_sl7vqqn6z7" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_gold_finish_output_lay6ygzpsf" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_gold_finish_output_sl7vqqn6z7" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_gold_finish_output_lay6ygzpsf" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_gold_input_aooexp73co" AS ("build" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_gold_input_3zlomfgb36" AS ("build" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_gold_input_aooexp73co" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_gold_input_3zlomfgb36" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_held_bxb7wczo2t" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_held_yhqi3dntdd" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_held_bxb7wczo2t" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_held_yhqi3dntdd" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_refusal_qhxuadzllu" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_refusal_rfksmdj64l" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_refusal_qhxuadzllu" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_refusal_rfksmdj64l" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_result_zejlhbylie" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_result_4v2kvle7ex" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_result_zejlhbylie" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_result_4v2kvle7ex" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_sync_result_u3qghclc2w" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_sync_result_c4xdixzuvp" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_sync_result_u3qghclc2w" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_sync_result_c4xdixzuvp" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_retry_6i7t4so3w2" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_retry_7dvfm4vsa3" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_retry_6i7t4so3w2" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_retry_7dvfm4vsa3" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_root_vthg7tzqs2" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_root_yujxnfaoaj" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_root_vthg7tzqs2" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_root_yujxnfaoaj" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_sync_scope_tgror7smcr" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_sync_scope_pubv6zmopj" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_sync_scope_tgror7smcr" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_sync_scope_pubv6zmopj" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_skipped_46k3xqktwm" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_skipped_564htcf26i" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_skipped_46k3xqktwm" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_skipped_564htcf26i" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_start_step_xg5k5fsvrk" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_start_step_7xfycv3khs" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_start_step_xg5k5fsvrk" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_start_step_7xfycv3khs" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_step_lea267drgz" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_step_kevnsohsa3" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_step_lea267drgz" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_step_kevnsohsa3" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_sync_step_twjvhg26h5" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_sync_step_w2yz7vhnjf" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_sync_step_twjvhg26h5" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_sync_step_w2yz7vhnjf" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_sync_run_finish_output_52xji53mif" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_sync_run_finish_output_tam24bygfd" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_sync_run_finish_output_52xji53mif" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_sync_run_finish_output_tam24bygfd" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_sync_sync_run_input_kcexe6pkhl" AS ("relation" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "run" bigint, "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_sync_sync_run_input_nizjgz5ccu" AS ("relation" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "run" bigint, "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_sync_sync_run_input_kcexe6pkhl" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_sync_sync_run_input_nizjgz5ccu" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_admitted_x4cdvrp3r5" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_admitted_lit7s4ymij" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_admitted_x4cdvrp3r5" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_admitted_lit7s4ymij" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_writeback_admitted_6oliosdnad" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_writeback_admitted_2gktbvjdk5" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_admitted_6oliosdnad" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_admitted_2gktbvjdk5" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_claim_gudhcj2zk4" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_claim_54hyzaihrn" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_claim_gudhcj2zk4" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_claim_54hyzaihrn" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_writeback_claim_isja72ldjh" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
+CREATE TYPE "slice"."__delta_olds_writeback_claim_auav33bs2u" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "until" bigint);
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_claim_isja72ldjh" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_claim_auav33bs2u" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_deliver_input_mu32g7dkd2" AS ("attempt" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_deliver_input_k6gwy234dr" AS ("attempt" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_deliver_input_mu32g7dkd2" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_deliver_input_k6gwy234dr" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_writeback_deliver_input_t74jbsusqm" AS ("attempt" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_writeback_deliver_input_shsgxnsqfl" AS ("attempt" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_deliver_input_t74jbsusqm" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_deliver_input_shsgxnsqfl" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_deliver_output_pdrausng56" AS ("attempt" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_deliver_output_zvz3gdrcdv" AS ("attempt" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_deliver_output_pdrausng56" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_deliver_output_zvz3gdrcdv" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_done_4uaxjmf775" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_done_cbrynurqwz" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_done_4uaxjmf775" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_done_cbrynurqwz" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_writeback_done_nrw5tliwvb" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_writeback_done_2wd3wjorui" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_done_nrw5tliwvb" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_done_2wd3wjorui" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_ended_jpokkduuxc" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_ended_dsasyexcor" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_ended_jpokkduuxc" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_ended_dsasyexcor" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_writeback_ended_4l4z5xhc4l" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_writeback_ended_kjwq4hdx46" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_ended_4l4z5xhc4l" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_ended_kjwq4hdx46" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_exhausted_jly2fdfipi" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_exhausted_socugxyiac" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_exhausted_jly2fdfipi" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_exhausted_socugxyiac" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_failed_jw6wzdvqfr" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_failed_vwwr5uwg52" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_failed_jw6wzdvqfr" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_failed_vwwr5uwg52" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_writeback_failed_tn7h264mje" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_writeback_failed_aeaveovcbd" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_failed_tn7h264mje" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_failed_aeaveovcbd" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_fenced_33b743tfcq" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_fenced_tb7xb4u2xg" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_fenced_33b743tfcq" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_fenced_tb7xb4u2xg" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_finish_lhlomg7veu" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_finish_65isa2oypw" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_finish_lhlomg7veu" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_finish_65isa2oypw" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_held_j6n5mm7w6v" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_held_peez7ed4bk" AS ("attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_held_j6n5mm7w6v" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_held_peez7ed4bk" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_refusal_djbon22su4" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_refusal_pruoehgosw" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_refusal_djbon22su4" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_refusal_pruoehgosw" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_result_erhltoq2we" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_result_weziux3r2a" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_result_erhltoq2we" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_result_weziux3r2a" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_writeback_result_xuzqnbgixz" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_writeback_result_gyenmxwulq" AS ("outcome" smallint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_result_xuzqnbgixz" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_result_gyenmxwulq" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_retry_wh4y4go7td" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_retry_phmkw6akfr" AS ("at" bigint, "attempt" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "why" smallint, "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_retry_wh4y4go7td" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_retry_phmkw6akfr" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_root_eyums3lvxg" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_root_q5trquwimo" AS ("at" bigint, "key" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "kind" smallint, "root" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_root_eyums3lvxg" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_root_q5trquwimo" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_writeback_scope_zy6d5nsd6k" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_writeback_scope_lgrzaxw547" AS ("root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_scope_zy6d5nsd6k" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_scope_lgrzaxw547" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_skipped_gg56bnruf4" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_skipped_4dsceriehf" AS ("by" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_skipped_gg56bnruf4" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_skipped_4dsceriehf" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_start_step_3wd5gg6ebp" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_start_step_buyhgpiwjj" AS ("ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_start_step_3wd5gg6ebp" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_start_step_buyhgpiwjj" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_step_cp4uv7462j" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_step_rk7tj65z3t" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_step_cp4uv7462j" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_step_rk7tj65z3t" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_olds_writeback_step_wqsmfpf45b" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
+CREATE TYPE "slice"."__delta_olds_writeback_step_n63zhd23gr" AS ("due" bigint, "kind" smallint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "step" "pg_catalog"."bytea");
 
-REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_step_wqsmfpf45b" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_olds_writeback_step_n63zhd23gr" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_writeback_finish_output_cmcemidwba" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_writeback_finish_output_d2oybs7jx2" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_writeback_finish_output_cmcemidwba" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_writeback_finish_output_d2oybs7jx2" FROM PUBLIC;
 
-CREATE TYPE "slice"."__delta_news_writeback_writeback_input_gxb2tjig6t" AS ("attempt" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+CREATE TYPE "slice"."__delta_news_writeback_writeback_input_st5334ndnn" AS ("attempt" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
-REVOKE ALL ON TYPE "slice"."__delta_news_writeback_writeback_input_gxb2tjig6t" FROM PUBLIC;
+REVOKE ALL ON TYPE "slice"."__delta_news_writeback_writeback_input_st5334ndnn" FROM PUBLIC;
 
 CREATE OR REPLACE FUNCTION "slice"."__refuse"("state" "pg_catalog"."text", "constraint_name" "pg_catalog"."text", "detail" "pg_catalog"."text") RETURNS boolean
 LANGUAGE plpgsql VOLATILE PARALLEL SAFE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
@@ -2183,7 +2183,7 @@ AS $$
 DECLARE
   "at" integer;
 BEGIN
-  FOR "at" IN SELECT DISTINCT "r1"."c1" FROM "pg_catalog"."generate_subscripts"("ids", 1) AS "r1"("c1") ORDER BY "r1"."c1" LOOP IF ("exclusive")["at"] THEN PERFORM "pg_catalog"."pg_advisory_xact_lock"(("ids")["at"]); ELSE PERFORM "pg_catalog"."pg_advisory_xact_lock_shared"(("ids")["at"]); END IF; END LOOP;
+  FOR "at" IN SELECT DISTINCT "r1"."c1" FROM "pg_catalog"."generate_subscripts"("ids", 1) AS "r1"("c1") ORDER BY "r1"."c1" LOOP PERFORM CASE WHEN ("exclusive")["at"] THEN "pg_catalog"."pg_advisory_xact_lock"(("ids")["at"]) ELSE "pg_catalog"."pg_advisory_xact_lock_shared"(("ids")["at"]) END; END LOOP;
 END
 $$;
 
@@ -2202,6 +2202,43 @@ END
 $$;
 
 REVOKE EXECUTE ON FUNCTION "slice"."__snapshot_guard"("pg_catalog"."text") FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION "slice"."__claims"() RETURNS "pg_catalog"."text"
+LANGUAGE plpgsql VOLATILE PARALLEL RESTRICTED SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'INDEX_SCAN(r2@r1 slice.__sessions_pk) NO_GATHER(r2@r1)'
+AS $$
+BEGIN
+  RETURN (SELECT "r1"."c1" FROM (SELECT CASE WHEN "pg_catalog"."left"(COALESCE("pg_catalog"."current_setting"('grizzle.claims'::"pg_catalog"."text", true), ''::"pg_catalog"."text"), 64) = "pg_catalog"."encode"("pg_catalog"."sha256"("pg_catalog"."uuid_send"("r2"."__secret") || "pg_catalog"."sha256"("pg_catalog"."convert_to"((("pg_catalog"."extract"('epoch'::"pg_catalog"."text", "pg_catalog"."transaction_timestamp"()) * 1000000::numeric)::bigint)::"pg_catalog"."text" || ':'::"pg_catalog"."text" || "pg_catalog"."substring"(COALESCE("pg_catalog"."current_setting"('grizzle.claims'::"pg_catalog"."text", true), ''::"pg_catalog"."text"), 65), 'UTF8'::"pg_catalog"."text"))), 'hex'::"pg_catalog"."text") THEN "pg_catalog"."substring"(COALESCE("pg_catalog"."current_setting"('grizzle.claims'::"pg_catalog"."text", true), ''::"pg_catalog"."text"), 65) ELSE ''::"pg_catalog"."text" END FROM "slice"."__sessions" AS "r2" WHERE "r2"."__pid" = "pg_catalog"."pg_backend_pid"() OFFSET 0::bigint) AS "r1"("c1"));
+END
+$$;
+
+REVOKE EXECUTE ON FUNCTION "slice"."__claims"() FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION "slice"."__enter_claims"("key" "pg_catalog"."uuid", "document" "pg_catalog"."text") RETURNS "pg_catalog"."void"
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'INDEX_SCAN(r2@r1 slice.__sessions_pk) NO_GATHER(r2@r1)'
+AS $$
+BEGIN
+  IF NOT COALESCE((SELECT "r1"."c1" FROM (SELECT "r2"."__secret" = "key" FROM "slice"."__sessions" AS "r2" WHERE "r2"."__pid" = "pg_catalog"."pg_backend_pid"() OFFSET 0::bigint) AS "r1"("c1")), false) THEN RAISE EXCEPTION 'these claims are refused: the key is not this session''s secret, or no seal sealed it' USING ERRCODE = '28Z01'::"pg_catalog"."text"; END IF;
+  PERFORM "pg_catalog"."set_config"('grizzle.claims'::"pg_catalog"."text", "pg_catalog"."encode"("pg_catalog"."sha256"("pg_catalog"."uuid_send"("key") || "pg_catalog"."sha256"("pg_catalog"."convert_to"((("pg_catalog"."extract"('epoch'::"pg_catalog"."text", "pg_catalog"."transaction_timestamp"()) * 1000000::numeric)::bigint)::"pg_catalog"."text" || ':'::"pg_catalog"."text" || "document", 'UTF8'::"pg_catalog"."text"))), 'hex'::"pg_catalog"."text") || "document", true);
+END
+$$;
+
+REVOKE EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text") FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION "slice"."__seal_session"() RETURNS "pg_catalog"."uuid"
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
+AS $$
+DECLARE
+  "begun" bigint;
+  "sealed" "pg_catalog"."uuid";
+BEGIN
+  "begun" := (SELECT ("pg_catalog"."extract"('epoch'::"pg_catalog"."text", "r1"."c11") * 1000000::numeric)::bigint FROM "pg_catalog"."pg_stat_get_activity"("pg_catalog"."pg_backend_pid"()) AS "r1"("c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11"));
+  INSERT INTO "slice"."__sessions" AS "r2" ("__pid", "__started", "__secret") VALUES ("pg_catalog"."pg_backend_pid"(), "begun", "pg_catalog"."gen_random_uuid"()) ON CONFLICT ("__pid") DO UPDATE SET "__started" = EXCLUDED."__started", "__secret" = EXCLUDED."__secret" WHERE "r2"."__started" <> EXCLUDED."__started" RETURNING "r2"."__secret" INTO "sealed";
+  IF "pg_catalog"."num_nulls"("sealed") = 1 THEN RAISE EXCEPTION 'a session is sealed once: this one is sealed already' USING ERRCODE = '55Z05'::"pg_catalog"."text"; END IF;
+  RETURN "sealed";
+END
+$$;
+
+REVOKE EXECUTE ON FUNCTION "slice"."__seal_session"() FROM PUBLIC;
 
 COMMENT ON FUNCTION "slice"."__constant_itgooamgwu"() IS 'closed constant 2326bf7f52edd7b5c7523408d445aa1e96f2741e2c7395824b11bbca739cd639';
 
@@ -2451,678 +2488,678 @@ COMMENT ON DOMAIN "slice_den"."__chain_ordered_input_feed_mnwz7hkicc" IS 'roster
 
 COMMENT ON DOMAIN "slice_den"."__chain_page_input_feed_3lfpnabckm" IS 'roster ChainPageInputFeed';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_admitted_f7n5gxctmf" IS 'delta of news of AssignAdmitted';
+COMMENT ON TYPE "slice"."__delta_news_assign_admitted_yt2tyqblsh" IS 'delta of news of AssignAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_admitted_s7p4nctvin" IS 'delta of olds of AssignAdmitted';
+COMMENT ON TYPE "slice"."__delta_olds_assign_admitted_kvkvfulkd5" IS 'delta of olds of AssignAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_asked_ntophsjull" IS 'delta of news of AssignAsked';
+COMMENT ON TYPE "slice"."__delta_news_assign_asked_c544frviea" IS 'delta of news of AssignAsked';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_assignment_finish_output_rorqu2iers" IS 'delta of news of AssignAssignmentFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_assign_assignment_finish_output_3bflmoxv6j" IS 'delta of news of AssignAssignmentFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_ygnhvqewxu" IS 'delta of news of AssignAssignmentInput';
+COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_5fa3g3jm4h" IS 'delta of news of AssignAssignmentInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_assignment_input_j6bpslocbl" IS 'delta of olds of AssignAssignmentInput';
+COMMENT ON TYPE "slice"."__delta_olds_assign_assignment_input_tdjdqy5yuj" IS 'delta of olds of AssignAssignmentInput';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_exclude_cjupug6mex" IS 'delta of news of AssignAssignmentInputExclude';
+COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_exclude_ojhq3rpft3" IS 'delta of news of AssignAssignmentInputExclude';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_mode_nearest_222ouzrr6m" IS 'delta of news of AssignAssignmentInputModeNearest';
+COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_mode_nearest_lr52hmix4f" IS 'delta of news of AssignAssignmentInputModeNearest';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_assignment_input_mode_nearest_mpkwruylrr" IS 'delta of olds of AssignAssignmentInputModeNearest';
+COMMENT ON TYPE "slice"."__delta_olds_assign_assignment_input_mode_nearest_sfroisaxri" IS 'delta of olds of AssignAssignmentInputModeNearest';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_mode_within_dp7gguljme" IS 'delta of news of AssignAssignmentInputModeWithin';
+COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_mode_within_npy3642yh7" IS 'delta of news of AssignAssignmentInputModeWithin';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_assignment_input_mode_within_vjraiix3dm" IS 'delta of olds of AssignAssignmentInputModeWithin';
+COMMENT ON TYPE "slice"."__delta_olds_assign_assignment_input_mode_within_y6t6lv354a" IS 'delta of olds of AssignAssignmentInputModeWithin';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_near_zf2nzgtnvs" IS 'delta of news of AssignAssignmentInputNear';
+COMMENT ON TYPE "slice"."__delta_news_assign_assignment_input_near_oezrmiugal" IS 'delta of news of AssignAssignmentInputNear';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_claim_kxsrz43cxw" IS 'delta of news of AssignClaim';
+COMMENT ON TYPE "slice"."__delta_news_assign_claim_bt3g2v66u2" IS 'delta of news of AssignClaim';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_claim_d66uk457yj" IS 'delta of olds of AssignClaim';
+COMMENT ON TYPE "slice"."__delta_olds_assign_claim_4pgjodpks3" IS 'delta of olds of AssignClaim';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_decide_input_jfl5ysmwsy" IS 'delta of news of AssignDecideInput';
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_input_nbxu4us2ca" IS 'delta of news of AssignDecideInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_decide_input_bwguu4gncv" IS 'delta of olds of AssignDecideInput';
+COMMENT ON TYPE "slice"."__delta_olds_assign_decide_input_wwrbuzsl5o" IS 'delta of olds of AssignDecideInput';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_decide_input_exclude_5tmlolhggi" IS 'delta of news of AssignDecideInputExclude';
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_input_exclude_7ogtaupadm" IS 'delta of news of AssignDecideInputExclude';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_decide_input_mode_nearest_hbq5ebmzm7" IS 'delta of news of AssignDecideInputModeNearest';
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_input_mode_nearest_4hxhubkvfo" IS 'delta of news of AssignDecideInputModeNearest';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_decide_input_mode_nearest_opbi3ubof4" IS 'delta of olds of AssignDecideInputModeNearest';
+COMMENT ON TYPE "slice"."__delta_olds_assign_decide_input_mode_nearest_ico35dohs4" IS 'delta of olds of AssignDecideInputModeNearest';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_decide_input_mode_within_5serdc7z7y" IS 'delta of news of AssignDecideInputModeWithin';
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_input_mode_within_mvgrmfzed2" IS 'delta of news of AssignDecideInputModeWithin';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_decide_input_mode_within_swtn3ffz4v" IS 'delta of olds of AssignDecideInputModeWithin';
+COMMENT ON TYPE "slice"."__delta_olds_assign_decide_input_mode_within_dyvo2j6su7" IS 'delta of olds of AssignDecideInputModeWithin';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_decide_output_3ac6vlflix" IS 'delta of news of AssignDecideOutput';
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_output_ddtojqjcnv" IS 'delta of news of AssignDecideOutput';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_decide_output_hry5fplupx" IS 'delta of olds of AssignDecideOutput';
+COMMENT ON TYPE "slice"."__delta_olds_assign_decide_output_bbno44q3sq" IS 'delta of olds of AssignDecideOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_decide_output_stage_rest_64yda3fhlj" IS 'delta of news of AssignDecideOutputStageRest';
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_output_stage_rest_j5am4nojsx" IS 'delta of news of AssignDecideOutputStageRest';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_decide_output_stage_rest_wdhpmli5l2" IS 'delta of olds of AssignDecideOutputStageRest';
+COMMENT ON TYPE "slice"."__delta_olds_assign_decide_output_stage_rest_eego36qjlj" IS 'delta of olds of AssignDecideOutputStageRest';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_decide_output_stage_serve_srpacrfigs" IS 'delta of news of AssignDecideOutputStageServe';
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_output_stage_serve_6tdoghkgji" IS 'delta of news of AssignDecideOutputStageServe';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_decide_output_stage_serve_bak2tw2piy" IS 'delta of olds of AssignDecideOutputStageServe';
+COMMENT ON TYPE "slice"."__delta_olds_assign_decide_output_stage_serve_kx5jkvl4bs" IS 'delta of olds of AssignDecideOutputStageServe';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_decide_output_weighed_5ah7ccscya" IS 'delta of news of AssignDecideOutputWeighed';
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_output_weighed_noajjbzt2v" IS 'delta of news of AssignDecideOutputWeighed';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_decide_read_nearest_gkko5cbxf6" IS 'delta of news of AssignDecideReadNearest';
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_read_nearest_gnsugeopyy" IS 'delta of news of AssignDecideReadNearest';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_decide_read_seen_kxbhdhcukm" IS 'delta of news of AssignDecideReadSeen';
+COMMENT ON TYPE "slice"."__delta_news_assign_decide_read_seen_x6j47cwwzs" IS 'delta of news of AssignDecideReadSeen';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_done_4jyjm5vsyi" IS 'delta of news of AssignDone';
+COMMENT ON TYPE "slice"."__delta_news_assign_done_u6nmondqsi" IS 'delta of news of AssignDone';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_done_u6w3nrby4e" IS 'delta of olds of AssignDone';
+COMMENT ON TYPE "slice"."__delta_olds_assign_done_2eyeiio44w" IS 'delta of olds of AssignDone';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_zmdovgoj33" IS 'delta of news of AssignEmbedInput';
+COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_j3kqwhszy5" IS 'delta of news of AssignEmbedInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_embed_input_f5ve3ejiir" IS 'delta of olds of AssignEmbedInput';
+COMMENT ON TYPE "slice"."__delta_olds_assign_embed_input_hyr232lw4x" IS 'delta of olds of AssignEmbedInput';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_exclude_7kd7mhfqlc" IS 'delta of news of AssignEmbedInputExclude';
+COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_exclude_5s2wzz3xhs" IS 'delta of news of AssignEmbedInputExclude';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_mode_nearest_cdfjwsvhka" IS 'delta of news of AssignEmbedInputModeNearest';
+COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_mode_nearest_7wntdyrslp" IS 'delta of news of AssignEmbedInputModeNearest';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_embed_input_mode_nearest_ajulpavw4t" IS 'delta of olds of AssignEmbedInputModeNearest';
+COMMENT ON TYPE "slice"."__delta_olds_assign_embed_input_mode_nearest_lbs77lt6lk" IS 'delta of olds of AssignEmbedInputModeNearest';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_mode_within_t6ykk53tkb" IS 'delta of news of AssignEmbedInputModeWithin';
+COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_mode_within_2ghmvjp7fl" IS 'delta of news of AssignEmbedInputModeWithin';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_embed_input_mode_within_mj4usjhefl" IS 'delta of olds of AssignEmbedInputModeWithin';
+COMMENT ON TYPE "slice"."__delta_olds_assign_embed_input_mode_within_jdk2nedf5k" IS 'delta of olds of AssignEmbedInputModeWithin';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_near_usltiml7bi" IS 'delta of news of AssignEmbedInputNear';
+COMMENT ON TYPE "slice"."__delta_news_assign_embed_input_near_jfzqyxzfqh" IS 'delta of news of AssignEmbedInputNear';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_embed_output_bmb353y5lf" IS 'delta of news of AssignEmbedOutput';
+COMMENT ON TYPE "slice"."__delta_news_assign_embed_output_wlljlqniui" IS 'delta of news of AssignEmbedOutput';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_embed_output_ayfffr5y36" IS 'delta of olds of AssignEmbedOutput';
+COMMENT ON TYPE "slice"."__delta_olds_assign_embed_output_mrelsxhtxw" IS 'delta of olds of AssignEmbedOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_ended_q5vcxzyrtp" IS 'delta of news of AssignEnded';
+COMMENT ON TYPE "slice"."__delta_news_assign_ended_uf4xugw7jj" IS 'delta of news of AssignEnded';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_ended_4fzzgwz366" IS 'delta of olds of AssignEnded';
+COMMENT ON TYPE "slice"."__delta_olds_assign_ended_hqjwlv3qft" IS 'delta of olds of AssignEnded';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_exhausted_wgkwzddy3l" IS 'delta of news of AssignExhausted';
+COMMENT ON TYPE "slice"."__delta_news_assign_exhausted_aozbck4lfe" IS 'delta of news of AssignExhausted';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_failed_syt7inbxn7" IS 'delta of news of AssignFailed';
+COMMENT ON TYPE "slice"."__delta_news_assign_failed_s564rvc4th" IS 'delta of news of AssignFailed';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_failed_nwbugkhp43" IS 'delta of olds of AssignFailed';
+COMMENT ON TYPE "slice"."__delta_olds_assign_failed_fnmk2yu44d" IS 'delta of olds of AssignFailed';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_fenced_bjwonnru74" IS 'delta of news of AssignFenced';
+COMMENT ON TYPE "slice"."__delta_news_assign_fenced_btkwc6i7ct" IS 'delta of news of AssignFenced';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_finish_2jtmbnrgyu" IS 'delta of news of AssignFinish';
+COMMENT ON TYPE "slice"."__delta_news_assign_finish_o5tbgmsu75" IS 'delta of news of AssignFinish';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_held_2i5ti6ux3f" IS 'delta of news of AssignHeld';
+COMMENT ON TYPE "slice"."__delta_news_assign_held_m4dmascy3w" IS 'delta of news of AssignHeld';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_refusal_zw74v6etsm" IS 'delta of news of AssignRefusal';
+COMMENT ON TYPE "slice"."__delta_news_assign_refusal_4pwiockpdu" IS 'delta of news of AssignRefusal';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_result_7ispl3zkui" IS 'delta of news of AssignResult';
+COMMENT ON TYPE "slice"."__delta_news_assign_result_5dvrxr4gvr" IS 'delta of news of AssignResult';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_result_xxr4tvfqbc" IS 'delta of olds of AssignResult';
+COMMENT ON TYPE "slice"."__delta_olds_assign_result_yz7oeef7ic" IS 'delta of olds of AssignResult';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_retry_a3s5j2h4xf" IS 'delta of news of AssignRetry';
+COMMENT ON TYPE "slice"."__delta_news_assign_retry_faczmfk5t6" IS 'delta of news of AssignRetry';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_root_n3e573yuho" IS 'delta of news of AssignRoot';
+COMMENT ON TYPE "slice"."__delta_news_assign_root_ngdfv2jhlh" IS 'delta of news of AssignRoot';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_scope_lwangvjhno" IS 'delta of olds of AssignScope';
+COMMENT ON TYPE "slice"."__delta_olds_assign_scope_skauzhwa2r" IS 'delta of olds of AssignScope';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_skipped_36eaxs5xee" IS 'delta of news of AssignSkipped';
+COMMENT ON TYPE "slice"."__delta_news_assign_skipped_coikxmoaui" IS 'delta of news of AssignSkipped';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_start_step_hvvolttexl" IS 'delta of news of AssignStartStep';
+COMMENT ON TYPE "slice"."__delta_news_assign_start_step_4wrtp7onm5" IS 'delta of news of AssignStartStep';
 
-COMMENT ON TYPE "slice"."__delta_news_assign_step_blvc2cz4wt" IS 'delta of news of AssignStep';
+COMMENT ON TYPE "slice"."__delta_news_assign_step_sdzxd4gofi" IS 'delta of news of AssignStep';
 
-COMMENT ON TYPE "slice"."__delta_olds_assign_step_dw2t2wqhtv" IS 'delta of olds of AssignStep';
+COMMENT ON TYPE "slice"."__delta_olds_assign_step_bfrspcpyly" IS 'delta of olds of AssignStep';
 
-COMMENT ON TYPE "slice"."__delta_news_audit_ssqmk45qin" IS 'delta of news of Audit';
+COMMENT ON TYPE "slice"."__delta_news_audit_j3lbavyqpv" IS 'delta of news of Audit';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_admitted_tvj3ml2nyg" IS 'delta of news of ChainAdmitted';
+COMMENT ON TYPE "slice"."__delta_news_chain_admitted_cximosn3bu" IS 'delta of news of ChainAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_olds_chain_admitted_qpafk2u7m5" IS 'delta of olds of ChainAdmitted';
+COMMENT ON TYPE "slice"."__delta_olds_chain_admitted_luztjr2jvf" IS 'delta of olds of ChainAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_chain_run_finish_output_oeosxyvrqb" IS 'delta of news of ChainChainRunFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_chain_chain_run_finish_output_ocyagnqs35" IS 'delta of news of ChainChainRunFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_chain_run_input_u4p2343dz7" IS 'delta of news of ChainChainRunInput';
+COMMENT ON TYPE "slice"."__delta_news_chain_chain_run_input_53cugezr2g" IS 'delta of news of ChainChainRunInput';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_claim_kfumnjqufd" IS 'delta of news of ChainClaim';
+COMMENT ON TYPE "slice"."__delta_news_chain_claim_g36xoqbcw4" IS 'delta of news of ChainClaim';
 
-COMMENT ON TYPE "slice"."__delta_olds_chain_claim_cdrbtomb2o" IS 'delta of olds of ChainClaim';
+COMMENT ON TYPE "slice"."__delta_olds_chain_claim_lqiicvcctn" IS 'delta of olds of ChainClaim';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_done_h2rwbjw5s6" IS 'delta of news of ChainDone';
+COMMENT ON TYPE "slice"."__delta_news_chain_done_5uf4476m5l" IS 'delta of news of ChainDone';
 
-COMMENT ON TYPE "slice"."__delta_olds_chain_done_tnpm2mtelu" IS 'delta of olds of ChainDone';
+COMMENT ON TYPE "slice"."__delta_olds_chain_done_egvn4xcu5n" IS 'delta of olds of ChainDone';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_ended_yknbmtitk6" IS 'delta of news of ChainEnded';
+COMMENT ON TYPE "slice"."__delta_news_chain_ended_qktloefi4r" IS 'delta of news of ChainEnded';
 
-COMMENT ON TYPE "slice"."__delta_olds_chain_ended_q4ebew37hh" IS 'delta of olds of ChainEnded';
+COMMENT ON TYPE "slice"."__delta_olds_chain_ended_fbzqrh7rq5" IS 'delta of olds of ChainEnded';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_exhausted_sf64i7j53k" IS 'delta of news of ChainExhausted';
+COMMENT ON TYPE "slice"."__delta_news_chain_exhausted_iesq273sir" IS 'delta of news of ChainExhausted';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_failed_qd3opuak3m" IS 'delta of news of ChainFailed';
+COMMENT ON TYPE "slice"."__delta_news_chain_failed_vtcbrv4gtc" IS 'delta of news of ChainFailed';
 
-COMMENT ON TYPE "slice"."__delta_olds_chain_failed_ot3zi2fqhk" IS 'delta of olds of ChainFailed';
+COMMENT ON TYPE "slice"."__delta_olds_chain_failed_5a5fb7g7wt" IS 'delta of olds of ChainFailed';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_fenced_2al55bv3or" IS 'delta of news of ChainFenced';
+COMMENT ON TYPE "slice"."__delta_news_chain_fenced_uvm2q63e3r" IS 'delta of news of ChainFenced';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_finish_4rzxevmrwr" IS 'delta of news of ChainFinish';
+COMMENT ON TYPE "slice"."__delta_news_chain_finish_mrtwpoujes" IS 'delta of news of ChainFinish';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_held_bkgst256m2" IS 'delta of news of ChainHeld';
+COMMENT ON TYPE "slice"."__delta_news_chain_held_bgnu4kffmy" IS 'delta of news of ChainHeld';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_next_evrg5lomr3" IS 'delta of news of ChainNext';
+COMMENT ON TYPE "slice"."__delta_news_chain_next_bvplejpezq" IS 'delta of news of ChainNext';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_ordered_finish_output_kx6sklvoio" IS 'delta of news of ChainOrderedFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_chain_ordered_finish_output_af5xpix4hx" IS 'delta of news of ChainOrderedFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_ordered_input_5d67vi3oc5" IS 'delta of news of ChainOrderedInput';
+COMMENT ON TYPE "slice"."__delta_news_chain_ordered_input_odyipw3aoy" IS 'delta of news of ChainOrderedInput';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_page_input_asn3qao3vx" IS 'delta of news of ChainPageInput';
+COMMENT ON TYPE "slice"."__delta_news_chain_page_input_nwzx7cb4wq" IS 'delta of news of ChainPageInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_chain_page_input_ee43nbljzz" IS 'delta of olds of ChainPageInput';
+COMMENT ON TYPE "slice"."__delta_olds_chain_page_input_6yd7puxaqt" IS 'delta of olds of ChainPageInput';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_page_input_after_pkat2zzsdp" IS 'delta of news of ChainPageInputAfter';
+COMMENT ON TYPE "slice"."__delta_news_chain_page_input_after_hfsbnz37n3" IS 'delta of news of ChainPageInputAfter';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_page_output_npknkddggw" IS 'delta of news of ChainPageOutput';
+COMMENT ON TYPE "slice"."__delta_news_chain_page_output_pujplvatbp" IS 'delta of news of ChainPageOutput';
 
-COMMENT ON TYPE "slice"."__delta_olds_chain_page_output_25oij2m2js" IS 'delta of olds of ChainPageOutput';
+COMMENT ON TYPE "slice"."__delta_olds_chain_page_output_nra4li4ryn" IS 'delta of olds of ChainPageOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_page_output_next_qhby5skeh6" IS 'delta of news of ChainPageOutputNext';
+COMMENT ON TYPE "slice"."__delta_news_chain_page_output_next_okkmr4vagi" IS 'delta of news of ChainPageOutputNext';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_page_read_earlier_kvo3lxtyvo" IS 'delta of news of ChainPageReadEarlier';
+COMMENT ON TYPE "slice"."__delta_news_chain_page_read_earlier_edwnweedca" IS 'delta of news of ChainPageReadEarlier';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_page_read_tree_rog7avsyka" IS 'delta of news of ChainPageReadTree';
+COMMENT ON TYPE "slice"."__delta_news_chain_page_read_tree_vd3qxdl27o" IS 'delta of news of ChainPageReadTree';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_page_read_weights_u365mhzrmz" IS 'delta of news of ChainPageReadWeights';
+COMMENT ON TYPE "slice"."__delta_news_chain_page_read_weights_7moz2b5jlx" IS 'delta of news of ChainPageReadWeights';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_refusal_xiwarrxgno" IS 'delta of news of ChainRefusal';
+COMMENT ON TYPE "slice"."__delta_news_chain_refusal_7upc447zmm" IS 'delta of news of ChainRefusal';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_result_g65yjwycz5" IS 'delta of news of ChainResult';
+COMMENT ON TYPE "slice"."__delta_news_chain_result_g7ykuocfav" IS 'delta of news of ChainResult';
 
-COMMENT ON TYPE "slice"."__delta_olds_chain_result_hsvvk6io2f" IS 'delta of olds of ChainResult';
+COMMENT ON TYPE "slice"."__delta_olds_chain_result_sonwow6evc" IS 'delta of olds of ChainResult';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_retry_6djzdyrhlr" IS 'delta of news of ChainRetry';
+COMMENT ON TYPE "slice"."__delta_news_chain_retry_5vi6plq6mu" IS 'delta of news of ChainRetry';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_root_qgd7zuqnft" IS 'delta of news of ChainRoot';
+COMMENT ON TYPE "slice"."__delta_news_chain_root_3ewygjzpes" IS 'delta of news of ChainRoot';
 
-COMMENT ON TYPE "slice"."__delta_olds_chain_scope_pybaok37kx" IS 'delta of olds of ChainScope';
+COMMENT ON TYPE "slice"."__delta_olds_chain_scope_mlvbjo2rg7" IS 'delta of olds of ChainScope';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_skipped_5ec2voyuc3" IS 'delta of news of ChainSkipped';
+COMMENT ON TYPE "slice"."__delta_news_chain_skipped_eqy4tb2oxv" IS 'delta of news of ChainSkipped';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_start_step_atkhgl77mv" IS 'delta of news of ChainStartStep';
+COMMENT ON TYPE "slice"."__delta_news_chain_start_step_wohok2vj5k" IS 'delta of news of ChainStartStep';
 
-COMMENT ON TYPE "slice"."__delta_news_chain_step_36gpl3wris" IS 'delta of news of ChainStep';
+COMMENT ON TYPE "slice"."__delta_news_chain_step_bippkw4dla" IS 'delta of news of ChainStep';
 
-COMMENT ON TYPE "slice"."__delta_olds_chain_step_dv23izheod" IS 'delta of olds of ChainStep';
+COMMENT ON TYPE "slice"."__delta_olds_chain_step_e3zpzwhwwg" IS 'delta of olds of ChainStep';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_admitted_cic3bbhfof" IS 'delta of news of ClockAdmitted';
+COMMENT ON TYPE "slice"."__delta_news_clock_admitted_ubadcefygp" IS 'delta of news of ClockAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_olds_clock_admitted_nmpqy3qigo" IS 'delta of olds of ClockAdmitted';
+COMMENT ON TYPE "slice"."__delta_olds_clock_admitted_vehgbotd2f" IS 'delta of olds of ClockAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_chime_input_cj2pmaeqnw" IS 'delta of news of ClockChimeInput';
+COMMENT ON TYPE "slice"."__delta_news_clock_chime_input_psq6bb3pid" IS 'delta of news of ClockChimeInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_clock_chime_input_mum3lkrars" IS 'delta of olds of ClockChimeInput';
+COMMENT ON TYPE "slice"."__delta_olds_clock_chime_input_k24ky4apti" IS 'delta of olds of ClockChimeInput';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_chime_output_fh6k47cki6" IS 'delta of news of ClockChimeOutput';
+COMMENT ON TYPE "slice"."__delta_news_clock_chime_output_x4ml5hgzse" IS 'delta of news of ClockChimeOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_claim_ipdtub4uyy" IS 'delta of news of ClockClaim';
+COMMENT ON TYPE "slice"."__delta_news_clock_claim_phi6e2buhz" IS 'delta of news of ClockClaim';
 
-COMMENT ON TYPE "slice"."__delta_olds_clock_claim_ntd4s2lakw" IS 'delta of olds of ClockClaim';
+COMMENT ON TYPE "slice"."__delta_olds_clock_claim_syqx3y7ev5" IS 'delta of olds of ClockClaim';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_close_input_dxs6jckwgz" IS 'delta of news of ClockCloseInput';
+COMMENT ON TYPE "slice"."__delta_news_clock_close_input_enkvysze2z" IS 'delta of news of ClockCloseInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_clock_close_input_ywixc3ey3e" IS 'delta of olds of ClockCloseInput';
+COMMENT ON TYPE "slice"."__delta_olds_clock_close_input_gkql2myrbl" IS 'delta of olds of ClockCloseInput';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_close_output_jajaksb64j" IS 'delta of news of ClockCloseOutput';
+COMMENT ON TYPE "slice"."__delta_news_clock_close_output_tetlxga2yc" IS 'delta of news of ClockCloseOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_done_dteey6qagz" IS 'delta of news of ClockDone';
+COMMENT ON TYPE "slice"."__delta_news_clock_done_e2te27b5la" IS 'delta of news of ClockDone';
 
-COMMENT ON TYPE "slice"."__delta_olds_clock_done_mifrlmcvou" IS 'delta of olds of ClockDone';
+COMMENT ON TYPE "slice"."__delta_olds_clock_done_rznncczf3u" IS 'delta of olds of ClockDone';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_ended_gu54iyxalw" IS 'delta of news of ClockEnded';
+COMMENT ON TYPE "slice"."__delta_news_clock_ended_6kmvyx5hxt" IS 'delta of news of ClockEnded';
 
-COMMENT ON TYPE "slice"."__delta_olds_clock_ended_3s74yplnjn" IS 'delta of olds of ClockEnded';
+COMMENT ON TYPE "slice"."__delta_olds_clock_ended_gkgxjpni4y" IS 'delta of olds of ClockEnded';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_exhausted_mkcr2dowae" IS 'delta of news of ClockExhausted';
+COMMENT ON TYPE "slice"."__delta_news_clock_exhausted_slpbkons6c" IS 'delta of news of ClockExhausted';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_failed_nmp5du74hb" IS 'delta of news of ClockFailed';
+COMMENT ON TYPE "slice"."__delta_news_clock_failed_rz5f5rbjho" IS 'delta of news of ClockFailed';
 
-COMMENT ON TYPE "slice"."__delta_olds_clock_failed_dkyuuyawx7" IS 'delta of olds of ClockFailed';
+COMMENT ON TYPE "slice"."__delta_olds_clock_failed_72hqqwh2re" IS 'delta of olds of ClockFailed';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_fenced_reipwbtk64" IS 'delta of news of ClockFenced';
+COMMENT ON TYPE "slice"."__delta_news_clock_fenced_rb3j3xrbmo" IS 'delta of news of ClockFenced';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_finish_7ptycnntih" IS 'delta of news of ClockFinish';
+COMMENT ON TYPE "slice"."__delta_news_clock_finish_l3d4fhcie5" IS 'delta of news of ClockFinish';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_held_wm47aiavlj" IS 'delta of news of ClockHeld';
+COMMENT ON TYPE "slice"."__delta_news_clock_held_as2iht7vax" IS 'delta of news of ClockHeld';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_hourly_finish_output_trt725zn4i" IS 'delta of news of ClockHourlyFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_clock_hourly_finish_output_qzgumggcik" IS 'delta of news of ClockHourlyFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_hourly_input_asfbgwg7az" IS 'delta of news of ClockHourlyInput';
+COMMENT ON TYPE "slice"."__delta_news_clock_hourly_input_zg4zf3xewt" IS 'delta of news of ClockHourlyInput';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_hourly_key_5ltiorkpp5" IS 'delta of news of ClockHourlyKey';
+COMMENT ON TYPE "slice"."__delta_news_clock_hourly_key_nwdhfxlhjl" IS 'delta of news of ClockHourlyKey';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_refusal_moxiix6zfc" IS 'delta of news of ClockRefusal';
+COMMENT ON TYPE "slice"."__delta_news_clock_refusal_ftc7g2cfma" IS 'delta of news of ClockRefusal';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_result_ftpdxywtem" IS 'delta of news of ClockResult';
+COMMENT ON TYPE "slice"."__delta_news_clock_result_dqf5lredmq" IS 'delta of news of ClockResult';
 
-COMMENT ON TYPE "slice"."__delta_olds_clock_result_rmzu3jtfxn" IS 'delta of olds of ClockResult';
+COMMENT ON TYPE "slice"."__delta_olds_clock_result_upjoetlma7" IS 'delta of olds of ClockResult';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_retry_y6syhh62hs" IS 'delta of news of ClockRetry';
+COMMENT ON TYPE "slice"."__delta_news_clock_retry_mtz53ivmue" IS 'delta of news of ClockRetry';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_root_ph4g3ulltv" IS 'delta of news of ClockRoot';
+COMMENT ON TYPE "slice"."__delta_news_clock_root_ydsssgtjkw" IS 'delta of news of ClockRoot';
 
-COMMENT ON TYPE "slice"."__delta_olds_clock_scope_xime2syqwo" IS 'delta of olds of ClockScope';
+COMMENT ON TYPE "slice"."__delta_olds_clock_scope_ma2qbyapwa" IS 'delta of olds of ClockScope';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_sitting_finish_output_57thgncm4y" IS 'delta of news of ClockSittingFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_clock_sitting_finish_output_5bdhpwkbnq" IS 'delta of news of ClockSittingFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_sitting_input_mbxgr4dina" IS 'delta of news of ClockSittingInput';
+COMMENT ON TYPE "slice"."__delta_news_clock_sitting_input_roz2u6szbr" IS 'delta of news of ClockSittingInput';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_skipped_44qndooade" IS 'delta of news of ClockSkipped';
+COMMENT ON TYPE "slice"."__delta_news_clock_skipped_tpva5qt7at" IS 'delta of news of ClockSkipped';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_start_step_osq7ugaujm" IS 'delta of news of ClockStartStep';
+COMMENT ON TYPE "slice"."__delta_news_clock_start_step_lqta5knr6b" IS 'delta of news of ClockStartStep';
 
-COMMENT ON TYPE "slice"."__delta_news_clock_step_wipy6lyxqm" IS 'delta of news of ClockStep';
+COMMENT ON TYPE "slice"."__delta_news_clock_step_quq55mdykm" IS 'delta of news of ClockStep';
 
-COMMENT ON TYPE "slice"."__delta_olds_clock_step_tvgthtoae7" IS 'delta of olds of ClockStep';
+COMMENT ON TYPE "slice"."__delta_olds_clock_step_btgejzjss6" IS 'delta of olds of ClockStep';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_admitted_oqjze5trsh" IS 'delta of news of FanAdmitted';
+COMMENT ON TYPE "slice"."__delta_news_fan_admitted_5tysawsfxs" IS 'delta of news of FanAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_admitted_rfjwqhfsjk" IS 'delta of olds of FanAdmitted';
+COMMENT ON TYPE "slice"."__delta_olds_fan_admitted_y5exbtajt3" IS 'delta of olds of FanAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_batch_finish_output_gvh3rmotij" IS 'delta of news of FanBatchFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_fan_batch_finish_output_cui454k3pg" IS 'delta of news of FanBatchFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_batch_input_xjl4ee6vcj" IS 'delta of news of FanBatchInput';
+COMMENT ON TYPE "slice"."__delta_news_fan_batch_input_77hhaartfn" IS 'delta of news of FanBatchInput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_claim_t5q4supubm" IS 'delta of news of FanClaim';
+COMMENT ON TYPE "slice"."__delta_news_fan_claim_ktpdxveage" IS 'delta of news of FanClaim';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_claim_i63l26zylp" IS 'delta of olds of FanClaim';
+COMMENT ON TYPE "slice"."__delta_olds_fan_claim_vvrp427iri" IS 'delta of olds of FanClaim';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_done_7ceojovz3x" IS 'delta of news of FanDone';
+COMMENT ON TYPE "slice"."__delta_news_fan_done_2bz7dobqm4" IS 'delta of news of FanDone';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_done_kjxylfurdr" IS 'delta of olds of FanDone';
+COMMENT ON TYPE "slice"."__delta_olds_fan_done_a4h6ng7bzo" IS 'delta of olds of FanDone';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_dust_input_b5utugp46z" IS 'delta of news of FanDustInput';
+COMMENT ON TYPE "slice"."__delta_news_fan_dust_input_hpzya72poe" IS 'delta of news of FanDustInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_dust_input_cub6t4f5ep" IS 'delta of olds of FanDustInput';
+COMMENT ON TYPE "slice"."__delta_olds_fan_dust_input_pby7r74oye" IS 'delta of olds of FanDustInput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_dust_output_ibpljiwag7" IS 'delta of news of FanDustOutput';
+COMMENT ON TYPE "slice"."__delta_news_fan_dust_output_d3jf2w7znh" IS 'delta of news of FanDustOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_ended_4yqc7gkrhg" IS 'delta of news of FanEnded';
+COMMENT ON TYPE "slice"."__delta_news_fan_ended_jyshel5iiy" IS 'delta of news of FanEnded';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_ended_43ljvcgfjg" IS 'delta of olds of FanEnded';
+COMMENT ON TYPE "slice"."__delta_olds_fan_ended_cceed6fape" IS 'delta of olds of FanEnded';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_exclusive_key_wbubt52egc" IS 'delta of news of FanExclusiveKey';
+COMMENT ON TYPE "slice"."__delta_news_fan_exclusive_key_rf7t6riokp" IS 'delta of news of FanExclusiveKey';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_exhausted_xzqhlpqv43" IS 'delta of news of FanExhausted';
+COMMENT ON TYPE "slice"."__delta_news_fan_exhausted_kyxjl3d3zy" IS 'delta of news of FanExhausted';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_failed_jx6nkel2hf" IS 'delta of news of FanFailed';
+COMMENT ON TYPE "slice"."__delta_news_fan_failed_hrx5jlyqd6" IS 'delta of news of FanFailed';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_failed_5nifgbgtzv" IS 'delta of olds of FanFailed';
+COMMENT ON TYPE "slice"."__delta_olds_fan_failed_uurfy4pfec" IS 'delta of olds of FanFailed';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_fan_run_finish_output_lwgwaze3hg" IS 'delta of news of FanFanRunFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_fan_fan_run_finish_output_nnrvkhwqg3" IS 'delta of news of FanFanRunFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_fan_run_input_rr2vhrfk7o" IS 'delta of news of FanFanRunInput';
+COMMENT ON TYPE "slice"."__delta_news_fan_fan_run_input_xpswhwlmhi" IS 'delta of news of FanFanRunInput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_fenced_e37gj5n3yp" IS 'delta of news of FanFenced';
+COMMENT ON TYPE "slice"."__delta_news_fan_fenced_xjxiossv6t" IS 'delta of news of FanFenced';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_finish_zctzh6t5of" IS 'delta of news of FanFinish';
+COMMENT ON TYPE "slice"."__delta_news_fan_finish_yjhjjb3ken" IS 'delta of news of FanFinish';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_held_lnoruotpj3" IS 'delta of news of FanHeld';
+COMMENT ON TYPE "slice"."__delta_news_fan_held_qiyjvxkssn" IS 'delta of news of FanHeld';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_held_o7bjksce5l" IS 'delta of olds of FanHeld';
+COMMENT ON TYPE "slice"."__delta_olds_fan_held_5e4t3bfhar" IS 'delta of olds of FanHeld';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_hold_dkrbgb234w" IS 'delta of news of FanHold';
+COMMENT ON TYPE "slice"."__delta_news_fan_hold_3dfibkyse5" IS 'delta of news of FanHold';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_mop_input_p56rkq2zzm" IS 'delta of news of FanMopInput';
+COMMENT ON TYPE "slice"."__delta_news_fan_mop_input_v5byxjrjkd" IS 'delta of news of FanMopInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_mop_input_k7xz6gyqur" IS 'delta of olds of FanMopInput';
+COMMENT ON TYPE "slice"."__delta_olds_fan_mop_input_4tfqxjqd5l" IS 'delta of olds of FanMopInput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_mop_output_7wjfst2n2j" IS 'delta of news of FanMopOutput';
+COMMENT ON TYPE "slice"."__delta_news_fan_mop_output_t4nwljzbmt" IS 'delta of news of FanMopOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_refusal_n7etwhkhx7" IS 'delta of news of FanRefusal';
+COMMENT ON TYPE "slice"."__delta_news_fan_refusal_hrrowazzxy" IS 'delta of news of FanRefusal';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_result_zolntgj2gt" IS 'delta of news of FanResult';
+COMMENT ON TYPE "slice"."__delta_news_fan_result_dzr6qqjytf" IS 'delta of news of FanResult';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_result_az3luw73vx" IS 'delta of olds of FanResult';
+COMMENT ON TYPE "slice"."__delta_olds_fan_result_7l2wmkvbzv" IS 'delta of olds of FanResult';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_retry_376qcecmgl" IS 'delta of news of FanRetry';
+COMMENT ON TYPE "slice"."__delta_news_fan_retry_lpgchweh6g" IS 'delta of news of FanRetry';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_root_huyxhfzerb" IS 'delta of news of FanRoot';
+COMMENT ON TYPE "slice"."__delta_news_fan_root_5ff5unmdca" IS 'delta of news of FanRoot';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_scope_y6ategky5x" IS 'delta of olds of FanScope';
+COMMENT ON TYPE "slice"."__delta_olds_fan_scope_dpi2m2v7c5" IS 'delta of olds of FanScope';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_skipped_3a6cgddsvu" IS 'delta of news of FanSkipped';
+COMMENT ON TYPE "slice"."__delta_news_fan_skipped_6b2zfg5msk" IS 'delta of news of FanSkipped';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_square_input_hcz3x475s5" IS 'delta of news of FanSquareInput';
+COMMENT ON TYPE "slice"."__delta_news_fan_square_input_w4cnlifkgm" IS 'delta of news of FanSquareInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_square_input_wpykpdxgzs" IS 'delta of olds of FanSquareInput';
+COMMENT ON TYPE "slice"."__delta_olds_fan_square_input_d5j4jqmepg" IS 'delta of olds of FanSquareInput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_square_output_e7uxcxs5z2" IS 'delta of news of FanSquareOutput';
+COMMENT ON TYPE "slice"."__delta_news_fan_square_output_y3z7s6mjzu" IS 'delta of news of FanSquareOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_start_scope_43pko26h5w" IS 'delta of news of FanStartScope';
+COMMENT ON TYPE "slice"."__delta_news_fan_start_scope_l2wecbln6g" IS 'delta of news of FanStartScope';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_start_step_i5jdeaxpqf" IS 'delta of news of FanStartStep';
+COMMENT ON TYPE "slice"."__delta_news_fan_start_step_a3m57wlkky" IS 'delta of news of FanStartStep';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_step_4gjwku3ynh" IS 'delta of news of FanStep';
+COMMENT ON TYPE "slice"."__delta_news_fan_step_7l42dpipig" IS 'delta of news of FanStep';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_step_hfsu7elc3c" IS 'delta of olds of FanStep';
+COMMENT ON TYPE "slice"."__delta_olds_fan_step_khiej5he7n" IS 'delta of olds of FanStep';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_sweep_finish_output_73n27plrdi" IS 'delta of news of FanSweepFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_fan_sweep_finish_output_knkd53vurv" IS 'delta of news of FanSweepFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_sweep_input_zzutyplzlw" IS 'delta of news of FanSweepInput';
+COMMENT ON TYPE "slice"."__delta_news_fan_sweep_input_zdaxbgy4dd" IS 'delta of news of FanSweepInput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_wanted_finish_output_ibyrc7yeum" IS 'delta of news of FanWantedFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_fan_wanted_finish_output_bljuzrarcc" IS 'delta of news of FanWantedFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_wanted_input_5k7kyly57s" IS 'delta of news of FanWantedInput';
+COMMENT ON TYPE "slice"."__delta_news_fan_wanted_input_4f4womxuy6" IS 'delta of news of FanWantedInput';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_wanted_key_ej5sixx6sb" IS 'delta of news of FanWantedKey';
+COMMENT ON TYPE "slice"."__delta_news_fan_wanted_key_qwd77k2tti" IS 'delta of news of FanWantedKey';
 
-COMMENT ON TYPE "slice"."__delta_news_fan_within_aqwx6wlvgt" IS 'delta of news of FanWithin';
+COMMENT ON TYPE "slice"."__delta_news_fan_within_d7fj2vcimf" IS 'delta of news of FanWithin';
 
-COMMENT ON TYPE "slice"."__delta_olds_fan_within_3bi3ex3oid" IS 'delta of olds of FanWithin';
+COMMENT ON TYPE "slice"."__delta_olds_fan_within_bmkvlc5hnv" IS 'delta of olds of FanWithin';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_admitted_phbkkidaz6" IS 'delta of news of RetryAdmitted';
+COMMENT ON TYPE "slice"."__delta_news_retry_admitted_iro2tud4n4" IS 'delta of news of RetryAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_olds_retry_admitted_ca64so6klr" IS 'delta of olds of RetryAdmitted';
+COMMENT ON TYPE "slice"."__delta_olds_retry_admitted_od76mjrhqu" IS 'delta of olds of RetryAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_brittle_input_bu3us45qwc" IS 'delta of news of RetryBrittleInput';
+COMMENT ON TYPE "slice"."__delta_news_retry_brittle_input_iucd6tme65" IS 'delta of news of RetryBrittleInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_retry_brittle_input_bsvx7tuxgk" IS 'delta of olds of RetryBrittleInput';
+COMMENT ON TYPE "slice"."__delta_olds_retry_brittle_input_4hslohfyji" IS 'delta of olds of RetryBrittleInput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_brittle_output_7dn5gejlsy" IS 'delta of news of RetryBrittleOutput';
+COMMENT ON TYPE "slice"."__delta_news_retry_brittle_output_tzzjdekfdq" IS 'delta of news of RetryBrittleOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_claim_eifznxljjs" IS 'delta of news of RetryClaim';
+COMMENT ON TYPE "slice"."__delta_news_retry_claim_ym4uefe4nq" IS 'delta of news of RetryClaim';
 
-COMMENT ON TYPE "slice"."__delta_olds_retry_claim_oh5niul3k5" IS 'delta of olds of RetryClaim';
+COMMENT ON TYPE "slice"."__delta_olds_retry_claim_slzfps7cli" IS 'delta of olds of RetryClaim';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_done_6p5rgadurk" IS 'delta of news of RetryDone';
+COMMENT ON TYPE "slice"."__delta_news_retry_done_7f63ha5cwl" IS 'delta of news of RetryDone';
 
-COMMENT ON TYPE "slice"."__delta_olds_retry_done_siwtfqzh7e" IS 'delta of olds of RetryDone';
+COMMENT ON TYPE "slice"."__delta_olds_retry_done_btm3ekwr5j" IS 'delta of olds of RetryDone';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_ended_eq4argubnl" IS 'delta of news of RetryEnded';
+COMMENT ON TYPE "slice"."__delta_news_retry_ended_ob2hst466e" IS 'delta of news of RetryEnded';
 
-COMMENT ON TYPE "slice"."__delta_olds_retry_ended_wweep65amj" IS 'delta of olds of RetryEnded';
+COMMENT ON TYPE "slice"."__delta_olds_retry_ended_roemhi67hk" IS 'delta of olds of RetryEnded';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_exhausted_xceagov5gu" IS 'delta of news of RetryExhausted';
+COMMENT ON TYPE "slice"."__delta_news_retry_exhausted_zxtfnsevg2" IS 'delta of news of RetryExhausted';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_failed_fg24jstmmn" IS 'delta of news of RetryFailed';
+COMMENT ON TYPE "slice"."__delta_news_retry_failed_2txwjq4fr4" IS 'delta of news of RetryFailed';
 
-COMMENT ON TYPE "slice"."__delta_olds_retry_failed_x6mc63koxj" IS 'delta of olds of RetryFailed';
+COMMENT ON TYPE "slice"."__delta_olds_retry_failed_tmbctbdvdh" IS 'delta of olds of RetryFailed';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_fenced_loqsifiyt5" IS 'delta of news of RetryFenced';
+COMMENT ON TYPE "slice"."__delta_news_retry_fenced_el2slmmaqc" IS 'delta of news of RetryFenced';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_finish_wb7hfehpuc" IS 'delta of news of RetryFinish';
+COMMENT ON TYPE "slice"."__delta_news_retry_finish_tb3omu7oeo" IS 'delta of news of RetryFinish';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_held_sjpqb26x7i" IS 'delta of news of RetryHeld';
+COMMENT ON TYPE "slice"."__delta_news_retry_held_x2oelrekvh" IS 'delta of news of RetryHeld';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_ladders_finish_output_rz53oz6nnl" IS 'delta of news of RetryLaddersFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_retry_ladders_finish_output_bifo4il7dw" IS 'delta of news of RetryLaddersFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_ladders_input_ebwgfflhwv" IS 'delta of news of RetryLaddersInput';
+COMMENT ON TYPE "slice"."__delta_news_retry_ladders_input_bjaseluh7d" IS 'delta of news of RetryLaddersInput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_patient_input_qjh5q7yr6r" IS 'delta of news of RetryPatientInput';
+COMMENT ON TYPE "slice"."__delta_news_retry_patient_input_qey5osk6an" IS 'delta of news of RetryPatientInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_retry_patient_input_7xs55p6tuu" IS 'delta of olds of RetryPatientInput';
+COMMENT ON TYPE "slice"."__delta_olds_retry_patient_input_cjpqzjs4oe" IS 'delta of olds of RetryPatientInput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_patient_output_sxtgz36y7j" IS 'delta of news of RetryPatientOutput';
+COMMENT ON TYPE "slice"."__delta_news_retry_patient_output_xhuoo7uasu" IS 'delta of news of RetryPatientOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_polite_input_la2wessehu" IS 'delta of news of RetryPoliteInput';
+COMMENT ON TYPE "slice"."__delta_news_retry_polite_input_4dfowgps7a" IS 'delta of news of RetryPoliteInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_retry_polite_input_dq6hbuczhu" IS 'delta of olds of RetryPoliteInput';
+COMMENT ON TYPE "slice"."__delta_olds_retry_polite_input_2owywurl5p" IS 'delta of olds of RetryPoliteInput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_polite_output_lxn52lqk7q" IS 'delta of news of RetryPoliteOutput';
+COMMENT ON TYPE "slice"."__delta_news_retry_polite_output_zd7rea3kmg" IS 'delta of news of RetryPoliteOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_refusal_mmm72splik" IS 'delta of news of RetryRefusal';
+COMMENT ON TYPE "slice"."__delta_news_retry_refusal_wxh2z7bfd3" IS 'delta of news of RetryRefusal';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_result_vfugt5yt6p" IS 'delta of news of RetryResult';
+COMMENT ON TYPE "slice"."__delta_news_retry_result_fb5kmjbjoj" IS 'delta of news of RetryResult';
 
-COMMENT ON TYPE "slice"."__delta_olds_retry_result_mrab6zb5av" IS 'delta of olds of RetryResult';
+COMMENT ON TYPE "slice"."__delta_olds_retry_result_e2ulmeeh43" IS 'delta of olds of RetryResult';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_retry_vtqycucbsx" IS 'delta of news of RetryRetry';
+COMMENT ON TYPE "slice"."__delta_news_retry_retry_te7isrsxax" IS 'delta of news of RetryRetry';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_root_imqbne2vnh" IS 'delta of news of RetryRoot';
+COMMENT ON TYPE "slice"."__delta_news_retry_root_qn4q35cs73" IS 'delta of news of RetryRoot';
 
-COMMENT ON TYPE "slice"."__delta_olds_retry_scope_xy5dpk5mae" IS 'delta of olds of RetryScope';
+COMMENT ON TYPE "slice"."__delta_olds_retry_scope_bl372atuxo" IS 'delta of olds of RetryScope';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_skipped_24frlayoyy" IS 'delta of news of RetrySkipped';
+COMMENT ON TYPE "slice"."__delta_news_retry_skipped_enkg3okapb" IS 'delta of news of RetrySkipped';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_start_step_2vlaa6kuwo" IS 'delta of news of RetryStartStep';
+COMMENT ON TYPE "slice"."__delta_news_retry_start_step_u4xlpnicv3" IS 'delta of news of RetryStartStep';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_steadfast_input_q5r4gph4gf" IS 'delta of news of RetrySteadfastInput';
+COMMENT ON TYPE "slice"."__delta_news_retry_steadfast_input_7ed3iecpx2" IS 'delta of news of RetrySteadfastInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_retry_steadfast_input_ny37im75po" IS 'delta of olds of RetrySteadfastInput';
+COMMENT ON TYPE "slice"."__delta_olds_retry_steadfast_input_ao6dpx62iu" IS 'delta of olds of RetrySteadfastInput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_steadfast_output_wlvdgrwc2p" IS 'delta of news of RetrySteadfastOutput';
+COMMENT ON TYPE "slice"."__delta_news_retry_steadfast_output_cgjgwjtcev" IS 'delta of news of RetrySteadfastOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_step_mycxdfp3vl" IS 'delta of news of RetryStep';
+COMMENT ON TYPE "slice"."__delta_news_retry_step_l25a7zaxhx" IS 'delta of news of RetryStep';
 
-COMMENT ON TYPE "slice"."__delta_olds_retry_step_debu2zit5q" IS 'delta of olds of RetryStep';
+COMMENT ON TYPE "slice"."__delta_olds_retry_step_u5hpuxz3xd" IS 'delta of olds of RetryStep';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_throttled_finish_output_5ebofzkol6" IS 'delta of news of RetryThrottledFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_retry_throttled_finish_output_p6rciduign" IS 'delta of news of RetryThrottledFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_throttled_input_fn7a4zsv4o" IS 'delta of news of RetryThrottledInput';
+COMMENT ON TYPE "slice"."__delta_news_retry_throttled_input_kuesubyfek" IS 'delta of news of RetryThrottledInput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_unhurried_finish_output_yd4xz4g6xy" IS 'delta of news of RetryUnhurriedFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_retry_unhurried_finish_output_sxsiey2tq6" IS 'delta of news of RetryUnhurriedFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_retry_unhurried_input_rigmm564al" IS 'delta of news of RetryUnhurriedInput';
+COMMENT ON TYPE "slice"."__delta_news_retry_unhurried_input_lhxbjhagpx" IS 'delta of news of RetryUnhurriedInput';
 
-COMMENT ON TYPE "slice"."__delta_news_review_admitted_plnzwgovcb" IS 'delta of news of ReviewAdmitted';
+COMMENT ON TYPE "slice"."__delta_news_review_admitted_6qnyvuqsla" IS 'delta of news of ReviewAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_admitted_3zka4qsbop" IS 'delta of olds of ReviewAdmitted';
+COMMENT ON TYPE "slice"."__delta_olds_review_admitted_yvofsukxgr" IS 'delta of olds of ReviewAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_news_review_analyze_input_iosstcyu4k" IS 'delta of news of ReviewAnalyzeInput';
+COMMENT ON TYPE "slice"."__delta_news_review_analyze_input_jcn3au6uvx" IS 'delta of news of ReviewAnalyzeInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_analyze_input_g3vtm2ujir" IS 'delta of olds of ReviewAnalyzeInput';
+COMMENT ON TYPE "slice"."__delta_olds_review_analyze_input_7hh6dgytuw" IS 'delta of olds of ReviewAnalyzeInput';
 
-COMMENT ON TYPE "slice"."__delta_news_review_analyze_output_pfzrmhz3ct" IS 'delta of news of ReviewAnalyzeOutput';
+COMMENT ON TYPE "slice"."__delta_news_review_analyze_output_n7eolyvykk" IS 'delta of news of ReviewAnalyzeOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_review_claim_um2kgybpli" IS 'delta of news of ReviewClaim';
+COMMENT ON TYPE "slice"."__delta_news_review_claim_xy3drspi3a" IS 'delta of news of ReviewClaim';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_claim_k3mr6uxfaj" IS 'delta of olds of ReviewClaim';
+COMMENT ON TYPE "slice"."__delta_olds_review_claim_mugkt7wz5n" IS 'delta of olds of ReviewClaim';
 
-COMMENT ON TYPE "slice"."__delta_news_review_done_blesqrzd4q" IS 'delta of news of ReviewDone';
+COMMENT ON TYPE "slice"."__delta_news_review_done_bmsqyhrf4b" IS 'delta of news of ReviewDone';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_done_d3wae662r6" IS 'delta of olds of ReviewDone';
+COMMENT ON TYPE "slice"."__delta_olds_review_done_aiftrnmoin" IS 'delta of olds of ReviewDone';
 
-COMMENT ON TYPE "slice"."__delta_news_review_ended_wba437kgfv" IS 'delta of news of ReviewEnded';
+COMMENT ON TYPE "slice"."__delta_news_review_ended_xsmx6vfizo" IS 'delta of news of ReviewEnded';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_ended_xkcklzn5p4" IS 'delta of olds of ReviewEnded';
+COMMENT ON TYPE "slice"."__delta_olds_review_ended_cdoms36tue" IS 'delta of olds of ReviewEnded';
 
-COMMENT ON TYPE "slice"."__delta_news_review_exhausted_knbjo7lvwt" IS 'delta of news of ReviewExhausted';
+COMMENT ON TYPE "slice"."__delta_news_review_exhausted_qp4ejm2kz4" IS 'delta of news of ReviewExhausted';
 
-COMMENT ON TYPE "slice"."__delta_news_review_failed_rxnwx25da4" IS 'delta of news of ReviewFailed';
+COMMENT ON TYPE "slice"."__delta_news_review_failed_ugq26d2bjo" IS 'delta of news of ReviewFailed';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_failed_b2xxeampkd" IS 'delta of olds of ReviewFailed';
+COMMENT ON TYPE "slice"."__delta_olds_review_failed_n23qgthmsy" IS 'delta of olds of ReviewFailed';
 
-COMMENT ON TYPE "slice"."__delta_news_review_fenced_lhfmc5yycx" IS 'delta of news of ReviewFenced';
+COMMENT ON TYPE "slice"."__delta_news_review_fenced_f2kdkszqnd" IS 'delta of news of ReviewFenced';
 
-COMMENT ON TYPE "slice"."__delta_news_review_finish_72hp7jak4w" IS 'delta of news of ReviewFinish';
+COMMENT ON TYPE "slice"."__delta_news_review_finish_4n2trevjme" IS 'delta of news of ReviewFinish';
 
-COMMENT ON TYPE "slice"."__delta_news_review_gather_input_v7hjuahx5v" IS 'delta of news of ReviewGatherInput';
+COMMENT ON TYPE "slice"."__delta_news_review_gather_input_gtfm7nztqx" IS 'delta of news of ReviewGatherInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_gather_input_wudufguhed" IS 'delta of olds of ReviewGatherInput';
+COMMENT ON TYPE "slice"."__delta_olds_review_gather_input_wjlehop6b2" IS 'delta of olds of ReviewGatherInput';
 
-COMMENT ON TYPE "slice"."__delta_news_review_gather_input_sizes_gw6aayxcvj" IS 'delta of news of ReviewGatherInputSizes';
+COMMENT ON TYPE "slice"."__delta_news_review_gather_input_sizes_vimmliiy2j" IS 'delta of news of ReviewGatherInputSizes';
 
-COMMENT ON TYPE "slice"."__delta_news_review_gather_output_qxifx7zll2" IS 'delta of news of ReviewGatherOutput';
+COMMENT ON TYPE "slice"."__delta_news_review_gather_output_65awdbe736" IS 'delta of news of ReviewGatherOutput';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_gather_output_6hrkpnea4h" IS 'delta of olds of ReviewGatherOutput';
+COMMENT ON TYPE "slice"."__delta_olds_review_gather_output_jhiu7raqlc" IS 'delta of olds of ReviewGatherOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_review_held_6d2is342ao" IS 'delta of news of ReviewHeld';
+COMMENT ON TYPE "slice"."__delta_news_review_held_nbloahnpds" IS 'delta of news of ReviewHeld';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_held_hyjlqphj5e" IS 'delta of olds of ReviewHeld';
+COMMENT ON TYPE "slice"."__delta_olds_review_held_n2dmf7vlrr" IS 'delta of olds of ReviewHeld';
 
-COMMENT ON TYPE "slice"."__delta_news_review_hold_ui5fpfekfn" IS 'delta of news of ReviewHold';
+COMMENT ON TYPE "slice"."__delta_news_review_hold_2m62tnphbr" IS 'delta of news of ReviewHold';
 
-COMMENT ON TYPE "slice"."__delta_news_review_questions_finish_output_d6hsxjexzz" IS 'delta of news of ReviewQuestionsFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_review_questions_finish_output_6ohy4pigig" IS 'delta of news of ReviewQuestionsFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_questions_finish_output_mrsfyjbrk3" IS 'delta of olds of ReviewQuestionsFinishOutput';
+COMMENT ON TYPE "slice"."__delta_olds_review_questions_finish_output_7ko2etx2hw" IS 'delta of olds of ReviewQuestionsFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_review_questions_input_k2edcuthcf" IS 'delta of news of ReviewQuestionsInput';
+COMMENT ON TYPE "slice"."__delta_news_review_questions_input_qz5xjqgz3l" IS 'delta of news of ReviewQuestionsInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_questions_input_3abkbmfzqn" IS 'delta of olds of ReviewQuestionsInput';
+COMMENT ON TYPE "slice"."__delta_olds_review_questions_input_ya4oczh2nb" IS 'delta of olds of ReviewQuestionsInput';
 
-COMMENT ON TYPE "slice"."__delta_news_review_refusal_bzbcbyfqmk" IS 'delta of news of ReviewRefusal';
+COMMENT ON TYPE "slice"."__delta_news_review_refusal_s5dlb45yvu" IS 'delta of news of ReviewRefusal';
 
-COMMENT ON TYPE "slice"."__delta_news_review_result_7taxqzmrxs" IS 'delta of news of ReviewResult';
+COMMENT ON TYPE "slice"."__delta_news_review_result_m4ppykzypt" IS 'delta of news of ReviewResult';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_result_2ph262c37o" IS 'delta of olds of ReviewResult';
+COMMENT ON TYPE "slice"."__delta_olds_review_result_h4umv2nvgg" IS 'delta of olds of ReviewResult';
 
-COMMENT ON TYPE "slice"."__delta_news_review_retry_kimdf4v6u2" IS 'delta of news of ReviewRetry';
+COMMENT ON TYPE "slice"."__delta_news_review_retry_cor5rhdy7m" IS 'delta of news of ReviewRetry';
 
-COMMENT ON TYPE "slice"."__delta_news_review_review_run_finish_output_bhbtjrdjzk" IS 'delta of news of ReviewReviewRunFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_review_review_run_finish_output_pqz4fcc3v3" IS 'delta of news of ReviewReviewRunFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_review_review_run_input_rprudsbb4m" IS 'delta of news of ReviewReviewRunInput';
+COMMENT ON TYPE "slice"."__delta_news_review_review_run_input_25mz4jsnl6" IS 'delta of news of ReviewReviewRunInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_review_run_input_4sdvrslmpa" IS 'delta of olds of ReviewReviewRunInput';
+COMMENT ON TYPE "slice"."__delta_olds_review_review_run_input_r7lwozdoju" IS 'delta of olds of ReviewReviewRunInput';
 
-COMMENT ON TYPE "slice"."__delta_news_review_review_run_input_sizes_awwgnqjy26" IS 'delta of news of ReviewReviewRunInputSizes';
+COMMENT ON TYPE "slice"."__delta_news_review_review_run_input_sizes_fmzmis7ina" IS 'delta of news of ReviewReviewRunInputSizes';
 
-COMMENT ON TYPE "slice"."__delta_news_review_root_iwdy5aju6i" IS 'delta of news of ReviewRoot';
+COMMENT ON TYPE "slice"."__delta_news_review_root_c3pk3ohrf6" IS 'delta of news of ReviewRoot';
 
-COMMENT ON TYPE "slice"."__delta_news_review_save_input_e3m6d7oh7g" IS 'delta of news of ReviewSaveInput';
+COMMENT ON TYPE "slice"."__delta_news_review_save_input_zgy4caunbk" IS 'delta of news of ReviewSaveInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_save_input_dhvzl76lkl" IS 'delta of olds of ReviewSaveInput';
+COMMENT ON TYPE "slice"."__delta_olds_review_save_input_3fniwbhphm" IS 'delta of olds of ReviewSaveInput';
 
-COMMENT ON TYPE "slice"."__delta_news_review_save_output_uesurm2ycw" IS 'delta of news of ReviewSaveOutput';
+COMMENT ON TYPE "slice"."__delta_news_review_save_output_7xyk6cjwei" IS 'delta of news of ReviewSaveOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_review_saved_twoog3ljgw" IS 'delta of news of ReviewSaved';
+COMMENT ON TYPE "slice"."__delta_news_review_saved_mxbo3c3kb5" IS 'delta of news of ReviewSaved';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_scope_3pgzubitiv" IS 'delta of olds of ReviewScope';
+COMMENT ON TYPE "slice"."__delta_olds_review_scope_dd32cv7psk" IS 'delta of olds of ReviewScope';
 
-COMMENT ON TYPE "slice"."__delta_news_review_skipped_a4ewwn6iaz" IS 'delta of news of ReviewSkipped';
+COMMENT ON TYPE "slice"."__delta_news_review_skipped_22ilo3cm7m" IS 'delta of news of ReviewSkipped';
 
-COMMENT ON TYPE "slice"."__delta_news_review_split_sopioujcor" IS 'delta of news of ReviewSplit';
+COMMENT ON TYPE "slice"."__delta_news_review_split_qltjylzzbn" IS 'delta of news of ReviewSplit';
 
-COMMENT ON TYPE "slice"."__delta_news_review_start_scope_vggm3n7xna" IS 'delta of news of ReviewStartScope';
+COMMENT ON TYPE "slice"."__delta_news_review_start_scope_6w7lxj5zkj" IS 'delta of news of ReviewStartScope';
 
-COMMENT ON TYPE "slice"."__delta_news_review_start_step_sdkvhem2pc" IS 'delta of news of ReviewStartStep';
+COMMENT ON TYPE "slice"."__delta_news_review_start_step_2akcf3bypn" IS 'delta of news of ReviewStartStep';
 
-COMMENT ON TYPE "slice"."__delta_news_review_step_s463qkvvuu" IS 'delta of news of ReviewStep';
+COMMENT ON TYPE "slice"."__delta_news_review_step_lqc2puosyf" IS 'delta of news of ReviewStep';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_step_lh3csopksr" IS 'delta of olds of ReviewStep';
+COMMENT ON TYPE "slice"."__delta_olds_review_step_jduqkczjy5" IS 'delta of olds of ReviewStep';
 
-COMMENT ON TYPE "slice"."__delta_news_review_within_tgucgg424m" IS 'delta of news of ReviewWithin';
+COMMENT ON TYPE "slice"."__delta_news_review_within_pdgn2qawez" IS 'delta of news of ReviewWithin';
 
-COMMENT ON TYPE "slice"."__delta_olds_review_within_btoalxjcwi" IS 'delta of olds of ReviewWithin';
+COMMENT ON TYPE "slice"."__delta_olds_review_within_jmjyz7dfbk" IS 'delta of olds of ReviewWithin';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_admitted_g65tyfhpjb" IS 'delta of news of SyncAdmitted';
+COMMENT ON TYPE "slice"."__delta_news_sync_admitted_clnzw4i4lg" IS 'delta of news of SyncAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_olds_sync_admitted_dmxcq4y32t" IS 'delta of olds of SyncAdmitted';
+COMMENT ON TYPE "slice"."__delta_olds_sync_admitted_jur4gmczmt" IS 'delta of olds of SyncAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_build_input_dchfnojkw3" IS 'delta of news of SyncBuildInput';
+COMMENT ON TYPE "slice"."__delta_news_sync_build_input_iu6hwdwr57" IS 'delta of news of SyncBuildInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_sync_build_input_tnnttqz4zg" IS 'delta of olds of SyncBuildInput';
+COMMENT ON TYPE "slice"."__delta_olds_sync_build_input_67n6jn4igd" IS 'delta of olds of SyncBuildInput';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_build_output_ipcnt5vghb" IS 'delta of news of SyncBuildOutput';
+COMMENT ON TYPE "slice"."__delta_news_sync_build_output_qsowmodo2m" IS 'delta of news of SyncBuildOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_claim_fxgrkkev5f" IS 'delta of news of SyncClaim';
+COMMENT ON TYPE "slice"."__delta_news_sync_claim_pic4dyg55f" IS 'delta of news of SyncClaim';
 
-COMMENT ON TYPE "slice"."__delta_olds_sync_claim_mngtwtyh2v" IS 'delta of olds of SyncClaim';
+COMMENT ON TYPE "slice"."__delta_olds_sync_claim_cfupt455xf" IS 'delta of olds of SyncClaim';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_copy_input_gb73i54bd2" IS 'delta of news of SyncCopyInput';
+COMMENT ON TYPE "slice"."__delta_news_sync_copy_input_2raotoujvf" IS 'delta of news of SyncCopyInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_sync_copy_input_hcefjfhi7p" IS 'delta of olds of SyncCopyInput';
+COMMENT ON TYPE "slice"."__delta_olds_sync_copy_input_imec4uuyda" IS 'delta of olds of SyncCopyInput';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_copy_output_imfipw6eqk" IS 'delta of news of SyncCopyOutput';
+COMMENT ON TYPE "slice"."__delta_news_sync_copy_output_odaoznwefz" IS 'delta of news of SyncCopyOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_done_bzfotc3ioa" IS 'delta of news of SyncDone';
+COMMENT ON TYPE "slice"."__delta_news_sync_done_yif2ripblh" IS 'delta of news of SyncDone';
 
-COMMENT ON TYPE "slice"."__delta_olds_sync_done_z3yuopnv5f" IS 'delta of olds of SyncDone';
+COMMENT ON TYPE "slice"."__delta_olds_sync_done_5v724d465t" IS 'delta of olds of SyncDone';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_ended_k65tyajmzs" IS 'delta of news of SyncEnded';
+COMMENT ON TYPE "slice"."__delta_news_sync_ended_sd2sl4spn2" IS 'delta of news of SyncEnded';
 
-COMMENT ON TYPE "slice"."__delta_olds_sync_ended_rghto3vli4" IS 'delta of olds of SyncEnded';
+COMMENT ON TYPE "slice"."__delta_olds_sync_ended_yan22qfglp" IS 'delta of olds of SyncEnded';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_exclusive_key_7u5neb4r7n" IS 'delta of news of SyncExclusiveKey';
+COMMENT ON TYPE "slice"."__delta_news_sync_exclusive_key_wrjtuuz7cr" IS 'delta of news of SyncExclusiveKey';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_exhausted_et7f36qois" IS 'delta of news of SyncExhausted';
+COMMENT ON TYPE "slice"."__delta_news_sync_exhausted_2tte5k4mkw" IS 'delta of news of SyncExhausted';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_failed_ktwjp7vbbg" IS 'delta of news of SyncFailed';
+COMMENT ON TYPE "slice"."__delta_news_sync_failed_uu6apy5wym" IS 'delta of news of SyncFailed';
 
-COMMENT ON TYPE "slice"."__delta_olds_sync_failed_tgvpigjujj" IS 'delta of olds of SyncFailed';
+COMMENT ON TYPE "slice"."__delta_olds_sync_failed_64zycaaapi" IS 'delta of olds of SyncFailed';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_fenced_sso4lf23ui" IS 'delta of news of SyncFenced';
+COMMENT ON TYPE "slice"."__delta_news_sync_fenced_tuop67kueh" IS 'delta of news of SyncFenced';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_finish_cyy57ornwi" IS 'delta of news of SyncFinish';
+COMMENT ON TYPE "slice"."__delta_news_sync_finish_sa2m2l2ygs" IS 'delta of news of SyncFinish';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_gold_finish_output_sl7vqqn6z7" IS 'delta of news of SyncGoldFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_sync_gold_finish_output_lay6ygzpsf" IS 'delta of news of SyncGoldFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_gold_input_aooexp73co" IS 'delta of news of SyncGoldInput';
+COMMENT ON TYPE "slice"."__delta_news_sync_gold_input_3zlomfgb36" IS 'delta of news of SyncGoldInput';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_held_bxb7wczo2t" IS 'delta of news of SyncHeld';
+COMMENT ON TYPE "slice"."__delta_news_sync_held_yhqi3dntdd" IS 'delta of news of SyncHeld';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_refusal_qhxuadzllu" IS 'delta of news of SyncRefusal';
+COMMENT ON TYPE "slice"."__delta_news_sync_refusal_rfksmdj64l" IS 'delta of news of SyncRefusal';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_result_zejlhbylie" IS 'delta of news of SyncResult';
+COMMENT ON TYPE "slice"."__delta_news_sync_result_4v2kvle7ex" IS 'delta of news of SyncResult';
 
-COMMENT ON TYPE "slice"."__delta_olds_sync_result_u3qghclc2w" IS 'delta of olds of SyncResult';
+COMMENT ON TYPE "slice"."__delta_olds_sync_result_c4xdixzuvp" IS 'delta of olds of SyncResult';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_retry_6i7t4so3w2" IS 'delta of news of SyncRetry';
+COMMENT ON TYPE "slice"."__delta_news_sync_retry_7dvfm4vsa3" IS 'delta of news of SyncRetry';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_root_vthg7tzqs2" IS 'delta of news of SyncRoot';
+COMMENT ON TYPE "slice"."__delta_news_sync_root_yujxnfaoaj" IS 'delta of news of SyncRoot';
 
-COMMENT ON TYPE "slice"."__delta_olds_sync_scope_tgror7smcr" IS 'delta of olds of SyncScope';
+COMMENT ON TYPE "slice"."__delta_olds_sync_scope_pubv6zmopj" IS 'delta of olds of SyncScope';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_skipped_46k3xqktwm" IS 'delta of news of SyncSkipped';
+COMMENT ON TYPE "slice"."__delta_news_sync_skipped_564htcf26i" IS 'delta of news of SyncSkipped';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_start_step_xg5k5fsvrk" IS 'delta of news of SyncStartStep';
+COMMENT ON TYPE "slice"."__delta_news_sync_start_step_7xfycv3khs" IS 'delta of news of SyncStartStep';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_step_lea267drgz" IS 'delta of news of SyncStep';
+COMMENT ON TYPE "slice"."__delta_news_sync_step_kevnsohsa3" IS 'delta of news of SyncStep';
 
-COMMENT ON TYPE "slice"."__delta_olds_sync_step_twjvhg26h5" IS 'delta of olds of SyncStep';
+COMMENT ON TYPE "slice"."__delta_olds_sync_step_w2yz7vhnjf" IS 'delta of olds of SyncStep';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_sync_run_finish_output_52xji53mif" IS 'delta of news of SyncSyncRunFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_sync_sync_run_finish_output_tam24bygfd" IS 'delta of news of SyncSyncRunFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_sync_sync_run_input_kcexe6pkhl" IS 'delta of news of SyncSyncRunInput';
+COMMENT ON TYPE "slice"."__delta_news_sync_sync_run_input_nizjgz5ccu" IS 'delta of news of SyncSyncRunInput';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_admitted_x4cdvrp3r5" IS 'delta of news of WritebackAdmitted';
+COMMENT ON TYPE "slice"."__delta_news_writeback_admitted_lit7s4ymij" IS 'delta of news of WritebackAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_olds_writeback_admitted_6oliosdnad" IS 'delta of olds of WritebackAdmitted';
+COMMENT ON TYPE "slice"."__delta_olds_writeback_admitted_2gktbvjdk5" IS 'delta of olds of WritebackAdmitted';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_claim_gudhcj2zk4" IS 'delta of news of WritebackClaim';
+COMMENT ON TYPE "slice"."__delta_news_writeback_claim_54hyzaihrn" IS 'delta of news of WritebackClaim';
 
-COMMENT ON TYPE "slice"."__delta_olds_writeback_claim_isja72ldjh" IS 'delta of olds of WritebackClaim';
+COMMENT ON TYPE "slice"."__delta_olds_writeback_claim_auav33bs2u" IS 'delta of olds of WritebackClaim';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_deliver_input_mu32g7dkd2" IS 'delta of news of WritebackDeliverInput';
+COMMENT ON TYPE "slice"."__delta_news_writeback_deliver_input_k6gwy234dr" IS 'delta of news of WritebackDeliverInput';
 
-COMMENT ON TYPE "slice"."__delta_olds_writeback_deliver_input_t74jbsusqm" IS 'delta of olds of WritebackDeliverInput';
+COMMENT ON TYPE "slice"."__delta_olds_writeback_deliver_input_shsgxnsqfl" IS 'delta of olds of WritebackDeliverInput';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_deliver_output_pdrausng56" IS 'delta of news of WritebackDeliverOutput';
+COMMENT ON TYPE "slice"."__delta_news_writeback_deliver_output_zvz3gdrcdv" IS 'delta of news of WritebackDeliverOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_done_4uaxjmf775" IS 'delta of news of WritebackDone';
+COMMENT ON TYPE "slice"."__delta_news_writeback_done_cbrynurqwz" IS 'delta of news of WritebackDone';
 
-COMMENT ON TYPE "slice"."__delta_olds_writeback_done_nrw5tliwvb" IS 'delta of olds of WritebackDone';
+COMMENT ON TYPE "slice"."__delta_olds_writeback_done_2wd3wjorui" IS 'delta of olds of WritebackDone';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_ended_jpokkduuxc" IS 'delta of news of WritebackEnded';
+COMMENT ON TYPE "slice"."__delta_news_writeback_ended_dsasyexcor" IS 'delta of news of WritebackEnded';
 
-COMMENT ON TYPE "slice"."__delta_olds_writeback_ended_4l4z5xhc4l" IS 'delta of olds of WritebackEnded';
+COMMENT ON TYPE "slice"."__delta_olds_writeback_ended_kjwq4hdx46" IS 'delta of olds of WritebackEnded';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_exhausted_jly2fdfipi" IS 'delta of news of WritebackExhausted';
+COMMENT ON TYPE "slice"."__delta_news_writeback_exhausted_socugxyiac" IS 'delta of news of WritebackExhausted';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_failed_jw6wzdvqfr" IS 'delta of news of WritebackFailed';
+COMMENT ON TYPE "slice"."__delta_news_writeback_failed_vwwr5uwg52" IS 'delta of news of WritebackFailed';
 
-COMMENT ON TYPE "slice"."__delta_olds_writeback_failed_tn7h264mje" IS 'delta of olds of WritebackFailed';
+COMMENT ON TYPE "slice"."__delta_olds_writeback_failed_aeaveovcbd" IS 'delta of olds of WritebackFailed';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_fenced_33b743tfcq" IS 'delta of news of WritebackFenced';
+COMMENT ON TYPE "slice"."__delta_news_writeback_fenced_tb7xb4u2xg" IS 'delta of news of WritebackFenced';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_finish_lhlomg7veu" IS 'delta of news of WritebackFinish';
+COMMENT ON TYPE "slice"."__delta_news_writeback_finish_65isa2oypw" IS 'delta of news of WritebackFinish';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_held_j6n5mm7w6v" IS 'delta of news of WritebackHeld';
+COMMENT ON TYPE "slice"."__delta_news_writeback_held_peez7ed4bk" IS 'delta of news of WritebackHeld';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_refusal_djbon22su4" IS 'delta of news of WritebackRefusal';
+COMMENT ON TYPE "slice"."__delta_news_writeback_refusal_pruoehgosw" IS 'delta of news of WritebackRefusal';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_result_erhltoq2we" IS 'delta of news of WritebackResult';
+COMMENT ON TYPE "slice"."__delta_news_writeback_result_weziux3r2a" IS 'delta of news of WritebackResult';
 
-COMMENT ON TYPE "slice"."__delta_olds_writeback_result_xuzqnbgixz" IS 'delta of olds of WritebackResult';
+COMMENT ON TYPE "slice"."__delta_olds_writeback_result_gyenmxwulq" IS 'delta of olds of WritebackResult';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_retry_wh4y4go7td" IS 'delta of news of WritebackRetry';
+COMMENT ON TYPE "slice"."__delta_news_writeback_retry_phmkw6akfr" IS 'delta of news of WritebackRetry';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_root_eyums3lvxg" IS 'delta of news of WritebackRoot';
+COMMENT ON TYPE "slice"."__delta_news_writeback_root_q5trquwimo" IS 'delta of news of WritebackRoot';
 
-COMMENT ON TYPE "slice"."__delta_olds_writeback_scope_zy6d5nsd6k" IS 'delta of olds of WritebackScope';
+COMMENT ON TYPE "slice"."__delta_olds_writeback_scope_lgrzaxw547" IS 'delta of olds of WritebackScope';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_skipped_gg56bnruf4" IS 'delta of news of WritebackSkipped';
+COMMENT ON TYPE "slice"."__delta_news_writeback_skipped_4dsceriehf" IS 'delta of news of WritebackSkipped';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_start_step_3wd5gg6ebp" IS 'delta of news of WritebackStartStep';
+COMMENT ON TYPE "slice"."__delta_news_writeback_start_step_buyhgpiwjj" IS 'delta of news of WritebackStartStep';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_step_cp4uv7462j" IS 'delta of news of WritebackStep';
+COMMENT ON TYPE "slice"."__delta_news_writeback_step_rk7tj65z3t" IS 'delta of news of WritebackStep';
 
-COMMENT ON TYPE "slice"."__delta_olds_writeback_step_wqsmfpf45b" IS 'delta of olds of WritebackStep';
+COMMENT ON TYPE "slice"."__delta_olds_writeback_step_n63zhd23gr" IS 'delta of olds of WritebackStep';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_writeback_finish_output_cmcemidwba" IS 'delta of news of WritebackWritebackFinishOutput';
+COMMENT ON TYPE "slice"."__delta_news_writeback_writeback_finish_output_d2oybs7jx2" IS 'delta of news of WritebackWritebackFinishOutput';
 
-COMMENT ON TYPE "slice"."__delta_news_writeback_writeback_input_gxb2tjig6t" IS 'delta of news of WritebackWritebackInput';
+COMMENT ON TYPE "slice"."__delta_news_writeback_writeback_input_st5334ndnn" IS 'delta of news of WritebackWritebackInput';

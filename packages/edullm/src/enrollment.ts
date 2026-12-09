@@ -1,5 +1,15 @@
 import type { Gen } from "@bjornpagen/testing/gen"
-import { Array as Arr, Context, Effect, HashMap, Layer, Option, Ref, Schema } from "effect"
+import {
+	Array as Arr,
+	Context,
+	Effect,
+	HashMap,
+	Layer,
+	Number as Num,
+	Option,
+	Ref,
+	Schema
+} from "effect"
 import type { EnrollmentIntent } from "#app.ts"
 import type { Nature } from "#nature.ts"
 
@@ -149,7 +159,10 @@ export const makeRoster = (
 						held.students,
 						student,
 						drifted(
-							Option.getOrElse(HashMap.get(held.students, student), () => NOBODY),
+							held.students.pipe(
+								HashMap.get(student),
+								Option.getOrElse(() => NOBODY)
+							),
 							drift
 						)
 					)
@@ -163,7 +176,10 @@ export const makeRoster = (
 		return TimebackRoster.of({
 			read: (student) =>
 				Effect.map(touched(student), (held): RosterRead => {
-					const found = Option.getOrElse(HashMap.get(held.students, student), () => NOBODY)
+					const found = held.students.pipe(
+						HashMap.get(student),
+						Option.getOrElse(() => NOBODY)
+					)
 					return {
 						course: held.registered
 							? { _tag: "Registered", memberships: found.memberships }
@@ -180,7 +196,10 @@ export const makeRoster = (
 							}))
 						: Effect.void
 				),
-			students: Effect.map(Ref.get(roster), (held) => held.students),
+			students: roster.pipe(
+				Ref.get,
+				Effect.map((held) => held.students)
+			),
 			drifts: Ref.get(drifts)
 		})
 	})
@@ -253,27 +272,34 @@ export const makeIntentLedger: Effect.Effect<IntentLedger["Service"]> = Effect.g
 		decide: (student, kind) =>
 			Effect.gen(function* () {
 				const held = yield* Ref.get(intents)
-				const outranking = Option.filter(
-					HashMap.get(held, student),
-					(standing) => kind === "automatic-enrolled" && standing.kind !== "automatic-enrolled"
+				const outranking = held.pipe(
+					HashMap.get(student),
+					Option.filter(
+						(standing) => kind === "automatic-enrolled" && standing.kind !== "automatic-enrolled"
+					)
 				)
 				if (Option.isSome(outranking)) {
 					return outranking.value
 				}
-				const version = yield* Ref.updateAndGet(versions, (count) => count + 1)
+				const version = yield* Ref.updateAndGet(versions, Num.increment)
 				const intent: Intent = { kind, version, applied: false }
 				yield* Ref.update(intents, (now) => HashMap.set(now, student, intent))
 				return intent
 			}),
-		current: (student) => Effect.map(Ref.get(intents), (held) => HashMap.get(held, student)),
+		current: (student) =>
+			intents.pipe(
+				Ref.get,
+				Effect.map((held) => HashMap.get(held, student))
+			),
 		applied: (student, version) =>
 			Ref.modify(intents, (held): readonly [boolean, HashMap.HashMap<string, Intent>] =>
-				Option.match(
-					Option.filter(HashMap.get(held, student), (intent) => intent.version === version),
-					{
+				held.pipe(
+					HashMap.get(student),
+					Option.filter((intent) => intent.version === version),
+					Option.match({
 						onNone: () => [false, held],
 						onSome: (intent) => [true, HashMap.set(held, student, { ...intent, applied: true })]
-					}
+					})
 				)
 			)
 	})

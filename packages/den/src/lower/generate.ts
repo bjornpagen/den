@@ -72,19 +72,21 @@ const formatted = (
 	Effect.gen(function* () {
 		const spawner = yield* ChildProcessSpawner.ChildProcessSpawner
 		const pass = (source: string) =>
-			Effect.scoped(
-				Effect.flatMap(
-					spawner.spawn(
-						ChildProcess.make("oxfmt", [`--stdin-filepath=${file}`], {
-							stdin: Stream.encodeText(Stream.make(source))
-						})
-					),
-					(handle) =>
-						Effect.all([Stream.mkString(Stream.decodeText(handle.stdout)), handle.exitCode], {
+			spawner
+				.spawn(
+					ChildProcess.make("oxfmt", [`--stdin-filepath=${file}`], {
+						stdin: Stream.encodeText(Stream.make(source))
+					})
+				)
+				.pipe(
+					Effect.flatMap((handle) =>
+						Effect.all([handle.stdout.pipe(Stream.decodeText, Stream.mkString), handle.exitCode], {
 							concurrency: "unbounded"
 						})
+					),
+					Effect.scoped,
+					Effect.mapError((error) => new Unformatted({ file, why: String(error) }))
 				)
-			).pipe(Effect.mapError((error) => new Unformatted({ file, why: String(error) })))
 		const settle = (
 			earlier: ReadonlyArray<string>,
 			source: string

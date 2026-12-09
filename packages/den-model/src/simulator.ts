@@ -544,9 +544,9 @@ export const simulate = (setup: Setup, nature: Nature): Run => {
 
 	const claimed = (worker: Worker, step: StepId, faults: Faults): void => {
 		const turn = `w${worker.id}.${worker.turns}`
-		const lapsed = Option.exists(
-			HashMap.get(world.state.steps, stepText(step)),
-			(row) => row.phase._tag === "Held"
+		const lapsed = world.state.steps.pipe(
+			HashMap.get(stepText(step)),
+			Option.exists((row) => row.phase._tag === "Held")
 		)
 		const answered = ledger.claim(world.state, step, turn, worker.deployment, world.now)
 		const committed = record(answered, "worker")
@@ -927,7 +927,10 @@ export const patienceOf = (
 		longest(
 			Arr.flatMap(rows, (row) =>
 				Option.isNone(endingOf(row))
-					? Option.toArray(Option.map(dueAtOf(row), (due) => due - since))
+					? dueAtOf(row).pipe(
+							Option.map((due) => due - since),
+							Option.toArray
+						)
 					: []
 			)
 		) +
@@ -939,8 +942,11 @@ export const patienceOf = (
 
 /** The most attempts any step of the ledger's ladders allows, a never-ending ladder counting as one. */
 const attemptsOf = (state: State): number =>
-	Arr.reduce(HashMap.toValues(state.steps), 1, (most, row) =>
-		Math.max(most, row.runs.ladder._tag === "Attempts" ? row.runs.ladder.attempts : 1)
+	state.steps.pipe(
+		HashMap.toValues,
+		Arr.reduce(1, (most, row) =>
+			Math.max(most, row.runs.ladder._tag === "Attempts" ? row.runs.ladder.attempts : 1)
+		)
 	)
 
 /** Whether a step has spent its ladder and still pends: a ladder that never ends what it should. */
@@ -1018,7 +1024,7 @@ const fair = (setup: Setup, world: World, hands: Hands): Run => {
 			if (Arr.isReadonlyArrayNonEmpty(left) && world.now - fairFrom > drainBound(patience)) {
 				return { _tag: "Undrained", at: world.now, deployments: left }
 			}
-			const spent = Arr.findFirst(HashMap.toValues(world.state.steps), restless)
+			const spent = world.state.steps.pipe(HashMap.toValues, Arr.findFirst(restless))
 			if (Option.isSome(spent)) {
 				return { _tag: "Spent", at: world.now, pending: [spent.value.text] }
 			}

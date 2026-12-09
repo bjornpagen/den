@@ -79,7 +79,7 @@ const fixdate = (text: string): Option.Option<number> =>
 						parts.hour === stated.hour &&
 						parts.minute === stated.minute &&
 						parts.second === stated.second
-						? Option.some(DateTime.toEpochMillis(named))
+						? named.pipe(DateTime.toEpochMillis, Option.some)
 						: Option.none()
 				})
 			}
@@ -105,9 +105,9 @@ export const laterOf = (headers: Headers): Option.Option<Later> =>
 						]),
 						([until, sent]) => Option.some(Math.max(0, until - sent))
 					)
-			return Option.map(
-				Option.filter(millis, Number.isSafeInteger),
-				(after) => new Later({ after: delayOf(after) })
+			return millis.pipe(
+				Option.filter(Number.isSafeInteger),
+				Option.map((after) => new Later({ after: delayOf(after) }))
 			)
 		}
 	)

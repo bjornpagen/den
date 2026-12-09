@@ -65,9 +65,9 @@ export const prune = property.explore(scenarioGen, {
 		{
 			file: "packages/edullm/src/fingerprint.ts",
 			original:
-				"\t\tArr.filterMap(Arr.fromIterable(silver), ([bucket, ours]): Result.Result<Differing, void> => {\n\t\t\tconst theirs = HashMap.get(source, bucket)",
+				"\tsilver.pipe(\n\t\tArr.fromIterable,\n\t\tArr.filterMap(([bucket, ours]): Result.Result<Differing, void> => {\n\t\t\tconst theirs = HashMap.get(source, bucket)",
 			replacement:
-				"\t\tArr.filterMap(Arr.fromIterable(source), ([bucket, ours]): Result.Result<Differing, void> => {\n\t\t\tconst theirs = HashMap.get(silver, bucket)",
+				"\tsource.pipe(\n\t\tArr.fromIterable,\n\t\tArr.filterMap(([bucket, ours]): Result.Result<Differing, void> => {\n\t\t\tconst theirs = HashMap.get(silver, bucket)",
 			why: "A comparison driven by the source's buckets never visits a bucket the source emptied, so Silver keeps every key of it; the prune property fails."
 		},
 		{

@@ -123,14 +123,15 @@ const rootKindOf = (name: string): Option.Option<(typeof SyncRootKind)["handles"
 const pausableOf = (
 	target: string
 ): Effect.Effect<(typeof SyncPausable)["handles"][number], UnknownPauseTarget> =>
-	Effect.mapError(
-		Effect.fromOption(Arr.findFirst(SyncPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: syncRostered, target })
+	Arr.findFirst(SyncPausable.handles, (handle) => handle === target).pipe(
+		Effect.fromOption,
+		Effect.mapError(() => new UnknownPauseTarget({ flow: syncRostered, target }))
 	)
 const exclusiveTurnsOf = (turns: ReadonlyArray<ExclusiveTurn>) =>
 	Arr.flatMap(turns, (turn) =>
-		Option.toArray(
-			Option.map(rootKindOf(turn.kind), (kind) => ({ kind, key: turn.key, turn: turn.turn }))
+		rootKindOf(turn.kind).pipe(
+			Option.map((kind) => ({ kind, key: turn.key, turn: turn.turn })),
+			Option.toArray
 		)
 	)
 
@@ -216,68 +217,59 @@ export const syncLedger = (h: SyncHandles) => {
 		)
 	const readSyncCopyInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.syncReadSyncCopyInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.syncReadSyncCopyInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ relation: found.relation, run: found.run }))
 		})
 	const readSyncBuildInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.syncReadSyncBuildInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.syncReadSyncBuildInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ build: found.build }))
 		})
 	const readSyncSyncRunInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.syncReadSyncSyncRunInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.syncReadSyncSyncRunInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ relation: found.relation, run: found.run }))
 		})
 	const readSyncGoldInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.syncReadSyncGoldInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.syncReadSyncGoldInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ build: found.build }))
 		})
 	const pauseChains: PauseChains<(typeof SyncPausable)["handles"][number]> = {
 		flow: syncRostered,
-		turns: Effect.map(
-			settled(h.coordinator.syncPauseTurns.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		turns: h.coordinator.syncPauseTurns.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: Effect.map(settled(h.coordinator.syncPausedAll.once({ params: {}, facts: {} })), (rows) =>
-			Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		live: h.coordinator.syncPausedAll.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
 		pause: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.syncPause.once({ params: {}, facts: { insert: { SyncPaused: [row] } } })
-				)
-			),
+			h.coordinator.syncPause
+				.once({ params: {}, facts: { insert: { SyncPaused: [row] } } })
+				.pipe(settled, Effect.asVoid),
 		resume: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.syncResume.once({ params: {}, facts: { insert: { SyncResumed: [row] } } })
-				)
-			)
+			h.coordinator.syncResume
+				.once({ params: {}, facts: { insert: { SyncResumed: [row] } } })
+				.pipe(settled, Effect.asVoid)
 	}
 	const coordination: Ledger<never, typeof syncRostered>["coordination"] = {
 		seatTurn: (seat) =>
 			Option.match(rootKindOf(seat.kind), {
 				onNone: () => Effect.succeedNone,
 				onSome: (kind) =>
-					Effect.map(
-						settled(
-							h.coordinator.syncSeatTurn.once({ params: { kind, key: seat.key }, facts: {} })
-						),
-						(rows) =>
+					h.coordinator.syncSeatTurn.once({ params: { kind, key: seat.key }, facts: {} }).pipe(
+						settled,
+						Effect.map((rows) =>
 							Option.map(one(rows), (row) => ({
 								kind: seat.kind,
 								key: seat.key,
@@ -285,25 +277,23 @@ export const syncLedger = (h: SyncHandles) => {
 								scope: row.scope,
 								at: row.at
 							}))
+						)
 					)
 			}),
 		released: (turn) =>
 			Option.match(rootKindOf(turn.kind), {
 				onNone: () => Effect.succeed(false),
 				onSome: (kind) =>
-					Effect.map(
-						settled(
-							h.coordinator.syncReleasedOf.once({
-								params: { kind, key: turn.key, turn: turn.turn },
-								facts: {}
-							})
-						),
-						(rows) => Option.isSome(one(rows))
-					)
+					h.coordinator.syncReleasedOf
+						.once({ params: { kind, key: turn.key, turn: turn.turn }, facts: {} })
+						.pipe(
+							settled,
+							Effect.map((rows) => Option.isSome(one(rows)))
+						)
 			}),
-		exclusives: Effect.map(
-			settled(h.coordinator.syncExclusives.once({ params: {}, facts: {} })),
-			(rows) =>
+		exclusives: h.coordinator.syncExclusives.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) =>
 				Arr.map(rowsOf(rows), (row) => ({
 					kind: row.kind,
 					key: row.key,
@@ -311,32 +301,26 @@ export const syncLedger = (h: SyncHandles) => {
 					scope: row.scope,
 					at: row.at
 				}))
+			)
 		),
 		paused: pauseChains.live,
 		holdExclusive: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.syncHoldExclusive.once({
-						params: {},
-						facts: {
-							insert: {
-								SyncExclusive: Arr.flatMap(exclusiveTurnsOf([row]), (turn) => [
-									{ ...turn, scope: row.scope, at: row.at }
-								])
-							}
+			h.coordinator.syncHoldExclusive
+				.once({
+					params: {},
+					facts: {
+						insert: {
+							SyncExclusive: Arr.flatMap(exclusiveTurnsOf([row]), (turn) => [
+								{ ...turn, scope: row.scope, at: row.at }
+							])
 						}
-					})
-				)
-			),
+					}
+				})
+				.pipe(settled, Effect.asVoid),
 		releaseExclusive: (rows) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.syncReleaseExclusive.once({
-						params: {},
-						facts: { insert: { SyncReleased: exclusiveTurnsOf(rows) } }
-					})
-				)
-			),
+			h.coordinator.syncReleaseExclusive
+				.once({ params: {}, facts: { insert: { SyncReleased: exclusiveTurnsOf(rows) } } })
+				.pipe(settled, Effect.asVoid),
 		pause: (target) => Effect.flatMap(pausableOf(target), pauseIn(pauseChains)),
 		resume: (target) => Effect.flatMap(pausableOf(target), resumeIn(pauseChains))
 	}
@@ -356,24 +340,22 @@ export const syncLedger = (h: SyncHandles) => {
 								syncSyncRunSyncSyncRunInput: [
 									{ scope: scope, root: scope, relation: input.relation, run: input.run }
 								],
-								syncSyncRunSyncRequestedWith: Option.toArray(
-									Option.map(
-										codecTextsOf([
-											...pipe(
-												[{ scope: scope, root: scope, relation: input.relation, run: input.run }],
-												Arr.flatMap((row) => [
-													Result.succeed("SyncSyncRunInput"),
-													syncSyncRunInputTexts.relation(row.relation),
-													syncSyncRunInputTexts.run(row.run)
-												])
-											)
-										]),
-										(texts) => ({
-											root: scope,
-											fingerprint: syncSyncRunHeading,
-											input: inputDigest("Sync", "SyncRun", texts)
-										})
+								syncSyncRunSyncRequestedWith: codecTextsOf([
+									...pipe(
+										[{ scope: scope, root: scope, relation: input.relation, run: input.run }],
+										Arr.flatMap((row) => [
+											Result.succeed("SyncSyncRunInput"),
+											syncSyncRunInputTexts.relation(row.relation),
+											syncSyncRunInputTexts.run(row.run)
+										])
 									)
+								]).pipe(
+									Option.map((texts) => ({
+										root: scope,
+										fingerprint: syncSyncRunHeading,
+										input: inputDigest("Sync", "SyncRun", texts)
+									})),
+									Option.toArray
 								)
 							},
 							facts: {}
@@ -395,23 +377,21 @@ export const syncLedger = (h: SyncHandles) => {
 								syncGoldSyncScope: [{ scope, root: scope }],
 								syncGoldSyncExclusiveKey: Arr.map(keys, (k) => ({ ...k, root: scope })),
 								syncGoldSyncGoldInput: [{ scope: scope, root: scope, build: input.build }],
-								syncGoldSyncRequestedWith: Option.toArray(
-									Option.map(
-										codecTextsOf([
-											...pipe(
-												[{ scope: scope, root: scope, build: input.build }],
-												Arr.flatMap((row) => [
-													Result.succeed("SyncGoldInput"),
-													syncGoldInputTexts.build(row.build)
-												])
-											)
-										]),
-										(texts) => ({
-											root: scope,
-											fingerprint: syncGoldHeading,
-											input: inputDigest("Sync", "Gold", texts)
-										})
+								syncGoldSyncRequestedWith: codecTextsOf([
+									...pipe(
+										[{ scope: scope, root: scope, build: input.build }],
+										Arr.flatMap((row) => [
+											Result.succeed("SyncGoldInput"),
+											syncGoldInputTexts.build(row.build)
+										])
 									)
+								]).pipe(
+									Option.map((texts) => ({
+										root: scope,
+										fingerprint: syncGoldHeading,
+										input: inputDigest("Sync", "Gold", texts)
+									})),
+									Option.toArray
 								)
 							},
 							facts: {}
@@ -507,10 +487,9 @@ export const syncLedger = (h: SyncHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.syncStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.syncStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -561,10 +540,9 @@ export const syncLedger = (h: SyncHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.syncStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.syncStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -701,23 +679,21 @@ export const syncLedger = (h: SyncHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof sync>, typeof syncRostered> = {
 		flow: syncRostered,
-		now: Effect.flatMap(settled(h.den.syncNow.once({ params: {}, facts: {} })), readingOf),
+		now: h.den.syncNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
-			Effect.flatMap(
-				settled(
-					h.den.syncReading.once({
-						params: { "serving.environment": mintEnvironment(environment) },
-						facts: {}
-					})
-				),
-				(rows) =>
-					Effect.flatMap(only(rows), (row) =>
-						Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+			h.den.syncReading
+				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
+				.pipe(
+					settled,
+					Effect.flatMap((rows) =>
+						Effect.flatMap(only(rows), (row) =>
+							Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+						)
 					)
-			),
+				),
 		promote: (host, over) =>
-			Effect.asVoid(
-				Option.match(over, {
+			over.pipe(
+				Option.match({
 					onNone: () =>
 						settled(
 							h.coordinator.syncPromoteFirst.once({
@@ -739,71 +715,66 @@ export const syncLedger = (h: SyncHandles) => {
 								facts: {}
 							})
 						)
-				})
+				}),
+				Effect.asVoid
 			),
-		authenticated: Effect.asVoid(
-			settled(h.commits.syncAuthenticated.once({ params: {}, facts: {} }))
-		),
+		authenticated: h.commits.syncAuthenticated
+			.once({ params: {}, facts: {} })
+			.pipe(settled, Effect.asVoid),
 		holds: Effect.succeed([]),
 		stepOf: (at) =>
-			Effect.map(
-				settled(h.den.syncStepOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) =>
+			h.den.syncStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) =>
 					Option.map(one(rows), (row) => ({
 						runner: runners[row.kind],
 						scope: row.scope,
 						due: row.due
 					}))
+				)
 			),
 		resultOf: (at) =>
-			Effect.map(
-				settled(h.den.syncResultOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.outcome)
+			h.den.syncResultOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.outcome))
 			),
 		heldOf: (at) =>
-			Effect.map(
-				settled(h.den.syncHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.attempt)
+			h.den.syncHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.attempt))
 			),
 		claimsOf: (at) =>
-			Effect.map(
-				settled(h.den.syncClaimsOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.syncClaimsOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		retriesOf: (at) =>
-			Effect.map(
-				settled(h.den.syncRetriesOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.syncRetriesOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		fencedOf: (at) =>
-			Effect.map(
-				settled(h.den.syncFencedOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.syncFencedOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		scopeOf: ({ root, scope }) =>
 			Effect.gen(function* () {
 				if (!g.Sha256.equals(root, scope)) {
 					return Option.none()
 				}
-				const standing = yield* Effect.map(
-					settled(h.den.syncRootOf.once({ params: { root }, facts: {} })),
-					one
-				)
+				const standing = yield* h.den.syncRootOf
+					.once({ params: { root }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				if (Option.isNone(standing)) {
 					return Option.none()
 				}
-				const admitted = yield* Effect.map(
-					settled(h.den.syncAdmittedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
-				const skipped = yield* Effect.map(
-					settled(h.den.syncSkippedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
-				const key = yield* Effect.map(
-					settled(h.den.syncExclusiveKeyOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
+				const admitted = yield* h.den.syncAdmittedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
+				const skipped = yield* h.den.syncSkippedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
+				const key = yield* h.den.syncExclusiveKeyOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				const admission: Admission = Option.isSome(admitted)
 					? "admitted"
 					: Option.isSome(skipped)
@@ -824,24 +795,27 @@ export const syncLedger = (h: SyncHandles) => {
 			h.den.syncUnendedSteps.once({ params: { root, scope }, facts: {} }).pipe(settled, any),
 		finished: ({ root, scope }) =>
 			h.den.syncFinished.once({ params: { root, scope }, facts: {} }).pipe(settled, any),
-		busy: Effect.flatMap(settled(h.den.syncBusy.once({ params: {}, facts: {} })), (rows) =>
-			Effect.map(only(rows), busyOf)
+		busy: h.den.syncBusy.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.flatMap((rows) => Effect.map(only(rows), busyOf))
 		),
 		awaits: [],
 		awaiting: () => Effect.succeed(false),
 		ready: Effect.succeed([]),
 		claim: (row) =>
-			Effect.flatMap(
-				settled(
-					h.den.syncClaim.once({
-						params: { budget: row.budget },
-						facts: {
-							insert: { SyncClaim: [{ step: row.step, root: row.root }], SyncEnded: row.lapsed }
-						}
-					})
+			h.den.syncClaim
+				.once({
+					params: { budget: row.budget },
+					facts: {
+						insert: { SyncClaim: [{ step: row.step, root: row.root }], SyncEnded: row.lapsed }
+					}
+				})
+				.pipe(
+					settled,
+					Effect.flatMap((outcome) =>
+						Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
+					)
 				),
-				(outcome) => Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
-			),
 		retry: (row) =>
 			settled(
 				h.den.syncRetry.once({
@@ -905,61 +879,64 @@ export const syncLedger = (h: SyncHandles) => {
 				})
 			),
 		queueHead: (seat) =>
-			Effect.map(
-				settled(h.den.syncQueueHead.once({ params: { id: seat.key, from: seat.from }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => ({ scope: row.root, at: row.at }))
+			h.den.syncQueueHead.once({ params: { id: seat.key, from: seat.from }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => ({ scope: row.root, at: row.at })))
 			),
-		finishedRoots: Effect.map(
-			settled(h.den.syncFinishedRoots.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => row.scope)
+		finishedRoots: h.den.syncFinishedRoots.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.syncRetire.once({ params: { root }, facts: {} })),
-		snapshot: Effect.flatMap(settled(h.den.syncSnapshot.once({ params: {}, facts: {} })), (rows) =>
-			Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof sync>> => {
-				const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
-					Option.match(
-						Arr.findFirst(read.roots, (o) => g.Sha256.equals(o.scope, scope)),
-						{
-							onSome: (o): ReadonlyArray<ScopeView> => [
-								{
-									place: "root",
-									scope,
-									kind: o.kind,
-									key: o.key,
-									at: o.at,
-									admission,
-									exclusive: Option.map(
-										Arr.findFirst(read.keys, (k) => g.Sha256.equals(k.scope, scope)),
-										(k) => k.id
-									),
-									runner: roots[o.kind]
-								}
-							],
-							onNone: (): ReadonlyArray<ScopeView> => []
-						}
-					)
-				return {
-					steps: Arr.map(read.steps, (s) => ({
-						step: s.step,
-						root: s.root,
-						runner: runners[s.kind],
-						scope: s.scope,
-						due: s.due
-					})),
-					claims: read.claims,
-					retries: read.retries,
-					fenced: read.fenced,
-					scopes: [
-						...Arr.flatMap(read.requested, (s) => view(s.scope, "requested")),
-						...Arr.flatMap(read.running, (s) => view(s.scope, "admitted"))
-					],
-					holds: [],
-					exclusives: read.exclusives,
-					paused: Arr.map(read.paused, (row) => row.target),
-					busy: busyOf(read),
-					awaiting: []
-				}
-			})
+		snapshot: h.den.syncSnapshot.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.flatMap((rows) =>
+				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof sync>> => {
+					const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
+						Option.match(
+							Arr.findFirst(read.roots, (o) => g.Sha256.equals(o.scope, scope)),
+							{
+								onSome: (o): ReadonlyArray<ScopeView> => [
+									{
+										place: "root",
+										scope,
+										kind: o.kind,
+										key: o.key,
+										at: o.at,
+										admission,
+										exclusive: Option.map(
+											Arr.findFirst(read.keys, (k) => g.Sha256.equals(k.scope, scope)),
+											(k) => k.id
+										),
+										runner: roots[o.kind]
+									}
+								],
+								onNone: (): ReadonlyArray<ScopeView> => []
+							}
+						)
+					return {
+						steps: Arr.map(read.steps, (s) => ({
+							step: s.step,
+							root: s.root,
+							runner: runners[s.kind],
+							scope: s.scope,
+							due: s.due
+						})),
+						claims: read.claims,
+						retries: read.retries,
+						fenced: read.fenced,
+						scopes: [
+							...Arr.flatMap(read.requested, (s) => view(s.scope, "requested")),
+							...Arr.flatMap(read.running, (s) => view(s.scope, "admitted"))
+						],
+						holds: [],
+						exclusives: read.exclusives,
+						paused: Arr.map(read.paused, (row) => row.target),
+						busy: busyOf(read),
+						awaiting: []
+					}
+				})
+			)
 		),
 		changes: Stream.mergeAll(
 			[

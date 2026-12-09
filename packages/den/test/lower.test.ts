@@ -242,10 +242,9 @@ const built = (sketch: Sketch): AnyFlow => {
 		? Arr.flatMap(
 				Array.from({ length: sketch.steps - 1 }, (_, at) => at + 1),
 				(i) =>
-					Option.toArray(
-						Option.zipWith(Arr.get(steps, i - 1), Arr.get(steps, i), (from, to) =>
-							edge(`E${i}`, from, to, () => [])
-						)
+					Arr.get(steps, i - 1).pipe(
+						Option.zipWith(Arr.get(steps, i), (from, to) => edge(`E${i}`, from, to, () => [])),
+						Option.toArray
 					)
 			)
 		: []
@@ -330,13 +329,14 @@ const fixedBy = (
 					onNone: () => [],
 					onSome: ([from, to]) =>
 						Arr.flatMap(keysOf(lowered, law.to.relation), (key) =>
-							Option.toArray(
-								Option.flatMap(soleField(key), (field) =>
+							soleField(key).pipe(
+								Option.flatMap((field) =>
 									Option.flatMap(
 										Arr.findFirstIndex(to, (paired) => paired === field),
 										(at) => Option.map(Arr.get(from, at), (by) => ({ by, fields: from }))
 									)
-								)
+								),
+								Option.toArray
 							)
 						)
 				})

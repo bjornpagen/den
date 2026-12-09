@@ -64,7 +64,7 @@ export const makeReports = (
 						return { _tag: "Answered", status: 400 } satisfies Sent
 					}
 					yield* Ref.update(accepted, (held) =>
-						Option.isSome(HashMap.get(held, reportId)) ? held : HashMap.set(held, reportId, at)
+						held.pipe(HashMap.get(reportId), Option.isSome) ? held : HashMap.set(held, reportId, at)
 					)
 					return { _tag: "Answered", status: 200 } satisfies Sent
 				}),

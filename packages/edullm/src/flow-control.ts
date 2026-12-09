@@ -1,4 +1,4 @@
-import { Array as Arr, Option } from "effect"
+import { Array as Arr, Number as Num, Option } from "effect"
 
 /**
  * The gain an upward probe moves the window by: up to `ceil(gain × window)`.
@@ -227,7 +227,7 @@ const opposite = (direction: Direction): Direction => (direction === "up" ? "dow
  */
 const rateOf = (intervals: ReadonlyArray<number>): Option.Option<Rate> => {
 	const count = intervals.length
-	const mean = Arr.reduce(intervals, 0, (total, interval) => total + interval) / count
+	const mean = Num.sumAll(intervals) / count
 	const variance =
 		Arr.reduce(intervals, 0, (total, interval) => total + (interval - mean) ** 2) / (count - 1)
 	return mean > 0

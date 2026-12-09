@@ -137,9 +137,9 @@ interface Grown extends SpawnRows<(typeof RetryKind)["handles"][number]> {
 const pausableOf = (
 	target: string
 ): Effect.Effect<(typeof RetryPausable)["handles"][number], UnknownPauseTarget> =>
-	Effect.mapError(
-		Effect.fromOption(Arr.findFirst(RetryPausable.handles, (handle) => handle === target)),
-		() => new UnknownPauseTarget({ flow: retryRostered, target })
+	Arr.findFirst(RetryPausable.handles, (handle) => handle === target).pipe(
+		Effect.fromOption,
+		Effect.mapError(() => new UnknownPauseTarget({ flow: retryRostered, target }))
 	)
 
 /** The ledger of the flow Retry over its handles, with the requests of the roots den requests. */
@@ -263,82 +263,71 @@ export const retryLedger = (h: RetryHandles) => {
 		)
 	const readRetrySteadfastInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.retryReadRetrySteadfastInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.retryReadRetrySteadfastInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ key: found.key }))
 		})
 	const readRetryBrittleInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.retryReadRetryBrittleInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.retryReadRetryBrittleInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ key: found.key }))
 		})
 	const readRetryPoliteInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.retryReadRetryPoliteInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.retryReadRetryPoliteInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ key: found.key }))
 		})
 	const readRetryPatientInput = (root: g.Sha256, step: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.retryReadRetryPatientInput.once({ params: { root, step }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.retryReadRetryPatientInput
+				.once({ params: { root, step }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ key: found.key }))
 		})
 	const readRetryLaddersInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.retryReadRetryLaddersInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.retryReadRetryLaddersInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ steadfast: found.steadfast, brittle: found.brittle }))
 		})
 	const readRetryThrottledInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.retryReadRetryThrottledInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.retryReadRetryThrottledInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ key: found.key }))
 		})
 	const readRetryUnhurriedInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
-			const row = yield* Effect.map(
-				settled(h.den.retryReadRetryUnhurriedInput.once({ params: { root, scope }, facts: {} })),
-				one
-			)
+			const row = yield* h.den.retryReadRetryUnhurriedInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ key: found.key }))
 		})
 	const pauseChains: PauseChains<(typeof RetryPausable)["handles"][number]> = {
 		flow: retryRostered,
-		turns: Effect.map(
-			settled(h.coordinator.retryPauseTurns.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		turns: h.coordinator.retryPauseTurns.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: Effect.map(
-			settled(h.coordinator.retryPausedAll.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn }))
+		live: h.coordinator.retryPausedAll.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
 		pause: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.retryPause.once({ params: {}, facts: { insert: { RetryPaused: [row] } } })
-				)
-			),
+			h.coordinator.retryPause
+				.once({ params: {}, facts: { insert: { RetryPaused: [row] } } })
+				.pipe(settled, Effect.asVoid),
 		resume: (row) =>
-			Effect.asVoid(
-				settled(
-					h.coordinator.retryResume.once({ params: {}, facts: { insert: { RetryResumed: [row] } } })
-				)
-			)
+			h.coordinator.retryResume
+				.once({ params: {}, facts: { insert: { RetryResumed: [row] } } })
+				.pipe(settled, Effect.asVoid)
 	}
 	const coordination: Ledger<never, typeof retryRostered>["coordination"] = {
 		seatTurn: () => Effect.succeedNone,
@@ -362,31 +351,29 @@ export const retryLedger = (h: RetryHandles) => {
 							retryLaddersRetryLaddersInput: [
 								{ scope: scope, root: scope, steadfast: input.steadfast, brittle: input.brittle }
 							],
-							retryLaddersRetryRequestedWith: Option.toArray(
-								Option.map(
-									codecTextsOf([
-										...pipe(
-											[
-												{
-													scope: scope,
-													root: scope,
-													steadfast: input.steadfast,
-													brittle: input.brittle
-												}
-											],
-											Arr.flatMap((row) => [
-												Result.succeed("RetryLaddersInput"),
-												retryLaddersInputTexts.steadfast(row.steadfast),
-												retryLaddersInputTexts.brittle(row.brittle)
-											])
-										)
-									]),
-									(texts) => ({
-										root: scope,
-										fingerprint: retryLaddersHeading,
-										input: inputDigest("Retry", "Ladders", texts)
-									})
+							retryLaddersRetryRequestedWith: codecTextsOf([
+								...pipe(
+									[
+										{
+											scope: scope,
+											root: scope,
+											steadfast: input.steadfast,
+											brittle: input.brittle
+										}
+									],
+									Arr.flatMap((row) => [
+										Result.succeed("RetryLaddersInput"),
+										retryLaddersInputTexts.steadfast(row.steadfast),
+										retryLaddersInputTexts.brittle(row.brittle)
+									])
 								)
+							]).pipe(
+								Option.map((texts) => ({
+									root: scope,
+									fingerprint: retryLaddersHeading,
+									input: inputDigest("Retry", "Ladders", texts)
+								})),
+								Option.toArray
 							)
 						},
 						facts: {}
@@ -405,23 +392,21 @@ export const retryLedger = (h: RetryHandles) => {
 							retryThrottledKey: key,
 							retryThrottledRetryScope: [{ scope, root: scope }],
 							retryThrottledRetryThrottledInput: [{ scope: scope, root: scope, key: input.key }],
-							retryThrottledRetryRequestedWith: Option.toArray(
-								Option.map(
-									codecTextsOf([
-										...pipe(
-											[{ scope: scope, root: scope, key: input.key }],
-											Arr.flatMap((row) => [
-												Result.succeed("RetryThrottledInput"),
-												retryThrottledInputTexts.key(row.key)
-											])
-										)
-									]),
-									(texts) => ({
-										root: scope,
-										fingerprint: retryThrottledHeading,
-										input: inputDigest("Retry", "Throttled", texts)
-									})
+							retryThrottledRetryRequestedWith: codecTextsOf([
+								...pipe(
+									[{ scope: scope, root: scope, key: input.key }],
+									Arr.flatMap((row) => [
+										Result.succeed("RetryThrottledInput"),
+										retryThrottledInputTexts.key(row.key)
+									])
 								)
+							]).pipe(
+								Option.map((texts) => ({
+									root: scope,
+									fingerprint: retryThrottledHeading,
+									input: inputDigest("Retry", "Throttled", texts)
+								})),
+								Option.toArray
 							)
 						},
 						facts: {}
@@ -440,23 +425,21 @@ export const retryLedger = (h: RetryHandles) => {
 							retryUnhurriedKey: key,
 							retryUnhurriedRetryScope: [{ scope, root: scope }],
 							retryUnhurriedRetryUnhurriedInput: [{ scope: scope, root: scope, key: input.key }],
-							retryUnhurriedRetryRequestedWith: Option.toArray(
-								Option.map(
-									codecTextsOf([
-										...pipe(
-											[{ scope: scope, root: scope, key: input.key }],
-											Arr.flatMap((row) => [
-												Result.succeed("RetryUnhurriedInput"),
-												retryUnhurriedInputTexts.key(row.key)
-											])
-										)
-									]),
-									(texts) => ({
-										root: scope,
-										fingerprint: retryUnhurriedHeading,
-										input: inputDigest("Retry", "Unhurried", texts)
-									})
+							retryUnhurriedRetryRequestedWith: codecTextsOf([
+								...pipe(
+									[{ scope: scope, root: scope, key: input.key }],
+									Arr.flatMap((row) => [
+										Result.succeed("RetryUnhurriedInput"),
+										retryUnhurriedInputTexts.key(row.key)
+									])
 								)
+							]).pipe(
+								Option.map((texts) => ({
+									root: scope,
+									fingerprint: retryUnhurriedHeading,
+									input: inputDigest("Retry", "Unhurried", texts)
+								})),
+								Option.toArray
 							)
 						},
 						facts: {}
@@ -607,10 +590,9 @@ export const retryLedger = (h: RetryHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.retryStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.retryStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -619,30 +601,19 @@ export const retryLedger = (h: RetryHandles) => {
 						if (Option.isNone(input)) {
 							return Option.none()
 						}
-						const outputSteadfastRows = yield* Effect.map(
-							settled(
-								h.den.retryOutputsLaddersSteadfast.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const inputSteadfastRows = yield* Effect.map(
-							settled(
-								h.den.retryInputsLaddersSteadfast.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const failuresSteadfast = yield* Effect.map(
-							settled(
-								h.den.retryFailuresLaddersSteadfast.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
+						const outputSteadfastRows = yield* h.den.retryOutputsLaddersSteadfast
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputSteadfastRows = yield* h.den.retryInputsLaddersSteadfast
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresSteadfast = yield* h.den.retryFailuresLaddersSteadfast
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputSteadfast = (child: (typeof inputSteadfastRows)[number]["step"]) =>
-							held(
-								Option.map(
-									Arr.findFirst(inputSteadfastRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) => ({ key: row.key })
-								)
+							Arr.findFirst(inputSteadfastRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.map((row) => ({ key: row.key })),
+								held
 							)
 						const Steadfast = [
 							...(yield* Effect.forEach(outputSteadfastRows, (row) =>
@@ -661,28 +632,19 @@ export const retryLedger = (h: RetryHandles) => {
 								}))
 							))
 						]
-						const outputBrittleRows = yield* Effect.map(
-							settled(
-								h.den.retryOutputsLaddersBrittle.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const inputBrittleRows = yield* Effect.map(
-							settled(h.den.retryInputsLaddersBrittle.once({ params: { root, scope }, facts: {} })),
-							rowsOf
-						)
-						const failuresBrittle = yield* Effect.map(
-							settled(
-								h.den.retryFailuresLaddersBrittle.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
+						const outputBrittleRows = yield* h.den.retryOutputsLaddersBrittle
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputBrittleRows = yield* h.den.retryInputsLaddersBrittle
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresBrittle = yield* h.den.retryFailuresLaddersBrittle
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputBrittle = (child: (typeof inputBrittleRows)[number]["step"]) =>
-							held(
-								Option.map(
-									Arr.findFirst(inputBrittleRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) => ({ key: row.key })
-								)
+							Arr.findFirst(inputBrittleRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.map((row) => ({ key: row.key })),
+								held
 							)
 						const Brittle = [
 							...(yield* Effect.forEach(outputBrittleRows, (row) =>
@@ -748,10 +710,9 @@ export const retryLedger = (h: RetryHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.retryStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.retryStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -760,30 +721,19 @@ export const retryLedger = (h: RetryHandles) => {
 						if (Option.isNone(input)) {
 							return Option.none()
 						}
-						const outputPoliteRows = yield* Effect.map(
-							settled(
-								h.den.retryOutputsThrottledPolite.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const inputPoliteRows = yield* Effect.map(
-							settled(
-								h.den.retryInputsThrottledPolite.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const failuresPolite = yield* Effect.map(
-							settled(
-								h.den.retryFailuresThrottledPolite.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
+						const outputPoliteRows = yield* h.den.retryOutputsThrottledPolite
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputPoliteRows = yield* h.den.retryInputsThrottledPolite
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresPolite = yield* h.den.retryFailuresThrottledPolite
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputPolite = (child: (typeof inputPoliteRows)[number]["step"]) =>
-							held(
-								Option.map(
-									Arr.findFirst(inputPoliteRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) => ({ key: row.key })
-								)
+							Arr.findFirst(inputPoliteRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.map((row) => ({ key: row.key })),
+								held
 							)
 						const Polite = [
 							...(yield* Effect.forEach(outputPoliteRows, (row) =>
@@ -849,10 +799,9 @@ export const retryLedger = (h: RetryHandles) => {
 			{
 				input: ({ root, step }) =>
 					Effect.gen(function* () {
-						const located = yield* Effect.map(
-							settled(h.den.retryStepOf.once({ params: { root, step }, facts: {} })),
-							one
-						)
+						const located = yield* h.den.retryStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
 						if (Option.isNone(located)) {
 							return Option.none()
 						}
@@ -861,30 +810,19 @@ export const retryLedger = (h: RetryHandles) => {
 						if (Option.isNone(input)) {
 							return Option.none()
 						}
-						const outputPatientRows = yield* Effect.map(
-							settled(
-								h.den.retryOutputsUnhurriedPatient.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const inputPatientRows = yield* Effect.map(
-							settled(
-								h.den.retryInputsUnhurriedPatient.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
-						const failuresPatient = yield* Effect.map(
-							settled(
-								h.den.retryFailuresUnhurriedPatient.once({ params: { root, scope }, facts: {} })
-							),
-							rowsOf
-						)
+						const outputPatientRows = yield* h.den.retryOutputsUnhurriedPatient
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const inputPatientRows = yield* h.den.retryInputsUnhurriedPatient
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
+						const failuresPatient = yield* h.den.retryFailuresUnhurriedPatient
+							.once({ params: { root, scope }, facts: {} })
+							.pipe(settled, Effect.map(rowsOf))
 						const inputPatient = (child: (typeof inputPatientRows)[number]["step"]) =>
-							held(
-								Option.map(
-									Arr.findFirst(inputPatientRows, (row) => g.Sha256.equals(row.step, child)),
-									(row) => ({ key: row.key })
-								)
+							Arr.findFirst(inputPatientRows, (row) => g.Sha256.equals(row.step, child)).pipe(
+								Option.map((row) => ({ key: row.key })),
+								held
 							)
 						const Patient = [
 							...(yield* Effect.forEach(outputPatientRows, (row) =>
@@ -1090,23 +1028,21 @@ export const retryLedger = (h: RetryHandles) => {
 	}
 	const ledger: Ledger<FlowNeeds<typeof retry>, typeof retryRostered> = {
 		flow: retryRostered,
-		now: Effect.flatMap(settled(h.den.retryNow.once({ params: {}, facts: {} })), readingOf),
+		now: h.den.retryNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
-			Effect.flatMap(
-				settled(
-					h.den.retryReading.once({
-						params: { "serving.environment": mintEnvironment(environment) },
-						facts: {}
-					})
-				),
-				(rows) =>
-					Effect.flatMap(only(rows), (row) =>
-						Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+			h.den.retryReading
+				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
+				.pipe(
+					settled,
+					Effect.flatMap((rows) =>
+						Effect.flatMap(only(rows), (row) =>
+							Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))
+						)
 					)
-			),
+				),
 		promote: (host, over) =>
-			Effect.asVoid(
-				Option.match(over, {
+			over.pipe(
+				Option.match({
 					onNone: () =>
 						settled(
 							h.coordinator.retryPromoteFirst.once({
@@ -1128,67 +1064,63 @@ export const retryLedger = (h: RetryHandles) => {
 								facts: {}
 							})
 						)
-				})
+				}),
+				Effect.asVoid
 			),
-		authenticated: Effect.asVoid(
-			settled(h.commits.retryAuthenticated.once({ params: {}, facts: {} }))
-		),
+		authenticated: h.commits.retryAuthenticated
+			.once({ params: {}, facts: {} })
+			.pipe(settled, Effect.asVoid),
 		holds: Effect.succeed([]),
 		stepOf: (at) =>
-			Effect.map(
-				settled(h.den.retryStepOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) =>
+			h.den.retryStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) =>
 					Option.map(one(rows), (row) => ({
 						runner: runners[row.kind],
 						scope: row.scope,
 						due: row.due
 					}))
+				)
 			),
 		resultOf: (at) =>
-			Effect.map(
-				settled(h.den.retryResultOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.outcome)
+			h.den.retryResultOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.outcome))
 			),
 		heldOf: (at) =>
-			Effect.map(
-				settled(h.den.retryHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				(rows) => Option.map(one(rows), (row) => row.attempt)
+			h.den.retryHeldOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
+				settled,
+				Effect.map((rows) => Option.map(one(rows), (row) => row.attempt))
 			),
 		claimsOf: (at) =>
-			Effect.map(
-				settled(h.den.retryClaimsOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.retryClaimsOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		retriesOf: (at) =>
-			Effect.map(
-				settled(h.den.retryRetriesOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.retryRetriesOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		fencedOf: (at) =>
-			Effect.map(
-				settled(h.den.retryFencedOf.once({ params: { root: at.root, step: at.step }, facts: {} })),
-				rowsOf
-			),
+			h.den.retryFencedOf
+				.once({ params: { root: at.root, step: at.step }, facts: {} })
+				.pipe(settled, Effect.map(rowsOf)),
 		scopeOf: ({ root, scope }) =>
 			Effect.gen(function* () {
 				if (!g.Sha256.equals(root, scope)) {
 					return Option.none()
 				}
-				const standing = yield* Effect.map(
-					settled(h.den.retryRootOf.once({ params: { root }, facts: {} })),
-					one
-				)
+				const standing = yield* h.den.retryRootOf
+					.once({ params: { root }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				if (Option.isNone(standing)) {
 					return Option.none()
 				}
-				const admitted = yield* Effect.map(
-					settled(h.den.retryAdmittedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
-				const skipped = yield* Effect.map(
-					settled(h.den.retrySkippedOf.once({ params: { root, scope }, facts: {} })),
-					one
-				)
+				const admitted = yield* h.den.retryAdmittedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
+				const skipped = yield* h.den.retrySkippedOf
+					.once({ params: { root, scope }, facts: {} })
+					.pipe(settled, Effect.map(one))
 				const admission: Admission = Option.isSome(admitted)
 					? "admitted"
 					: Option.isSome(skipped)
@@ -1214,17 +1146,19 @@ export const retryLedger = (h: RetryHandles) => {
 		awaiting: () => Effect.succeed(false),
 		ready: Effect.succeed([]),
 		claim: (row) =>
-			Effect.flatMap(
-				settled(
-					h.den.retryClaim.once({
-						params: { budget: row.budget },
-						facts: {
-							insert: { RetryClaim: [{ step: row.step, root: row.root }], RetryEnded: row.lapsed }
-						}
-					})
+			h.den.retryClaim
+				.once({
+					params: { budget: row.budget },
+					facts: {
+						insert: { RetryClaim: [{ step: row.step, root: row.root }], RetryEnded: row.lapsed }
+					}
+				})
+				.pipe(
+					settled,
+					Effect.flatMap((outcome) =>
+						Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
+					)
 				),
-				(outcome) => Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt)
-			),
 		retry: (row) =>
 			settled(
 				h.den.retryRetry.once({
@@ -1288,54 +1222,57 @@ export const retryLedger = (h: RetryHandles) => {
 				})
 			),
 		queueHead: () => Effect.succeedNone,
-		finishedRoots: Effect.map(
-			settled(h.den.retryFinishedRoots.once({ params: {}, facts: {} })),
-			(rows) => Arr.map(rowsOf(rows), (row) => row.scope)
+		finishedRoots: h.den.retryFinishedRoots.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.retryRetire.once({ params: { root }, facts: {} })),
-		snapshot: Effect.flatMap(settled(h.den.retrySnapshot.once({ params: {}, facts: {} })), (rows) =>
-			Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof retry>> => {
-				const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
-					Option.match(
-						Arr.findFirst(read.roots, (o) => g.Sha256.equals(o.scope, scope)),
-						{
-							onSome: (o): ReadonlyArray<ScopeView> => [
-								{
-									place: "root",
-									scope,
-									kind: o.kind,
-									key: o.key,
-									at: o.at,
-									admission,
-									exclusive: Option.none(),
-									runner: roots[o.kind]
-								}
-							],
-							onNone: (): ReadonlyArray<ScopeView> => []
-						}
-					)
-				return {
-					steps: Arr.map(read.steps, (s) => ({
-						step: s.step,
-						root: s.root,
-						runner: runners[s.kind],
-						scope: s.scope,
-						due: s.due
-					})),
-					claims: read.claims,
-					retries: read.retries,
-					fenced: read.fenced,
-					scopes: [
-						...Arr.flatMap(read.requested, (s) => view(s.scope, "requested")),
-						...Arr.flatMap(read.running, (s) => view(s.scope, "admitted"))
-					],
-					holds: [],
-					exclusives: [],
-					paused: Arr.map(read.paused, (row) => row.target),
-					busy: [],
-					awaiting: []
-				}
-			})
+		snapshot: h.den.retrySnapshot.once({ params: {}, facts: {} }).pipe(
+			settled,
+			Effect.flatMap((rows) =>
+				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof retry>> => {
+					const view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>
+						Option.match(
+							Arr.findFirst(read.roots, (o) => g.Sha256.equals(o.scope, scope)),
+							{
+								onSome: (o): ReadonlyArray<ScopeView> => [
+									{
+										place: "root",
+										scope,
+										kind: o.kind,
+										key: o.key,
+										at: o.at,
+										admission,
+										exclusive: Option.none(),
+										runner: roots[o.kind]
+									}
+								],
+								onNone: (): ReadonlyArray<ScopeView> => []
+							}
+						)
+					return {
+						steps: Arr.map(read.steps, (s) => ({
+							step: s.step,
+							root: s.root,
+							runner: runners[s.kind],
+							scope: s.scope,
+							due: s.due
+						})),
+						claims: read.claims,
+						retries: read.retries,
+						fenced: read.fenced,
+						scopes: [
+							...Arr.flatMap(read.requested, (s) => view(s.scope, "requested")),
+							...Arr.flatMap(read.running, (s) => view(s.scope, "admitted"))
+						],
+						holds: [],
+						exclusives: [],
+						paused: Arr.map(read.paused, (row) => row.target),
+						busy: [],
+						awaiting: []
+					}
+				})
+			)
 		),
 		changes: Stream.mergeAll(
 			[

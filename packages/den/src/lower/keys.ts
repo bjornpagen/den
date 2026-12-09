@@ -10,7 +10,7 @@ import * as g from "@bjornpagen/grizzle"
  */
 /** DenInstant's key: the capability to mint its host type, which den's printed clocked programs and casts name. */
 export const denInstantKey = Symbol("DenInstant")
-export const DenInstant = g.domain<typeof denInstantKey>()("DenInstant", g.int8)
+export const DenInstant = g.domain(denInstantKey, "DenInstant", g.int8)
 
 /** The mint of DenInstant's host type: den's one conversion of a reading of its clock into an instant. */
 export const mintInstant = g.mintOf(denInstantKey)
@@ -34,7 +34,8 @@ export const environmentPattern = "^[A-Za-z0-9_.-]{1,64}$"
 /** An environment's name, the key of the deployments it served. */
 /** DenEnvironment's key: the capability to mint its host type. */
 export const denEnvironmentKey = Symbol("DenEnvironment")
-export const DenEnvironment = g.domain<typeof denEnvironmentKey>()(
+export const DenEnvironment = g.domain(
+	denEnvironmentKey,
 	"DenEnvironment",
 	g.str.regex(environmentPattern, "u")
 )
@@ -60,7 +61,8 @@ export const deploymentPattern = "^[A-Za-z0-9_-]{1,64}$"
 
 /** DenDeployment's key: the capability to mint its host type. */
 export const denDeploymentKey = Symbol("DenDeployment")
-export const DenDeployment = g.domain<typeof denDeploymentKey>()(
+export const DenDeployment = g.domain(
+	denDeploymentKey,
 	"DenDeployment",
 	g.str.regex(deploymentPattern, "u")
 )
@@ -86,7 +88,7 @@ const longestDelayMillis = 9214147718838775808n
 /** A delay in milliseconds, never negative and at most {@link longestDelayMillis}. */
 /** DenDelay's key: the capability to mint its host type. */
 export const denDelayKey = Symbol("DenDelay")
-export const DenDelay = g.domain<typeof denDelayKey>()("DenDelay", g.int8, (d) =>
+export const DenDelay = g.domain(denDelayKey, "DenDelay", g.int8, (d) =>
 	g.Logic.and([g.Logic.ge(d, 0n), g.Logic.le(d, longestDelayMillis)])
 )
 

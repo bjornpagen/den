@@ -77,9 +77,10 @@ export const densLawsHoldOverGeneratedPrograms = property.explore(
 			},
 			{
 				file: "packages/den-model/src/ledger.ts",
-				original: '\t\t\t\t\tcase "lost":\n\t\t\t\t\t\treturn decided(tx, at, command, "lost")\n',
+				original:
+					'\t\t\t\t\t\tcase "lost":\n\t\t\t\t\t\t\treturn decided(tx, at, command, "lost")\n',
 				replacement:
-					'\t\t\t\t\tcase "lost":\n\t\t\t\t\t\tif (reported._tag === "Output") { Arr.forEach(reported.writes, (write) => tx.emit(plain({ _tag: "Wrote", writer: { _tag: "Step", step: row.id }, write, at }))) }\n\t\t\t\t\t\treturn decided(tx, at, command, "lost")\n',
+					'\t\t\t\t\t\tcase "lost":\n\t\t\t\t\t\t\tif (reported._tag === "Output") { Arr.forEach(reported.writes, (write) => tx.emit(plain({ _tag: "Wrote", writer: { _tag: "Step", step: row.id }, write, at }))) }\n\t\t\t\t\t\t\treturn decided(tx, at, command, "lost")\n',
 				why: "A lost commit still lands its writes, as a loader transaction outside the fence would (one-result)."
 			},
 			{
@@ -91,7 +92,7 @@ export const densLawsHoldOverGeneratedPrograms = property.explore(
 			{
 				file: "packages/den-model/src/ledger.ts",
 				original:
-					'\t\tcase "Scope":\n\t\t\treturn Option.exists(HashMap.get(state.scopes, child.text), (row) =>\n\t\t\t\tOption.isSome(row.ending)\n\t\t\t)\n',
+					'\t\tcase "Scope":\n\t\t\treturn state.scopes.pipe(\n\t\t\t\tHashMap.get(child.text),\n\t\t\t\tOption.exists((row) => Option.isSome(row.ending))\n\t\t\t)\n',
 				replacement: '\t\tcase "Scope":\n\t\t\treturn true\n',
 				why: "A scope counts only its steps as children, so it finishes while a child scope still runs (scope-once)."
 			},
@@ -112,9 +113,9 @@ export const densLawsHoldOverGeneratedPrograms = property.explore(
 			},
 			{
 				file: "packages/den-model/src/ledger.ts",
-				original: '\t\t\t\t\t\t"Finish",\n\t\t\t\t\t\tat\n\t\t\t\t\t)\n',
+				original: '\t\t\t\t\t\t\t"Finish",\n\t\t\t\t\t\t\tat\n\t\t\t\t\t\t)\n',
 				replacement:
-					'\t\t\t\t\t\t"Finish",\n\t\t\t\t\t\tat\n\t\t\t\t\t)\n\t\t\t\t\tunseatScope(tx, scope, at)\n',
+					'\t\t\t\t\t\t\t"Finish",\n\t\t\t\t\t\t\tat\n\t\t\t\t\t\t)\n\t\t\t\t\t\tunseatScope(tx, scope, at)\n',
 				why: "A scope gives back its exclusivity seat once its finish is spawned, not once it finishes: the next run of its key is admitted while the finish, which moves the cursor, still runs (exclusive)."
 			},
 			{
@@ -162,9 +163,9 @@ export const densLawsHoldOverGeneratedPrograms = property.explore(
 			{
 				file: "packages/den-model/src/ledger.ts",
 				original:
-					"\tOption.exists(HashMap.get(state.scopes, root.scope), (scope) => Option.isSome(scope.ending))\n",
+					"\t\tHashMap.get(root.scope),\n\t\tOption.exists((scope) => Option.isSome(scope.ending))\n",
 				replacement:
-					"\tOption.exists(HashMap.get(state.scopes, root.scope), (scope) => complete(scope, state))\n",
+					"\t\tHashMap.get(root.scope),\n\t\tOption.exists((scope) => complete(scope, state))\n",
 				why: "A root is retired once every child of its scope ended, before its finish ran: the finish runs with no graph to join it, fire-and-forget (owned)."
 			},
 			{

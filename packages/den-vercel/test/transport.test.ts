@@ -51,10 +51,9 @@ import {
 
 /** A drawn wake as a consumer decodes it: its wire form, then its keys parsed from their hex. */
 const decodedWake = (encoded: Encoded): Effect.Effect<Wake<string>> =>
-	Effect.orDie(
-		Effect.flatMap(Schema.decodeEffect(WireWakeSchema)(encoded), (wire) =>
-			Effect.fromResult(wakeOf(wire))
-		)
+	Schema.decodeEffect(WireWakeSchema)(encoded).pipe(
+		Effect.flatMap((wire) => Effect.fromResult(wakeOf(wire))),
+		Effect.orDie
 	)
 
 const causeOf = (encoded: EncodedCause): Effect.Effect<Cause> => {
@@ -98,8 +97,9 @@ const rang = (ring: Ring) => {
 /** den's transport and consumer over a fake whose consumer group reads `maxDeliveries` from its trigger. */
 const harness = (queue: Fake) => ({
 	send: (sent: ReadonlyArray<Ring>) =>
-		Effect.flatMap(Effect.provideService(sender, VercelQueue, queue.queue), (transport) =>
-			transport.send(sent)
+		sender.pipe(
+			Effect.provideService(VercelQueue, queue.queue),
+			Effect.flatMap((transport) => transport.send(sent))
 		),
 	route: <A>(serve: (wake: Wake<string>) => Effect.Effect<A>) =>
 		consumer(roster, serve).pipe(Effect.provideService(VercelQueue, queue.queue))

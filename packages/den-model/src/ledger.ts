@@ -193,16 +193,22 @@ export const endingOf = (row: StepRow): Option.Option<Ending> =>
 	row.phase._tag === "Ended" ? Option.some(row.phase.ending) : Option.none()
 
 const withStep = (state: State, text: string, change: (row: StepRow) => StepRow): State =>
-	Option.match(HashMap.get(state.steps, text), {
-		onNone: () => state,
-		onSome: (row) => ({ ...state, steps: HashMap.set(state.steps, text, change(row)) })
-	})
+	state.steps.pipe(
+		HashMap.get(text),
+		Option.match({
+			onNone: () => state,
+			onSome: (row) => ({ ...state, steps: HashMap.set(state.steps, text, change(row)) })
+		})
+	)
 
 const withScope = (state: State, text: string, change: (row: ScopeRow) => ScopeRow): State =>
-	Option.match(HashMap.get(state.scopes, text), {
-		onNone: () => state,
-		onSome: (row) => ({ ...state, scopes: HashMap.set(state.scopes, text, change(row)) })
-	})
+	state.scopes.pipe(
+		HashMap.get(text),
+		Option.match({
+			onNone: () => state,
+			onSome: (row) => ({ ...state, scopes: HashMap.set(state.scopes, text, change(row)) })
+		})
+	)
 
 const ended = (row: StepRow, ending: Ending): StepRow => ({
 	...row,
@@ -327,9 +333,9 @@ const applyPlain = (state: State, fact: PlainFact): State => {
 			}
 		case "Unseated": {
 			const text = seatText(fact.seat)
-			const held = Option.exists(
-				HashMap.get(state.seats, text),
-				(row) => holderText(row.holder) === holderText(fact.holder)
+			const held = state.seats.pipe(
+				HashMap.get(text),
+				Option.exists((row) => holderText(row.holder) === holderText(fact.holder))
 			)
 			return held ? { ...state, seats: HashMap.remove(state.seats, text) } : state
 		}
@@ -346,8 +352,9 @@ const applyPlain = (state: State, fact: PlainFact): State => {
 				ended(row, { _tag: "Done", attempt: fact.attempt, output: fact.output, writes: [] })
 			)
 		case "Wrote": {
-			const relation = Option.getOrElse(HashMap.get(state.app, fact.write.relation), () =>
-				HashMap.empty<string, Datum>()
+			const relation = state.app.pipe(
+				HashMap.get(fact.write.relation),
+				Option.getOrElse(() => HashMap.empty<string, Datum>())
 			)
 			const app = HashMap.set(
 				state.app,
@@ -472,12 +479,14 @@ const fence = (row: StepRow, attempt: number, reported: Reported): Fence => {
 const childEnded = (state: State, child: ChildRef): boolean => {
 	switch (child._tag) {
 		case "Step":
-			return Option.exists(HashMap.get(state.steps, child.text), (row) =>
-				Option.isSome(endingOf(row))
+			return state.steps.pipe(
+				HashMap.get(child.text),
+				Option.exists((row) => Option.isSome(endingOf(row)))
 			)
 		case "Scope":
-			return Option.exists(HashMap.get(state.scopes, child.text), (row) =>
-				Option.isSome(row.ending)
+			return state.scopes.pipe(
+				HashMap.get(child.text),
+				Option.exists((row) => Option.isSome(row.ending))
 			)
 	}
 }
@@ -488,7 +497,10 @@ const complete = (scope: ScopeRow, state: State): boolean =>
 
 /** Whether a root may be retired: its scope has ended, so nothing of its graph still runs. */
 const retirable = (state: State, root: RootRow): boolean =>
-	Option.exists(HashMap.get(state.scopes, root.scope), (scope) => Option.isSome(scope.ending))
+	state.scopes.pipe(
+		HashMap.get(root.scope),
+		Option.exists((scope) => Option.isSome(scope.ending))
+	)
 
 /** The finish a complete scope spawns, keyed by its scope alone: none once it has one. */
 const finishOf = (scope: ScopeRow): Option.Option<StepId> =>
@@ -601,20 +613,25 @@ export const dueAtOf = (row: StepRow): Option.Option<number> => {
 export const rowsOf = (state: State, query: Query): ReadonlyArray<Row> => {
 	switch (query._tag) {
 		case "Rows": {
-			const relation = Option.getOrElse(HashMap.get(state.app, query.relation), () =>
-				HashMap.empty<string, Datum>()
+			const relation = state.app.pipe(
+				HashMap.get(query.relation),
+				Option.getOrElse(() => HashMap.empty<string, Datum>())
 			)
 			return Option.match(query.key, {
 				onNone: () =>
-					Arr.sort(
-						Arr.map(HashMap.toEntries(relation), ([key, value]): Row => ({ key, value })),
-						BY_KEY
+					relation.pipe(
+						HashMap.toEntries,
+						Arr.map(([key, value]): Row => ({ key, value })),
+						Arr.sortBy(BY_KEY)
 					),
 				onSome: (key) =>
-					Option.match(HashMap.get(relation, key), {
-						onNone: () => [],
-						onSome: (value) => [{ key, value }]
-					})
+					relation.pipe(
+						HashMap.get(key),
+						Option.match({
+							onNone: () => [],
+							onSome: (value) => [{ key, value }]
+						})
+					)
 			})
 		}
 		case "Pending":
@@ -664,21 +681,26 @@ const BY_ORDER: Order.Order<Candidate> = Order.combine(
 
 /** Whether a seat is held: by a scope for its life, or by a claim still its step's latest whose lease runs on. */
 const busy = (state: State, seat: SeatKey, at: number): boolean =>
-	Option.exists(HashMap.get(state.seats, seatText(seat)), (row) => {
-		const holder = row.holder
-		switch (holder._tag) {
-			case "Scope":
-				return true
-			case "Claim":
-				return Option.exists(
-					HashMap.get(state.steps, stepText(holder.step)),
-					(step) =>
-						step.phase._tag === "Held" &&
-						step.phase.hold.attempt === holder.attempt &&
-						!leaseLapsed(step.phase.hold.until, at)
-				)
-		}
-	})
+	state.seats.pipe(
+		HashMap.get(seatText(seat)),
+		Option.exists((row) => {
+			const holder = row.holder
+			switch (holder._tag) {
+				case "Scope":
+					return true
+				case "Claim":
+					return state.steps.pipe(
+						HashMap.get(stepText(holder.step)),
+						Option.exists(
+							(step) =>
+								step.phase._tag === "Held" &&
+								step.phase.hold.attempt === holder.attempt &&
+								!leaseLapsed(step.phase.hold.until, at)
+						)
+					)
+			}
+		})
+	)
 
 /** The free seats of a resource at an instant, lowest first. */
 const freeOf = (state: State, resource: Resource, at: number): ReadonlyArray<SeatKey> =>
@@ -800,12 +822,14 @@ const endingsOf = (state: State, scope: ScopeRow): ReadonlyArray<ChildEnding> =>
 const endingOfChild = (state: State, child: ChildRef): Option.Option<ChildEnding> => {
 	switch (child._tag) {
 		case "Step":
-			return Option.flatMap(HashMap.get(state.steps, child.text), (row) =>
-				Option.map(endingOf(row), (ending) => stepEnding(row.kind, ending))
+			return state.steps.pipe(
+				HashMap.get(child.text),
+				Option.flatMap((row) => Option.map(endingOf(row), (ending) => stepEnding(row.kind, ending)))
 			)
 		case "Scope":
-			return Option.flatMap(HashMap.get(state.scopes, child.text), (row) =>
-				Option.map(row.ending, (ending) => scopeEnding(state, row, ending))
+			return state.scopes.pipe(
+				HashMap.get(child.text),
+				Option.flatMap((row) => Option.map(row.ending, (ending) => scopeEnding(state, row, ending)))
 			)
 	}
 }
@@ -822,15 +846,13 @@ const stepEnding = (kind: string, ending: Ending): ChildEnding => {
 const scopeEnding = (state: State, scope: ScopeRow, ending: ScopeEnding): ChildEnding => {
 	switch (ending) {
 		case "Done":
-			return Option.match(
-				Option.flatMap(
-					Option.flatMap(Arr.head(scope.finishes), (finish) => HashMap.get(state.steps, finish)),
-					endingOf
-				),
-				{
+			return Arr.head(scope.finishes).pipe(
+				Option.flatMap((finish) => HashMap.get(state.steps, finish)),
+				Option.flatMap(endingOf),
+				Option.match({
 					onNone: (): ChildEnding => ({ _tag: "Failed", kind: scope.kind }),
 					onSome: (finished) => stepEnding(scope.kind, finished)
-				}
+				})
 			)
 		case "Failed":
 		case "Held":
@@ -926,9 +948,9 @@ const unseatScope = (tx: Tx, scope: ScopeRow, at: number): void => {
 			onSome: (seat) => {
 				const holder: Holder = { _tag: "Scope", scope: scope.id }
 				if (
-					Option.exists(
-						HashMap.get(tx.state().seats, seatText(seat)),
-						(row) => holderText(row.holder) === holderText(holder)
+					tx.state().seats.pipe(
+						HashMap.get(seatText(seat)),
+						Option.exists((row) => holderText(row.holder) === holderText(holder))
 					)
 				) {
 					tx.emit(plain({ _tag: "Unseated", seat, holder, at }))
@@ -943,9 +965,10 @@ const giveBack = (tx: Tx, step: StepId, attempt: number, at: number): void => {
 	const holder: Holder = { _tag: "Claim", step, attempt }
 	const text = holderText(holder)
 	Arr.forEach(
-		Arr.sort(
-			Arr.filter(HashMap.toValues(tx.state().seats), (row) => holderText(row.holder) === text),
-			BY_SEAT
+		tx.state().seats.pipe(
+			HashMap.toValues,
+			Arr.filter((row) => holderText(row.holder) === text),
+			Arr.sortBy(BY_SEAT)
 		),
 		(row) => tx.emit(plain({ _tag: "Unseated", seat: row.seat, holder, at }))
 	)
@@ -953,71 +976,80 @@ const giveBack = (tx: Tx, step: StepId, attempt: number, at: number): void => {
 
 /** Spawns a scope's finish once every child ended, under the identity the rules give it. */
 const settle = (tx: Tx, text: string, at: number): void => {
-	Option.match(HashMap.get(tx.state().scopes, text), {
-		onNone: () => undefined,
-		onSome: (scope) => {
-			if (Option.isSome(scope.ending) || !complete(scope, tx.state())) {
-				return
-			}
-			Option.match(finishOf(scope), {
-				onNone: () => undefined,
-				onSome: (id) => {
-					const endings = endingsOf(tx.state(), scope)
-					spawnStep(
-						tx,
-						id,
-						scope,
-						{
-							_tag: "StepChild",
-							kind: scope.kind,
-							input: endingsDatum(endings),
-							due: { _tag: "Now" },
-							work: {
-								runs: scope.work.finish.runs,
-								reads: [],
-								run: (claimed) => scope.work.finish.run(endings, claimed)
-							}
-						},
-						"Finish",
-						at
-					)
+	tx.state().scopes.pipe(
+		HashMap.get(text),
+		Option.match({
+			onNone: () => undefined,
+			onSome: (scope) => {
+				if (Option.isSome(scope.ending) || !complete(scope, tx.state())) {
+					return
 				}
-			})
-		}
-	})
+				Option.match(finishOf(scope), {
+					onNone: () => undefined,
+					onSome: (id) => {
+						const endings = endingsOf(tx.state(), scope)
+						spawnStep(
+							tx,
+							id,
+							scope,
+							{
+								_tag: "StepChild",
+								kind: scope.kind,
+								input: endingsDatum(endings),
+								due: { _tag: "Now" },
+								work: {
+									runs: scope.work.finish.runs,
+									reads: [],
+									run: (claimed) => scope.work.finish.run(endings, claimed)
+								}
+							},
+							"Finish",
+							at
+						)
+					}
+				})
+			}
+		})
+	)
 }
 
 /** What follows a step's end: its scope's finish if it was the last child; its scope's end if it was the finish. */
 const endStep = (tx: Tx, text: string, at: number): void => {
-	Option.match(HashMap.get(tx.state().steps, text), {
-		onNone: () => undefined,
-		onSome: (row) => {
-			settle(tx, row.scope, at)
-			if (row.role !== "Finish") {
-				return
-			}
-			Option.match(HashMap.get(tx.state().scopes, row.scope), {
-				onNone: () => undefined,
-				onSome: (scope) => {
-					tx.emit(
-						plain({
-							_tag: "Finished",
-							scope: scope.id,
-							ending: Option.exists(endingOf(row), (ending) => ending._tag === "Failed")
-								? "Failed"
-								: "Done",
-							at
-						})
-					)
-					unseatScope(tx, scope, at)
-					Option.match(scope.owner, {
-						onNone: () => undefined,
-						onSome: (owner) => settle(tx, owner, at)
-					})
+	tx.state().steps.pipe(
+		HashMap.get(text),
+		Option.match({
+			onNone: () => undefined,
+			onSome: (row) => {
+				settle(tx, row.scope, at)
+				if (row.role !== "Finish") {
+					return
 				}
-			})
-		}
-	})
+				tx.state().scopes.pipe(
+					HashMap.get(row.scope),
+					Option.match({
+						onNone: () => undefined,
+						onSome: (scope) => {
+							tx.emit(
+								plain({
+									_tag: "Finished",
+									scope: scope.id,
+									ending: Option.exists(endingOf(row), (ending) => ending._tag === "Failed")
+										? "Failed"
+										: "Done",
+									at
+								})
+							)
+							unseatScope(tx, scope, at)
+							Option.match(scope.owner, {
+								onNone: () => undefined,
+								onSome: (owner) => settle(tx, owner, at)
+							})
+						}
+					})
+				)
+			}
+		})
+	)
 }
 
 /** The scope a step's edges start children in: its own, or, for a finish, the scope that owns its scope. */
@@ -1025,9 +1057,9 @@ const targetOf = (state: State, row: StepRow): Option.Option<ScopeRow> => {
 	const scope = HashMap.get(state.scopes, row.scope)
 	return row.role === "Child"
 		? scope
-		: Option.flatMap(
-				Option.flatMap(scope, (own) => own.owner),
-				(owner) => HashMap.get(state.scopes, owner)
+		: scope.pipe(
+				Option.flatMap((own) => own.owner),
+				Option.flatMap((owner) => HashMap.get(state.scopes, owner))
 			)
 }
 
@@ -1161,9 +1193,11 @@ const admitInto = (tx: Tx, admission: Admission, by: By, at: number): Answer => 
 	const source = admission.source
 	if (
 		source._tag === "Given" &&
-		Option.exists(
-			HashMap.get(state.requested, text),
-			(held) => held.heading === source.heading && held.input !== textOf(source.admits.input)
+		state.requested.pipe(
+			HashMap.get(text),
+			Option.exists(
+				(held) => held.heading === source.heading && held.input !== textOf(source.admits.input)
+			)
 		)
 	) {
 		return "differs"
@@ -1287,10 +1321,13 @@ const won = (
 	})
 	const holder: Holder = { _tag: "Claim", step: row.id, attempt }
 	Arr.forEach(seats, (seat) => {
-		Option.match(HashMap.get(tx.state().seats, seatText(seat)), {
-			onNone: () => undefined,
-			onSome: (old) => tx.emit(plain({ _tag: "Unseated", seat, holder: old.holder, at }))
-		})
+		tx.state().seats.pipe(
+			HashMap.get(seatText(seat)),
+			Option.match({
+				onNone: () => undefined,
+				onSome: (old) => tx.emit(plain({ _tag: "Unseated", seat, holder: old.holder, at }))
+			})
+		)
 		tx.emit(plain({ _tag: "Seated", seat, holder, at }))
 	})
 	const taken = Arr.map(row.reads, (read) => ({
@@ -1401,18 +1438,21 @@ export const ledger = {
 		if (!serves(deployment, state.deployment)) {
 			return refuse("stale")
 		}
-		return Option.match(HashMap.get(state.steps, stepText(step)), {
-			onNone: () => refuse("gone"),
-			onSome: (row): ClaimAnswered => {
-				const standing = standings.standingOf(state, row, at)
-				switch (standing._tag) {
-					case "Refused":
-						return refuse(standing.answer)
-					case "Eligible":
-						return won(state, row, standing.seats, command, turn, deployment, at)
+		return state.steps.pipe(
+			HashMap.get(stepText(step)),
+			Option.match({
+				onNone: () => refuse("gone"),
+				onSome: (row): ClaimAnswered => {
+					const standing = standings.standingOf(state, row, at)
+					switch (standing._tag) {
+						case "Refused":
+							return refuse(standing.answer)
+						case "Eligible":
+							return won(state, row, standing.seats, command, turn, deployment, at)
+					}
 				}
-			}
-		})
+			})
+		)
 	},
 
 	/**
@@ -1446,24 +1486,27 @@ export const ledger = {
 		if (!serves(report.deployment, state.deployment)) {
 			return answered(state, at, command, "stale")
 		}
-		return Option.match(HashMap.get(state.steps, stepText(report.step)), {
-			onNone: () => answered(state, at, command, "gone"),
-			onSome: (row): Answered => {
-				const tx = begin(state)
-				switch (fence(row, report.attempt, reported)) {
-					case "lost":
-						return decided(tx, at, command, "lost")
-					case "rerun":
-						if (report.settled._tag === "Output") {
-							landNext(tx, row, report.settled.next, at)
-						}
-						return committed(tx, at, command)
-					case "open":
-						land(tx, row, report.attempt, report.settled, report.reads, at)
-						return committed(tx, at, command)
+		return state.steps.pipe(
+			HashMap.get(stepText(report.step)),
+			Option.match({
+				onNone: () => answered(state, at, command, "gone"),
+				onSome: (row): Answered => {
+					const tx = begin(state)
+					switch (fence(row, report.attempt, reported)) {
+						case "lost":
+							return decided(tx, at, command, "lost")
+						case "rerun":
+							if (report.settled._tag === "Output") {
+								landNext(tx, row, report.settled.next, at)
+							}
+							return committed(tx, at, command)
+						case "open":
+							land(tx, row, report.attempt, report.settled, report.reads, at)
+							return committed(tx, at, command)
+					}
 				}
-			}
-		})
+			})
+		)
 	},
 
 	/** The census's read at a tick: it commits nothing, and is recorded so the laws see when ticks fell. */
@@ -1492,18 +1535,21 @@ export const ledger = {
 	retire: (state: State, root: RootKey, at: number): Answered => {
 		const command: Command = { _tag: "Retire", root }
 		const text = rootText(root)
-		return Option.match(HashMap.get(state.roots, text), {
-			onNone: () =>
-				answered(state, at, command, HashSet.has(state.retired, text) ? "unchanged" : "gone"),
-			onSome: (row): Answered => {
-				if (!retirable(state, row)) {
-					return answered(state, at, command, "live")
+		return state.roots.pipe(
+			HashMap.get(text),
+			Option.match({
+				onNone: () =>
+					answered(state, at, command, HashSet.has(state.retired, text) ? "unchanged" : "gone"),
+				onSome: (row): Answered => {
+					if (!retirable(state, row)) {
+						return answered(state, at, command, "live")
+					}
+					const tx = begin(state)
+					tx.emit(plain({ _tag: "Retired", root, at }))
+					return committed(tx, at, command)
 				}
-				const tx = begin(state)
-				tx.emit(plain({ _tag: "Retired", root, at }))
-				return committed(tx, at, command)
-			}
-		})
+			})
+		)
 	},
 
 	/** The roots the census may retire: those whose scope ended. */

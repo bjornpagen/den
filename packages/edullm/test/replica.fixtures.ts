@@ -142,7 +142,10 @@ const throughWeather = <A>(run: () => Effect.Effect<A, CopyFailed>, c: Case<Seen
 export const nightOf = (scenario: Scenario, c: Case<Seen>) =>
 	Effect.gen(function* () {
 		const replica = yield* TimebackReplica
-		const heap = Option.getOrElse(HashMap.get(scenario.world.relations, RELATION), (): Heap => [])
+		const heap = scenario.world.relations.pipe(
+			HashMap.get(RELATION),
+			Option.getOrElse((): Heap => [])
+		)
 		const session = yield* replica.open(0, scenario.statementTimeoutMillis)
 		for (let opened = 1; opened < scenario.sessions; opened += 1) {
 			yield* replica.open(0, scenario.statementTimeoutMillis)
@@ -217,7 +220,10 @@ export const nightOf = (scenario: Scenario, c: Case<Seen>) =>
 export const changesOf = (scenario: Scenario, session: Session, c: Case<Seen>) =>
 	Effect.gen(function* () {
 		const replica = yield* TimebackReplica
-		const heap = Option.getOrElse(HashMap.get(scenario.world.relations, RELATION), (): Heap => [])
+		const heap = scenario.world.relations.pipe(
+			HashMap.get(RELATION),
+			Option.getOrElse((): Heap => [])
+		)
 		const whole: Range = { lo: 0, hi: Math.max(1, heap.length) }
 		const ended = yield* throughWeather(
 			() => replica.page(session, RELATION, whole, Option.some(scenario.changes), 0),
@@ -243,7 +249,10 @@ export const changesOf = (scenario: Scenario, session: Session, c: Case<Seen>) =
 export const pruneOf = (scenario: Scenario, session: Session, c: Case<Seen>) =>
 	Effect.gen(function* () {
 		const replica = yield* TimebackReplica
-		const heap = Option.getOrElse(HashMap.get(scenario.world.relations, RELATION), (): Heap => [])
+		const heap = scenario.world.relations.pipe(
+			HashMap.get(RELATION),
+			Option.getOrElse((): Heap => [])
+		)
 		const keyOf = (text: string) =>
 			Effect.map(digestOf([text]), (digest): Key => ({ text, mark: markOf(digest) }))
 		let silver = yield* Effect.forEach(Arr.flatten(heap), (row) => keyOf(row.key))

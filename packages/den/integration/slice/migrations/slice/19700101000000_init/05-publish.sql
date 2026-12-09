@@ -1363,11 +1363,11 @@ FROM "slice_den"."__writeback_writeback_input_zalrrn5ggs" AS "__WRITEBACK_WRITEB
 
 CREATE VIEW "slice_seats__fan_den"."fan_live" ("attempt", "resource", "resource_name", "root", "seat", "step", "until") WITH (security_barrier) AS
 SELECT "v1n1"."c64", "v1n1"."c65", ("slice"."__fan_resource_names_tugc7yp6xo"())["v1n1"."c65" + 1]::"pg_catalog"."text", "v1n1"."c66", "v1n1"."c67", "v1n1"."c68", "v1n1"."c69"
-FROM (SELECT "v1n2"."attempt"::"slice"."__domain_azhscbpabj", "v1n2"."resource"::"slice_den"."fan_resource", "v1n2"."root", "v1n2"."seat"::"slice"."__domain_azhscbpabj", "v1n2"."step", "v1n3"."c9"::"slice"."__domain_gb3yxhowih" FROM "slice_den"."fan_hold" AS "v1n2" CROSS JOIN LATERAL (SELECT "v1n4"."attempt", "v1n4"."root", "v1n4"."step", "v1n4"."until" FROM "slice_den"."fan_claim" AS "v1n4" WHERE "v1n2"."attempt" = "v1n4"."attempt" AND "v1n2"."root" = "v1n4"."root" AND "v1n2"."step" = "v1n4"."step" OFFSET 0) AS "v1n3"("c6", "c7", "c8", "c9") WHERE NOT EXISTS (SELECT 1 FROM (SELECT "v1n6"."attempt", "v1n6"."root", "v1n6"."step" FROM "slice_den"."fan_ended" AS "v1n6" WHERE "v1n6"."attempt" = "v1n2"."attempt" AND "v1n6"."root" = "v1n2"."root" AND "v1n6"."step" = "v1n2"."step" OFFSET 0) AS "v1n5"("c28", "c29", "c30")) AND NOT EXISTS (SELECT 1 FROM (SELECT "v1n8"."attempt", "v1n8"."root", "v1n8"."step" FROM "slice_den"."fan_held" AS "v1n8" WHERE "v1n8"."attempt" = "v1n2"."attempt" AND "v1n8"."root" = "v1n2"."root" AND "v1n8"."step" = "v1n2"."step" OFFSET 0) AS "v1n7"("c43", "c44", "c45")) OFFSET 0::bigint) AS "v1n1"("c64", "c65", "c66", "c67", "c68", "c69");
+FROM (SELECT "v1n2"."attempt"::"slice"."__domain_azhscbpabj", "v1n2"."resource"::"slice_den"."fan_resource", "v1n2"."root"::"slice"."__sha256", "v1n2"."seat"::"slice"."__domain_azhscbpabj", "v1n2"."step"::"slice"."__sha256", "v1n3"."c9"::"slice"."__domain_gb3yxhowih" FROM "slice_den"."fan_hold" AS "v1n2" CROSS JOIN LATERAL (SELECT "v1n4"."attempt", "v1n4"."root", "v1n4"."step", "v1n4"."until" FROM "slice_den"."fan_claim" AS "v1n4" WHERE "v1n2"."attempt" = "v1n4"."attempt" AND "v1n2"."root" = "v1n4"."root" AND "v1n2"."step" = "v1n4"."step" OFFSET 0) AS "v1n3"("c6", "c7", "c8", "c9") WHERE NOT EXISTS (SELECT 1 FROM (SELECT "v1n6"."attempt", "v1n6"."root", "v1n6"."step" FROM "slice_den"."fan_ended" AS "v1n6" WHERE "v1n6"."attempt" = "v1n2"."attempt" AND "v1n6"."root" = "v1n2"."root" AND "v1n6"."step" = "v1n2"."step" OFFSET 0) AS "v1n5"("c28", "c29", "c30")) AND NOT EXISTS (SELECT 1 FROM (SELECT "v1n8"."attempt", "v1n8"."root", "v1n8"."step" FROM "slice_den"."fan_held" AS "v1n8" WHERE "v1n8"."attempt" = "v1n2"."attempt" AND "v1n8"."root" = "v1n2"."root" AND "v1n8"."step" = "v1n2"."step" OFFSET 0) AS "v1n7"("c43", "c44", "c45")) OFFSET 0::bigint) AS "v1n1"("c64", "c65", "c66", "c67", "c68", "c69");
 
 CREATE VIEW "slice_seats__review_den"."review_live" ("attempt", "resource", "resource_name", "root", "seat", "step", "until") WITH (security_barrier) AS
 SELECT "v1n1"."c64", "v1n1"."c65", ("slice"."__review_resource_names_ixi3gnpcnp"())["v1n1"."c65" + 1]::"pg_catalog"."text", "v1n1"."c66", "v1n1"."c67", "v1n1"."c68", "v1n1"."c69"
-FROM (SELECT "v1n2"."attempt"::"slice"."__domain_azhscbpabj", "v1n2"."resource"::"slice_den"."review_resource", "v1n2"."root", "v1n2"."seat"::"slice"."__domain_azhscbpabj", "v1n2"."step", "v1n3"."c9"::"slice"."__domain_gb3yxhowih" FROM "slice_den"."review_hold" AS "v1n2" CROSS JOIN LATERAL (SELECT "v1n4"."attempt", "v1n4"."root", "v1n4"."step", "v1n4"."until" FROM "slice_den"."review_claim" AS "v1n4" WHERE "v1n2"."attempt" = "v1n4"."attempt" AND "v1n2"."root" = "v1n4"."root" AND "v1n2"."step" = "v1n4"."step" OFFSET 0) AS "v1n3"("c6", "c7", "c8", "c9") WHERE NOT EXISTS (SELECT 1 FROM (SELECT "v1n6"."attempt", "v1n6"."root", "v1n6"."step" FROM "slice_den"."review_ended" AS "v1n6" WHERE "v1n6"."attempt" = "v1n2"."attempt" AND "v1n6"."root" = "v1n2"."root" AND "v1n6"."step" = "v1n2"."step" OFFSET 0) AS "v1n5"("c28", "c29", "c30")) AND NOT EXISTS (SELECT 1 FROM (SELECT "v1n8"."attempt", "v1n8"."root", "v1n8"."step" FROM "slice_den"."review_held" AS "v1n8" WHERE "v1n8"."attempt" = "v1n2"."attempt" AND "v1n8"."root" = "v1n2"."root" AND "v1n8"."step" = "v1n2"."step" OFFSET 0) AS "v1n7"("c43", "c44", "c45")) OFFSET 0::bigint) AS "v1n1"("c64", "c65", "c66", "c67", "c68", "c69");
+FROM (SELECT "v1n2"."attempt"::"slice"."__domain_azhscbpabj", "v1n2"."resource"::"slice_den"."review_resource", "v1n2"."root"::"slice"."__sha256", "v1n2"."seat"::"slice"."__domain_azhscbpabj", "v1n2"."step"::"slice"."__sha256", "v1n3"."c9"::"slice"."__domain_gb3yxhowih" FROM "slice_den"."review_hold" AS "v1n2" CROSS JOIN LATERAL (SELECT "v1n4"."attempt", "v1n4"."root", "v1n4"."step", "v1n4"."until" FROM "slice_den"."review_claim" AS "v1n4" WHERE "v1n2"."attempt" = "v1n4"."attempt" AND "v1n2"."root" = "v1n4"."root" AND "v1n2"."step" = "v1n4"."step" OFFSET 0) AS "v1n3"("c6", "c7", "c8", "c9") WHERE NOT EXISTS (SELECT 1 FROM (SELECT "v1n6"."attempt", "v1n6"."root", "v1n6"."step" FROM "slice_den"."review_ended" AS "v1n6" WHERE "v1n6"."attempt" = "v1n2"."attempt" AND "v1n6"."root" = "v1n2"."root" AND "v1n6"."step" = "v1n2"."step" OFFSET 0) AS "v1n5"("c28", "c29", "c30")) AND NOT EXISTS (SELECT 1 FROM (SELECT "v1n8"."attempt", "v1n8"."root", "v1n8"."step" FROM "slice_den"."review_held" AS "v1n8" WHERE "v1n8"."attempt" = "v1n2"."attempt" AND "v1n8"."root" = "v1n2"."root" AND "v1n8"."step" = "v1n2"."step" OFFSET 0) AS "v1n7"("c43", "c44", "c45")) OFFSET 0::bigint) AS "v1n1"("c64", "c65", "c66", "c67", "c68", "c69");
 
 GRANT :"slice_seats__assign_coordinator" TO :"slice_seats__worker" WITH INHERIT FALSE, SET TRUE;
 
@@ -1428,7 +1428,7 @@ GRANT :"slice_seats__writeback_retirer" TO :"slice_seats__worker" WITH INHERIT F
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice" TO :"slice_seats__app";
 
-GRANT EXECUTE ON FUNCTION "slice"."__snapshot_guard"("pg_catalog"."text") TO :"slice_seats__app";
+GRANT EXECUTE ON FUNCTION "slice"."__snapshot_guard"("pg_catalog"."text"), "slice"."__seal_session"(), "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__app";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice_den" TO :"slice_seats__assign_coordinator";
@@ -1444,6 +1444,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."assign_served" TO :"slice_seats__assi
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__assign_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__assign_coordinator";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__assign_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"() TO :"slice_seats__assign_coordinator";
 
@@ -1532,6 +1534,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."assign_step" TO :"slice_seats__assign
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__assign_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__assign_den";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__assign_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"() TO :"slice_seats__assign_den";
 
@@ -1627,6 +1631,8 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__assign_retirer";
 
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__assign_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"() TO :"slice_seats__assign_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_assign_claim_attempt_wafvnidpqp"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__assign_retirer";
@@ -1644,6 +1650,8 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__auditor";
 
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__auditor";
+
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__sync_outcome_live_7gndrvrenw"() TO :"slice_seats__auditor";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
@@ -1660,6 +1668,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."chain_served" TO :"slice_seats__chain
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__chain_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__chain_coordinator";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__chain_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"() TO :"slice_seats__chain_coordinator";
 
@@ -1736,6 +1746,8 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__chain_den";
 
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__chain_den";
+
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__feed_live_pfwkvulieq"() TO :"slice_seats__chain_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_chain_claim_attempt_fn4w5elo4b"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__chain_den";
@@ -1805,6 +1817,8 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__chain_retirer";
 
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__chain_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__feed_live_pfwkvulieq"() TO :"slice_seats__chain_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_chain_claim_attempt_fn4w5elo4b"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__chain_retirer";
@@ -1825,6 +1839,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."clock_served" TO :"slice_seats__clock
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__clock_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__clock_coordinator";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__clock_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__clock_pausable_names_phjbr2fipl"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"() TO :"slice_seats__clock_coordinator";
 
@@ -1890,6 +1906,8 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__clock_den";
 
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__clock_den";
+
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__clock_kind_names_7yqk67pwg5"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_phjbr2fipl"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_3kro23qfv4"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"(), "slice"."__feed_live_pfwkvulieq"() TO :"slice_seats__clock_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_clock_claim_attempt_ofrgvxuwnp"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__clock_den";
@@ -1951,6 +1969,8 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__clock_retirer";
 
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__clock_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__clock_kind_names_7yqk67pwg5"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_3kro23qfv4"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"() TO :"slice_seats__clock_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_clock_claim_attempt_ofrgvxuwnp"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__clock_retirer";
@@ -1991,12 +2011,14 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__composer";
 
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__composer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__clock_kind_names_7yqk67pwg5"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_phjbr2fipl"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_3kro23qfv4"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__composer";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice" TO :"slice_seats__composing";
 
-GRANT EXECUTE ON FUNCTION "slice"."__snapshot_guard"("pg_catalog"."text") TO :"slice_seats__composing";
+GRANT EXECUTE ON FUNCTION "slice"."__snapshot_guard"("pg_catalog"."text"), "slice"."__seal_session"(), "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__composing";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice" TO :"slice_seats__editor";
@@ -2013,6 +2035,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice"."seen" TO :"slice_seats__e
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__editor";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__editor";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__editor";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text") TO :"slice_seats__editor";
 
@@ -2034,6 +2058,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."fan_served" TO :"slice_seats__fan_coo
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__fan_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__fan_coordinator";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__fan_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"() TO :"slice_seats__fan_coordinator";
 
@@ -2113,6 +2139,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."fan_within" TO :"slice_seats__fan_den
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__fan_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__fan_den";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__fan_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"() TO :"slice_seats__fan_den";
 
@@ -2194,6 +2222,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."fan_within" TO :"slic
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__fan_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__fan_retirer";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__fan_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"() TO :"slice_seats__fan_retirer";
 
@@ -2489,6 +2519,8 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__loader";
 
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__loader";
+
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__clock_kind_names_7yqk67pwg5"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_phjbr2fipl"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_3kro23qfv4"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__clock_kind_live_kem5uxahz7"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_waldzggn7s"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_dkya2k5nqw"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__loader";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
@@ -2505,6 +2537,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."retry_served" TO :"slice_seats__retry
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__retry_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__retry_coordinator";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__retry_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"() TO :"slice_seats__retry_coordinator";
 
@@ -2572,6 +2606,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."__retry_unhurried_input_2o2io4czfn" T
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__retry_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__retry_den";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__retry_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"() TO :"slice_seats__retry_den";
 
@@ -2646,6 +2682,8 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__retry_retirer";
 
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__retry_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"() TO :"slice_seats__retry_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_retry_claim_attempt_djs2c6uume"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__retry_retirer";
@@ -2666,6 +2704,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."review_served" TO :"slice_seats__revi
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__review_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__review_coordinator";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__review_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"() TO :"slice_seats__review_coordinator";
 
@@ -2737,6 +2777,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."review_within" TO :"slice_seats__revi
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__review_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__review_den";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__review_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"() TO :"slice_seats__review_den";
 
@@ -2817,6 +2859,8 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__review_retirer";
 
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__review_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"() TO :"slice_seats__review_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_review_claim_attempt_xxo4vl3amg"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__review_retirer";
@@ -2841,6 +2885,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."sync_served" TO :"slice_seats__sync_c
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__sync_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__sync_coordinator";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__sync_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"() TO :"slice_seats__sync_coordinator";
 
@@ -2902,6 +2948,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."__sync_sync_run_input_qo4lf3kyiy" TO 
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__sync_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__sync_den";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__sync_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"() TO :"slice_seats__sync_den";
 
@@ -2966,6 +3014,8 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__sync_retirer";
 
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__sync_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"() TO :"slice_seats__sync_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_sync_claim_attempt_26b5li3j4v"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__sync_retirer";
@@ -2975,7 +3025,7 @@ GRANT SELECT, DELETE ON TABLE "slice_den"."__head_sync_claim_attempt_dtv5nw4b3m"
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice" TO :"slice_seats__worker";
 
-GRANT EXECUTE ON FUNCTION "slice"."__snapshot_guard"("pg_catalog"."text") TO :"slice_seats__worker";
+GRANT EXECUTE ON FUNCTION "slice"."__snapshot_guard"("pg_catalog"."text"), "slice"."__seal_session"(), "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__worker";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_den", "slice_seats", "__slice_den" TO :"slice_seats__writeback_coordinator";
@@ -2991,6 +3041,8 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."writeback_served" TO :"slice_seats__w
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__writeback_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__writeback_coordinator";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__writeback_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__writeback_coordinator";
 
@@ -3045,6 +3097,8 @@ GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__writeback_den";
 
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__writeback_den";
+
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__writeback_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_writeback_claim_attempt_iasyjokmx7"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__writeback_den";
@@ -3097,6 +3151,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."__writeback_writeback
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__writeback_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__writeback_retirer";
+
+GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__writeback_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_2x5x4iwe4m"("pg_catalog"."text"), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__writeback_retirer";
 

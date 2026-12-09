@@ -113,18 +113,21 @@ class SendFailed extends Schema.TaggedError<SendFailed, { readonly brand: unique
  * step once it is due.
  */
 export const messageOf = (ring: Ring): Effect.Effect<Option.Option<BatchSendMessage<string>>> =>
-	Effect.map(Effect.orDie(Schema.encodeEffect(WakeJson)(wireOf(ring.wake))), (payload) => {
-		const key = idempotencyKey(ring)
-		const delaySeconds = Math.ceil(Duration.toSeconds(ring.delay))
-		if (delaySeconds > maxDelaySeconds) {
-			return Option.none()
-		}
-		return Option.some(
-			delaySeconds > 0
-				? { payload, idempotencyKey: key, delaySeconds }
-				: { payload, idempotencyKey: key }
-		)
-	})
+	Schema.encodeEffect(WakeJson)(wireOf(ring.wake)).pipe(
+		Effect.orDie,
+		Effect.map((payload) => {
+			const key = idempotencyKey(ring)
+			const delaySeconds = Math.ceil(Duration.toSeconds(ring.delay))
+			if (delaySeconds > maxDelaySeconds) {
+				return Option.none()
+			}
+			return Option.some(
+				delaySeconds > 0
+					? { payload, idempotencyKey: key, delaySeconds }
+					: { payload, idempotencyKey: key }
+			)
+		})
+	)
 
 /** One batch sent, every message it failed to send logged. */
 const sent = (queue: Queue, batch: ReadonlyArray<BatchSendMessage<string>>): Effect.Effect<void> =>

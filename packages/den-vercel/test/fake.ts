@@ -4,7 +4,7 @@ import type {
 	MessageHandler,
 	MessageMetadata
 } from "@vercel/queue"
-import { Array as Arr, DateTime, Effect, Option, Order, Schema } from "effect"
+import { Array as Arr, DateTime, Effect, Number as Num, Option, Order, Schema } from "effect"
 import { type CallbackOptions, type Queue, text } from "#queue.ts"
 import { batchMessages, retentionSeconds } from "#send.ts"
 
@@ -31,19 +31,19 @@ const idempotencyKeyLength = 256
  */
 
 /** What befalls one batch request: answered, or lost on the network before or after the queue accepted it. */
-export type BatchFate = "answered" | "lost unaccepted" | "lost accepted"
+type BatchFate = "answered" | "lost unaccepted" | "lost accepted"
 
 /** What befalls one message of an answered batch: accepted, or refused with a retryable 503. */
-export type MessageFate = "accepted" | "refused"
+type MessageFate = "accepted" | "refused"
 
 /**
  * What befalls one delivery: the route runs; the function is never reached; the invocation dies after its handler ran
  * and before it acknowledged; or the route runs and the infrastructure delivers the message once more afterwards.
  */
-export type DeliveryFate = "runs" | "unreachable" | "dies" | "doubled"
+type DeliveryFate = "runs" | "unreachable" | "dies" | "doubled"
 
 /** What befalls one acknowledgement the client sends: it lands, or the network loses it. */
-export type AcknowledgementFate = "lands" | "lost"
+type AcknowledgementFate = "lands" | "lost"
 
 /** The faults the suite chooses, one decision at a time. */
 export interface Fates {
@@ -77,7 +77,7 @@ export interface Submitted {
  * the client sent it; handed back for a delay; left to lapse because the handler threw with no directive; or cut short
  * when the invocation died.
  */
-export type Settled =
+type Settled =
 	| "acknowledged"
 	| "acknowledged by the retry hook"
 	| "acknowledgement lost"
@@ -86,7 +86,7 @@ export type Settled =
 	| "died"
 
 /** One delivery, as the broker made it. */
-export interface Delivered {
+interface Delivered {
 	readonly message: string
 	readonly key: Option.Option<string>
 	readonly count: number
@@ -110,7 +110,7 @@ interface Held {
 }
 
 /** The trigger the fake's one consumer group is configured by, as `vercel.json` holds it. */
-export interface Trigger {
+interface Trigger {
 	readonly topic: string
 	readonly maxDeliveries: number
 }
@@ -215,7 +215,7 @@ export const fake = (trigger: Trigger, fates: Fates): Fake => {
 	}
 
 	const sendBatch: Queue["sendBatch"] = (topic, messages) => {
-		if (messages.length < 1 || messages.length > batchMessages) {
+		if (!Num.between(messages.length, { minimum: 1, maximum: batchMessages })) {
 			return Promise.reject(new RangeError("Batch size must be between 1 and 100 messages"))
 		}
 		batches += 1
@@ -294,8 +294,8 @@ export const fake = (trigger: Trigger, fates: Fates): Fake => {
 		Effect.gen(function* () {
 			const id = request.headers.get(MESSAGE) ?? ""
 			const message = yield* Effect.orDie(Effect.fromNullishOr(held.get(id)))
-			const registered = yield* Effect.orDie(Effect.fromOption(options))
-			const run = yield* Effect.orDie(Effect.fromOption(handler))
+			const registered = yield* options.pipe(Effect.fromOption, Effect.orDie)
+			const run = yield* handler.pipe(Effect.fromOption, Effect.orDie)
 			const payload = yield* Effect.promise(() =>
 				text.deserialize(new Blob([message.body]).stream())
 			)

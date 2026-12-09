@@ -213,7 +213,7 @@ const refusalOf = (source: string) =>
 			}
 		)
 		const [report, exit] = yield* Effect.all(
-			[Stream.mkString(Stream.decodeText(checking.stderr)), checking.exitCode],
+			[checking.stderr.pipe(Stream.decodeText, Stream.mkString), checking.exitCode],
 			{ concurrency: "unbounded" }
 		)
 		return exit === 0 ? Option.none<string>() : Option.some(report)

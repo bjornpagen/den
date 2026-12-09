@@ -1,5 +1,15 @@
 import type { Gen } from "@bjornpagen/testing/gen"
-import { Array as Arr, Context, Effect, HashMap, Layer, Option, Ref, Schema } from "effect"
+import {
+	Array as Arr,
+	Context,
+	Effect,
+	HashMap,
+	Layer,
+	Number as Num,
+	Option,
+	Ref,
+	Schema
+} from "effect"
 import type { Nature } from "#nature.ts"
 
 /**
@@ -429,7 +439,10 @@ const resourceAnswer = Effect.fnUntraced(function* (world: World, request: Reque
 		)
 		return { status: 200, body: new TextEncoder().encode(text) }
 	}
-	const status = Option.getOrElse(HashMap.get(world.finals, targetOf(request)), () => 200)
+	const status = world.finals.pipe(
+		HashMap.get(targetOf(request)),
+		Option.getOrElse(() => 200)
+	)
 	return { status, body: status === 200 ? documentBody(request) : new Uint8Array() }
 })
 
@@ -521,7 +534,10 @@ export const makeAlphaTest = (
 					return [answered, { ...next, log: [...next.log, { request, sentAt: at, answered }] }]
 				})
 			}),
-			log: Effect.map(Ref.get(state), (current) => current.log)
+			log: state.pipe(
+				Ref.get,
+				Effect.map((current) => current.log)
+			)
 		}
 	})
 
@@ -543,10 +559,10 @@ export type Classified =
  * refusal.
  */
 export const classify = (status: number): Classified => {
-	if (status >= 200 && status <= 299) {
+	if (Num.between(status, { minimum: 200, maximum: 299 })) {
 		return { finality: "final", disposition: "success" }
 	}
-	if (status >= 300 && status <= 399) {
+	if (Num.between(status, { minimum: 300, maximum: 399 })) {
 		return { finality: "final", disposition: "redirect" }
 	}
 	if (status === 403) {
@@ -561,7 +577,7 @@ export const classify = (status: number): Classified => {
 	if (status === 429) {
 		return { finality: "unfinished", cause: "throttled" }
 	}
-	return status === 408 || (status >= 500 && status <= 599)
+	return status === 408 || Num.between(status, { minimum: 500, maximum: 599 })
 		? { finality: "unfinished", cause: "transient" }
 		: { finality: "final", disposition: "rejected" }
 }

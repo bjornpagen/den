@@ -11,7 +11,7 @@ import {
 	weighted
 } from "@bjornpagen/testing/gen"
 import type { Case } from "@bjornpagen/testing/property"
-import { Array as Arr, Effect, HashMap, Option } from "effect"
+import { Array as Arr, Effect, HashMap, Number as Num, Option } from "effect"
 import { listingPageRows, throttleRequestsMost } from "#alphatest.ts"
 import {
 	AlphaTestApi,
@@ -181,7 +181,7 @@ export const judged = (scenario: Scenario, log: ReadonlyArray<Logged>, c: Case<S
 				const page = yield* listingOf(response.body)
 				const size = Math.min(read.request.limit, listingPageRows)
 				const first = (read.request.page - 1) * size
-				const expected = Math.max(0, Math.min(size, world.listingRows - first))
+				const expected = Num.clamp(world.listingRows - first, { minimum: 0, maximum: size })
 				if (expected === 0) {
 					c.note("listing-past-end")
 				} else if (expected < size) {
@@ -199,7 +199,10 @@ export const judged = (scenario: Scenario, log: ReadonlyArray<Logged>, c: Case<S
 				)
 				continue
 			}
-			const status = Option.getOrElse(HashMap.get(world.finals, targetOf(read.request)), () => 200)
+			const status = world.finals.pipe(
+				HashMap.get(targetOf(read.request)),
+				Option.getOrElse(() => 200)
+			)
 			if (
 				classified.disposition === "not-found" ||
 				classified.disposition === "redirect" ||

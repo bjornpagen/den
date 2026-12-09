@@ -61,7 +61,7 @@ export const opensAt = (window: Window, at: Instant): Instant => {
 				DateTime.toEpochMillis(today) > Number(at)
 					? today
 					: DateTime.add(today, { hours: HOURS_IN_DAY })
-			return instantOf(DateTime.toEpochMillis(next))
+			return next.pipe(DateTime.toEpochMillis, instantOf)
 		}
 	}
 }
@@ -280,11 +280,25 @@ export const eligible = <R, F extends string>(
 		(acc, c) =>
 			Arr.every(
 				c.seated,
-				(r) => r.seats - held(r) - Option.getOrElse(HashMap.get(acc.taken, r.name), () => 0) > 0
+				(r) =>
+					r.seats -
+						held(r) -
+						acc.taken.pipe(
+							HashMap.get(r.name),
+							Option.getOrElse(() => 0)
+						) >
+					0
 			)
 				? {
 						taken: Arr.reduce(c.seated, acc.taken, (taken, r) =>
-							HashMap.set(taken, r.name, Option.getOrElse(HashMap.get(taken, r.name), () => 0) + 1)
+							HashMap.set(
+								taken,
+								r.name,
+								taken.pipe(
+									HashMap.get(r.name),
+									Option.getOrElse(() => 0)
+								) + 1
+							)
 						),
 						chosen: [...acc.chosen, c]
 					}

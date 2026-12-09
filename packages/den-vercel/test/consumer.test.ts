@@ -152,10 +152,9 @@ it.effect("the consumer acknowledges every delivery, a stale ending included", (
 						losing(c, drawnDeliveries.losses)
 					)
 					const decoded = (encoded: Encoded) =>
-						Effect.orDie(
-							Effect.flatMap(Schema.decodeEffect(WireWakeSchema)(encoded), (wire) =>
-								Effect.fromResult(wakeOf(wire))
-							)
+						Schema.decodeEffect(WireWakeSchema)(encoded).pipe(
+							Effect.flatMap((wire) => Effect.fromResult(wakeOf(wire))),
+							Effect.orDie
 						)
 					const payloadOf = (wake: Wake<string>) =>
 						Effect.orDie(Schema.encodeEffect(WakeJson)(wireOf(wake)))
@@ -177,7 +176,10 @@ it.effect("the consumer acknowledges every delivery, a stale ending included", (
 					})
 					const outcomes = new Map(
 						Arr.flatMap(bodies, (b) =>
-							Option.toArray(Option.map(b.wake, (w) => [wakeText(w.wake), w.outcome] as const))
+							b.wake.pipe(
+								Option.map((w) => [wakeText(w.wake), w.outcome] as const),
+								Option.toArray
+							)
 						)
 					)
 					const served: Array<Wake<string>> = []
@@ -232,16 +234,18 @@ it.effect("the consumer acknowledges every delivery, a stale ending included", (
 						Arr.map(bodies, (b, at) => [`delivery-${at}`, b] as const)
 					)
 					const wakesDelivered = Arr.flatMap(delivered, (d) =>
-						Option.toArray(
-							Option.flatMap(
-								Option.flatMap(d.key, (key) => Option.fromNullishOr(bodyOf.get(key))),
-								(b) => Option.map(b.wake, (w) => w.wake)
-							)
+						d.key.pipe(
+							Option.flatMap((key) => Option.fromNullishOr(bodyOf.get(key))),
+							Option.flatMap((b) => Option.map(b.wake, (w) => w.wake)),
+							Option.toArray
 						)
 					)
 					assert.deepStrictEqual(served, wakesDelivered)
 					const outcomesServed = Arr.flatMap(bodies, (b) =>
-						Option.toArray(Option.map(b.wake, (w) => w.outcome))
+						b.wake.pipe(
+							Option.map((w) => w.outcome),
+							Option.toArray
+						)
 					)
 					if (Arr.contains(outcomesServed, "fenced")) {
 						c.note("fenced")

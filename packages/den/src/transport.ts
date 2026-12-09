@@ -251,8 +251,8 @@ export class InProcess extends Context.Service<
 >()("@bjornpagen/den/transport/InProcess") {}
 
 /** The in-process transport and its list, built together. */
-export const inProcess: Layer.Layer<Transport | InProcess> = Layer.effectContext(
-	Effect.map(Ref.make<ReadonlyArray<Held>>([]), (held) =>
+export const inProcess: Layer.Layer<Transport | InProcess> = Ref.make<ReadonlyArray<Held>>([]).pipe(
+	Effect.map((held) =>
 		Context.make(InProcess, { held }).pipe(
 			Context.add(Transport, {
 				send: (rings) =>
@@ -267,5 +267,6 @@ export const inProcess: Layer.Layer<Transport | InProcess> = Layer.effectContext
 					)
 			})
 		)
-	)
+	),
+	Layer.effectContext
 )

@@ -243,14 +243,20 @@ export const makeReplica = (
 			seatings: []
 		})
 		const heapOf = (relation: string, at: number) =>
-			Effect.flatMap(Ref.get(state), (current) =>
-				Effect.fromOption(HashMap.get(current.relations, relation)).pipe(
-					Effect.mapError(() => CopyFailed.make({ cause: "undefined-object", at }))
+			state.pipe(
+				Ref.get,
+				Effect.flatMap((current) =>
+					current.relations.pipe(
+						HashMap.get(relation),
+						Effect.fromOption,
+						Effect.mapError(() => CopyFailed.make({ cause: "undefined-object", at }))
+					)
 				)
 			)
 		/** How many sessions share the bastion's bytes: its seats, or every open session once more are open. */
-		const sharers = Effect.map(Ref.get(state), (current) =>
-			Math.max(world.bastion.seats, current.open.length)
+		const sharers = state.pipe(
+			Ref.get,
+			Effect.map((current) => Math.max(world.bastion.seats, current.open.length))
 		)
 		/**
 		 * One statement on a session: refused at once on a closed session, ended by its weather, cancelled at the
@@ -367,7 +373,10 @@ export const makeReplica = (
 					...current,
 					relations: HashMap.modify(current.relations, relation, (heap) => edited(heap, edit))
 				})),
-			seatings: Effect.map(Ref.get(state), (current) => current.seatings)
+			seatings: state.pipe(
+				Ref.get,
+				Effect.map((current) => current.seatings)
+			)
 		})
 	})
 

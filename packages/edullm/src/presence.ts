@@ -122,8 +122,10 @@ export const makePresence = (
 ): TutorPresence["Service"] =>
 	TutorPresence.of({
 		standing: (attemptId, at) =>
-			Effect.succeed(
-				Option.map(HashMap.get(attempts, attemptId), (timeline) => standingOf(rules, timeline, at))
+			attempts.pipe(
+				HashMap.get(attemptId),
+				Option.map((timeline) => standingOf(rules, timeline, at)),
+				Effect.succeed
 			)
 	})
 
