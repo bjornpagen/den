@@ -30,11 +30,14 @@ import {
 	ClockChimeInput,
 	ClockCloseInput,
 	ClockHourlyInput,
+	ClockRechimeInput,
 	ClockSittingInput,
 	ClockHourlyKey,
+	ClockRechimeKey,
 	ClockChimeOutput,
 	ClockCloseOutput,
 	ClockHourlyFinishOutput,
+	ClockRechimeFinishOutput,
 	ClockSittingFinishOutput,
 	ClockPaused,
 	ClockResumed,
@@ -50,7 +53,8 @@ export const ClockDen = g.role(
 	"clock_den",
 	{
 		...clockGraph.relations,
-		...declaredFlow.kinds[1].from.over.relations,
+		...g.wholeEntriesOf(declaredFlow.kinds[1].from.over),
+		...g.wholeEntriesOf(declaredFlow.kinds[2].from.over),
 		ClockPaused,
 		ClockResumed,
 		ClockServed
@@ -78,9 +82,12 @@ export const ClockDen = g.role(
 			"ClockChimeInput",
 			"ClockCloseInput",
 			"ClockHourlyInput",
+			"ClockRechimeInput",
 			"ClockSittingInput",
 			"ClockHourlyKey",
+			"ClockRechimeKey",
 			"ClockHourlyFinishOutput",
+			"ClockRechimeFinishOutput",
 			"ClockSittingFinishOutput"
 		]
 	}
@@ -573,6 +580,114 @@ export const clockDenPrograms = Object.freeze({
 		{ denNow: "millis" },
 		{ denNow: denInstantKey }
 	),
+	clockReadClockRechimeInput: g.query(clockGraph).rule((r) => {
+		const { root, scope, hour, bell } = g.v(ClockRechimeInput, "clockRechimeInput")
+		return r
+			.match(ClockRechimeInput, { root, scope, hour, bell })
+			.where(
+				r.eq(root, r.param("root", ClockRechimeInput.fields.root)),
+				r.eq(scope, r.param("scope", ClockRechimeInput.fields.scope))
+			)
+			.find({ root, scope, hour, bell })
+	}),
+	clockRequestRechime: g.clocked(
+		g.ChangeSet.empty(ClockDen)
+			.insert(
+				ClockScope,
+				g.query(ClockDen).rule((r) => {
+					const requested = r.relation("clockRechimeClockScope", {
+						root: ClockScope.fields.root,
+						scope: ClockScope.fields.scope
+					})
+					const { root, scope } = g.v(requested, "requested")
+					const derived = declaredFlow.kinds[2].from.read.bind({
+						hour: r.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
+						bell: r.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
+					})
+					const { hour: derivedHour, bell: derivedBell } = g.v(derived, "derived")
+					return r
+						.match(requested, { root, scope })
+						.match(derived, { hour: derivedHour, bell: derivedBell })
+						.where(r.not(ClockRoot, { root }))
+						.find({ root, scope })
+				})
+			)
+			.insert(
+				ClockRechimeKey,
+				g.query(ClockDen).rule((r) => {
+					const requested = r.relation("clockRechimeClockScope", {
+						root: ClockScope.fields.root,
+						scope: ClockScope.fields.scope
+					})
+					const { root, scope } = g.v(requested, "requested")
+					const derived = declaredFlow.kinds[2].from.read.bind({
+						hour: r.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
+						bell: r.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
+					})
+					const { hour: derivedHour, bell: derivedBell } = g.v(derived, "derived")
+					return r
+						.match(requested, { root, scope })
+						.match(derived, { hour: derivedHour, bell: derivedBell })
+						.where(r.eq(scope, root), r.not(ClockRoot, { root }))
+						.find({
+							root,
+							hour: r.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
+							bell: r.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
+						})
+				})
+			)
+			.insert(
+				ClockRechimeInput,
+				g.query(ClockDen).rule((r) => {
+					const requested = r.relation("clockRechimeClockScope", {
+						root: ClockScope.fields.root,
+						scope: ClockScope.fields.scope
+					})
+					const { root, scope } = g.v(requested, "requested")
+					const derived = declaredFlow.kinds[2].from.read.bind({
+						hour: r.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
+						bell: r.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
+					})
+					const { hour: derivedHour, bell: derivedBell } = g.v(derived, "derived")
+					return r
+						.match(requested, { root, scope })
+						.match(derived, { hour: derivedHour, bell: derivedBell })
+						.where(r.eq(scope, root), r.not(ClockRoot, { root }))
+						.find({ scope, root, hour: derivedHour, bell: derivedBell })
+				})
+			)
+			.insert(
+				ClockRoot,
+				g.query(ClockDen).rule((r) => {
+					const requested = r.relation("clockRechimeClockScope", {
+						root: ClockScope.fields.root,
+						scope: ClockScope.fields.scope
+					})
+					const { root, scope } = g.v(requested, "requested")
+					const derived = declaredFlow.kinds[2].from.read.bind({
+						hour: r.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
+						bell: r.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
+					})
+					const { hour: derivedHour, bell: derivedBell } = g.v(derived, "derived")
+					return r
+						.match(requested, { root, scope })
+						.match(derived, { hour: derivedHour, bell: derivedBell })
+						.where(
+							r.eq(scope, root),
+							r.eq(root, r.param("clockRechimeScope", ClockRoot.fields.root)),
+							r.not(ClockRoot, { root })
+						)
+						.find({
+							root,
+							kind: ClockRootKind.handle("Rechime"),
+							key: r.param("clockRechimeKey", ClockRoot.fields.key),
+							at: r.param("denNow", ClockRoot.fields.at)
+						})
+				})
+			),
+		{ denNow: "millis" },
+		{ denNow: denInstantKey }
+	),
 	clockReadClockSittingInput: g.query(clockGraph).rule((r) => {
 		const { root, scope, sitting, deadline } = g.v(ClockSittingInput, "clockSittingInput")
 		return r
@@ -762,10 +877,12 @@ export const ClockRetirer = g.role(
 			"ClockChimeInput",
 			"ClockCloseInput",
 			"ClockHourlyInput",
+			"ClockRechimeInput",
 			"ClockSittingInput",
 			"ClockChimeOutput",
 			"ClockCloseOutput",
 			"ClockHourlyFinishOutput",
+			"ClockRechimeFinishOutput",
 			"ClockSittingFinishOutput"
 		]
 	}
@@ -792,10 +909,12 @@ export const clockRetirerPrograms = Object.freeze({
 		ClockChimeInput: { root: g.param("root", ClockRoot.fields.root) },
 		ClockCloseInput: { root: g.param("root", ClockRoot.fields.root) },
 		ClockHourlyInput: { root: g.param("root", ClockRoot.fields.root) },
+		ClockRechimeInput: { root: g.param("root", ClockRoot.fields.root) },
 		ClockSittingInput: { root: g.param("root", ClockRoot.fields.root) },
 		ClockChimeOutput: { root: g.param("root", ClockRoot.fields.root) },
 		ClockCloseOutput: { root: g.param("root", ClockRoot.fields.root) },
 		ClockHourlyFinishOutput: { root: g.param("root", ClockRoot.fields.root) },
+		ClockRechimeFinishOutput: { root: g.param("root", ClockRoot.fields.root) },
 		ClockSittingFinishOutput: { root: g.param("root", ClockRoot.fields.root) }
 	})
 })
@@ -827,6 +946,11 @@ export const clockCommitPrograms = Object.freeze({
 		.insert(ClockDone, [])
 		.insert(ClockHeld, [])
 		.insert(ClockHourlyFinishOutput, []),
+	clockCommitRechimeFinish: g.ChangeSet.empty(clockGraph)
+		.insert(ClockResult, [])
+		.insert(ClockDone, [])
+		.insert(ClockHeld, [])
+		.insert(ClockRechimeFinishOutput, []),
 	clockCommitSittingFinish: g.ChangeSet.empty(clockGraph)
 		.insert(ClockResult, [])
 		.insert(ClockDone, [])

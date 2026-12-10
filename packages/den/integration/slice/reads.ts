@@ -1,8 +1,9 @@
 import { reads } from "@bjornpagen/den/algebra/kinds"
 import { Text } from "@bjornpagen/den/lower/keys"
 import * as g from "@bjornpagen/grizzle"
-import { SliceBase } from "#integration/slice/base.ts"
+import { Rung, SliceBase } from "#integration/slice/base.ts"
 import {
+	Chimed,
 	embeddingDimensions,
 	Item,
 	Passage,
@@ -20,12 +21,28 @@ import {
 
 /**
  * The clock's hour, derived from its schedule's key: the instant its cron matched, and the member of its roster, the
- * bell that chimes it. A read of no relation, its input derived from the key's values alone; written over the slice's
- * base, the narrowest level grizzle states, which den's clock role so holds whole, read-only (TODO.md).
+ * bell that chimes it. A read of no relation, its input derived from the key's values alone, over the empty level, so
+ * den's clock role holds nothing of the app's for it.
  */
 export const HourlyOf = g
-	.query(SliceBase)
+	.query(g.schema.empty)
 	.rule((r) => r.find({ hour: r.param("at", g.int8), bell: r.param("member", Text) }))
+
+/**
+ * An hour a bell rang, derived from its key, the hour and the bell: a read of the derived Rung over the slice's base,
+ * whose every level above the app's facts holds derived relations as metis's tower does, so den's clock role holds the
+ * base whole, its stored relations, and reads Rung through Chimed.
+ */
+export const RechimeOf = g.query(SliceBase).rule((r) => {
+	const { hour, bell } = g.v(Rung, "rung")
+	return r
+		.match(Rung, { hour, bell })
+		.where(
+			r.eq(hour, r.param("hour", Chimed.fields.hour)),
+			r.eq(bell, r.param("bell", Chimed.fields.bell))
+		)
+		.find({ hour, bell })
+})
 
 /**
  * A batch's run the app wants, derived from its key, the batch: the largest size it wants the batch at, and none where

@@ -2,6 +2,8 @@ CREATE SCHEMA "slice";
 
 CREATE SCHEMA "slice_den";
 
+CREATE SCHEMA "slice_derived";
+
 CREATE SCHEMA "slice_seats";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
@@ -144,11 +146,11 @@ RETURN '{"ChainRun","Ordered"}'::"pg_catalog"."name"[];
 
 REVOKE ALL ON FUNCTION "slice"."__chain_root_kind_names_ndmuh43zki"() FROM PUBLIC;
 
-CREATE FUNCTION "slice"."__clock_kind_names_7yqk67pwg5"() RETURNS "pg_catalog"."name"[]
+CREATE FUNCTION "slice"."__clock_kind_names_lxfobcij5m"() RETURNS "pg_catalog"."name"[]
 LANGUAGE sql IMMUTABLE PARALLEL SAFE
-RETURN '{"Chime","Close","HourlyFinish","SittingFinish"}'::"pg_catalog"."name"[];
+RETURN '{"Chime","Close","HourlyFinish","RechimeFinish","SittingFinish"}'::"pg_catalog"."name"[];
 
-REVOKE ALL ON FUNCTION "slice"."__clock_kind_names_7yqk67pwg5"() FROM PUBLIC;
+REVOKE ALL ON FUNCTION "slice"."__clock_kind_names_lxfobcij5m"() FROM PUBLIC;
 
 CREATE FUNCTION "slice"."__clock_outcome_names_rqtqczot4q"() RETURNS "pg_catalog"."name"[]
 LANGUAGE sql IMMUTABLE PARALLEL SAFE
@@ -156,11 +158,11 @@ RETURN '{"done","failed"}'::"pg_catalog"."name"[];
 
 REVOKE ALL ON FUNCTION "slice"."__clock_outcome_names_rqtqczot4q"() FROM PUBLIC;
 
-CREATE FUNCTION "slice"."__clock_pausable_names_phjbr2fipl"() RETURNS "pg_catalog"."name"[]
+CREATE FUNCTION "slice"."__clock_pausable_names_iyjmsksr2j"() RETURNS "pg_catalog"."name"[]
 LANGUAGE sql IMMUTABLE PARALLEL SAFE
-RETURN '{"Hourly","Sitting"}'::"pg_catalog"."name"[];
+RETURN '{"Hourly","Rechime","Sitting"}'::"pg_catalog"."name"[];
 
-REVOKE ALL ON FUNCTION "slice"."__clock_pausable_names_phjbr2fipl"() FROM PUBLIC;
+REVOKE ALL ON FUNCTION "slice"."__clock_pausable_names_iyjmsksr2j"() FROM PUBLIC;
 
 CREATE FUNCTION "slice"."__clock_retry_why_names_pjdgx4s6a4"() RETURNS "pg_catalog"."name"[]
 LANGUAGE sql IMMUTABLE PARALLEL SAFE
@@ -168,11 +170,11 @@ RETURN '{"later","spent","transient"}'::"pg_catalog"."name"[];
 
 REVOKE ALL ON FUNCTION "slice"."__clock_retry_why_names_pjdgx4s6a4"() FROM PUBLIC;
 
-CREATE FUNCTION "slice"."__clock_root_kind_names_3kro23qfv4"() RETURNS "pg_catalog"."name"[]
+CREATE FUNCTION "slice"."__clock_root_kind_names_fup7pv6wxg"() RETURNS "pg_catalog"."name"[]
 LANGUAGE sql IMMUTABLE PARALLEL SAFE
-RETURN '{"Hourly","Sitting"}'::"pg_catalog"."name"[];
+RETURN '{"Hourly","Rechime","Sitting"}'::"pg_catalog"."name"[];
 
-REVOKE ALL ON FUNCTION "slice"."__clock_root_kind_names_3kro23qfv4"() FROM PUBLIC;
+REVOKE ALL ON FUNCTION "slice"."__clock_root_kind_names_fup7pv6wxg"() FROM PUBLIC;
 
 CREATE FUNCTION "slice"."__fan_child_kind_names_i6k53d3e2e"() RETURNS "pg_catalog"."name"[]
 LANGUAGE sql IMMUTABLE PARALLEL SAFE
@@ -468,11 +470,11 @@ RETURN X'C0'::bit varying;
 
 REVOKE ALL ON FUNCTION "slice"."__chain_root_kind_live_mnlnztwbz2"() FROM PUBLIC;
 
-CREATE FUNCTION "slice"."__clock_kind_live_kem5uxahz7"() RETURNS bit varying
+CREATE FUNCTION "slice"."__clock_kind_live_g4iaspitem"() RETURNS bit varying
 LANGUAGE sql IMMUTABLE PARALLEL SAFE
-RETURN X'F0'::bit varying;
+RETURN X'F8'::bit varying;
 
-REVOKE ALL ON FUNCTION "slice"."__clock_kind_live_kem5uxahz7"() FROM PUBLIC;
+REVOKE ALL ON FUNCTION "slice"."__clock_kind_live_g4iaspitem"() FROM PUBLIC;
 
 CREATE FUNCTION "slice"."__clock_outcome_live_q7vjmi72sr"() RETURNS bit varying
 LANGUAGE sql IMMUTABLE PARALLEL SAFE
@@ -480,11 +482,11 @@ RETURN X'C0'::bit varying;
 
 REVOKE ALL ON FUNCTION "slice"."__clock_outcome_live_q7vjmi72sr"() FROM PUBLIC;
 
-CREATE FUNCTION "slice"."__clock_pausable_live_waldzggn7s"() RETURNS bit varying
+CREATE FUNCTION "slice"."__clock_pausable_live_ls4ahapzxe"() RETURNS bit varying
 LANGUAGE sql IMMUTABLE PARALLEL SAFE
-RETURN X'C0'::bit varying;
+RETURN X'E0'::bit varying;
 
-REVOKE ALL ON FUNCTION "slice"."__clock_pausable_live_waldzggn7s"() FROM PUBLIC;
+REVOKE ALL ON FUNCTION "slice"."__clock_pausable_live_ls4ahapzxe"() FROM PUBLIC;
 
 CREATE FUNCTION "slice"."__clock_retry_why_live_auqnukeed5"() RETURNS bit varying
 LANGUAGE sql IMMUTABLE PARALLEL SAFE
@@ -492,11 +494,11 @@ RETURN X'E0'::bit varying;
 
 REVOKE ALL ON FUNCTION "slice"."__clock_retry_why_live_auqnukeed5"() FROM PUBLIC;
 
-CREATE FUNCTION "slice"."__clock_root_kind_live_dkya2k5nqw"() RETURNS bit varying
+CREATE FUNCTION "slice"."__clock_root_kind_live_mujq3yqac3"() RETURNS bit varying
 LANGUAGE sql IMMUTABLE PARALLEL SAFE
-RETURN X'C0'::bit varying;
+RETURN X'E0'::bit varying;
 
-REVOKE ALL ON FUNCTION "slice"."__clock_root_kind_live_dkya2k5nqw"() FROM PUBLIC;
+REVOKE ALL ON FUNCTION "slice"."__clock_root_kind_live_mujq3yqac3"() FROM PUBLIC;
 
 CREATE FUNCTION "slice"."__fan_child_kind_live_lzght2aqpn"() RETURNS bit varying
 LANGUAGE sql IMMUTABLE PARALLEL SAFE
@@ -771,15 +773,15 @@ CREATE DOMAIN "slice_den"."chain_retry_why" AS smallint CONSTRAINT "check" CHECK
 
 CREATE DOMAIN "slice_den"."chain_root_kind" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__chain_root_kind_live_mnlnztwbz2"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
 
-CREATE DOMAIN "slice_den"."clock_kind" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__clock_kind_live_kem5uxahz7"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
+CREATE DOMAIN "slice_den"."clock_kind" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__clock_kind_live_g4iaspitem"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
 
 CREATE DOMAIN "slice_den"."clock_outcome" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__clock_outcome_live_q7vjmi72sr"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
 
-CREATE DOMAIN "slice_den"."clock_pausable" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__clock_pausable_live_waldzggn7s"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
+CREATE DOMAIN "slice_den"."clock_pausable" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__clock_pausable_live_ls4ahapzxe"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
 
 CREATE DOMAIN "slice_den"."clock_retry_why" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__clock_retry_why_live_auqnukeed5"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
 
-CREATE DOMAIN "slice_den"."clock_root_kind" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__clock_root_kind_live_dkya2k5nqw"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
+CREATE DOMAIN "slice_den"."clock_root_kind" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__clock_root_kind_live_mujq3yqac3"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
 
 CREATE DOMAIN "slice_den"."fan_child_kind" AS smallint CONSTRAINT "check" CHECK (VALUE IS NULL OR (CASE WHEN VALUE >= 0 AND VALUE < 8 THEN "pg_catalog"."get_bit"("slice"."__fan_child_kind_live_lzght2aqpn"(), VALUE::integer) = 1 ELSE false END) IS TRUE);
 
@@ -1368,6 +1370,18 @@ REVOKE ALL ON TYPE "slice"."__delta_news_clock_hourly_input_zg4zf3xewt" FROM PUB
 CREATE TYPE "slice"."__delta_news_clock_hourly_key_nwdhfxlhjl" AS ("at" bigint, "member" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "member_digest" "pg_catalog"."bytea", "root" "pg_catalog"."bytea", "__count" smallint);
 
 REVOKE ALL ON TYPE "slice"."__delta_news_clock_hourly_key_nwdhfxlhjl" FROM PUBLIC;
+
+CREATE TYPE "slice"."__delta_news_clock_rechime_finish_output_rssg2yxys5" AS ("root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_rechime_finish_output_rssg2yxys5" FROM PUBLIC;
+
+CREATE TYPE "slice"."__delta_news_clock_rechime_input_thxkkd4rcn" AS ("bell" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "hour" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
+
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_rechime_input_thxkkd4rcn" FROM PUBLIC;
+
+CREATE TYPE "slice"."__delta_news_clock_rechime_key_2qsmekmsxu" AS ("bell" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "bell_digest" "pg_catalog"."bytea", "hour" bigint, "root" "pg_catalog"."bytea", "__count" smallint);
+
+REVOKE ALL ON TYPE "slice"."__delta_news_clock_rechime_key_2qsmekmsxu" FROM PUBLIC;
 
 CREATE TYPE "slice"."__delta_news_clock_refusal_ftc7g2cfma" AS ("law" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8", "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
 
@@ -2245,6 +2259,10 @@ CREATE TYPE "slice"."__judge_netted_clock_hourly_key_4mykzj67qr" AS ("__delta_ne
 
 REVOKE ALL ON TYPE "slice"."__judge_netted_clock_hourly_key_4mykzj67qr" FROM PUBLIC;
 
+CREATE TYPE "slice"."__judge_netted_clock_rechime_key_v3it7ga3hg" AS ("__delta_news_clock_rechime_key_2qsmekmsxu" "slice"."__delta_news_clock_rechime_key_2qsmekmsxu"[]);
+
+REVOKE ALL ON TYPE "slice"."__judge_netted_clock_rechime_key_v3it7ga3hg" FROM PUBLIC;
+
 CREATE TYPE "slice"."__judge_netted_clock_root_ublvn7gadp" AS ("__delta_news_clock_root_ydsssgtjkw" "slice"."__delta_news_clock_root_ydsssgtjkw"[]);
 
 REVOKE ALL ON TYPE "slice"."__judge_netted_clock_root_ublvn7gadp" FROM PUBLIC;
@@ -2424,15 +2442,15 @@ COMMENT ON FUNCTION "slice"."__chain_retry_why_names_zmog33hzfy"() IS 'names of 
 
 COMMENT ON FUNCTION "slice"."__chain_root_kind_names_ndmuh43zki"() IS 'names of roster ChainRootKind (841dc700e92bf9c4635d6a6a2b0640acdab5fd7c3bcd500bbb711741ab48d7eb)';
 
-COMMENT ON FUNCTION "slice"."__clock_kind_names_7yqk67pwg5"() IS 'names of roster ClockKind (470d74a7a6f92cf958567d6d47a51d8c96bb4a79460d3dcd271053aca971f13c)';
+COMMENT ON FUNCTION "slice"."__clock_kind_names_lxfobcij5m"() IS 'names of roster ClockKind (69ec22830b5eb175a223c3b67a51c3f573ed470776030f7125e7aca08ba88935)';
 
 COMMENT ON FUNCTION "slice"."__clock_outcome_names_rqtqczot4q"() IS 'names of roster ClockOutcome (82a110e4a67b9eb26002a0d95cd17a2a11bb93419b6bbcf77b61d96796e4106a)';
 
-COMMENT ON FUNCTION "slice"."__clock_pausable_names_phjbr2fipl"() IS 'names of roster ClockPausable (62edc48c84e06e981b949cb51c8337c58291d320e97ddaa90c0ffa0d47a1438c)';
+COMMENT ON FUNCTION "slice"."__clock_pausable_names_iyjmsksr2j"() IS 'names of roster ClockPausable (a0a674b39e48bca9bd8761142e8c576770b92d7706d8ae486e8a7195168ed685)';
 
 COMMENT ON FUNCTION "slice"."__clock_retry_why_names_pjdgx4s6a4"() IS 'names of roster ClockRetryWhy (c7fd48b2222fc91d61fd8e434aa866d10c4717f9518054518655246cdaba35af)';
 
-COMMENT ON FUNCTION "slice"."__clock_root_kind_names_3kro23qfv4"() IS 'names of roster ClockRootKind (62edc48c84e06e981b949cb51c8337c58291d320e97ddaa90c0ffa0d47a1438c)';
+COMMENT ON FUNCTION "slice"."__clock_root_kind_names_fup7pv6wxg"() IS 'names of roster ClockRootKind (a0a674b39e48bca9bd8761142e8c576770b92d7706d8ae486e8a7195168ed685)';
 
 COMMENT ON FUNCTION "slice"."__fan_child_kind_names_i6k53d3e2e"() IS 'names of roster FanChildKind (8ded20e9870697347aad8af4862ccc68f6964e6f66ab9fd021269b219a0d455a)';
 
@@ -2532,15 +2550,15 @@ COMMENT ON FUNCTION "slice"."__chain_retry_why_live_m5qnitynhz"() IS 'live codes
 
 COMMENT ON FUNCTION "slice"."__chain_root_kind_live_mnlnztwbz2"() IS 'live codes of roster ChainRootKind (f80b6953419f9aa8ea93323a6d5e3f06182c57018d537842383ceca681622491)';
 
-COMMENT ON FUNCTION "slice"."__clock_kind_live_kem5uxahz7"() IS 'live codes of roster ClockKind (b74579d3b64ecff081cab2731adb2464f839e99b2eed45d65b3c1547c74f2de1)';
+COMMENT ON FUNCTION "slice"."__clock_kind_live_g4iaspitem"() IS 'live codes of roster ClockKind (591ae590686ec68aa03e699030fe62fdeae06b893d263428aab7d66397d0f1fe)';
 
 COMMENT ON FUNCTION "slice"."__clock_outcome_live_q7vjmi72sr"() IS 'live codes of roster ClockOutcome (f80b6953419f9aa8ea93323a6d5e3f06182c57018d537842383ceca681622491)';
 
-COMMENT ON FUNCTION "slice"."__clock_pausable_live_waldzggn7s"() IS 'live codes of roster ClockPausable (f80b6953419f9aa8ea93323a6d5e3f06182c57018d537842383ceca681622491)';
+COMMENT ON FUNCTION "slice"."__clock_pausable_live_ls4ahapzxe"() IS 'live codes of roster ClockPausable (172efd8b2eef24193d3dce248edca3d8416daad89c20bd6348c3a5d0e86d4d5b)';
 
 COMMENT ON FUNCTION "slice"."__clock_retry_why_live_auqnukeed5"() IS 'live codes of roster ClockRetryWhy (172efd8b2eef24193d3dce248edca3d8416daad89c20bd6348c3a5d0e86d4d5b)';
 
-COMMENT ON FUNCTION "slice"."__clock_root_kind_live_dkya2k5nqw"() IS 'live codes of roster ClockRootKind (f80b6953419f9aa8ea93323a6d5e3f06182c57018d537842383ceca681622491)';
+COMMENT ON FUNCTION "slice"."__clock_root_kind_live_mujq3yqac3"() IS 'live codes of roster ClockRootKind (172efd8b2eef24193d3dce248edca3d8416daad89c20bd6348c3a5d0e86d4d5b)';
 
 COMMENT ON FUNCTION "slice"."__fan_child_kind_live_lzght2aqpn"() IS 'live codes of roster FanChildKind (d7a5edc3955cc1a7992fa761c9cc9bd7d80a48366065a6306e8b39e1ca3932ab)';
 
@@ -2893,6 +2911,12 @@ COMMENT ON TYPE "slice"."__delta_news_clock_hourly_finish_output_qzgumggcik" IS 
 COMMENT ON TYPE "slice"."__delta_news_clock_hourly_input_zg4zf3xewt" IS 'delta of news of ClockHourlyInput';
 
 COMMENT ON TYPE "slice"."__delta_news_clock_hourly_key_nwdhfxlhjl" IS 'delta of news of ClockHourlyKey';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_rechime_finish_output_rssg2yxys5" IS 'delta of news of ClockRechimeFinishOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_rechime_input_thxkkd4rcn" IS 'delta of news of ClockRechimeInput';
+
+COMMENT ON TYPE "slice"."__delta_news_clock_rechime_key_2qsmekmsxu" IS 'delta of news of ClockRechimeKey';
 
 COMMENT ON TYPE "slice"."__delta_news_clock_refusal_ftc7g2cfma" IS 'delta of news of ClockRefusal';
 
@@ -3331,6 +3355,8 @@ COMMENT ON TYPE "slice"."__judge_netted_assign_root_bnx5ng6je2" IS 'the netted d
 COMMENT ON TYPE "slice"."__judge_netted_chain_root_pvet3gjevp" IS 'the netted deltas of ChainRoot its netting returns to the one rule judge part that reads them';
 
 COMMENT ON TYPE "slice"."__judge_netted_clock_hourly_key_4mykzj67qr" IS 'the netted deltas of ClockHourlyKey its netting returns to the one rule judge part that reads them';
+
+COMMENT ON TYPE "slice"."__judge_netted_clock_rechime_key_v3it7ga3hg" IS 'the netted deltas of ClockRechimeKey its netting returns to the one rule judge part that reads them';
 
 COMMENT ON TYPE "slice"."__judge_netted_clock_root_ublvn7gadp" IS 'the netted deltas of ClockRoot its netting returns to the one rule judge part that reads them';
 

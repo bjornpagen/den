@@ -184,13 +184,37 @@ export const clockLedger = (h: ClockHandles) => {
 			nothingGrown,
 			joined
 		)
+	const startRechime = (
+		root: g.Sha256,
+		scope: g.Sha256,
+		input: Parameters<(typeof clock.kinds)[2]["start"]>[0]
+	): Grown =>
+		Arr.reduce(
+			Arr.map(clock.kinds[2].start(input), (spawn, ordinal): Grown =>
+				pipe(startedStep(scope, ordinal), (key): Grown => ({
+					rows: {
+						...noRows,
+						ClockStartStep: [{ scope, ordinal: BigInt(ordinal), step: key, root }],
+						ClockChimeInput: [
+							{ step: key, root: root, hour: spawn.input.hour, bell: spawn.input.bell }
+						]
+					},
+					...spawnedOf(
+						{ step: key, kind: "Chime", scope: scope },
+						dueOf(clock.kinds[0].due, spawn.input)
+					)
+				}))
+			),
+			nothingGrown,
+			joined
+		)
 	const startSitting = (
 		root: g.Sha256,
 		scope: g.Sha256,
-		input: Parameters<(typeof clock.kinds)[3]["start"]>[0]
+		input: Parameters<(typeof clock.kinds)[4]["start"]>[0]
 	): Grown =>
 		Arr.reduce(
-			Arr.map(clock.kinds[3].start(input), (spawn, ordinal): Grown =>
+			Arr.map(clock.kinds[4].start(input), (spawn, ordinal): Grown =>
 				pipe(startedStep(scope, ordinal), (key): Grown => ({
 					rows: {
 						...noRows,
@@ -206,7 +230,7 @@ export const clockLedger = (h: ClockHandles) => {
 					},
 					...spawnedOf(
 						{ step: key, kind: "Close", scope: scope },
-						dueOf(clock.kinds[2].due, spawn.input)
+						dueOf(clock.kinds[3].due, spawn.input)
 					)
 				}))
 			),
@@ -233,6 +257,13 @@ export const clockLedger = (h: ClockHandles) => {
 	const readClockHourlyInput = (root: g.Sha256, scope: g.Sha256) =>
 		Effect.gen(function* () {
 			const row = yield* h.den.clockReadClockHourlyInput
+				.once({ params: { root, scope }, facts: {} })
+				.pipe(settled, Effect.map(one))
+			return Option.map(row, (found) => ({ hour: found.hour, bell: found.bell }))
+		})
+	const readClockRechimeInput = (root: g.Sha256, scope: g.Sha256) =>
+		Effect.gen(function* () {
+			const row = yield* h.den.clockReadClockRechimeInput
 				.once({ params: { root, scope }, facts: {} })
 				.pipe(settled, Effect.map(one))
 			return Option.map(row, (found) => ({ hour: found.hour, bell: found.bell }))
@@ -300,7 +331,29 @@ export const clockLedger = (h: ClockHandles) => {
 					)
 				)
 			),
-		Sitting: (key: string, input: Parameters<(typeof clock.kinds)[3]["start"]>[0]) =>
+		Rechime: (
+			key: Extract<(typeof clock.kinds)[2]["from"], { readonly kind: "derived" }>["key"]["Type"]
+		) =>
+			pipe(derivedKey(["hour", "bell"], key), (keyText) =>
+				pipe(rootScope("Clock", "Rechime", keyText), (scope) =>
+					pipe(
+						h.den.clockRequestRechime.once({
+							params: {
+								clockRechimeScope: scope,
+								clockRechimeKey: keyText,
+								clockRechimeClockScope: [{ scope, root: scope }],
+								clockRechimeKeyHour: key.hour,
+								clockRechimeKeyBell: key.bell
+							},
+							facts: {}
+						}),
+						settled,
+						fresh,
+						Effect.map((accepted) => ({ flow: clockRostered, scope, fresh: accepted }))
+					)
+				)
+			),
+		Sitting: (key: string, input: Parameters<(typeof clock.kinds)[4]["start"]>[0]) =>
 			pipe(rootScope("Clock", "Sitting", key), (scope) =>
 				pipe(
 					h.den.clockRequestSitting.once({
@@ -392,7 +445,7 @@ export const clockLedger = (h: ClockHandles) => {
 			Option.none()
 		),
 		Close: runnerOf(
-			clock.kinds[2],
+			clock.kinds[3],
 			{
 				input: ({ root, step }) => readClockCloseInput(root, step),
 				read: () => Effect.succeed({}),
@@ -480,17 +533,70 @@ export const clockLedger = (h: ClockHandles) => {
 			},
 			Option.some("Hourly")
 		),
+		RechimeFinish: runnerOf(
+			{
+				name: "RechimeFinish",
+				uses: clock.kinds[2].finish.uses,
+				retry: clock.kinds[2].finish.retry,
+				waits: clock.kinds[2].finish.waits,
+				awaits: [],
+				body: (read: {
+					readonly input: Parameters<(typeof clock.kinds)[2]["start"]>[0]
+					readonly endings: Parameters<(typeof clock.kinds)[2]["finish"]["body"]>[1]
+				}) => clock.kinds[2].finish.body(read.input, read.endings)
+			},
+			{
+				input: ({ root, step }) =>
+					Effect.gen(function* () {
+						const located = yield* h.den.clockStepOf
+							.once({ params: { root, step }, facts: {} })
+							.pipe(settled, Effect.map(one))
+						if (Option.isNone(located)) {
+							return Option.none()
+						}
+						const scope = located.value.scope
+						const input = yield* readClockRechimeInput(root, scope)
+						if (Option.isNone(input)) {
+							return Option.none()
+						}
+						return Option.some({ input: input.value, endings: {} })
+					}),
+				read: () => Effect.succeed([]),
+				commit: (done) =>
+					Effect.gen(function* () {
+						const grown = nothingGrown
+						const outcome = yield* settled(
+							h.commits.clockCommitRechimeFinish.once({
+								params: {},
+								facts: {
+									insert: {
+										ClockResult: [{ step: done.turn.step, root: done.turn.root, outcome: "done" }],
+										ClockDone: [{ step: done.turn.step, root: done.turn.root }],
+										ClockHeld: [
+											{ step: done.turn.step, root: done.turn.root, attempt: done.turn.attempt }
+										],
+										ClockRechimeFinishOutput: [{ step: done.turn.step, root: done.turn.root }]
+									}
+								}
+							})
+						)
+						return { outcome, spawned: grown.spawned }
+					}),
+				fail: (failed) => Effect.die(failed.error)
+			},
+			Option.some("Rechime")
+		),
 		SittingFinish: runnerOf(
 			{
 				name: "SittingFinish",
-				uses: clock.kinds[3].finish.uses,
-				retry: clock.kinds[3].finish.retry,
-				waits: clock.kinds[3].finish.waits,
+				uses: clock.kinds[4].finish.uses,
+				retry: clock.kinds[4].finish.retry,
+				waits: clock.kinds[4].finish.waits,
 				awaits: [],
 				body: (read: {
-					readonly input: Parameters<(typeof clock.kinds)[3]["start"]>[0]
-					readonly endings: Parameters<(typeof clock.kinds)[3]["finish"]["body"]>[1]
-				}) => clock.kinds[3].finish.body(read.input, read.endings)
+					readonly input: Parameters<(typeof clock.kinds)[4]["start"]>[0]
+					readonly endings: Parameters<(typeof clock.kinds)[4]["finish"]["body"]>[1]
+				}) => clock.kinds[4].finish.body(read.input, read.endings)
 			},
 			{
 				input: ({ root, step }) =>
@@ -583,10 +689,58 @@ export const clockLedger = (h: ClockHandles) => {
 					})
 				})
 		},
+		Rechime: {
+			window: clock.kinds[2].window,
+			precondition: clock.kinds[2].precondition,
+			exclusive: clock.kinds[2].exclusive,
+			admit: (scope: g.Sha256) =>
+				Effect.gen(function* () {
+					const input = yield* readClockRechimeInput(scope, scope)
+					if (Option.isNone(input)) {
+						return Option.none()
+					}
+					const grown = startRechime(scope, scope, input.value)
+					const finish = finishStep(scope)
+					const steps: Grown["steps"] = [
+						...grown.steps,
+						{ step: finish, kind: "RechimeFinish", scope, delay: atOnce }
+					]
+					const admitted: ReadonlyArray<g.Addition<typeof ClockAdmitted>> = [
+						...grown.rows.ClockAdmitted,
+						{ scope, root: scope }
+					]
+					const finishes: ReadonlyArray<g.Addition<typeof ClockFinish>> = [
+						...grown.rows.ClockFinish,
+						{ scope, step: finish, root: scope }
+					]
+					const outcome = yield* settled(
+						h.den.clockAdmit.once({
+							params: { steps, timed: grown.timed, root: scope },
+							facts: {
+								insert: {
+									ClockScope: grown.rows.ClockScope,
+									ClockStartStep: grown.rows.ClockStartStep,
+									ClockChimeInput: grown.rows.ClockChimeInput,
+									ClockCloseInput: grown.rows.ClockCloseInput,
+									ClockAdmitted: admitted,
+									ClockFinish: finishes
+								}
+							}
+						})
+					)
+					return Option.some({
+						outcome,
+						spawned: {
+							steps: grown.spawned.steps,
+							finishes: [...grown.spawned.finishes, ...(hasChildren(grown, scope) ? [] : [finish])]
+						}
+					})
+				})
+		},
 		Sitting: {
-			window: clock.kinds[3].window,
-			precondition: clock.kinds[3].precondition,
-			exclusive: clock.kinds[3].exclusive,
+			window: clock.kinds[4].window,
+			precondition: clock.kinds[4].precondition,
+			exclusive: clock.kinds[4].exclusive,
 			admit: (scope: g.Sha256) =>
 				Effect.gen(function* () {
 					const input = yield* readClockSittingInput(scope, scope)

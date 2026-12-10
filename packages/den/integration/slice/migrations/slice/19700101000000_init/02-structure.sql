@@ -1914,6 +1914,30 @@ CREATE TABLE "slice_den"."__clock_hourly_key_ntq5bjzb5f" (
   CONSTRAINT "__clock_hourly_key_key_at_member_digest_kkthzqojax" UNIQUE NULLS DISTINCT ("at", "member_digest")
 );
 
+CREATE TABLE "slice_den"."__clock_rechime_finish_output_gwjpsb53d7" (
+  "root" "slice"."__sha256" NOT NULL,
+  "step" "slice"."__sha256" NOT NULL,
+  CONSTRAINT "__clock_rechime_finish_output_pk_ugycx7ovac" PRIMARY KEY ("root", "step")
+);
+
+CREATE TABLE "slice_den"."__clock_rechime_input_4apbico7xo" (
+  "root" "slice"."__sha256" NOT NULL,
+  "scope" "slice"."__sha256" NOT NULL,
+  "hour" bigint NOT NULL,
+  "bell" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
+  "__tag_kind_rechime_cb4tat2lzo" smallint GENERATED ALWAYS AS (1::smallint) STORED NOT NULL,
+  CONSTRAINT "__clock_rechime_input_pk_spfmknlj2a" PRIMARY KEY ("root", "scope")
+);
+
+CREATE TABLE "slice_den"."__clock_rechime_key_klesyahidt" (
+  "root" "slice"."__sha256" NOT NULL,
+  "hour" bigint NOT NULL,
+  "bell" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
+  "bell_digest" "slice"."__sha256" GENERATED ALWAYS AS ("slice"."__text_digest_2x5x4iwe4m"("bell")) STORED NOT NULL,
+  CONSTRAINT "__clock_rechime_key_pk_wkzkglozgx" PRIMARY KEY ("root"),
+  CONSTRAINT "__clock_rechime_key_key_hour_bell_digest_cef7cbfjky" UNIQUE NULLS DISTINCT ("hour", "bell_digest")
+);
+
 CREATE TABLE "slice_den"."__clock_sitting_finish_output_fwh455o2k3" (
   "root" "slice"."__sha256" NOT NULL,
   "step" "slice"."__sha256" NOT NULL,
@@ -1925,7 +1949,7 @@ CREATE TABLE "slice_den"."__clock_sitting_input_rjgg4hnzuz" (
   "scope" "slice"."__sha256" NOT NULL,
   "sitting" "pg_catalog"."text" COLLATE "pg_catalog"."pg_c_utf8" NOT NULL,
   "deadline" "slice"."__domain_gb3yxhowih" NOT NULL,
-  "__tag_kind_sitting_zbhu3onph5" smallint GENERATED ALWAYS AS (1::smallint) STORED NOT NULL,
+  "__tag_kind_sitting_zbhu3onph5" smallint GENERATED ALWAYS AS (2::smallint) STORED NOT NULL,
   CONSTRAINT "__clock_sitting_input_pk_le4qxvpabo" PRIMARY KEY ("root", "scope")
 );
 
@@ -2683,6 +2707,8 @@ ALTER TABLE "slice_den"."__chain_page_read_weights_fcely5x3ye" ADD CONSTRAINT "_
 
 ALTER TABLE "slice_den"."__clock_hourly_input_nq4knj5mda" ADD CONSTRAINT "__clock_hourly_input_fk_scope_tag_kind_hourly_yqnjwt5yzr" FOREIGN KEY ("scope", "__tag_kind_hourly_axvj7zlyzy") REFERENCES "slice_den"."clock_root" ("root", "kind") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
+ALTER TABLE "slice_den"."__clock_rechime_input_4apbico7xo" ADD CONSTRAINT "__clock_rechime_input_fk_scope_tag_kind_rechime_4vcrpzgvzf" FOREIGN KEY ("scope", "__tag_kind_rechime_cb4tat2lzo") REFERENCES "slice_den"."clock_root" ("root", "kind") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
+
 ALTER TABLE "slice_den"."__clock_sitting_input_rjgg4hnzuz" ADD CONSTRAINT "__clock_sitting_input_fk_scope_tag_kind_sitting_v4ep6mjxje" FOREIGN KEY ("scope", "__tag_kind_sitting_zbhu3onph5") REFERENCES "slice_den"."clock_root" ("root", "kind") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE "slice_den"."__fan_fan_run_input_lbk743wucv" ADD CONSTRAINT "__fan_fan_run_input_fk_scope_tag_kind_fan_run_nkgxbb32ui" FOREIGN KEY ("scope", "__tag_kind_fan_run_2liqlumqkj") REFERENCES "slice_den"."fan_root" ("root", "kind") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
@@ -3411,6 +3437,20 @@ COMMENT ON CONSTRAINT "__clock_hourly_key_pk_iqlcy244pv" ON "slice_den"."__clock
 
 COMMENT ON CONSTRAINT "__clock_hourly_key_key_at_member_digest_kkthzqojax" ON "slice_den"."__clock_hourly_key_ntq5bjzb5f" IS 'key ClockHourlyKey(at, memberDigest)';
 
+COMMENT ON TABLE "slice_den"."__clock_rechime_finish_output_gwjpsb53d7" IS 'relation ClockRechimeFinishOutput';
+
+COMMENT ON CONSTRAINT "__clock_rechime_finish_output_pk_ugycx7ovac" ON "slice_den"."__clock_rechime_finish_output_gwjpsb53d7" IS 'primary key of ClockRechimeFinishOutput';
+
+COMMENT ON TABLE "slice_den"."__clock_rechime_input_4apbico7xo" IS 'relation ClockRechimeInput';
+
+COMMENT ON CONSTRAINT "__clock_rechime_input_pk_spfmknlj2a" ON "slice_den"."__clock_rechime_input_4apbico7xo" IS 'primary key of ClockRechimeInput';
+
+COMMENT ON TABLE "slice_den"."__clock_rechime_key_klesyahidt" IS 'relation ClockRechimeKey';
+
+COMMENT ON CONSTRAINT "__clock_rechime_key_pk_wkzkglozgx" ON "slice_den"."__clock_rechime_key_klesyahidt" IS 'primary key of ClockRechimeKey';
+
+COMMENT ON CONSTRAINT "__clock_rechime_key_key_hour_bell_digest_cef7cbfjky" ON "slice_den"."__clock_rechime_key_klesyahidt" IS 'key ClockRechimeKey(hour, bellDigest)';
+
 COMMENT ON TABLE "slice_den"."__clock_sitting_finish_output_fwh455o2k3" IS 'relation ClockSittingFinishOutput';
 
 COMMENT ON CONSTRAINT "__clock_sitting_finish_output_pk_pejmuwtji5" ON "slice_den"."__clock_sitting_finish_output_fwh455o2k3" IS 'primary key of ClockSittingFinishOutput';
@@ -3757,6 +3797,8 @@ COMMENT ON COLUMN "slice_den"."__chain_page_read_tree_nd6esoa3d3"."__pred_items_
 
 COMMENT ON COLUMN "slice_den"."__clock_hourly_input_nq4knj5mda"."__tag_kind_hourly_axvj7zlyzy" IS 'tag ClockRoot.kind = Hourly';
 
+COMMENT ON COLUMN "slice_den"."__clock_rechime_input_4apbico7xo"."__tag_kind_rechime_cb4tat2lzo" IS 'tag ClockRoot.kind = Rechime';
+
 COMMENT ON COLUMN "slice_den"."__clock_sitting_input_rjgg4hnzuz"."__tag_kind_sitting_zbhu3onph5" IS 'tag ClockRoot.kind = Sitting';
 
 COMMENT ON COLUMN "slice_den"."__fan_fan_run_input_lbk743wucv"."__tag_kind_fan_run_2liqlumqkj" IS 'tag FanRoot.kind = FanRun';
@@ -3976,6 +4018,8 @@ COMMENT ON CONSTRAINT "__chain_page_read_tree_row_fk_digest_pred_items_te532yfbh
 COMMENT ON CONSTRAINT "__chain_page_read_weights_fk_digest_73zfvhpwus" ON "slice_den"."__chain_page_read_weights_fcely5x3ye" IS 'foreign key ChainPageReadWeights(digest) to ChainPageReadWeightsRow(digest)';
 
 COMMENT ON CONSTRAINT "__clock_hourly_input_fk_scope_tag_kind_hourly_yqnjwt5yzr" ON "slice_den"."__clock_hourly_input_nq4knj5mda" IS 'foreign key ClockHourlyInput(scope, tag ClockRoot.kind = Hourly) to ClockRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__clock_rechime_input_fk_scope_tag_kind_rechime_4vcrpzgvzf" ON "slice_den"."__clock_rechime_input_4apbico7xo" IS 'foreign key ClockRechimeInput(scope, tag ClockRoot.kind = Rechime) to ClockRoot(root, kind)';
 
 COMMENT ON CONSTRAINT "__clock_sitting_input_fk_scope_tag_kind_sitting_v4ep6mjxje" ON "slice_den"."__clock_sitting_input_rjgg4hnzuz" IS 'foreign key ClockSittingInput(scope, tag ClockRoot.kind = Sitting) to ClockRoot(root, kind)';
 

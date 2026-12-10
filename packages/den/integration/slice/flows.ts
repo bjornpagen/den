@@ -36,7 +36,7 @@ import * as g from "@bjornpagen/grizzle"
 import { Array as Arr, Context, Cron, Effect, Option, Order, Schema } from "effect"
 import { SliceBase } from "#integration/slice/base.ts"
 import { buildNumberMint } from "#integration/slice/contracts.ts"
-import { DecideReads, HourlyOf, PageReads, WantedOf } from "#integration/slice/reads.ts"
+import { DecideReads, HourlyOf, PageReads, RechimeOf, WantedOf } from "#integration/slice/reads.ts"
 import {
 	Assigned,
 	BuildNumber,
@@ -67,7 +67,7 @@ import type { Loader } from "#integration/slice/roles.ts"
  * gap analysis's shape, whose first step's edge opens a child scope per group of questions, each group's finish a
  * cluster over its questions whose commit spawns the group's save in the review, its first step joined on the
  * gradebook's delivery of the attempt it reviews; a writeback, whose one step delivers it; and a clock, a root its schedule starts
- * each hour, which the census requests, beside a timed sitting whose close is due at the deadline its input holds. Every flow writes the app's relations under its app role `loader`.
+ * each hour, which the census requests, and a bell's rechime an operator requests, read from a derived relation, beside a timed sitting whose close is due at the deadline its input holds. Every flow writes the app's relations under its app role `loader`.
  */
 
 const loader = writer<typeof Loader>("loader")
@@ -1316,7 +1316,33 @@ const Chime = step(
  */
 const Hourly = root("Hourly", {
 	trigger: schedule(Cron.parseUnsafe("0 * * * *"), ["east", "west"]),
-	from: derived(scheduleKey, SliceBase, HourlyOf),
+	from: derived(scheduleKey, g.schema.empty, HourlyOf),
+	input: Hour,
+	children: [Chime],
+	start: (hour) => [Chime.of(hour)],
+	exclusive: shared,
+	window: always,
+	precondition: unconditional,
+	finish: {
+		reads: [],
+		output: Finished,
+		error: Schema.Never,
+		uses: [],
+		retry: untilSettled,
+		waits: none,
+		writes: writesNothing,
+		body: () => Effect.succeed({ output: {} })
+	}
+})
+
+/**
+ * A bell chimed once more at an hour it rang, which an operator requests by the hour and the bell, its input derived
+ * from what the app holds (reads.ts RechimeOf, a read of the derived Rung): its one step chimes that bell; and no root
+ * where the bell never rang at that hour.
+ */
+const Rechime = root("Rechime", {
+	trigger: operator,
+	from: derived(Hour, SliceBase, RechimeOf),
 	input: Hour,
 	children: [Chime],
 	start: (hour) => [Chime.of(hour)],
@@ -1380,6 +1406,6 @@ const Sitting = root("Sitting", {
 
 export const clock = flow("Clock", {
 	writes: loader,
-	kinds: [Chime, Hourly, Close, Sitting],
+	kinds: [Chime, Hourly, Rechime, Close, Sitting],
 	edges: []
 })

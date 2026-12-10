@@ -972,9 +972,10 @@ export interface Given {
  * a level of the app's below den's fragment, whose params are those fields and whose one row is the root's input, its
  * columns the input's fields. A request finds the row in its own statement and inserts it as the root's input, and
  * inserts the root only where it finds one, so a derived root stands only where its input derives. A read of no
- * relation (its rule a `find` of its params alone) derives its input from the key's values alone. The request is
- * written over what holds `over` and the flow's graph: the app's schema for a root the app's write requests, den's role
- * for any other.
+ * relation (its rule a `find` of its params alone) derives its input from the key's values alone, over the empty level
+ * (`g.schema.empty`). The request is written over what holds `over` and the flow's graph: the app's schema for a root
+ * the app's write requests, den's role for any other, which holds `over` whole as grizzle holds a level (its stored
+ * relations, through which it reads the derived ones), so it holds nothing of the app's for a read of no relation.
  */
 export interface Derived<KS extends Stored, O, Q> {
 	readonly kind: "derived"

@@ -1235,10 +1235,16 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	 * requests, so the request composes into any of the app's writes over the schema or a level above it.
 	 */
 	const requestOver = (j: JoinIR): string => (isDerived(j) ? (isApp(j) ? app : n.den) : n.graph)
-	/** The levels the reads of the derived roots den requests are over, each of which den's role holds whole. */
+	/**
+	 * The levels the reads of the derived roots den requests are over, each of which den's role holds whole, as grizzle
+	 * holds a level (wholeEntriesOf: its stored relations, never a derived or closed one, which every role reads through
+	 * what it holds), so a read runs on the role exactly where it runs on its own level: a read over a level of derived
+	 * relations reads them through the stored relations beneath them, and a read of no relation, over the empty level
+	 * (`g.schema.empty`), holds nothing.
+	 */
 	const derivedLevels = Arr.map(
 		Arr.filter(l.joins, (j) => isDerived(j) && !isApp(j)),
-		(j) => `...declaredFlow.kinds[${String(j.index)}].from.over.relations`
+		(j) => `...g.wholeEntriesOf(declaredFlow.kinds[${String(j.index)}].from.over)`
 	)
 	const scopeParam = `r.param("scope", ${r("Scope")}.fields.scope)`
 	const stepParam = `r.param("step", ${r("Step")}.fields.step)`

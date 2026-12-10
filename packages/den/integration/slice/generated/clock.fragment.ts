@@ -10,12 +10,13 @@ export const ClockKind = g.closed.unordered("ClockKind", [
 	"Chime",
 	"Close",
 	"HourlyFinish",
+	"RechimeFinish",
 	"SittingFinish"
 ])
-export const ClockRootKind = g.closed.unordered("ClockRootKind", ["Hourly", "Sitting"])
+export const ClockRootKind = g.closed.unordered("ClockRootKind", ["Hourly", "Rechime", "Sitting"])
 export const ClockOutcome = g.closed.unordered("ClockOutcome", ["done", "failed"])
 export const ClockRetryWhy = g.closed.unordered("ClockRetryWhy", ["spent", "transient", "later"])
-export const ClockPausable = g.closed.unordered("ClockPausable", ["Hourly", "Sitting"])
+export const ClockPausable = g.closed.unordered("ClockPausable", ["Hourly", "Rechime", "Sitting"])
 
 export const ClockScope = g.law(
 	{ name: "ClockScope", source: "den lower/fragment.ts" },
@@ -153,6 +154,12 @@ export const ClockHourlyInput = g
 		"root",
 		"scope"
 	])
+export const ClockRechimeInput = g
+	.derivedName({ stem: "Clock", path: ["RechimeInput"] })
+	.relation("ClockRechimeInput", { root: g.sha256, scope: g.sha256, hour: g.int8, bell: Text }, [
+		"root",
+		"scope"
+	])
 export const ClockSittingInput = g
 	.derivedName({ stem: "Clock", path: ["SittingInput"] })
 	.relation(
@@ -164,6 +171,11 @@ export const ClockHourlyKey = g
 	.derivedName({ stem: "Clock", path: ["HourlyKey"] })
 	.generated("ClockHourlyKey", { root: g.sha256, at: g.int8, member: Text }, ["root"], (row) => ({
 		memberDigest: g.generated(g.sha256, g.Crypto.sha256(row.member))
+	}))
+export const ClockRechimeKey = g
+	.derivedName({ stem: "Clock", path: ["RechimeKey"] })
+	.generated("ClockRechimeKey", { root: g.sha256, hour: g.int8, bell: Text }, ["root"], (row) => ({
+		bellDigest: g.generated(g.sha256, g.Crypto.sha256(row.bell))
 	}))
 export const ClockChimeOutput = g
 	.derivedName({ stem: "Clock", path: ["ChimeOutput"] })
@@ -181,6 +193,9 @@ export const ClockCloseOutput = g
 export const ClockHourlyFinishOutput = g
 	.derivedName({ stem: "Clock", path: ["HourlyFinishOutput"] })
 	.relation("ClockHourlyFinishOutput", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+export const ClockRechimeFinishOutput = g
+	.derivedName({ stem: "Clock", path: ["RechimeFinishOutput"] })
+	.relation("ClockRechimeFinishOutput", { root: g.sha256, step: g.sha256 }, ["root", "step"])
 export const ClockSittingFinishOutput = g
 	.derivedName({ stem: "Clock", path: ["SittingFinishOutput"] })
 	.relation("ClockSittingFinishOutput", { root: g.sha256, step: g.sha256 }, ["root", "step"])
@@ -236,11 +251,14 @@ export const clockGraph = g.fragment(
 		ClockChimeInput,
 		ClockCloseInput,
 		ClockHourlyInput,
+		ClockRechimeInput,
 		ClockSittingInput,
 		ClockHourlyKey,
+		ClockRechimeKey,
 		ClockChimeOutput,
 		ClockCloseOutput,
 		ClockHourlyFinishOutput,
+		ClockRechimeFinishOutput,
 		ClockSittingFinishOutput
 	],
 	[
@@ -341,6 +359,13 @@ export const clockGraph = g.fragment(
 			)
 		),
 		g.contained(
+			g.on(ClockRechimeInput, "scope"),
+			g.on(
+				g.select(ClockRoot, (row) => row.eq(row.kind, "Rechime")),
+				"root"
+			)
+		),
+		g.contained(
 			g.on(ClockSittingInput, "scope"),
 			g.on(
 				g.select(ClockRoot, (row) => row.eq(row.kind, "Sitting")),
@@ -362,11 +387,27 @@ export const clockGraph = g.fragment(
 			),
 			g.on(ClockHourlyKey, "root")
 		),
+		g.key(g.on(ClockRechimeKey, "hour", "bellDigest")),
+		g.contained(
+			g.on(ClockRechimeKey, "root"),
+			g.on(
+				g.select(ClockRoot, (row) => row.eq(row.kind, "Rechime")),
+				"root"
+			)
+		),
+		g.contained(
+			g.on(
+				g.select(ClockRoot, (row) => row.eq(row.kind, "Rechime")),
+				"root"
+			),
+			g.on(ClockRechimeKey, "root")
+		),
 		g.contained(g.on(ClockChimeOutput, "root", "step"), g.on(ClockChimeInput, "root", "step")),
 		g.contained(g.on(ClockChimeOutput, "root", "step"), g.on(ClockDone, "root", "step")),
 		g.contained(g.on(ClockCloseOutput, "root", "step"), g.on(ClockCloseInput, "root", "step")),
 		g.contained(g.on(ClockCloseOutput, "root", "step"), g.on(ClockDone, "root", "step")),
 		g.contained(g.on(ClockHourlyFinishOutput, "root", "step"), g.on(ClockDone, "root", "step")),
+		g.contained(g.on(ClockRechimeFinishOutput, "root", "step"), g.on(ClockDone, "root", "step")),
 		g.contained(g.on(ClockSittingFinishOutput, "root", "step"), g.on(ClockDone, "root", "step")),
 		g.contained(g.on(ClockScope, "root"), g.on(ClockRoot, "root")),
 		g.mutable(ClockScope),
@@ -403,6 +444,8 @@ export const clockGraph = g.fragment(
 		g.mutable(ClockCloseInput),
 		g.contained(g.on(ClockHourlyInput, "root", "scope"), g.on(ClockScope, "root", "scope")),
 		g.mutable(ClockHourlyInput),
+		g.contained(g.on(ClockRechimeInput, "root", "scope"), g.on(ClockScope, "root", "scope")),
+		g.mutable(ClockRechimeInput),
 		g.contained(g.on(ClockSittingInput, "root", "scope"), g.on(ClockScope, "root", "scope")),
 		g.mutable(ClockSittingInput),
 		g.contained(g.on(ClockChimeOutput, "root", "step"), g.on(ClockStep, "root", "step")),
@@ -411,6 +454,8 @@ export const clockGraph = g.fragment(
 		g.mutable(ClockCloseOutput),
 		g.contained(g.on(ClockHourlyFinishOutput, "root", "step"), g.on(ClockStep, "root", "step")),
 		g.mutable(ClockHourlyFinishOutput),
+		g.contained(g.on(ClockRechimeFinishOutput, "root", "step"), g.on(ClockStep, "root", "step")),
+		g.mutable(ClockRechimeFinishOutput),
 		g.contained(g.on(ClockSittingFinishOutput, "root", "step"), g.on(ClockStep, "root", "step")),
 		g.mutable(ClockSittingFinishOutput)
 	]
@@ -443,5 +488,6 @@ export const clockWriter = [
 	"ClockChimeOutput",
 	"ClockCloseOutput",
 	"ClockHourlyFinishOutput",
+	"ClockRechimeFinishOutput",
 	"ClockSittingFinishOutput"
 ] as const

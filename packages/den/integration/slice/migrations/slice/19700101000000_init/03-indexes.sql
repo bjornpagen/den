@@ -70,6 +70,8 @@ CREATE INDEX "__clock_hourly_input_ix_scope_hjvvwnlgos" ON "slice_den"."__clock_
 
 CREATE INDEX "__clock_paused_ix_target_pred_turn_qryngij_6_c_4_la4ocjtto2" ON "slice_den"."clock_paused" USING btree ("target", "__pred_turn_qryngij6c4");
 
+CREATE INDEX "__clock_rechime_input_ix_scope_jokwh2d3f2" ON "slice_den"."__clock_rechime_input_4apbico7xo" USING btree ("scope");
+
 CREATE INDEX "__clock_scope_ix_root_scope_xxdhvtihfu" ON "slice_den"."clock_scope" USING btree ("root", "scope") WHERE "root" = "scope";
 
 CREATE INDEX "__clock_sitting_input_ix_scope_k6vxbcvu2a" ON "slice_den"."__clock_sitting_input_rjgg4hnzuz" USING btree ("scope");
@@ -279,6 +281,8 @@ COMMENT ON INDEX "slice_den"."__clock_claim_ix_step_pred_attempt_oey_4_tm_5_xyl_
 COMMENT ON INDEX "slice_den"."__clock_hourly_input_ix_scope_hjvvwnlgos" IS 'btree index ClockHourlyInput(scope)';
 
 COMMENT ON INDEX "slice_den"."__clock_paused_ix_target_pred_turn_qryngij_6_c_4_la4ocjtto2" IS 'btree index ClockPaused(target, __pred_turn_qryngij6c4)';
+
+COMMENT ON INDEX "slice_den"."__clock_rechime_input_ix_scope_jokwh2d3f2" IS 'btree index ClockRechimeInput(scope)';
 
 COMMENT ON INDEX "slice_den"."__clock_scope_ix_root_scope_xxdhvtihfu" IS 'btree index ClockScope(root, scope) where "root" = "scope"';
 
