@@ -150,8 +150,7 @@ const retryLatestServed = g.query(retryCoordination).rule((r) => {
 export const retryDenPrograms = Object.freeze({
 	retryNow: g.clocked(
 		g.query(retryGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	retryReading: g.clocked(
 		g.query(RetryDen).reads({
@@ -169,8 +168,7 @@ export const retryDenPrograms = Object.freeze({
 					.find({ deployment, at })
 			})
 		}),
-		{ "now.denNow": "millis" },
-		{ "now.denNow": denInstantKey }
+		{ "now.denNow": { unit: "millis", keys: [denInstantKey] } }
 	),
 	retryClaim: g.clocked(
 		g.ChangeSet.empty(retryGraph)
@@ -196,8 +194,7 @@ export const retryDenPrograms = Object.freeze({
 						.find({ step, root, attempt })
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	retryRetry: g.clocked(
 		g.ChangeSet.empty(retryGraph)
@@ -221,8 +218,7 @@ export const retryDenPrograms = Object.freeze({
 					})
 				)
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	retryFence: g.ChangeSet.empty(retryGraph).insert(RetryEnded, []).insert(RetryFenced, []),
 	retryRefuse: g.ChangeSet.empty(retryGraph)
@@ -268,8 +264,7 @@ export const retryDenPrograms = Object.freeze({
 					})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	retrySkip: g.ChangeSet.empty(retryGraph).insert(RetrySkipped, []),
 	retrySkippedOf: g.query(retryGraph).rule((r) => {
@@ -576,8 +571,7 @@ export const retryDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	retryOutputsLaddersSteadfast: g.query(retryGraph).rule((r) => {
 		const { root, step, scope } = g.v(RetryStep, "step")
@@ -743,8 +737,7 @@ export const retryDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	retryOutputsThrottledPolite: g.query(retryGraph).rule((r) => {
 		const { root, step, scope } = g.v(RetryStep, "step")
@@ -875,8 +868,7 @@ export const retryDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	retryOutputsUnhurriedPatient: g.query(retryGraph).rule((r) => {
 		const { root, step, scope } = g.v(RetryStep, "step")
@@ -935,8 +927,7 @@ export const retryCoordinatorPrograms = Object.freeze({
 					})
 			)
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	retryPromoteAfter: g.clocked(
 		g.ChangeSet.empty(retryCoordination).insert(
@@ -958,8 +949,7 @@ export const retryCoordinatorPrograms = Object.freeze({
 					})
 			})
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	retryPause: g.ChangeSet.empty(retryCoordination).insert(RetryPaused, []),
 	retryResume: g.ChangeSet.empty(retryCoordination).insert(RetryResumed, []),
@@ -1062,8 +1052,7 @@ export const retryRetirerWorkload = g.workload(RetryRetirer, retryRetirerProgram
 export const retryCommitPrograms = Object.freeze({
 	retryAuthenticated: g.clocked(
 		g.query(retryGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	retryCommitSteadfast: g.ChangeSet.empty(retryGraph)
 		.insert(RetryResult, [])

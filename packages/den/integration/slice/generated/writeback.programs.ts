@@ -133,8 +133,7 @@ const writebackLatestServed = g.query(writebackCoordination).rule((r) => {
 export const writebackDenPrograms = Object.freeze({
 	writebackNow: g.clocked(
 		g.query(writebackGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	writebackReading: g.clocked(
 		g.query(WritebackDen).reads({
@@ -152,8 +151,7 @@ export const writebackDenPrograms = Object.freeze({
 					.find({ deployment, at })
 			})
 		}),
-		{ "now.denNow": "millis" },
-		{ "now.denNow": denInstantKey }
+		{ "now.denNow": { unit: "millis", keys: [denInstantKey] } }
 	),
 	writebackClaim: g.clocked(
 		g.ChangeSet.empty(writebackGraph)
@@ -179,8 +177,7 @@ export const writebackDenPrograms = Object.freeze({
 						.find({ step, root, attempt })
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	writebackRetry: g.clocked(
 		g.ChangeSet.empty(writebackGraph)
@@ -204,8 +201,7 @@ export const writebackDenPrograms = Object.freeze({
 					})
 				)
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	writebackFence: g.ChangeSet.empty(writebackGraph)
 		.insert(WritebackEnded, [])
@@ -250,8 +246,7 @@ export const writebackDenPrograms = Object.freeze({
 					})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	writebackSkip: g.ChangeSet.empty(writebackGraph).insert(WritebackSkipped, []),
 	writebackSkippedOf: g.query(writebackGraph).rule((r) => {
@@ -527,8 +522,7 @@ export const writebackDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	)
 })
 
@@ -552,8 +546,7 @@ export const writebackCoordinatorPrograms = Object.freeze({
 					})
 			)
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	writebackPromoteAfter: g.clocked(
 		g.ChangeSet.empty(writebackCoordination).insert(
@@ -575,8 +568,7 @@ export const writebackCoordinatorPrograms = Object.freeze({
 					})
 			})
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	writebackPause: g.ChangeSet.empty(writebackCoordination).insert(WritebackPaused, []),
 	writebackResume: g.ChangeSet.empty(writebackCoordination).insert(WritebackResumed, []),
@@ -662,8 +654,7 @@ export const writebackRetirerWorkload = g.workload(WritebackRetirer, writebackRe
 export const writebackCommitPrograms = Object.freeze({
 	writebackAuthenticated: g.clocked(
 		g.query(writebackGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	writebackCommitDeliver: g.ChangeSet.union(
 		g.ChangeSet.empty(writebackGraph)

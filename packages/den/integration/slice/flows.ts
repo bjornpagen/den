@@ -527,8 +527,7 @@ const Build = step(
 						})
 					)
 				),
-			{ builtAt: "millis" },
-			{ builtAt: builtAtKey }
+			{ builtAt: { unit: "millis", keys: [builtAtKey] } }
 		)
 	},
 	(input) =>

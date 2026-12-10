@@ -184,8 +184,7 @@ const fanLatestServed = g.query(fanCoordination).rule((r) => {
 export const fanDenPrograms = Object.freeze({
 	fanNow: g.clocked(
 		g.query(fanGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	fanReading: g.clocked(
 		g.query(FanDen).reads({
@@ -203,8 +202,7 @@ export const fanDenPrograms = Object.freeze({
 					.find({ deployment, at })
 			})
 		}),
-		{ "now.denNow": "millis" },
-		{ "now.denNow": denInstantKey }
+		{ "now.denNow": { unit: "millis", keys: [denInstantKey] } }
 	),
 	fanClaim: g.clocked(
 		g.ChangeSet.empty(fanGraph)
@@ -230,8 +228,7 @@ export const fanDenPrograms = Object.freeze({
 						.find({ step, root, attempt })
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	fanRetry: g.clocked(
 		g.ChangeSet.empty(fanGraph)
@@ -255,8 +252,7 @@ export const fanDenPrograms = Object.freeze({
 					})
 				)
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	fanFence: g.ChangeSet.empty(fanGraph).insert(FanEnded, []).insert(FanFenced, []),
 	fanHolds: g.query(FanDen).rule((r) => {
@@ -310,8 +306,7 @@ export const fanDenPrograms = Object.freeze({
 					})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	fanSkip: g.ChangeSet.empty(fanGraph).insert(FanSkipped, []),
 	fanSkippedOf: g.query(fanGraph).rule((r) => {
@@ -724,8 +719,7 @@ export const fanDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	fanOutputsFanRunBatch: g.query(fanGraph).rule((r) => {
 		const { root, scope, parent } = g.v(FanWithin, "within")
@@ -861,8 +855,7 @@ export const fanDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	fanReadFanWantedInput: g.query(fanGraph).rule((r) => {
 		const { root, scope, batch, size } = g.v(FanWantedInput, "fanWantedInput")
@@ -970,8 +963,7 @@ export const fanCoordinatorPrograms = Object.freeze({
 					})
 			)
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	fanPromoteAfter: g.clocked(
 		g.ChangeSet.empty(fanCoordination).insert(
@@ -993,8 +985,7 @@ export const fanCoordinatorPrograms = Object.freeze({
 					})
 			})
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	fanPause: g.ChangeSet.empty(fanCoordination).insert(FanPaused, []),
 	fanResume: g.ChangeSet.empty(fanCoordination).insert(FanResumed, []),
@@ -1104,8 +1095,7 @@ export const fanRetirerWorkload = g.workload(FanRetirer, fanRetirerPrograms)
 export const fanCommitPrograms = Object.freeze({
 	fanAuthenticated: g.clocked(
 		g.query(fanGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	fanCommitSquare: g.ChangeSet.empty(fanGraph)
 		.insert(FanResult, [])

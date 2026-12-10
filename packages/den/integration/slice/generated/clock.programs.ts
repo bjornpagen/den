@@ -155,8 +155,7 @@ const clockLatestServed = g.query(clockCoordination).rule((r) => {
 export const clockDenPrograms = Object.freeze({
 	clockNow: g.clocked(
 		g.query(clockGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	clockReading: g.clocked(
 		g.query(ClockDen).reads({
@@ -174,8 +173,7 @@ export const clockDenPrograms = Object.freeze({
 					.find({ deployment, at })
 			})
 		}),
-		{ "now.denNow": "millis" },
-		{ "now.denNow": denInstantKey }
+		{ "now.denNow": { unit: "millis", keys: [denInstantKey] } }
 	),
 	clockClaim: g.clocked(
 		g.ChangeSet.empty(clockGraph)
@@ -201,8 +199,7 @@ export const clockDenPrograms = Object.freeze({
 						.find({ step, root, attempt })
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	clockRetry: g.clocked(
 		g.ChangeSet.empty(clockGraph)
@@ -226,8 +223,7 @@ export const clockDenPrograms = Object.freeze({
 					})
 				)
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	clockFence: g.ChangeSet.empty(clockGraph).insert(ClockEnded, []).insert(ClockFenced, []),
 	clockRefuse: g.ChangeSet.empty(clockGraph)
@@ -285,8 +281,7 @@ export const clockDenPrograms = Object.freeze({
 							.find({ step, kind, scope, due, root: r.param("root", ClockStep.fields.root) })
 					})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	clockSkip: g.ChangeSet.empty(clockGraph).insert(ClockSkipped, []),
 	clockSkippedOf: g.query(clockGraph).rule((r) => {
@@ -583,8 +578,7 @@ export const clockDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	clockReadClockRechimeInput: g.query(clockGraph).rule((r) => {
 		const { root, scope, hour, bell } = g.v(ClockRechimeInput, "clockRechimeInput")
@@ -691,8 +685,7 @@ export const clockDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	clockReadClockSittingInput: g.query(clockGraph).rule((r) => {
 		const { root, scope, sitting, deadline } = g.v(ClockSittingInput, "clockSittingInput")
@@ -789,8 +782,7 @@ export const clockDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	)
 })
 
@@ -814,8 +806,7 @@ export const clockCoordinatorPrograms = Object.freeze({
 					})
 			)
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	clockPromoteAfter: g.clocked(
 		g.ChangeSet.empty(clockCoordination).insert(
@@ -837,8 +828,7 @@ export const clockCoordinatorPrograms = Object.freeze({
 					})
 			})
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	clockPause: g.ChangeSet.empty(clockCoordination).insert(ClockPaused, []),
 	clockResume: g.ChangeSet.empty(clockCoordination).insert(ClockResumed, []),
@@ -933,8 +923,7 @@ export const clockRetirerWorkload = g.workload(ClockRetirer, clockRetirerProgram
 export const clockCommitPrograms = Object.freeze({
 	clockAuthenticated: g.clocked(
 		g.query(clockGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	clockCommitChime: g.ChangeSet.union(
 		g.ChangeSet.empty(clockGraph)

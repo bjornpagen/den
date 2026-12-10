@@ -696,19 +696,13 @@ export const auditWorkload = g.workload(Auditor, {
 export const appWorkload = g.workload(Loader, {
 	order: g.clocked(
 		g.ChangeSet.union(g.ChangeSet.empty(Loader).insert(Order, []), chainRequests.Ordered),
-		{
-			[denClock]: "millis"
-		},
-		{ [denClock]: denInstantKey }
+		{ [denClock]: { unit: "millis", keys: [denInstantKey] } }
 	),
 	weigh: g.ChangeSet.empty(Loader).insert(App.relations.Weight, []),
 	want: g.ChangeSet.empty(Loader).insert(Want, []),
 	wantRun: g.clocked(
 		g.ChangeSet.sequence(g.ChangeSet.empty(Loader).insert(Want, []), fanRequests.Wanted),
-		{
-			[denClock]: "millis"
-		},
-		{ [denClock]: denInstantKey }
+		{ [denClock]: { unit: "millis", keys: [denInstantKey] } }
 	),
 	hear: g.ChangeSet.empty(Loader).insert(Heard, []),
 	place: g.ChangeSet.empty(Loader).insert(Passage, []),

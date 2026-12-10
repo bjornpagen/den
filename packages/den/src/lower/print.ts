@@ -89,6 +89,28 @@ const indented =
 const lines = (parts: ReadonlyArray<string>): string => Arr.join(parts, "\n")
 const commas = (parts: ReadonlyArray<string>): string => Arr.join(parts, ", ")
 /**
+ * An entry of a clock binding den prints, grizzle's clocked(program, binding): a parameter bound to den's own clock, the
+ * database's reading in milliseconds made a DenInstant, under its key; or the binding a step's declaration states for
+ * the app's ChangeSet (algebra/kinds.ts Through), spread whole, each entry as the app declared it.
+ */
+type ClockEntry =
+	| { readonly kind: "den"; readonly param: string }
+	| { readonly kind: "declared"; readonly of: string }
+/** The entry binding `param` to den's own clock. */
+const denEntry = (param: string): ClockEntry => ({ kind: "den", param })
+/** grizzle's clocked(program, binding), its binding printed from its entries, the one form den prints a clock in. */
+const clockedOf = (program: string, binding: Arr.NonEmptyReadonlyArray<ClockEntry>): string =>
+	`g.clocked(${program}, { ${commas(
+		Arr.map(binding, (entry) => {
+			switch (entry.kind) {
+				case "den":
+					return `${q(entry.param)}: { unit: "millis", keys: [denInstantKey] }`
+				case "declared":
+					return `...${entry.of}`
+			}
+		})
+	)} })`
+/**
  * A role's writes, grizzle's record from each relation it names to `mode`, so it names each relation once: each of
  * `names`, then each spread of `spreads`, a record of writes.
  */
@@ -1113,8 +1135,9 @@ const liveHoldsOf = (role: string, st: SeatsIR): string => {
  * a call holds every graph it touches before it touches it. The stamped attempt is read back from the same write, the
  * claim's one way to know which attempt it holds.
  */
-const claimOf = (graph: string, r: (s: string) => string): string => `g.clocked(
-	g.ChangeSet.empty(${graph})
+const claimOf = (graph: string, r: (s: string) => string): string =>
+	clockedOf(
+		`g.ChangeSet.empty(${graph})
 		.insertAllComputed({ ${r("Claim")}: [] }, {
 			until: g.Type.cast(g.Num.add(g.Type.base(g.param("${denClock}", DenInstant)), g.Type.base(g.param("budget", DenDelay))), DenInstant, denInstantKey)
 		})
@@ -1124,10 +1147,9 @@ const claimOf = (graph: string, r: (s: string) => string): string => `g.clocked(
 				const { step, root, attempt } = g.v(delta.added(${r("Claim")}), "added")
 				return r.match(delta.added(${r("Claim")}), { step, root, attempt }).find({ step, root, attempt })
 			})
-		),
-	{ ${denClock}: "millis" },
-	{ ${denClock}: denInstantKey }
-)`
+		)`,
+		[denEntry(denClock)]
+	)
 
 /** A query over `role` of each chain's live turn: every turn of `held` that no row of `ended` ends. */
 const liveOf = (
@@ -1185,22 +1207,16 @@ const commitOf = (
 	recorded: string
 ): string => {
 	const den = `g.ChangeSet.empty(${graph})${members(inserts)}${recorded}${Option.getOrElse(spawns, () => "")}`
-	const clock = [
-		...(Option.isSome(spawns) ? [[denClock, "millis"] as const] : []),
-		...(commit.kind === "through" ? commit.clock : [])
-	]
 	const united =
 		commit.kind === "through" ? `g.ChangeSet.union(${den}, ${kind}.writes.changes(${writer}))` : den
-	/** The keys of the contracts the clock binds: DenInstant's for den's clock, and the app's its declaration keys. */
-	const keys = [
-		...(Option.isSome(spawns) ? [`${denClock}: denInstantKey`] : []),
-		...(commit.kind === "through" && Arr.isReadonlyArrayNonEmpty(commit.keyed)
-			? [`...${kind}.writes.keys[0]`]
+	/** The clock's entries: den's for the instant its spawned steps are due from, and the app's as its declaration binds. */
+	const binding: ReadonlyArray<ClockEntry> = [
+		...(Option.isSome(spawns) ? [denEntry(denClock)] : []),
+		...(commit.kind === "through" && Arr.isReadonlyArrayNonEmpty(commit.clocked)
+			? [{ kind: "declared", of: `${kind}.writes.clock` } as const]
 			: [])
 	]
-	return Arr.isReadonlyArrayNonEmpty(clock)
-		? `g.clocked(${united}, { ${commas(Arr.map(clock, ([param, unit]) => `${param}: ${q(unit)}`))} }${Arr.isReadonlyArrayNonEmpty(keys) ? `, { ${commas(keys)} }` : ""})`
-		: united
+	return Arr.isReadonlyArrayNonEmpty(binding) ? clockedOf(united, binding) : united
 }
 
 /**
@@ -1449,12 +1465,15 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	const denPrograms: Array<readonly [string, string]> = [
 		[
 			n.program("Now"),
-			`g.clocked(g.query(${n.graph}).rule((r) => r.find({ now: r.param("${denClock}", DenInstant) })), { ${denClock}: "millis" }, { ${denClock}: denInstantKey })`
+			clockedOf(
+				`g.query(${n.graph}).rule((r) => r.find({ now: r.param("${denClock}", DenInstant) }))`,
+				[denEntry(denClock)]
+			)
 		],
 		[
 			n.program("Reading"),
-			`g.clocked(
-	g.query(${n.den}).reads({
+			clockedOf(
+				`g.query(${n.den}).reads({
 		now: g.query(${n.graph}).rule((r) => r.find({ now: r.param("${denClock}", DenInstant) })),
 		serving: g.query(${n.den}).rule((r) => {
 			const { environment, at, deployment } = g.v(${r("Served")}, "served")
@@ -1463,16 +1482,15 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 				.match(${r("Served")}, { environment, at, deployment })
 				.find({ deployment, at })
 		})
-	}),
-	{ "now.${denClock}": "millis" },
-	{ "now.${denClock}": denInstantKey }
-)`
+	})`,
+				[denEntry(`now.${denClock}`)]
+			)
 		],
 		[n.program("Claim"), claimOf(n.graph, r)],
 		[
 			n.program("Retry"),
-			`g.clocked(
-	g.ChangeSet.empty(${n.graph})
+			clockedOf(
+				`g.ChangeSet.empty(${n.graph})
 		.insert(${r("Ended")}, [])
 		.insert(
 			${r("Retry")},
@@ -1485,10 +1503,9 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 					root: r.param("root", ${r("Retry")}.fields.root)
 				})
 			)
-		),
-	{ ${denClock}: "millis" },
-	{ ${denClock}: denInstantKey }
-)`
+		)`,
+				[denEntry(denClock)]
+			)
 		],
 		[
 			n.program("Fence"),
@@ -1508,9 +1525,12 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 		],
 		[
 			n.program("Admit"),
-			`g.clocked(g.ChangeSet.empty(${n.graph})${members(
-				Arr.filter(admittingOf(l), (rel) => rel !== r("Step"))
-			)}${spawnedStepsOf(n.graph, r("Step"), timedKinds(l))}, { ${denClock}: "millis" }, { ${denClock}: denInstantKey })`
+			clockedOf(
+				`g.ChangeSet.empty(${n.graph})${members(
+					Arr.filter(admittingOf(l), (rel) => rel !== r("Step"))
+				)}${spawnedStepsOf(n.graph, r("Step"), timedKinds(l))}`,
+				[denEntry(denClock)]
+			)
 		],
 		[n.program("Skip"), `g.ChangeSet.empty(${n.graph}).insert(${r("Skipped")}, [])`],
 		[n.program("SkippedOf"), ownedBy(l, n.graph, r("Skipped"), "scope")],
@@ -1657,10 +1677,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 		)
 		if (Option.isSome(j.root) && !isApp(j)) {
 			const request = requestOfRoot(l, j, requestOver(j))
-			denPrograms.push([
-				n.program(`Request${j.name}`),
-				`g.clocked(${request}, { ${denClock}: "millis" }, { ${denClock}: denInstantKey })`
-			])
+			denPrograms.push([n.program(`Request${j.name}`), clockedOf(request, [denEntry(denClock)])])
 		}
 		Arr.forEach(j.finish.reads, (read) => {
 			/**
@@ -1782,17 +1799,23 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	coordinatorPrograms.push(
 		[
 			n.program("PromoteFirst"),
-			`g.clocked(g.ChangeSet.empty(${n.coordination}).insert(${r("Served")}, g.query(${n.coordination}).rule((r) => r.where(r.not(${r("Served")}, { environment: r.param("environment", ${r("Served")}.fields.environment) })).find({ environment: r.param("environment", ${r("Served")}.fields.environment), at: r.param("${denClock}", ${r("Served")}.fields.at), deployment: r.param("deployment", ${r("Served")}.fields.deployment) }))), { ${denClock}: "millis" }, { ${denClock}: denInstantKey })`
+			clockedOf(
+				`g.ChangeSet.empty(${n.coordination}).insert(${r("Served")}, g.query(${n.coordination}).rule((r) => r.where(r.not(${r("Served")}, { environment: r.param("environment", ${r("Served")}.fields.environment) })).find({ environment: r.param("environment", ${r("Served")}.fields.environment), at: r.param("${denClock}", ${r("Served")}.fields.at), deployment: r.param("deployment", ${r("Served")}.fields.deployment) })))`,
+				[denEntry(denClock)]
+			)
 		],
 		[
 			n.program("PromoteAfter"),
-			`g.clocked(g.ChangeSet.empty(${n.coordination}).insert(${r("Served")}, g.query(${n.coordination}).rule((r) => {
+			clockedOf(
+				`g.ChangeSet.empty(${n.coordination}).insert(${r("Served")}, g.query(${n.coordination}).rule((r) => {
 	const { environment, at: latest } = g.v(${r("Served")}, "served")
 	return r
 		.match(${latestServed[0]}.bind({ environment: r.param("environment", ${r("Served")}.fields.environment) }), { environment, at: latest })
 		.where(r.eq(latest, r.param("after", ${r("Served")}.fields.at)))
 		.find({ environment, at: r.param("${denClock}", ${r("Served")}.fields.at), deployment: r.param("deployment", ${r("Served")}.fields.deployment) })
-})), { ${denClock}: "millis" }, { ${denClock}: denInstantKey })`
+}))`,
+				[denEntry(denClock)]
+			)
 		],
 		[n.program("Pause"), insertInto(r("Paused"))],
 		[n.program("Resume"), insertInto(r("Resumed"))],
@@ -1803,7 +1826,10 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	const commitPrograms: Array<readonly [string, string]> = [
 		[
 			n.program("Authenticated"),
-			`g.clocked(g.query(${n.graph}).rule((r) => r.find({ now: r.param("${denClock}", DenInstant) })), { ${denClock}: "millis" }, { ${denClock}: denInstantKey })`
+			clockedOf(
+				`g.query(${n.graph}).rule((r) => r.find({ now: r.param("${denClock}", DenInstant) }))`,
+				[denEntry(denClock)]
+			)
 		]
 	]
 	/**

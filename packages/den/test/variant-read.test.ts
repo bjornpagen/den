@@ -60,7 +60,7 @@ const holderOf: { readonly [P in Place]: string } = {
 }
 
 /** A learner or an item path: a short word, so a key holds it. */
-const Word = g.str.bytes(64, g.str.regex("^[a-z]+$"))
+const Word = g.str.and(g.str.bytes(64), g.str.regex("^[a-z]+$"))
 
 /** qti-pie's base types, the tag of a value cell. */
 const BaseType = g.closed.unordered("BaseType", ["integer", "pair", "string"])

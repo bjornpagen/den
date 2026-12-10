@@ -39,13 +39,11 @@ const composerPrograms = (composer: typeof Composer) =>
 	g.workload(composer, {
 		wantRun: g.clocked(
 			g.ChangeSet.sequence(g.ChangeSet.empty(composer).insert(Want, []), fanRequests.Wanted),
-			{ [denClock]: "millis" },
-			{ [denClock]: denInstantKey }
+			{ [denClock]: { unit: "millis", keys: [denInstantKey] } }
 		),
 		order: g.clocked(
 			g.ChangeSet.union(g.ChangeSet.empty(composer).insert(Order, []), chainRequests.Ordered),
-			{ [denClock]: "millis" },
-			{ [denClock]: denInstantKey }
+			{ [denClock]: { unit: "millis", keys: [denInstantKey] } }
 		)
 	})
 

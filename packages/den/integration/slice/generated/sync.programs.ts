@@ -166,8 +166,7 @@ const syncLatestServed = g.query(syncCoordination).rule((r) => {
 export const syncDenPrograms = Object.freeze({
 	syncNow: g.clocked(
 		g.query(syncGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	syncReading: g.clocked(
 		g.query(SyncDen).reads({
@@ -185,8 +184,7 @@ export const syncDenPrograms = Object.freeze({
 					.find({ deployment, at })
 			})
 		}),
-		{ "now.denNow": "millis" },
-		{ "now.denNow": denInstantKey }
+		{ "now.denNow": { unit: "millis", keys: [denInstantKey] } }
 	),
 	syncClaim: g.clocked(
 		g.ChangeSet.empty(syncGraph)
@@ -212,8 +210,7 @@ export const syncDenPrograms = Object.freeze({
 						.find({ step, root, attempt })
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	syncRetry: g.clocked(
 		g.ChangeSet.empty(syncGraph)
@@ -237,8 +234,7 @@ export const syncDenPrograms = Object.freeze({
 					})
 				)
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	syncFence: g.ChangeSet.empty(syncGraph).insert(SyncEnded, []).insert(SyncFenced, []),
 	syncRefuse: g.ChangeSet.empty(syncGraph)
@@ -282,8 +278,7 @@ export const syncDenPrograms = Object.freeze({
 					})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	syncSkip: g.ChangeSet.empty(syncGraph).insert(SyncSkipped, []),
 	syncSkippedOf: g.query(syncGraph).rule((r) => {
@@ -627,8 +622,7 @@ export const syncDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	syncReadSyncGoldInput: g.query(syncGraph).rule((r) => {
 		const { root, scope, build } = g.v(SyncGoldInput, "syncGoldInput")
@@ -740,8 +734,7 @@ export const syncDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	)
 })
 
@@ -799,8 +792,7 @@ export const syncCoordinatorPrograms = Object.freeze({
 					})
 			)
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	syncPromoteAfter: g.clocked(
 		g.ChangeSet.empty(syncCoordination).insert(
@@ -822,8 +814,7 @@ export const syncCoordinatorPrograms = Object.freeze({
 					})
 			})
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	syncPause: g.ChangeSet.empty(syncCoordination).insert(SyncPaused, []),
 	syncResume: g.ChangeSet.empty(syncCoordination).insert(SyncResumed, []),
@@ -916,8 +907,7 @@ export const syncRetirerWorkload = g.workload(SyncRetirer, syncRetirerPrograms)
 export const syncCommitPrograms = Object.freeze({
 	syncAuthenticated: g.clocked(
 		g.query(syncGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	syncCommitCopy: g.ChangeSet.union(
 		g.ChangeSet.empty(syncGraph)
@@ -936,8 +926,7 @@ export const syncCommitPrograms = Object.freeze({
 				.insert(SyncBuildOutput, []),
 			declaredFlow.kinds[2].writes.changes(Loader)
 		),
-		{ builtAt: "millis" },
-		{ ...declaredFlow.kinds[2].writes.keys[0] }
+		{ ...declaredFlow.kinds[2].writes.clock }
 	),
 	syncCommitSyncRunFinish: g.ChangeSet.empty(syncGraph)
 		.insert(SyncResult, [])

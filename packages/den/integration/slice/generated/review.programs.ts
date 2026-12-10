@@ -170,8 +170,7 @@ const reviewLatestServed = g.query(reviewCoordination).rule((r) => {
 export const reviewDenPrograms = Object.freeze({
 	reviewNow: g.clocked(
 		g.query(reviewGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewReading: g.clocked(
 		g.query(ReviewDen).reads({
@@ -189,8 +188,7 @@ export const reviewDenPrograms = Object.freeze({
 					.find({ deployment, at })
 			})
 		}),
-		{ "now.denNow": "millis" },
-		{ "now.denNow": denInstantKey }
+		{ "now.denNow": { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewClaim: g.clocked(
 		g.ChangeSet.empty(reviewGraph)
@@ -216,8 +214,7 @@ export const reviewDenPrograms = Object.freeze({
 						.find({ step, root, attempt })
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewRetry: g.clocked(
 		g.ChangeSet.empty(reviewGraph)
@@ -241,8 +238,7 @@ export const reviewDenPrograms = Object.freeze({
 					})
 				)
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewFence: g.ChangeSet.empty(reviewGraph).insert(ReviewEnded, []).insert(ReviewFenced, []),
 	reviewHolds: g.query(ReviewDen).rule((r) => {
@@ -300,8 +296,7 @@ export const reviewDenPrograms = Object.freeze({
 					})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewSkip: g.ChangeSet.empty(reviewGraph).insert(ReviewSkipped, []),
 	reviewSkippedOf: g.query(reviewGraph).rule((r) => {
@@ -744,8 +739,7 @@ export const reviewDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewOutputsReviewRunQuestions: g.query(reviewGraph).rule((r) => {
 		const { root, scope, parent } = g.v(ReviewWithin, "within")
@@ -845,8 +839,7 @@ export const reviewCoordinatorPrograms = Object.freeze({
 					})
 			)
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewPromoteAfter: g.clocked(
 		g.ChangeSet.empty(reviewCoordination).insert(
@@ -868,8 +861,7 @@ export const reviewCoordinatorPrograms = Object.freeze({
 					})
 			})
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewPause: g.ChangeSet.empty(reviewCoordination).insert(ReviewPaused, []),
 	reviewResume: g.ChangeSet.empty(reviewCoordination).insert(ReviewResumed, []),
@@ -977,8 +969,7 @@ export const reviewRetirerWorkload = g.workload(ReviewRetirer, reviewRetirerProg
 export const reviewCommitPrograms = Object.freeze({
 	reviewAuthenticated: g.clocked(
 		g.query(reviewGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewCommitAnalyze: g.ChangeSet.empty(reviewGraph)
 		.insert(ReviewResult, [])
@@ -1027,8 +1018,7 @@ export const reviewCommitPrograms = Object.freeze({
 					})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewCommitSave: g.ChangeSet.union(
 		g.ChangeSet.empty(reviewGraph)
@@ -1080,8 +1070,7 @@ export const reviewCommitPrograms = Object.freeze({
 					})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewCommitReviewRunFinish: g.ChangeSet.union(
 		g.ChangeSet.empty(reviewGraph)

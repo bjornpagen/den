@@ -358,33 +358,41 @@ export const denClock = "denNow"
  */
 export type DenCommitParam = "steps" | "root" | typeof denClock
 
-/** A ChangeSet's parameters bound to the database's clock, each by the unit of its reading. */
+/**
+ * What a clock binding binds one parameter to, as grizzle's clocked(program, binding) takes it: the unit of the
+ * reading, for an int8 or natural parameter; for a consumer's domain over either, the unit beside every key of the
+ * domain's chain, `{ unit, keys }`.
+ */
+export type ClockEntry =
+	| g.ClockUnit
+	| { readonly unit: g.ClockUnit; readonly keys: readonly [symbol, ...Array<symbol>] }
+
+/** A ChangeSet's parameters bound to the database's clock, each to its entry (ClockEntry). */
 export interface ClockBinding {
-	readonly [param: string]: g.ClockUnit
+	readonly [param: string]: ClockEntry
 }
 
 /**
- * What grizzle's clocked(program, binding, keys) takes after its binding for the ChangeSet C bound to the clock by B:
- * the keys of the consumers' contracts B binds, by parameter, none where it binds no contract's parameter. Read off
- * clocked's own signature, so a binding is keyed exactly as clocked keys it.
+ * What a step's commit admits as the binding B of the ChangeSet C: an empty binding, a commit its call does not clock;
+ * otherwise what grizzle's clocked(program, binding) admits, B itself, or the refusal its types name where an entry does
+ * not fit its parameter. Read off clocked's own signature, so a binding is checked exactly as clocked checks it.
  */
-export type ClockKeys<C extends g.AnyChangeSet, B extends ClockBinding> =
-	Parameters<typeof g.clocked<C, B>> extends readonly [unknown, unknown, ...infer K] ? K : never
+type ClockFits<C extends g.AnyChangeSet, B extends ClockBinding> = [keyof B] extends [never]
+	? unknown
+	: Parameters<typeof g.clocked<C, B>>[1]
 
 /**
  * What a step or a finish commits into the app's relations beside its result: a ChangeSet `changes` makes of the flow's
  * app role, which den's commit unions with its own facts, so both commit in one call, in one transaction, and a
  * refusal of either refuses both (the essay grader's evaluation, recorded through the app's own ChangeSet with the
- * draw's result). `clock` binds the ChangeSet's instants to the database's clock, each in its unit, and `keys` holds the
- * key of each consumer's contract it binds, as the app's own workload would serve it `clocked(program, binding,
- * keys)`; a body supplies every other parameter and the facts of its array members, the ChangeSet's served input. A
- * plain insert is the ChangeSet of that one member.
+ * draw's result). `clock` binds the ChangeSet's instants to the database's clock, each to its entry, as the app's own
+ * workload would serve it `clocked(program, clock)`; a body supplies every other parameter and the facts of its array
+ * members, the ChangeSet's served input. A plain insert is the ChangeSet of that one member.
  */
-export interface Through<W, C, B, K> {
+export interface Through<W, C, B> {
 	readonly kind: "through"
 	readonly changes: (role: W) => C
 	readonly clock: B
-	readonly keys: K
 }
 
 /** A step that commits nothing into the app's relations beside its result. */
@@ -399,7 +407,6 @@ export type AnyCommit =
 			readonly kind: "through"
 			readonly changes: (role: never) => unknown
 			readonly clock: ClockBinding
-			readonly keys: readonly [] | readonly [keys: { readonly [param: string]: symbol }]
 	  }
 
 /**
@@ -415,14 +422,13 @@ type FreeOfDen<C> = [Extract<keyof g.ParamsOf<C>, DenCommitParam>] extends [neve
 		}
 
 /**
- * A step's commit through `changes`, a ChangeSet over the flow's app role, its instants bound by `clock`, under `keys`,
- * the keys of the consumers' contracts it binds, as clocked takes them (ClockKeys).
+ * A step's commit through `changes`, a ChangeSet over the flow's app role, its instants bound by `clock`, each to its
+ * entry, as clocked takes them (ClockFits).
  */
 export const through = <W, const C extends g.AnyChangeSet, const B extends ClockBinding>(
 	changes: (role: W) => C & FreeOfDen<C>,
-	clock: B,
-	...keys: ClockKeys<C, B>
-): Through<W, C, B, ClockKeys<C, B>> => ({ kind: "through", changes, clock, keys })
+	clock: B & ClockFits<C, B>
+): Through<W, C, B> => ({ kind: "through", changes, clock })
 
 /** A step that commits nothing beside its result. */
 export const writesNothing: CommitsNothing = { kind: "nothing" }

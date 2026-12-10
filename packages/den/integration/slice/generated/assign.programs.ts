@@ -185,8 +185,7 @@ const assignLatestServed = g.query(assignCoordination).rule((r) => {
 export const assignDenPrograms = Object.freeze({
 	assignNow: g.clocked(
 		g.query(assignGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	assignReading: g.clocked(
 		g.query(AssignDen).reads({
@@ -204,8 +203,7 @@ export const assignDenPrograms = Object.freeze({
 					.find({ deployment, at })
 			})
 		}),
-		{ "now.denNow": "millis" },
-		{ "now.denNow": denInstantKey }
+		{ "now.denNow": { unit: "millis", keys: [denInstantKey] } }
 	),
 	assignClaim: g.clocked(
 		g.ChangeSet.empty(assignGraph)
@@ -231,8 +229,7 @@ export const assignDenPrograms = Object.freeze({
 						.find({ step, root, attempt })
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	assignRetry: g.clocked(
 		g.ChangeSet.empty(assignGraph)
@@ -256,8 +253,7 @@ export const assignDenPrograms = Object.freeze({
 					})
 				)
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	assignFence: g.ChangeSet.empty(assignGraph).insert(AssignEnded, []).insert(AssignFenced, []),
 	assignRefuse: g.ChangeSet.empty(assignGraph)
@@ -308,8 +304,7 @@ export const assignDenPrograms = Object.freeze({
 					})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	assignSkip: g.ChangeSet.empty(assignGraph).insert(AssignSkipped, []),
 	assignSkippedOf: g.query(assignGraph).rule((r) => {
@@ -777,8 +772,7 @@ export const assignDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	assignOutputsAssignmentDecide: g.query(assignGraph).rule((r) => {
 		const { root, step, scope } = g.v(AssignStep, "step")
@@ -907,8 +901,7 @@ export const assignCoordinatorPrograms = Object.freeze({
 					})
 			)
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	assignPromoteAfter: g.clocked(
 		g.ChangeSet.empty(assignCoordination).insert(
@@ -930,8 +923,7 @@ export const assignCoordinatorPrograms = Object.freeze({
 					})
 			})
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	assignPause: g.ChangeSet.empty(assignCoordination).insert(AssignPaused, []),
 	assignResume: g.ChangeSet.empty(assignCoordination).insert(AssignResumed, []),
@@ -1052,8 +1044,7 @@ export const assignRetirerWorkload = g.workload(AssignRetirer, assignRetirerProg
 export const assignCommitPrograms = Object.freeze({
 	assignAuthenticated: g.clocked(
 		g.query(assignGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	assignCommitEmbed: g.clocked(
 		g.ChangeSet.empty(assignGraph)
@@ -1098,8 +1089,7 @@ export const assignCommitPrograms = Object.freeze({
 					})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	assignCommitDecide: g.ChangeSet.union(
 		g.ChangeSet.empty(assignGraph)

@@ -176,8 +176,7 @@ const chainLatestServed = g.query(chainCoordination).rule((r) => {
 export const chainDenPrograms = Object.freeze({
 	chainNow: g.clocked(
 		g.query(chainGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	chainReading: g.clocked(
 		g.query(ChainDen).reads({
@@ -195,8 +194,7 @@ export const chainDenPrograms = Object.freeze({
 					.find({ deployment, at })
 			})
 		}),
-		{ "now.denNow": "millis" },
-		{ "now.denNow": denInstantKey }
+		{ "now.denNow": { unit: "millis", keys: [denInstantKey] } }
 	),
 	chainClaim: g.clocked(
 		g.ChangeSet.empty(chainGraph)
@@ -222,8 +220,7 @@ export const chainDenPrograms = Object.freeze({
 						.find({ step, root, attempt })
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	chainRetry: g.clocked(
 		g.ChangeSet.empty(chainGraph)
@@ -247,8 +244,7 @@ export const chainDenPrograms = Object.freeze({
 					})
 				)
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	chainFence: g.ChangeSet.empty(chainGraph).insert(ChainEnded, []).insert(ChainFenced, []),
 	chainRefuse: g.ChangeSet.empty(chainGraph)
@@ -293,8 +289,7 @@ export const chainDenPrograms = Object.freeze({
 					})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	chainSkip: g.ChangeSet.empty(chainGraph).insert(ChainSkipped, []),
 	chainSkippedOf: g.query(chainGraph).rule((r) => {
@@ -591,8 +586,7 @@ export const chainDenPrograms = Object.freeze({
 						})
 				})
 			),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	chainOutputsChainRunPage: g.query(chainGraph).rule((r) => {
 		const { root, step, scope } = g.v(ChainStep, "step")
@@ -788,8 +782,7 @@ export const chainCoordinatorPrograms = Object.freeze({
 					})
 			)
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	chainPromoteAfter: g.clocked(
 		g.ChangeSet.empty(chainCoordination).insert(
@@ -811,8 +804,7 @@ export const chainCoordinatorPrograms = Object.freeze({
 					})
 			})
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	chainPause: g.ChangeSet.empty(chainCoordination).insert(ChainPaused, []),
 	chainResume: g.ChangeSet.empty(chainCoordination).insert(ChainResumed, []),
@@ -915,8 +907,7 @@ export const chainRetirerWorkload = g.workload(ChainRetirer, chainRetirerProgram
 export const chainCommitPrograms = Object.freeze({
 	chainAuthenticated: g.clocked(
 		g.query(chainGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	chainCommitPage: g.clocked(
 		g.ChangeSet.union(
@@ -966,8 +957,7 @@ export const chainCommitPrograms = Object.freeze({
 				),
 			declaredFlow.kinds[0].writes.changes(Loader)
 		),
-		{ denNow: "millis" },
-		{ denNow: denInstantKey }
+		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	chainReadPage: g.query(Loader).reads(declaredFlow.kinds[0].reads.named),
 	chainCommitChainRunFinish: g.ChangeSet.union(

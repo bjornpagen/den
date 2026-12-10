@@ -255,16 +255,11 @@ export const valueRelations = (value: ValueIR): ReadonlyArray<string> => [
 
 /**
  * What a step's or a finish's commit holds beside den's facts: nothing, or the app's ChangeSet over the flow's app role,
- * with each of its parameters its clock binds and the unit of the reading.
+ * with the parameters its clock binds, each to the entry its declaration states (algebra/kinds.ts ClockBinding).
  */
 export type CommitIR =
 	| { readonly kind: "nothing" }
-	| {
-			readonly kind: "through"
-			readonly clock: ReadonlyArray<readonly [string, g.ClockUnit]>
-			/** The parameters of its clock whose consumers' contracts its declaration keys (algebra/kinds.ts ClockKeys). */
-			readonly keyed: ReadonlyArray<string>
-	  }
+	| { readonly kind: "through"; readonly clocked: ReadonlyArray<string> }
 
 /**
  * An edge, lowered: the relation of its facts, the node it leaves (a step kind, or a child scope kind whose finish's
@@ -493,8 +488,7 @@ const writesOf = (commit: AnyCommit): CommitIR => {
 		case "through":
 			return {
 				kind: "through",
-				clock: Record.toEntries(commit.clock),
-				keyed: Arr.flatMap(commit.keys, (keys) => Record.keys(keys))
+				clocked: Arr.map(Record.toEntries(commit.clock), ([param]) => param)
 			}
 	}
 }
