@@ -640,27 +640,27 @@ export const reviewSeatLevel = {
 } as const
 
 /** The den relations the flow's app role `loader` inserts into: each step's commit's, and each app root's request's. */
-export const reviewWriter = [
-	"ReviewResult",
-	"ReviewDone",
-	"ReviewHeld",
-	"ReviewAnalyzeOutput",
-	"ReviewGatherOutput",
-	"ReviewSaveOutput",
-	"ReviewQuestionsFinishOutput",
-	"ReviewReviewRunFinishOutput",
-	"ReviewStep",
-	"ReviewScope",
-	"ReviewWithin",
-	"ReviewAdmitted",
-	"ReviewFinish",
-	"ReviewStartStep",
-	"ReviewStartScope",
-	"ReviewAnalyzeInput",
-	"ReviewGatherInput",
-	"ReviewGatherInputSizes",
-	"ReviewSaveInput",
-	"ReviewQuestionsInput",
-	"ReviewSplit",
-	"ReviewSaved"
-] as const
+export const reviewWriter = {
+	ReviewResult: "insert",
+	ReviewDone: "insert",
+	ReviewHeld: "insert",
+	ReviewAnalyzeOutput: "insert",
+	ReviewGatherOutput: "insert",
+	ReviewSaveOutput: "insert",
+	ReviewQuestionsFinishOutput: "insert",
+	ReviewReviewRunFinishOutput: "insert",
+	ReviewStep: "insert",
+	ReviewScope: "insert",
+	ReviewWithin: "insert",
+	ReviewAdmitted: "insert",
+	ReviewFinish: "insert",
+	ReviewStartStep: "insert",
+	ReviewStartScope: "insert",
+	ReviewAnalyzeInput: "insert",
+	ReviewGatherInput: "insert",
+	ReviewGatherInputSizes: "insert",
+	ReviewSaveInput: "insert",
+	ReviewQuestionsInput: "insert",
+	ReviewSplit: "insert",
+	ReviewSaved: "insert"
+} as const

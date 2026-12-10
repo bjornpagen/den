@@ -55,36 +55,38 @@ export const RetryDen = g.role(
 	"retry_den",
 	{ ...retryGraph.relations, RetryPaused, RetryResumed, RetryServed },
 	{
-		insert: [
-			"RetryScope",
-			"RetryRoot",
-			"RetryRequestedWith",
-			"RetryAdmitted",
-			"RetrySkipped",
-			"RetryStep",
-			"RetryStartStep",
-			"RetryFinish",
-			"RetryClaim",
-			"RetryEnded",
-			"RetryRetry",
-			"RetryFenced",
-			"RetryResult",
-			"RetryDone",
-			"RetryFailed",
-			"RetryHeld",
-			"RetryRefusal",
-			"RetryExhausted",
-			"RetrySteadfastInput",
-			"RetryBrittleInput",
-			"RetryPoliteInput",
-			"RetryPatientInput",
-			"RetryLaddersInput",
-			"RetryThrottledInput",
-			"RetryUnhurriedInput",
-			"RetryLaddersFinishOutput",
-			"RetryThrottledFinishOutput",
-			"RetryUnhurriedFinishOutput"
-		]
+		writes: {
+			RetryScope: "insert",
+			RetryRoot: "insert",
+			RetryRequestedWith: "insert",
+			RetryAdmitted: "insert",
+			RetrySkipped: "insert",
+			RetryStep: "insert",
+			RetryStartStep: "insert",
+			RetryFinish: "insert",
+			RetryClaim: "insert",
+			RetryEnded: "insert",
+			RetryRetry: "insert",
+			RetryFenced: "insert",
+			RetryResult: "insert",
+			RetryDone: "insert",
+			RetryFailed: "insert",
+			RetryHeld: "insert",
+			RetryRefusal: "insert",
+			RetryExhausted: "insert",
+			RetrySteadfastInput: "insert",
+			RetryBrittleInput: "insert",
+			RetryPoliteInput: "insert",
+			RetryPatientInput: "insert",
+			RetryLaddersInput: "insert",
+			RetryThrottledInput: "insert",
+			RetryUnhurriedInput: "insert",
+			RetryLaddersFinishOutput: "insert",
+			RetryThrottledFinishOutput: "insert",
+			RetryUnhurriedFinishOutput: "insert"
+		},
+		contexts: [],
+		scope: {}
 	}
 )
 
@@ -102,7 +104,11 @@ export const RetryCoordinator = g.role(
 		RetryResumed,
 		RetryServed
 	},
-	{ insert: ["RetryPaused", "RetryResumed", "RetryServed"] }
+	{
+		writes: { RetryPaused: "insert", RetryResumed: "insert", RetryServed: "insert" },
+		contexts: [],
+		scope: {}
+	}
 )
 
 const retryPendingRead = g.query(RetryDen).rule((r) => {
@@ -978,38 +984,40 @@ export const RetryRetirer = g.role(
 	"retry_retirer",
 	{ ...retryGraph.relations },
 	{
-		write: [
-			"RetryScope",
-			"RetryAdmitted",
-			"RetrySkipped",
-			"RetryStep",
-			"RetryStartStep",
-			"RetryFinish",
-			"RetryClaim",
-			"RetryEnded",
-			"RetryRetry",
-			"RetryFenced",
-			"RetryResult",
-			"RetryDone",
-			"RetryFailed",
-			"RetryHeld",
-			"RetryRefusal",
-			"RetryExhausted",
-			"RetrySteadfastInput",
-			"RetryBrittleInput",
-			"RetryPoliteInput",
-			"RetryPatientInput",
-			"RetryLaddersInput",
-			"RetryThrottledInput",
-			"RetryUnhurriedInput",
-			"RetrySteadfastOutput",
-			"RetryBrittleOutput",
-			"RetryPoliteOutput",
-			"RetryPatientOutput",
-			"RetryLaddersFinishOutput",
-			"RetryThrottledFinishOutput",
-			"RetryUnhurriedFinishOutput"
-		]
+		writes: {
+			RetryScope: "write",
+			RetryAdmitted: "write",
+			RetrySkipped: "write",
+			RetryStep: "write",
+			RetryStartStep: "write",
+			RetryFinish: "write",
+			RetryClaim: "write",
+			RetryEnded: "write",
+			RetryRetry: "write",
+			RetryFenced: "write",
+			RetryResult: "write",
+			RetryDone: "write",
+			RetryFailed: "write",
+			RetryHeld: "write",
+			RetryRefusal: "write",
+			RetryExhausted: "write",
+			RetrySteadfastInput: "write",
+			RetryBrittleInput: "write",
+			RetryPoliteInput: "write",
+			RetryPatientInput: "write",
+			RetryLaddersInput: "write",
+			RetryThrottledInput: "write",
+			RetryUnhurriedInput: "write",
+			RetrySteadfastOutput: "write",
+			RetryBrittleOutput: "write",
+			RetryPoliteOutput: "write",
+			RetryPatientOutput: "write",
+			RetryLaddersFinishOutput: "write",
+			RetryThrottledFinishOutput: "write",
+			RetryUnhurriedFinishOutput: "write"
+		},
+		contexts: [],
+		scope: {}
 	}
 )
 

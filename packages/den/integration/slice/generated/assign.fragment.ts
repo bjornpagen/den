@@ -872,33 +872,39 @@ export const assignCoordination = g.fragment(
 )
 
 /** The den relations the flow's app role `loader` inserts into: each step's commit's, and each app root's request's. */
-export const assignWriter = [
-	"AssignResult",
-	"AssignDone",
-	"AssignHeld",
-	"AssignEmbedOutput",
-	"AssignDecideOutput",
-	"AssignDecideOutputWeighed",
-	"AssignDecideOutputStageServe",
-	"AssignDecideOutputStageRest",
-	"AssignAssignmentFinishOutput",
-	"AssignDecideReadNearest",
-	"AssignDecideReadSeen",
-	"AssignStep",
-	"AssignScope",
-	"AssignAdmitted",
-	"AssignFinish",
-	"AssignStartStep",
-	"AssignEmbedInput",
-	"AssignEmbedInputNear",
-	"AssignEmbedInputExclude",
-	"AssignEmbedInputModeNearest",
-	"AssignEmbedInputModeWithin",
-	"AssignDecideInput",
-	"AssignDecideInputExclude",
-	"AssignDecideInputModeNearest",
-	"AssignDecideInputModeWithin",
-	"AssignAsked",
-	...Arr.map(AssignDecideReadNearestRecords.relations, (rel) => rel.name),
-	...Arr.map(AssignDecideReadSeenRecords.relations, (rel) => rel.name)
-] as const
+export const assignWriter = {
+	AssignResult: "insert",
+	AssignDone: "insert",
+	AssignHeld: "insert",
+	AssignEmbedOutput: "insert",
+	AssignDecideOutput: "insert",
+	AssignDecideOutputWeighed: "insert",
+	AssignDecideOutputStageServe: "insert",
+	AssignDecideOutputStageRest: "insert",
+	AssignAssignmentFinishOutput: "insert",
+	AssignDecideReadNearest: "insert",
+	AssignDecideReadSeen: "insert",
+	AssignStep: "insert",
+	AssignScope: "insert",
+	AssignAdmitted: "insert",
+	AssignFinish: "insert",
+	AssignStartStep: "insert",
+	AssignEmbedInput: "insert",
+	AssignEmbedInputNear: "insert",
+	AssignEmbedInputExclude: "insert",
+	AssignEmbedInputModeNearest: "insert",
+	AssignEmbedInputModeWithin: "insert",
+	AssignDecideInput: "insert",
+	AssignDecideInputExclude: "insert",
+	AssignDecideInputModeNearest: "insert",
+	AssignDecideInputModeWithin: "insert",
+	AssignAsked: "insert",
+	...g.writesUnder(
+		"insert",
+		Arr.map(AssignDecideReadNearestRecords.relations, (rel) => rel.name)
+	),
+	...g.writesUnder(
+		"insert",
+		Arr.map(AssignDecideReadSeenRecords.relations, (rel) => rel.name)
+	)
+} as const

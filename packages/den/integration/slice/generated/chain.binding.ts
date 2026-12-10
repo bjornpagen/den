@@ -348,11 +348,11 @@ export const chainLedger = (h: ChainHandles) => {
 		})
 	const pauseChains: PauseChains<(typeof ChainPausable)["handles"][number]> = {
 		taken: refusedOf<Laws>(["ChainPaused"]),
-		turns: h.coordinator.chainPauseTurns.once({ params: {}, facts: {} }).pipe(
+		turns: h.coordinator.chainPauseTurns.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: h.coordinator.chainPausedAll.once({ params: {}, facts: {} }).pipe(
+		live: h.coordinator.chainPausedAll.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
@@ -1000,7 +1000,7 @@ export const chainLedger = (h: ChainHandles) => {
 			"ChainClaimAfterEnd"
 		]),
 		seatTaken: () => false,
-		now: h.den.chainNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
+		now: h.den.chainNow.once().pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.chainReading
 				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
@@ -1039,9 +1039,7 @@ export const chainLedger = (h: ChainHandles) => {
 				}),
 				Effect.asVoid
 			),
-		authenticated: h.commits.chainAuthenticated
-			.once({ params: {}, facts: {} })
-			.pipe(settled, Effect.asVoid),
+		authenticated: h.commits.chainAuthenticated.once().pipe(settled, Effect.asVoid),
 		holds: Effect.succeed([]),
 		stepOf: (at) =>
 			h.den.chainStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
@@ -1194,12 +1192,12 @@ export const chainLedger = (h: ChainHandles) => {
 				})
 			),
 		queueHead: () => Effect.succeedNone,
-		finishedRoots: h.den.chainFinishedRoots.once({ params: {}, facts: {} }).pipe(
+		finishedRoots: h.den.chainFinishedRoots.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.chainRetire.once({ params: { root }, facts: {} })),
-		snapshot: h.den.chainSnapshot.once({ params: {}, facts: {} }).pipe(
+		snapshot: h.den.chainSnapshot.once().pipe(
 			settled,
 			Effect.flatMap((rows) =>
 				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof chain>> => {
@@ -1248,10 +1246,10 @@ export const chainLedger = (h: ChainHandles) => {
 		),
 		changes: Stream.mergeAll(
 			[
-				signals(h.den.chainPending.watch({ params: {}, facts: {} })),
-				signals(h.den.chainRequested.watch({ params: {}, facts: {} })),
-				signals(h.den.chainRunning.watch({ params: {}, facts: {} })),
-				signals(h.coordinator.chainPausedAll.watch({ params: {}, facts: {} }))
+				signals(h.den.chainPending.watch()),
+				signals(h.den.chainRequested.watch()),
+				signals(h.den.chainRunning.watch()),
+				signals(h.coordinator.chainPausedAll.watch())
 			],
 			{ concurrency: "unbounded" }
 		),

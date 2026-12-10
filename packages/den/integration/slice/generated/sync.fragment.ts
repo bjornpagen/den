@@ -460,12 +460,12 @@ export const syncCoordination = g.fragment(
 )
 
 /** The den relations the flow's app role `loader` inserts into: each step's commit's, and each app root's request's. */
-export const syncWriter = [
-	"SyncResult",
-	"SyncDone",
-	"SyncHeld",
-	"SyncCopyOutput",
-	"SyncBuildOutput",
-	"SyncSyncRunFinishOutput",
-	"SyncGoldFinishOutput"
-] as const
+export const syncWriter = {
+	SyncResult: "insert",
+	SyncDone: "insert",
+	SyncHeld: "insert",
+	SyncCopyOutput: "insert",
+	SyncBuildOutput: "insert",
+	SyncSyncRunFinishOutput: "insert",
+	SyncGoldFinishOutput: "insert"
+} as const

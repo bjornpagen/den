@@ -64,39 +64,50 @@ export const ChainDen = g.role(
 	"chain_den",
 	{ ...chainGraph.relations, ChainPaused, ChainResumed, ChainServed },
 	{
-		insert: [
-			"ChainScope",
-			"ChainRoot",
-			"ChainRequestedWith",
-			"ChainAdmitted",
-			"ChainSkipped",
-			"ChainStep",
-			"ChainStartStep",
-			"ChainFinish",
-			"ChainClaim",
-			"ChainEnded",
-			"ChainRetry",
-			"ChainFenced",
-			"ChainResult",
-			"ChainDone",
-			"ChainFailed",
-			"ChainHeld",
-			"ChainRefusal",
-			"ChainExhausted",
-			"ChainPageInput",
-			"ChainPageInputFromStart",
-			"ChainPageInputFromAfter",
-			"ChainChainRunInput",
-			"ChainOrderedInput",
-			"ChainChainRunFinishOutput",
-			"ChainOrderedFinishOutput",
-			"ChainPageReadWeights",
-			"ChainPageReadEarlier",
-			"ChainPageReadTree",
-			...Arr.map(ChainPageReadWeightsRecords.relations, (rel) => rel.name),
-			...Arr.map(ChainPageReadEarlierRecords.relations, (rel) => rel.name),
-			...Arr.map(ChainPageReadTreeRecords.relations, (rel) => rel.name)
-		]
+		writes: {
+			ChainScope: "insert",
+			ChainRoot: "insert",
+			ChainRequestedWith: "insert",
+			ChainAdmitted: "insert",
+			ChainSkipped: "insert",
+			ChainStep: "insert",
+			ChainStartStep: "insert",
+			ChainFinish: "insert",
+			ChainClaim: "insert",
+			ChainEnded: "insert",
+			ChainRetry: "insert",
+			ChainFenced: "insert",
+			ChainResult: "insert",
+			ChainDone: "insert",
+			ChainFailed: "insert",
+			ChainHeld: "insert",
+			ChainRefusal: "insert",
+			ChainExhausted: "insert",
+			ChainPageInput: "insert",
+			ChainPageInputFromStart: "insert",
+			ChainPageInputFromAfter: "insert",
+			ChainChainRunInput: "insert",
+			ChainOrderedInput: "insert",
+			ChainChainRunFinishOutput: "insert",
+			ChainOrderedFinishOutput: "insert",
+			ChainPageReadWeights: "insert",
+			ChainPageReadEarlier: "insert",
+			ChainPageReadTree: "insert",
+			...g.writesUnder(
+				"insert",
+				Arr.map(ChainPageReadWeightsRecords.relations, (rel) => rel.name)
+			),
+			...g.writesUnder(
+				"insert",
+				Arr.map(ChainPageReadEarlierRecords.relations, (rel) => rel.name)
+			),
+			...g.writesUnder(
+				"insert",
+				Arr.map(ChainPageReadTreeRecords.relations, (rel) => rel.name)
+			)
+		},
+		contexts: [],
+		scope: {}
 	}
 )
 
@@ -119,7 +130,11 @@ export const ChainCoordinator = g.role(
 		ChainResumed,
 		ChainServed
 	},
-	{ insert: ["ChainPaused", "ChainResumed", "ChainServed"] }
+	{
+		writes: { ChainPaused: "insert", ChainResumed: "insert", ChainServed: "insert" },
+		contexts: [],
+		scope: {}
+	}
 )
 
 const chainPendingRead = g.query(ChainDen).rule((r) => {
@@ -822,38 +837,40 @@ export const ChainRetirer = g.role(
 	"chain_retirer",
 	{ ...chainGraph.relations },
 	{
-		write: [
-			"ChainScope",
-			"ChainAdmitted",
-			"ChainSkipped",
-			"ChainStep",
-			"ChainStartStep",
-			"ChainFinish",
-			"ChainClaim",
-			"ChainEnded",
-			"ChainRetry",
-			"ChainFenced",
-			"ChainResult",
-			"ChainDone",
-			"ChainFailed",
-			"ChainHeld",
-			"ChainRefusal",
-			"ChainExhausted",
-			"ChainPageInput",
-			"ChainPageInputFromStart",
-			"ChainPageInputFromAfter",
-			"ChainChainRunInput",
-			"ChainOrderedInput",
-			"ChainPageOutput",
-			"ChainPageOutputNextLast",
-			"ChainPageOutputNextNext",
-			"ChainChainRunFinishOutput",
-			"ChainOrderedFinishOutput",
-			"ChainNext",
-			"ChainPageReadWeights",
-			"ChainPageReadEarlier",
-			"ChainPageReadTree"
-		]
+		writes: {
+			ChainScope: "write",
+			ChainAdmitted: "write",
+			ChainSkipped: "write",
+			ChainStep: "write",
+			ChainStartStep: "write",
+			ChainFinish: "write",
+			ChainClaim: "write",
+			ChainEnded: "write",
+			ChainRetry: "write",
+			ChainFenced: "write",
+			ChainResult: "write",
+			ChainDone: "write",
+			ChainFailed: "write",
+			ChainHeld: "write",
+			ChainRefusal: "write",
+			ChainExhausted: "write",
+			ChainPageInput: "write",
+			ChainPageInputFromStart: "write",
+			ChainPageInputFromAfter: "write",
+			ChainChainRunInput: "write",
+			ChainOrderedInput: "write",
+			ChainPageOutput: "write",
+			ChainPageOutputNextLast: "write",
+			ChainPageOutputNextNext: "write",
+			ChainChainRunFinishOutput: "write",
+			ChainOrderedFinishOutput: "write",
+			ChainNext: "write",
+			ChainPageReadWeights: "write",
+			ChainPageReadEarlier: "write",
+			ChainPageReadTree: "write"
+		},
+		contexts: [],
+		scope: {}
 	}
 )
 
@@ -1061,7 +1078,12 @@ export const chainRequests = Object.freeze({
 		)
 })
 
-/** What each of the flow's requests inserts, by its root: a role whose write composes a request inserts these beside its write's own, and none of den's step commits; a role composing several of the flow's requests names each relation in its insert list once. */
+/** What each of the flow's requests inserts, by its root: a role whose write composes a request inserts these beside its write's own, and none of den's step commits; its writes record, spread beside the role's own, names each relation once. */
 export const chainRequestWrites = Object.freeze({
-	Ordered: ["ChainScope", "ChainOrderedInput", "ChainRequestedWith", "ChainRoot"] as const
+	Ordered: {
+		ChainScope: "insert",
+		ChainOrderedInput: "insert",
+		ChainRequestedWith: "insert",
+		ChainRoot: "insert"
+	} as const
 })

@@ -180,7 +180,7 @@ export const Auditor = g.role(
 		Want,
 		Weight
 	},
-	{ insert: ["Audit"] }
+	{ writes: { Audit: "insert" }, contexts: [], scope: {} }
 )
 
 /** Every page den read, as the typed row of its output, with the scope it ran in. */
@@ -719,7 +719,16 @@ export const appWorkload = g.workload(Loader, {
  * The app's editor: it rewrites a passage in place and takes back a seen passage, the edits of a decision's sources
  * after it read them, which leave what it recorded as it found it (integration/records.test.ts).
  */
-export const Editor = g.role(App, "editor", { Passage, Seen }, { write: ["Passage", "Seen"] })
+export const Editor = g.role(
+	App,
+	"editor",
+	{ Passage, Seen },
+	{
+		writes: { Passage: "write", Seen: "write" },
+		contexts: [],
+		scope: {}
+	}
+)
 
 /** The editor's edits: a passage put whole at its key, and seen passages deleted. */
 export const editWorkload = g.workload(Editor, {

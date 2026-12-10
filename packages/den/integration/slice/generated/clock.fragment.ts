@@ -481,13 +481,13 @@ export const clockCoordination = g.fragment(
 )
 
 /** The den relations the flow's app role `loader` inserts into: each step's commit's, and each app root's request's. */
-export const clockWriter = [
-	"ClockResult",
-	"ClockDone",
-	"ClockHeld",
-	"ClockChimeOutput",
-	"ClockCloseOutput",
-	"ClockHourlyFinishOutput",
-	"ClockRechimeFinishOutput",
-	"ClockSittingFinishOutput"
-] as const
+export const clockWriter = {
+	ClockResult: "insert",
+	ClockDone: "insert",
+	ClockHeld: "insert",
+	ClockChimeOutput: "insert",
+	ClockCloseOutput: "insert",
+	ClockHourlyFinishOutput: "insert",
+	ClockRechimeFinishOutput: "insert",
+	ClockSittingFinishOutput: "insert"
+} as const

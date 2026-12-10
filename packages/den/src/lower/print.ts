@@ -87,6 +87,17 @@ const indented =
 		Str.replaceAll("\n", `\n${by}`)(text)
 const lines = (parts: ReadonlyArray<string>): string => Arr.join(parts, "\n")
 const commas = (parts: ReadonlyArray<string>): string => Arr.join(parts, ", ")
+/**
+ * A role's writes, grizzle's record from each relation it names to `mode`, so it names each relation once: each of
+ * `names`, then each spread of `spreads`, a record of writes.
+ */
+const writes = (
+	mode: "insert" | "write",
+	names: ReadonlyArray<string>,
+	spreads: ReadonlyArray<string>
+): string => `{ ${commas([...Arr.map(names, (name) => `${q(name)}: ${q(mode)}`), ...spreads])} }`
+/** A role definition that writes `written` and declares no context and no scope. */
+const definition = (written: string): string => `{ writes: ${written}, contexts: [], scope: {} }`
 /** An expression as a subject and the steps piped over it: the pipe style the repository's gates ask for. */
 interface Piped {
 	readonly subject: string
@@ -828,11 +839,12 @@ export const readsExport = (step: string): string => `${step}Reads`
 const readsOfFlow = (l: Lowered): ReadonlyArray<{ readonly step: StepIR; readonly read: ReadIR }> =>
 	Arr.flatMap(l.steps, (step) => Arr.map(step.reads, (read) => ({ step, read })))
 
-/** Each spread of the names of the relations a flow's records hold, which grizzle made. */
-const recordNames = (l: Lowered): ReadonlyArray<string> =>
+/** Each spread of the inserts of the relations a flow's records hold, which grizzle made and names. */
+const recordInserts = (l: Lowered): ReadonlyArray<string> =>
 	Arr.map(
 		readsOfFlow(l),
-		({ read }) => `...Arr.map(${read.stem}Records.relations, (rel) => rel.name)`
+		({ read }) =>
+			`...g.writesUnder("insert", Arr.map(${read.stem}Records.relations, (rel) => rel.name))`
 	)
 
 /** The closed relation of a flow's seat counts, as its fragment module declares it. */
@@ -981,7 +993,7 @@ export const printFragment = (l: Lowered, place: Placement): string => {
 			""
 		]),
 		`/** The den relations the flow's app role \`${l.writer}\` inserts into: each step's commit's, and each app root's request's. */`,
-		`export const ${n.writerInserts} = [${commas([...Arr.map(writer, q), ...recordNames(l)])}] as const`
+		`export const ${n.writerInserts} = ${writes("insert", writer, recordInserts(l))} as const`
 	])}\n`
 }
 
@@ -1855,7 +1867,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	const requests = Arr.map(appRoots, (j) => `${j.name}: ${requestOfRoot(l, j, requestOver(j))}`)
 	const requestWrites = Arr.map(
 		appRoots,
-		(j) => `${j.name}: [${commas(Arr.map(requestWritesOf(P, j), q))}] as const`
+		(j) => `${j.name}: ${writes("insert", requestWritesOf(P, j), [])} as const`
 	)
 
 	const block = (name: string, programs: ReadonlyArray<readonly [string, string]>) => [
@@ -1865,10 +1877,10 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	]
 	const body = lines([
 		`/** den's role for the flow ${P}: the database's instant, claims, retries, fenced attempts, failures, admissions, requests, and every read the scheduler makes. It holds the graph, the coordination group's chains${Option.isSome(l.seats) ? ", live holds" : ""}${Arr.isReadonlyArrayNonEmpty(derivedLevels) ? ", the levels its derived roots' reads are over, whole," : ""} and the steps and results of the flows its preconditions name, writing only the graph, so the scheduler's snapshot reads all of them in one statement. */`,
-		`export const ${n.den} = g.role(${app}, ${q(n.denName)}, { ${commas([`...${n.graph}.relations`, ...derivedLevels, ...l.coordination, ...liveEntry, ...idleEntries, ...awaitedEntries])} }, { insert: [${commas([...Arr.map(den, q), ...recordNames(l)])}] })`,
+		`export const ${n.den} = g.role(${app}, ${q(n.denName)}, { ${commas([`...${n.graph}.relations`, ...derivedLevels, ...l.coordination, ...liveEntry, ...idleEntries, ...awaitedEntries])} }, ${definition(writes("insert", den, recordInserts(l)))})`,
 		"",
 		`/** den's coordinator role for the flow ${P}: the turns of its exclusivity seats and pauses. It holds the coordination group's rosters and relations whole, no role holding a closed relation, and no live hold, which only den's role reads, over the graph it holds. */`,
-		`export const ${n.coordinator} = g.role(${app}, ${q(n.coordinatorName)}, { ${commas([...rosterNames, ...l.coordination])} }, { insert: [${commas(Arr.map(l.coordination, q))}] })`,
+		`export const ${n.coordinator} = g.role(${app}, ${q(n.coordinatorName)}, { ${commas([...rosterNames, ...l.coordination])} }, ${definition(writes("insert", l.coordination, []))})`,
 		"",
 		...Arr.flatMap(sharedDeclarations, ([name, program]) => [`const ${name} = ${program}`, ""]),
 		...block(n.denPrograms, denPrograms),
@@ -1880,7 +1892,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 		`export const ${n.coordinatorWorkload} = g.workload(${n.coordinator}, ${n.coordinatorPrograms})`,
 		"",
 		`/** den's retiring role for the flow ${P}: it clears finished roots' graphs, deleting every row of a root's graph but its record, under its root, and writes nothing else. */`,
-		`export const ${n.retirer} = g.role(${app}, ${q(n.retirerName)}, { ...${n.graph}.relations }, { write: [${commas(Arr.map([...l.cleared, ...l.held], q))}] })`,
+		`export const ${n.retirer} = g.role(${app}, ${q(n.retirerName)}, { ...${n.graph}.relations }, ${definition(writes("write", [...l.cleared, ...l.held], []))})`,
 		"",
 		`export const ${n.retirerPrograms} = Object.freeze({ ${n.program("Retire")}: g.ChangeSet.empty(${n.graph}).deleteWhere({ ${commas(Arr.map(l.cleared, (rel) => `${rel}: { root: g.param("root", ${r("Root")}.fields.root) }`))} }) })`,
 		"",
@@ -1896,7 +1908,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 					`/** The requests of the flow's roots the app's own write starts, each a ChangeSet the app's write commits beside its own: over the flow's graph, unioned with it, or, for a root whose input derives from its key, over the app's schema, sequenced after the strata whose facts it derives from. */`,
 					`export const ${n.requests} = Object.freeze({ ${commas(requests)} })`,
 					"",
-					`/** What each of the flow's requests inserts, by its root: a role whose write composes a request inserts these beside its write's own, and none of den's step commits; a role composing several of the flow's requests names each relation in its insert list once. */`,
+					`/** What each of the flow's requests inserts, by its root: a role whose write composes a request inserts these beside its write's own, and none of den's step commits; its writes record, spread beside the role's own, names each relation once. */`,
 					`export const ${n.requestWrites} = Object.freeze({ ${commas(requestWrites)} })`
 				]
 			: [])
@@ -2538,11 +2550,7 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 	const call = (program: string, input: string, then: string) =>
 		`h.coordinator.${n.program(program)}.once(${input}).pipe(settled, ${then})`
 	const read = (program: string, row: string) =>
-		call(
-			program,
-			"{ params: {}, facts: {} }",
-			`Effect.map((rows) => Arr.map(rowsOf(rows), (row) => (${row})))`
-		)
+		call(program, "", `Effect.map((rows) => Arr.map(rowsOf(rows), (row) => (${row})))`)
 	const write = (program: string, facts: string) =>
 		call(program, `{ params: {}, facts: { insert: { ${facts} } } }`, "Effect.asVoid")
 	const pauseChains = lines([
@@ -2580,7 +2588,7 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		"}"
 	])
 	const snapshot = lines([
-		`h.den.${n.program("Snapshot")}.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap((rows) => Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof ${F}>> => {`,
+		`h.den.${n.program("Snapshot")}.once().pipe(settled, Effect.flatMap((rows) => Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof ${F}>> => {`,
 		"\tconst view = (scope: g.Sha256, admission: Admission): ReadonlyArray<ScopeView> =>",
 		"\t\tOption.match(Arr.findFirst(read.roots, (o) => g.Sha256.equals(o.scope, scope)), {",
 		`\t\t\tonSome: (o): ReadonlyArray<ScopeView> => [{ place: "root", scope, kind: o.kind, key: o.key, at: o.at, admission, exclusive: ${exclusiveKeys ? "Option.map(Arr.findFirst(read.keys, (k) => g.Sha256.equals(k.scope, scope)), (k) => k.id)" : "Option.none()"}, runner: roots[o.kind] }],`,
@@ -2603,24 +2611,19 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		"})))"
 	])
 	const watched = [
-		`signals(h.den.${n.program("Pending")}.watch({ params: {}, facts: {} }))`,
-		`signals(h.den.${n.program("Requested")}.watch({ params: {}, facts: {} }))`,
-		`signals(h.den.${n.program("Running")}.watch({ params: {}, facts: {} }))`,
-		...(resources ? [`signals(h.den.${n.program("Holds")}.watch({ params: {}, facts: {} }))`] : []),
-		...(exclusives
-			? [`signals(h.coordinator.${n.program("Exclusives")}.watch({ params: {}, facts: {} }))`]
-			: []),
-		`signals(h.coordinator.${n.program("PausedAll")}.watch({ params: {}, facts: {} }))`,
-		...Arr.map(
-			l.idle,
-			(f) => `signals(h.den.${n.program(`Busy${f}`)}.watch({ params: {}, facts: {} }))`
-		),
+		`signals(h.den.${n.program("Pending")}.watch())`,
+		`signals(h.den.${n.program("Requested")}.watch())`,
+		`signals(h.den.${n.program("Running")}.watch())`,
+		...(resources ? [`signals(h.den.${n.program("Holds")}.watch())`] : []),
+		...(exclusives ? [`signals(h.coordinator.${n.program("Exclusives")}.watch())`] : []),
+		`signals(h.coordinator.${n.program("PausedAll")}.watch())`,
+		...Arr.map(l.idle, (f) => `signals(h.den.${n.program(`Busy${f}`)}.watch())`),
 		...(Arr.isReadonlyArrayNonEmpty(awaitingKinds)
-			? [`signals(h.den.${n.program("Ready")}.watch({ params: {}, facts: {} }))`]
+			? [`signals(h.den.${n.program("Ready")}.watch())`]
 			: [])
 	]
 	const busyFlows = Arr.isReadonlyArrayNonEmpty(l.idle)
-		? `h.den.${n.program("Busy")}.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap((rows) => Effect.map(only(rows), busyOf)))`
+		? `h.den.${n.program("Busy")}.once().pipe(settled, Effect.flatMap((rows) => Effect.map(only(rows), busyOf)))`
 		: "Effect.succeed([])"
 	const busyOf = `const busyOf = (read: { ${commas(Arr.map(l.idle, (f) => `readonly ${busyName(f)}: ReadonlyArray<unknown>`))} }): ReadonlyArray<string> => Arr.filter([${commas(Arr.map(l.idle, q))}] as const, (flow) => Arr.isReadonlyArrayNonEmpty(read[\`${BUSY}\${flow}\`]))`
 	const recordsValues = Arr.flatMap(l.steps, (st) => Arr.map(st.reads, (rd) => `${rd.stem}Records`))
@@ -2805,12 +2808,12 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 			onNone: () => "\t\tseatTaken: () => false,",
 			onSome: (st) => `\t\tseatTaken: refusedOf<Laws>([${q(st.live)}]),`
 		}),
-		`\t\tnow: h.den.${n.program("Now")}.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),`,
+		`\t\tnow: h.den.${n.program("Now")}.once().pipe(settled, Effect.flatMap(readingOf)),`,
 		`\t\treading: (environment) => h.den.${n.program("Reading")}.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} }).pipe(settled, Effect.flatMap((rows) => Effect.flatMap(only(rows), (row) => Effect.map(readingOf(row.now), (now) => ({ now, serving: Arr.head(row.serving) }))))),`,
 		`\t\tpromote: (host, over) => over.pipe(Option.match({ onNone: () => settled(h.coordinator.${n.program("PromoteFirst")}.once({ params: { environment: mintEnvironment(host.environment), deployment: mintDeployment(host.deployment) }, facts: {} })), onSome: (after) => settled(h.coordinator.${n.program("PromoteAfter")}.once({ params: { environment: mintEnvironment(host.environment), deployment: mintDeployment(host.deployment), after }, facts: {} })) }), Effect.asVoid),`,
-		`\t\tauthenticated: h.commits.${n.program("Authenticated")}.once({ params: {}, facts: {} }).pipe(settled, Effect.asVoid),`,
+		`\t\tauthenticated: h.commits.${n.program("Authenticated")}.once().pipe(settled, Effect.asVoid),`,
 		resources
-			? `\t\tholds: h.den.${n.program("Holds")}.once({ params: {}, facts: {} }).pipe(settled, Effect.map(rowsOf)),`
+			? `\t\tholds: h.den.${n.program("Holds")}.once().pipe(settled, Effect.map(rowsOf)),`
 			: "\t\tholds: Effect.succeed([]),",
 		`\t\tstepOf: (at) => h.den.${n.program("StepOf")}.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(settled, Effect.map((rows) => Option.map(one(rows), (row) => ({ runner: runners[row.kind], scope: row.scope, due: row.due })))),`,
 		`\t\tresultOf: (at) => h.den.${n.program("ResultOf")}.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(settled, Effect.map((rows) => Option.map(one(rows), (row) => row.outcome))),`,
@@ -2849,7 +2852,7 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 			? `\t\tawaiting: ({ root, step }) => h.den.${n.program("AwaitingOf")}.once({ params: { root, step }, facts: {} }).pipe(settled, any),`
 			: "\t\tawaiting: () => Effect.succeed(false),",
 		Arr.isReadonlyArrayNonEmpty(awaitingKinds)
-			? `\t\tready: h.den.${n.program("Ready")}.once({ params: {}, facts: {} }).pipe(settled, Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ root: row.root, step: row.step })))),`
+			? `\t\tready: h.den.${n.program("Ready")}.once().pipe(settled, Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ root: row.root, step: row.step })))),`
 			: "\t\tready: Effect.succeed([]),",
 		resources
 			? `\t\tclaim: (row) => h.den.${n.program("Claim")}.once({ params: { budget: row.budget }, facts: { insert: { ${r("Claim")}: [{ step: row.step, root: row.root, holds: holdsOf(row.seats) }], ${r("Ended")}: row.lapsed } } }).pipe(settled, Effect.flatMap((outcome) => Effect.map(only(rowsOf(outcome.reads.held)), (c) => c.attempt))),`
@@ -2862,7 +2865,7 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		exclusiveKeys
 			? `\t\tqueueHead: (seat) => h.den.${n.program("QueueHead")}.once({ params: { id: seat.key, from: seat.from }, facts: {} }).pipe(settled, Effect.map((rows) => Option.map(one(rows), (row) => ({ scope: row.root, at: row.at })))),`
 			: "\t\tqueueHead: () => Effect.succeedNone,",
-		`\t\tfinishedRoots: h.den.${n.program("FinishedRoots")}.once({ params: {}, facts: {} }).pipe(settled, Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))),`,
+		`\t\tfinishedRoots: h.den.${n.program("FinishedRoots")}.once().pipe(settled, Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))),`,
 		`\t\tretire: (root) => settled(h.retirer.${n.program("Retire")}.once({ params: { root }, facts: {} })),`,
 		`\t\tsnapshot: ${indented("\t\t")(snapshot)},`,
 		`\t\tchanges: Stream.mergeAll([${commas(watched)}], { concurrency: "unbounded" }),`,

@@ -327,11 +327,11 @@ export const reviewLedger = (h: ReviewHandles) => {
 		})
 	const pauseChains: PauseChains<(typeof ReviewPausable)["handles"][number]> = {
 		taken: refusedOf<Laws>(["ReviewPaused"]),
-		turns: h.coordinator.reviewPauseTurns.once({ params: {}, facts: {} }).pipe(
+		turns: h.coordinator.reviewPauseTurns.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: h.coordinator.reviewPausedAll.once({ params: {}, facts: {} }).pipe(
+		live: h.coordinator.reviewPausedAll.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
@@ -910,7 +910,7 @@ export const reviewLedger = (h: ReviewHandles) => {
 			"ReviewClaimAfterEnd"
 		]),
 		seatTaken: refusedOf<Laws>(["ReviewLive"]),
-		now: h.den.reviewNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
+		now: h.den.reviewNow.once().pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.reviewReading
 				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
@@ -949,10 +949,8 @@ export const reviewLedger = (h: ReviewHandles) => {
 				}),
 				Effect.asVoid
 			),
-		authenticated: h.commits.reviewAuthenticated
-			.once({ params: {}, facts: {} })
-			.pipe(settled, Effect.asVoid),
-		holds: h.den.reviewHolds.once({ params: {}, facts: {} }).pipe(settled, Effect.map(rowsOf)),
+		authenticated: h.commits.reviewAuthenticated.once().pipe(settled, Effect.asVoid),
+		holds: h.den.reviewHolds.once().pipe(settled, Effect.map(rowsOf)),
 		stepOf: (at) =>
 			h.den.reviewStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
 				settled,
@@ -1043,7 +1041,7 @@ export const reviewLedger = (h: ReviewHandles) => {
 		awaits: ["Delivered"],
 		awaiting: ({ root, step }) =>
 			h.den.reviewAwaitingOf.once({ params: { root, step }, facts: {} }).pipe(settled, any),
-		ready: h.den.reviewReady.once({ params: {}, facts: {} }).pipe(
+		ready: h.den.reviewReady.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ root: row.root, step: row.step })))
 		),
@@ -1127,12 +1125,12 @@ export const reviewLedger = (h: ReviewHandles) => {
 				})
 			),
 		queueHead: () => Effect.succeedNone,
-		finishedRoots: h.den.reviewFinishedRoots.once({ params: {}, facts: {} }).pipe(
+		finishedRoots: h.den.reviewFinishedRoots.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.reviewRetire.once({ params: { root }, facts: {} })),
-		snapshot: h.den.reviewSnapshot.once({ params: {}, facts: {} }).pipe(
+		snapshot: h.den.reviewSnapshot.once().pipe(
 			settled,
 			Effect.flatMap((rows) =>
 				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof review>> => {
@@ -1190,12 +1188,12 @@ export const reviewLedger = (h: ReviewHandles) => {
 		),
 		changes: Stream.mergeAll(
 			[
-				signals(h.den.reviewPending.watch({ params: {}, facts: {} })),
-				signals(h.den.reviewRequested.watch({ params: {}, facts: {} })),
-				signals(h.den.reviewRunning.watch({ params: {}, facts: {} })),
-				signals(h.den.reviewHolds.watch({ params: {}, facts: {} })),
-				signals(h.coordinator.reviewPausedAll.watch({ params: {}, facts: {} })),
-				signals(h.den.reviewReady.watch({ params: {}, facts: {} }))
+				signals(h.den.reviewPending.watch()),
+				signals(h.den.reviewRequested.watch()),
+				signals(h.den.reviewRunning.watch()),
+				signals(h.den.reviewHolds.watch()),
+				signals(h.coordinator.reviewPausedAll.watch()),
+				signals(h.den.reviewReady.watch())
 			],
 			{ concurrency: "unbounded" }
 		),

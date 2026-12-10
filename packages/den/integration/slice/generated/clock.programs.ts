@@ -60,36 +60,38 @@ export const ClockDen = g.role(
 		ClockServed
 	},
 	{
-		insert: [
-			"ClockScope",
-			"ClockRoot",
-			"ClockRequestedWith",
-			"ClockAdmitted",
-			"ClockSkipped",
-			"ClockStep",
-			"ClockStartStep",
-			"ClockFinish",
-			"ClockClaim",
-			"ClockEnded",
-			"ClockRetry",
-			"ClockFenced",
-			"ClockResult",
-			"ClockDone",
-			"ClockFailed",
-			"ClockHeld",
-			"ClockRefusal",
-			"ClockExhausted",
-			"ClockChimeInput",
-			"ClockCloseInput",
-			"ClockHourlyInput",
-			"ClockRechimeInput",
-			"ClockSittingInput",
-			"ClockHourlyKey",
-			"ClockRechimeKey",
-			"ClockHourlyFinishOutput",
-			"ClockRechimeFinishOutput",
-			"ClockSittingFinishOutput"
-		]
+		writes: {
+			ClockScope: "insert",
+			ClockRoot: "insert",
+			ClockRequestedWith: "insert",
+			ClockAdmitted: "insert",
+			ClockSkipped: "insert",
+			ClockStep: "insert",
+			ClockStartStep: "insert",
+			ClockFinish: "insert",
+			ClockClaim: "insert",
+			ClockEnded: "insert",
+			ClockRetry: "insert",
+			ClockFenced: "insert",
+			ClockResult: "insert",
+			ClockDone: "insert",
+			ClockFailed: "insert",
+			ClockHeld: "insert",
+			ClockRefusal: "insert",
+			ClockExhausted: "insert",
+			ClockChimeInput: "insert",
+			ClockCloseInput: "insert",
+			ClockHourlyInput: "insert",
+			ClockRechimeInput: "insert",
+			ClockSittingInput: "insert",
+			ClockHourlyKey: "insert",
+			ClockRechimeKey: "insert",
+			ClockHourlyFinishOutput: "insert",
+			ClockRechimeFinishOutput: "insert",
+			ClockSittingFinishOutput: "insert"
+		},
+		contexts: [],
+		scope: {}
 	}
 )
 
@@ -107,7 +109,11 @@ export const ClockCoordinator = g.role(
 		ClockResumed,
 		ClockServed
 	},
-	{ insert: ["ClockPaused", "ClockResumed", "ClockServed"] }
+	{
+		writes: { ClockPaused: "insert", ClockResumed: "insert", ClockServed: "insert" },
+		contexts: [],
+		scope: {}
+	}
 )
 
 const clockPendingRead = g.query(ClockDen).rule((r) => {
@@ -857,34 +863,36 @@ export const ClockRetirer = g.role(
 	"clock_retirer",
 	{ ...clockGraph.relations },
 	{
-		write: [
-			"ClockScope",
-			"ClockAdmitted",
-			"ClockSkipped",
-			"ClockStep",
-			"ClockStartStep",
-			"ClockFinish",
-			"ClockClaim",
-			"ClockEnded",
-			"ClockRetry",
-			"ClockFenced",
-			"ClockResult",
-			"ClockDone",
-			"ClockFailed",
-			"ClockHeld",
-			"ClockRefusal",
-			"ClockExhausted",
-			"ClockChimeInput",
-			"ClockCloseInput",
-			"ClockHourlyInput",
-			"ClockRechimeInput",
-			"ClockSittingInput",
-			"ClockChimeOutput",
-			"ClockCloseOutput",
-			"ClockHourlyFinishOutput",
-			"ClockRechimeFinishOutput",
-			"ClockSittingFinishOutput"
-		]
+		writes: {
+			ClockScope: "write",
+			ClockAdmitted: "write",
+			ClockSkipped: "write",
+			ClockStep: "write",
+			ClockStartStep: "write",
+			ClockFinish: "write",
+			ClockClaim: "write",
+			ClockEnded: "write",
+			ClockRetry: "write",
+			ClockFenced: "write",
+			ClockResult: "write",
+			ClockDone: "write",
+			ClockFailed: "write",
+			ClockHeld: "write",
+			ClockRefusal: "write",
+			ClockExhausted: "write",
+			ClockChimeInput: "write",
+			ClockCloseInput: "write",
+			ClockHourlyInput: "write",
+			ClockRechimeInput: "write",
+			ClockSittingInput: "write",
+			ClockChimeOutput: "write",
+			ClockCloseOutput: "write",
+			ClockHourlyFinishOutput: "write",
+			ClockRechimeFinishOutput: "write",
+			ClockSittingFinishOutput: "write"
+		},
+		contexts: [],
+		scope: {}
 	}
 )
 

@@ -250,11 +250,11 @@ export const syncLedger = (h: SyncHandles) => {
 		})
 	const pauseChains: PauseChains<(typeof SyncPausable)["handles"][number]> = {
 		taken: refusedOf<Laws>(["SyncPaused"]),
-		turns: h.coordinator.syncPauseTurns.once({ params: {}, facts: {} }).pipe(
+		turns: h.coordinator.syncPauseTurns.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: h.coordinator.syncPausedAll.once({ params: {}, facts: {} }).pipe(
+		live: h.coordinator.syncPausedAll.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
@@ -296,7 +296,7 @@ export const syncLedger = (h: SyncHandles) => {
 							Effect.map((rows) => Option.isSome(one(rows)))
 						)
 			}),
-		exclusives: h.coordinator.syncExclusives.once({ params: {}, facts: {} }).pipe(
+		exclusives: h.coordinator.syncExclusives.once().pipe(
 			settled,
 			Effect.map((rows) =>
 				Arr.map(rowsOf(rows), (row) => ({
@@ -696,7 +696,7 @@ export const syncLedger = (h: SyncHandles) => {
 			"SyncClaimAfterEnd"
 		]),
 		seatTaken: () => false,
-		now: h.den.syncNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
+		now: h.den.syncNow.once().pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.syncReading
 				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
@@ -735,9 +735,7 @@ export const syncLedger = (h: SyncHandles) => {
 				}),
 				Effect.asVoid
 			),
-		authenticated: h.commits.syncAuthenticated
-			.once({ params: {}, facts: {} })
-			.pipe(settled, Effect.asVoid),
+		authenticated: h.commits.syncAuthenticated.once().pipe(settled, Effect.asVoid),
 		holds: Effect.succeed([]),
 		stepOf: (at) =>
 			h.den.syncStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
@@ -812,7 +810,7 @@ export const syncLedger = (h: SyncHandles) => {
 			h.den.syncUnendedSteps.once({ params: { root, scope }, facts: {} }).pipe(settled, any),
 		finished: ({ root, scope }) =>
 			h.den.syncFinished.once({ params: { root, scope }, facts: {} }).pipe(settled, any),
-		busy: h.den.syncBusy.once({ params: {}, facts: {} }).pipe(
+		busy: h.den.syncBusy.once().pipe(
 			settled,
 			Effect.flatMap((rows) => Effect.map(only(rows), busyOf))
 		),
@@ -900,12 +898,12 @@ export const syncLedger = (h: SyncHandles) => {
 				settled,
 				Effect.map((rows) => Option.map(one(rows), (row) => ({ scope: row.root, at: row.at })))
 			),
-		finishedRoots: h.den.syncFinishedRoots.once({ params: {}, facts: {} }).pipe(
+		finishedRoots: h.den.syncFinishedRoots.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.syncRetire.once({ params: { root }, facts: {} })),
-		snapshot: h.den.syncSnapshot.once({ params: {}, facts: {} }).pipe(
+		snapshot: h.den.syncSnapshot.once().pipe(
 			settled,
 			Effect.flatMap((rows) =>
 				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof sync>> => {
@@ -957,12 +955,12 @@ export const syncLedger = (h: SyncHandles) => {
 		),
 		changes: Stream.mergeAll(
 			[
-				signals(h.den.syncPending.watch({ params: {}, facts: {} })),
-				signals(h.den.syncRequested.watch({ params: {}, facts: {} })),
-				signals(h.den.syncRunning.watch({ params: {}, facts: {} })),
-				signals(h.coordinator.syncExclusives.watch({ params: {}, facts: {} })),
-				signals(h.coordinator.syncPausedAll.watch({ params: {}, facts: {} })),
-				signals(h.den.syncBusyChain.watch({ params: {}, facts: {} }))
+				signals(h.den.syncPending.watch()),
+				signals(h.den.syncRequested.watch()),
+				signals(h.den.syncRunning.watch()),
+				signals(h.coordinator.syncExclusives.watch()),
+				signals(h.coordinator.syncPausedAll.watch()),
+				signals(h.den.syncBusyChain.watch())
 			],
 			{ concurrency: "unbounded" }
 		),

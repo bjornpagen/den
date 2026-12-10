@@ -11,19 +11,23 @@ import { Order, Want } from "#integration/slice/relations.ts"
  * fan's Wanted request and the chain's Ordered request insert, as den's programs list them (`fanRequestWrites`,
  * `chainRequestWrites`).
  */
-const composerInserts = [
-	"Want",
+const composerInserts = {
+	Want: "insert",
 	...fanRequestWrites.Wanted,
-	"Order",
+	Order: "insert",
 	...chainRequestWrites.Ordered
-] as const
+} as const
 
 /**
  * Another role of the app's than the one the flows name as their writer: it holds the app's schema whole and inserts
  * `composerInserts`, so a derived app root's request composes into its writes, as metis's student role inserts what its
  * proctored submit requests.
  */
-const Composer = g.role(App, "composer", g.wholeEntriesOf(App), { insert: composerInserts })
+const Composer = g.role(App, "composer", g.wholeEntriesOf(App), {
+	writes: composerInserts,
+	contexts: [],
+	scope: {}
+})
 
 /**
  * The composing role's programs: the app's want of a batch with the fan's Wanted request sequenced after it, so the

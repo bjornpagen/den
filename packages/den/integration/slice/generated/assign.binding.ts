@@ -393,11 +393,11 @@ export const assignLedger = (h: AssignHandles) => {
 		})
 	const pauseChains: PauseChains<(typeof AssignPausable)["handles"][number]> = {
 		taken: refusedOf<Laws>(["AssignPaused"]),
-		turns: h.coordinator.assignPauseTurns.once({ params: {}, facts: {} }).pipe(
+		turns: h.coordinator.assignPauseTurns.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: h.coordinator.assignPausedAll.once({ params: {}, facts: {} }).pipe(
+		live: h.coordinator.assignPausedAll.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
@@ -986,7 +986,7 @@ export const assignLedger = (h: AssignHandles) => {
 			"AssignClaimAfterEnd"
 		]),
 		seatTaken: () => false,
-		now: h.den.assignNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
+		now: h.den.assignNow.once().pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.assignReading
 				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
@@ -1025,9 +1025,7 @@ export const assignLedger = (h: AssignHandles) => {
 				}),
 				Effect.asVoid
 			),
-		authenticated: h.commits.assignAuthenticated
-			.once({ params: {}, facts: {} })
-			.pipe(settled, Effect.asVoid),
+		authenticated: h.commits.assignAuthenticated.once().pipe(settled, Effect.asVoid),
 		holds: Effect.succeed([]),
 		stepOf: (at) =>
 			h.den.assignStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
@@ -1180,12 +1178,12 @@ export const assignLedger = (h: AssignHandles) => {
 				})
 			),
 		queueHead: () => Effect.succeedNone,
-		finishedRoots: h.den.assignFinishedRoots.once({ params: {}, facts: {} }).pipe(
+		finishedRoots: h.den.assignFinishedRoots.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.assignRetire.once({ params: { root }, facts: {} })),
-		snapshot: h.den.assignSnapshot.once({ params: {}, facts: {} }).pipe(
+		snapshot: h.den.assignSnapshot.once().pipe(
 			settled,
 			Effect.flatMap((rows) =>
 				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof assign>> => {
@@ -1234,10 +1232,10 @@ export const assignLedger = (h: AssignHandles) => {
 		),
 		changes: Stream.mergeAll(
 			[
-				signals(h.den.assignPending.watch({ params: {}, facts: {} })),
-				signals(h.den.assignRequested.watch({ params: {}, facts: {} })),
-				signals(h.den.assignRunning.watch({ params: {}, facts: {} })),
-				signals(h.coordinator.assignPausedAll.watch({ params: {}, facts: {} }))
+				signals(h.den.assignPending.watch()),
+				signals(h.den.assignRequested.watch()),
+				signals(h.den.assignRunning.watch()),
+				signals(h.coordinator.assignPausedAll.watch())
 			],
 			{ concurrency: "unbounded" }
 		),

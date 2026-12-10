@@ -19,25 +19,25 @@ import { writebackWriter } from "#integration/slice/generated/writeback.fragment
  * inserts into what each flow's `Writer` lists.
  */
 export const Loader = g.role(App, "loader", g.wholeEntriesOf(App), {
-	insert: [
-		"Item",
-		"Weight",
-		"Cursor",
-		"Order",
-		"Tally",
-		"Want",
-		"Settled",
-		"Copied",
-		"Built",
-		"Passage",
-		"Seen",
-		"Assigned",
-		"Concluded",
-		"Reviewed",
-		"Summary",
-		"Delivered",
-		"Heard",
-		"Chimed",
+	writes: {
+		Item: "insert",
+		Weight: "insert",
+		Cursor: "insert",
+		Order: "insert",
+		Tally: "insert",
+		Want: "insert",
+		Settled: "insert",
+		Copied: "insert",
+		Built: "insert",
+		Passage: "insert",
+		Seen: "insert",
+		Assigned: "insert",
+		Concluded: "insert",
+		Reviewed: "insert",
+		Summary: "insert",
+		Delivered: "insert",
+		Heard: "insert",
+		Chimed: "insert",
 		...chainWriter,
 		...fanWriter,
 		...syncWriter,
@@ -46,5 +46,7 @@ export const Loader = g.role(App, "loader", g.wholeEntriesOf(App), {
 		...reviewWriter,
 		...writebackWriter,
 		...clockWriter
-	]
+	},
+	contexts: [],
+	scope: {}
 })

@@ -61,33 +61,35 @@ export const SyncDen = g.role(
 		ChainResult: App.relations.ChainResult
 	},
 	{
-		insert: [
-			"SyncScope",
-			"SyncRoot",
-			"SyncRequestedWith",
-			"SyncExclusiveKey",
-			"SyncAdmitted",
-			"SyncSkipped",
-			"SyncStep",
-			"SyncStartStep",
-			"SyncFinish",
-			"SyncClaim",
-			"SyncEnded",
-			"SyncRetry",
-			"SyncFenced",
-			"SyncResult",
-			"SyncDone",
-			"SyncFailed",
-			"SyncHeld",
-			"SyncRefusal",
-			"SyncExhausted",
-			"SyncCopyInput",
-			"SyncBuildInput",
-			"SyncSyncRunInput",
-			"SyncGoldInput",
-			"SyncSyncRunFinishOutput",
-			"SyncGoldFinishOutput"
-		]
+		writes: {
+			SyncScope: "insert",
+			SyncRoot: "insert",
+			SyncRequestedWith: "insert",
+			SyncExclusiveKey: "insert",
+			SyncAdmitted: "insert",
+			SyncSkipped: "insert",
+			SyncStep: "insert",
+			SyncStartStep: "insert",
+			SyncFinish: "insert",
+			SyncClaim: "insert",
+			SyncEnded: "insert",
+			SyncRetry: "insert",
+			SyncFenced: "insert",
+			SyncResult: "insert",
+			SyncDone: "insert",
+			SyncFailed: "insert",
+			SyncHeld: "insert",
+			SyncRefusal: "insert",
+			SyncExhausted: "insert",
+			SyncCopyInput: "insert",
+			SyncBuildInput: "insert",
+			SyncSyncRunInput: "insert",
+			SyncGoldInput: "insert",
+			SyncSyncRunFinishOutput: "insert",
+			SyncGoldFinishOutput: "insert"
+		},
+		contexts: [],
+		scope: {}
 	}
 )
 
@@ -107,7 +109,17 @@ export const SyncCoordinator = g.role(
 		SyncResumed,
 		SyncServed
 	},
-	{ insert: ["SyncExclusive", "SyncReleased", "SyncPaused", "SyncResumed", "SyncServed"] }
+	{
+		writes: {
+			SyncExclusive: "insert",
+			SyncReleased: "insert",
+			SyncPaused: "insert",
+			SyncResumed: "insert",
+			SyncServed: "insert"
+		},
+		contexts: [],
+		scope: {}
+	}
 )
 
 const syncPendingRead = g.query(SyncDen).rule((r) => {
@@ -836,33 +848,35 @@ export const SyncRetirer = g.role(
 	"sync_retirer",
 	{ ...syncGraph.relations },
 	{
-		write: [
-			"SyncScope",
-			"SyncExclusiveKey",
-			"SyncAdmitted",
-			"SyncSkipped",
-			"SyncStep",
-			"SyncStartStep",
-			"SyncFinish",
-			"SyncClaim",
-			"SyncEnded",
-			"SyncRetry",
-			"SyncFenced",
-			"SyncResult",
-			"SyncDone",
-			"SyncFailed",
-			"SyncHeld",
-			"SyncRefusal",
-			"SyncExhausted",
-			"SyncCopyInput",
-			"SyncBuildInput",
-			"SyncSyncRunInput",
-			"SyncGoldInput",
-			"SyncCopyOutput",
-			"SyncBuildOutput",
-			"SyncSyncRunFinishOutput",
-			"SyncGoldFinishOutput"
-		]
+		writes: {
+			SyncScope: "write",
+			SyncExclusiveKey: "write",
+			SyncAdmitted: "write",
+			SyncSkipped: "write",
+			SyncStep: "write",
+			SyncStartStep: "write",
+			SyncFinish: "write",
+			SyncClaim: "write",
+			SyncEnded: "write",
+			SyncRetry: "write",
+			SyncFenced: "write",
+			SyncResult: "write",
+			SyncDone: "write",
+			SyncFailed: "write",
+			SyncHeld: "write",
+			SyncRefusal: "write",
+			SyncExhausted: "write",
+			SyncCopyInput: "write",
+			SyncBuildInput: "write",
+			SyncSyncRunInput: "write",
+			SyncGoldInput: "write",
+			SyncCopyOutput: "write",
+			SyncBuildOutput: "write",
+			SyncSyncRunFinishOutput: "write",
+			SyncGoldFinishOutput: "write"
+		},
+		contexts: [],
+		scope: {}
 	}
 )
 

@@ -33,7 +33,7 @@ export default g.defineConfig({
 			rolePrefix: yield* Config.String("DEN_ROLE_PREFIX"),
 			password: () =>
 				Config.Redacted("DEN_PG_PASSWORD").pipe(
-					Effect.mapError((cause) => new g.CredentialError({ cause }))
+					Effect.mapError((cause) => new g.CredentialRefused({ cause }))
 				),
 			signIn: (login) =>
 				Config.Redacted("DEN_PG_PASSWORD").pipe(
@@ -42,7 +42,7 @@ export default g.defineConfig({
 							kind: "password",
 							password: Redacted.make(`${Redacted.value(owner)}:${login}`)
 						}),
-						onFailure: (cause) => new g.CredentialError({ cause })
+						onFailure: (cause) => new g.CredentialRefused({ cause })
 					})
 				)
 		}

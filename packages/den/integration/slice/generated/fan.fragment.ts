@@ -629,20 +629,20 @@ export const fanSeatLevel = {
 } as const
 
 /** The den relations the flow's app role `loader` inserts into: each step's commit's, and each app root's request's. */
-export const fanWriter = [
-	"FanResult",
-	"FanDone",
-	"FanHeld",
-	"FanSquareOutput",
-	"FanDustOutput",
-	"FanMopOutput",
-	"FanBatchFinishOutput",
-	"FanFanRunFinishOutput",
-	"FanSweepFinishOutput",
-	"FanWantedFinishOutput",
-	"FanScope",
-	"FanExclusiveKey",
-	"FanWantedKey",
-	"FanWantedInput",
-	"FanRoot"
-] as const
+export const fanWriter = {
+	FanResult: "insert",
+	FanDone: "insert",
+	FanHeld: "insert",
+	FanSquareOutput: "insert",
+	FanDustOutput: "insert",
+	FanMopOutput: "insert",
+	FanBatchFinishOutput: "insert",
+	FanFanRunFinishOutput: "insert",
+	FanSweepFinishOutput: "insert",
+	FanWantedFinishOutput: "insert",
+	FanScope: "insert",
+	FanExclusiveKey: "insert",
+	FanWantedKey: "insert",
+	FanWantedInput: "insert",
+	FanRoot: "insert"
+} as const

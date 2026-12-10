@@ -496,15 +496,15 @@ export const retryCoordination = g.fragment(
 )
 
 /** The den relations the flow's app role `loader` inserts into: each step's commit's, and each app root's request's. */
-export const retryWriter = [
-	"RetryResult",
-	"RetryDone",
-	"RetryHeld",
-	"RetrySteadfastOutput",
-	"RetryBrittleOutput",
-	"RetryPoliteOutput",
-	"RetryPatientOutput",
-	"RetryLaddersFinishOutput",
-	"RetryThrottledFinishOutput",
-	"RetryUnhurriedFinishOutput"
-] as const
+export const retryWriter = {
+	RetryResult: "insert",
+	RetryDone: "insert",
+	RetryHeld: "insert",
+	RetrySteadfastOutput: "insert",
+	RetryBrittleOutput: "insert",
+	RetryPoliteOutput: "insert",
+	RetryPatientOutput: "insert",
+	RetryLaddersFinishOutput: "insert",
+	RetryThrottledFinishOutput: "insert",
+	RetryUnhurriedFinishOutput: "insert"
+} as const

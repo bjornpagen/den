@@ -191,11 +191,11 @@ export const writebackLedger = (h: WritebackHandles) => {
 		})
 	const pauseChains: PauseChains<(typeof WritebackPausable)["handles"][number]> = {
 		taken: refusedOf<Laws>(["WritebackPaused"]),
-		turns: h.coordinator.writebackPauseTurns.once({ params: {}, facts: {} }).pipe(
+		turns: h.coordinator.writebackPauseTurns.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: h.coordinator.writebackPausedAll.once({ params: {}, facts: {} }).pipe(
+		live: h.coordinator.writebackPausedAll.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
@@ -411,9 +411,7 @@ export const writebackLedger = (h: WritebackHandles) => {
 			"WritebackClaimAfterEnd"
 		]),
 		seatTaken: () => false,
-		now: h.den.writebackNow
-			.once({ params: {}, facts: {} })
-			.pipe(settled, Effect.flatMap(readingOf)),
+		now: h.den.writebackNow.once().pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.writebackReading
 				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
@@ -452,9 +450,7 @@ export const writebackLedger = (h: WritebackHandles) => {
 				}),
 				Effect.asVoid
 			),
-		authenticated: h.commits.writebackAuthenticated
-			.once({ params: {}, facts: {} })
-			.pipe(settled, Effect.asVoid),
+		authenticated: h.commits.writebackAuthenticated.once().pipe(settled, Effect.asVoid),
 		holds: Effect.succeed([]),
 		stepOf: (at) =>
 			h.den.writebackStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
@@ -610,12 +606,12 @@ export const writebackLedger = (h: WritebackHandles) => {
 				})
 			),
 		queueHead: () => Effect.succeedNone,
-		finishedRoots: h.den.writebackFinishedRoots.once({ params: {}, facts: {} }).pipe(
+		finishedRoots: h.den.writebackFinishedRoots.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.writebackRetire.once({ params: { root }, facts: {} })),
-		snapshot: h.den.writebackSnapshot.once({ params: {}, facts: {} }).pipe(
+		snapshot: h.den.writebackSnapshot.once().pipe(
 			settled,
 			Effect.flatMap((rows) =>
 				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof writeback>> => {
@@ -664,10 +660,10 @@ export const writebackLedger = (h: WritebackHandles) => {
 		),
 		changes: Stream.mergeAll(
 			[
-				signals(h.den.writebackPending.watch({ params: {}, facts: {} })),
-				signals(h.den.writebackRequested.watch({ params: {}, facts: {} })),
-				signals(h.den.writebackRunning.watch({ params: {}, facts: {} })),
-				signals(h.coordinator.writebackPausedAll.watch({ params: {}, facts: {} }))
+				signals(h.den.writebackPending.watch()),
+				signals(h.den.writebackRequested.watch()),
+				signals(h.den.writebackRunning.watch()),
+				signals(h.coordinator.writebackPausedAll.watch())
 			],
 			{ concurrency: "unbounded" }
 		),

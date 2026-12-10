@@ -273,3 +273,14 @@ Still to come from the grizzle session: GUARD and SCHEMAMAP.
   fragment builds of a step's read hold a variant column as the variant the read's level lists, so an app whose read
   carries a variant cell lists that variant in its own level (test/variant-read.test.ts). den's fragments hold no
   variant, so no den source moves; the slice's init migration is drafted anew at grizzle's format 14.
+
+- **A role's writes are one record (grizzle 48abb020, c1c5000a).** `g.role(base, name, entries, { writes, contexts,
+  scope })` takes a record from each relation the role writes to `"insert"` or `"write"`, so no relation is written
+  two ways. den prints every role's writes as that record. A flow's `<p>Writer` and `<p>RequestWrites` are records too,
+  spread beside the app role's own (`roles.ts`, `composing.ts`). The relations grizzle makes of a read's records are
+  spread as `g.writesUnder("insert", Arr.map(<Stem>Records.relations, (rel) => rel.name))`, typed by their names.
+- **A served member that takes no input is called with no argument (grizzle 39540f27).** The bindings call
+  `once()` and `watch()`.
+- **A credential provider's failure is refused or unavailable (grizzle b319f520).** The slice's password and sign-in
+  Effects fail with `g.CredentialRefused` when the configured password is missing. The slice is regenerated: its
+  snapshot, served files and OpenAPI documents move. Its init migration, drafted anew, is byte-identical.

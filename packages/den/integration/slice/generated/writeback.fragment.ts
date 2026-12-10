@@ -388,10 +388,10 @@ export const writebackCoordination = g.fragment(
 )
 
 /** The den relations the flow's app role `loader` inserts into: each step's commit's, and each app root's request's. */
-export const writebackWriter = [
-	"WritebackResult",
-	"WritebackDone",
-	"WritebackHeld",
-	"WritebackDeliverOutput",
-	"WritebackWritebackFinishOutput"
-] as const
+export const writebackWriter = {
+	WritebackResult: "insert",
+	WritebackDone: "insert",
+	WritebackHeld: "insert",
+	WritebackDeliverOutput: "insert",
+	WritebackWritebackFinishOutput: "insert"
+} as const

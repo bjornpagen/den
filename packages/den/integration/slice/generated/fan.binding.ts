@@ -403,11 +403,11 @@ export const fanLedger = (h: FanHandles) => {
 		})
 	const pauseChains: PauseChains<(typeof FanPausable)["handles"][number]> = {
 		taken: refusedOf<Laws>(["FanPaused"]),
-		turns: h.coordinator.fanPauseTurns.once({ params: {}, facts: {} }).pipe(
+		turns: h.coordinator.fanPauseTurns.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: h.coordinator.fanPausedAll.once({ params: {}, facts: {} }).pipe(
+		live: h.coordinator.fanPausedAll.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
@@ -449,7 +449,7 @@ export const fanLedger = (h: FanHandles) => {
 							Effect.map((rows) => Option.isSome(one(rows)))
 						)
 			}),
-		exclusives: h.coordinator.fanExclusives.once({ params: {}, facts: {} }).pipe(
+		exclusives: h.coordinator.fanExclusives.once().pipe(
 			settled,
 			Effect.map((rows) =>
 				Arr.map(rowsOf(rows), (row) => ({
@@ -1128,7 +1128,7 @@ export const fanLedger = (h: FanHandles) => {
 			"FanClaimAfterEnd"
 		]),
 		seatTaken: refusedOf<Laws>(["FanLive"]),
-		now: h.den.fanNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
+		now: h.den.fanNow.once().pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.fanReading
 				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
@@ -1167,10 +1167,8 @@ export const fanLedger = (h: FanHandles) => {
 				}),
 				Effect.asVoid
 			),
-		authenticated: h.commits.fanAuthenticated
-			.once({ params: {}, facts: {} })
-			.pipe(settled, Effect.asVoid),
-		holds: h.den.fanHolds.once({ params: {}, facts: {} }).pipe(settled, Effect.map(rowsOf)),
+		authenticated: h.commits.fanAuthenticated.once().pipe(settled, Effect.asVoid),
+		holds: h.den.fanHolds.once().pipe(settled, Effect.map(rowsOf)),
 		stepOf: (at) =>
 			h.den.fanStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
 				settled,
@@ -1346,12 +1344,12 @@ export const fanLedger = (h: FanHandles) => {
 				settled,
 				Effect.map((rows) => Option.map(one(rows), (row) => ({ scope: row.root, at: row.at })))
 			),
-		finishedRoots: h.den.fanFinishedRoots.once({ params: {}, facts: {} }).pipe(
+		finishedRoots: h.den.fanFinishedRoots.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.fanRetire.once({ params: { root }, facts: {} })),
-		snapshot: h.den.fanSnapshot.once({ params: {}, facts: {} }).pipe(
+		snapshot: h.den.fanSnapshot.once().pipe(
 			settled,
 			Effect.flatMap((rows) =>
 				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof fan>> => {
@@ -1412,12 +1410,12 @@ export const fanLedger = (h: FanHandles) => {
 		),
 		changes: Stream.mergeAll(
 			[
-				signals(h.den.fanPending.watch({ params: {}, facts: {} })),
-				signals(h.den.fanRequested.watch({ params: {}, facts: {} })),
-				signals(h.den.fanRunning.watch({ params: {}, facts: {} })),
-				signals(h.den.fanHolds.watch({ params: {}, facts: {} })),
-				signals(h.coordinator.fanExclusives.watch({ params: {}, facts: {} })),
-				signals(h.coordinator.fanPausedAll.watch({ params: {}, facts: {} }))
+				signals(h.den.fanPending.watch()),
+				signals(h.den.fanRequested.watch()),
+				signals(h.den.fanRunning.watch()),
+				signals(h.den.fanHolds.watch()),
+				signals(h.coordinator.fanExclusives.watch()),
+				signals(h.coordinator.fanPausedAll.watch())
 			],
 			{ concurrency: "unbounded" }
 		),

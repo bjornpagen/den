@@ -280,11 +280,11 @@ export const clockLedger = (h: ClockHandles) => {
 		})
 	const pauseChains: PauseChains<(typeof ClockPausable)["handles"][number]> = {
 		taken: refusedOf<Laws>(["ClockPaused"]),
-		turns: h.coordinator.clockPauseTurns.once({ params: {}, facts: {} }).pipe(
+		turns: h.coordinator.clockPauseTurns.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: h.coordinator.clockPausedAll.once({ params: {}, facts: {} }).pipe(
+		live: h.coordinator.clockPausedAll.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
@@ -799,7 +799,7 @@ export const clockLedger = (h: ClockHandles) => {
 			"ClockClaimAfterEnd"
 		]),
 		seatTaken: () => false,
-		now: h.den.clockNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
+		now: h.den.clockNow.once().pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.clockReading
 				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
@@ -838,9 +838,7 @@ export const clockLedger = (h: ClockHandles) => {
 				}),
 				Effect.asVoid
 			),
-		authenticated: h.commits.clockAuthenticated
-			.once({ params: {}, facts: {} })
-			.pipe(settled, Effect.asVoid),
+		authenticated: h.commits.clockAuthenticated.once().pipe(settled, Effect.asVoid),
 		holds: Effect.succeed([]),
 		stepOf: (at) =>
 			h.den.clockStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
@@ -993,12 +991,12 @@ export const clockLedger = (h: ClockHandles) => {
 				})
 			),
 		queueHead: () => Effect.succeedNone,
-		finishedRoots: h.den.clockFinishedRoots.once({ params: {}, facts: {} }).pipe(
+		finishedRoots: h.den.clockFinishedRoots.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.clockRetire.once({ params: { root }, facts: {} })),
-		snapshot: h.den.clockSnapshot.once({ params: {}, facts: {} }).pipe(
+		snapshot: h.den.clockSnapshot.once().pipe(
 			settled,
 			Effect.flatMap((rows) =>
 				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof clock>> => {
@@ -1047,10 +1045,10 @@ export const clockLedger = (h: ClockHandles) => {
 		),
 		changes: Stream.mergeAll(
 			[
-				signals(h.den.clockPending.watch({ params: {}, facts: {} })),
-				signals(h.den.clockRequested.watch({ params: {}, facts: {} })),
-				signals(h.den.clockRunning.watch({ params: {}, facts: {} })),
-				signals(h.coordinator.clockPausedAll.watch({ params: {}, facts: {} }))
+				signals(h.den.clockPending.watch()),
+				signals(h.den.clockRequested.watch()),
+				signals(h.den.clockRunning.watch()),
+				signals(h.coordinator.clockPausedAll.watch())
 			],
 			{ concurrency: "unbounded" }
 		),

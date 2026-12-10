@@ -76,42 +76,44 @@ export const FanDen = g.role(
 		})
 	},
 	{
-		insert: [
-			"FanScope",
-			"FanRoot",
-			"FanRequestedWith",
-			"FanWithin",
-			"FanExclusiveKey",
-			"FanAdmitted",
-			"FanSkipped",
-			"FanStep",
-			"FanStartStep",
-			"FanStartScope",
-			"FanFinish",
-			"FanClaim",
-			"FanEnded",
-			"FanRetry",
-			"FanFenced",
-			"FanResult",
-			"FanDone",
-			"FanFailed",
-			"FanHeld",
-			"FanRefusal",
-			"FanExhausted",
-			"FanSquareInput",
-			"FanDustInput",
-			"FanMopInput",
-			"FanBatchInput",
-			"FanFanRunInput",
-			"FanSweepInput",
-			"FanWantedInput",
-			"FanWantedKey",
-			"FanBatchFinishOutput",
-			"FanFanRunFinishOutput",
-			"FanSweepFinishOutput",
-			"FanWantedFinishOutput",
-			"FanHold"
-		]
+		writes: {
+			FanScope: "insert",
+			FanRoot: "insert",
+			FanRequestedWith: "insert",
+			FanWithin: "insert",
+			FanExclusiveKey: "insert",
+			FanAdmitted: "insert",
+			FanSkipped: "insert",
+			FanStep: "insert",
+			FanStartStep: "insert",
+			FanStartScope: "insert",
+			FanFinish: "insert",
+			FanClaim: "insert",
+			FanEnded: "insert",
+			FanRetry: "insert",
+			FanFenced: "insert",
+			FanResult: "insert",
+			FanDone: "insert",
+			FanFailed: "insert",
+			FanHeld: "insert",
+			FanRefusal: "insert",
+			FanExhausted: "insert",
+			FanSquareInput: "insert",
+			FanDustInput: "insert",
+			FanMopInput: "insert",
+			FanBatchInput: "insert",
+			FanFanRunInput: "insert",
+			FanSweepInput: "insert",
+			FanWantedInput: "insert",
+			FanWantedKey: "insert",
+			FanBatchFinishOutput: "insert",
+			FanFanRunFinishOutput: "insert",
+			FanSweepFinishOutput: "insert",
+			FanWantedFinishOutput: "insert",
+			FanHold: "insert"
+		},
+		contexts: [],
+		scope: {}
 	}
 )
 
@@ -133,7 +135,17 @@ export const FanCoordinator = g.role(
 		FanResumed,
 		FanServed
 	},
-	{ insert: ["FanExclusive", "FanReleased", "FanPaused", "FanResumed", "FanServed"] }
+	{
+		writes: {
+			FanExclusive: "insert",
+			FanReleased: "insert",
+			FanPaused: "insert",
+			FanResumed: "insert",
+			FanServed: "insert"
+		},
+		contexts: [],
+		scope: {}
+	}
 )
 
 const fanPendingRead = g.query(FanDen).rule((r) => {
@@ -1007,42 +1019,44 @@ export const FanRetirer = g.role(
 	"fan_retirer",
 	{ ...fanGraph.relations },
 	{
-		write: [
-			"FanScope",
-			"FanWithin",
-			"FanExclusiveKey",
-			"FanAdmitted",
-			"FanSkipped",
-			"FanStep",
-			"FanStartStep",
-			"FanStartScope",
-			"FanFinish",
-			"FanClaim",
-			"FanEnded",
-			"FanRetry",
-			"FanFenced",
-			"FanResult",
-			"FanDone",
-			"FanFailed",
-			"FanHeld",
-			"FanRefusal",
-			"FanExhausted",
-			"FanSquareInput",
-			"FanDustInput",
-			"FanMopInput",
-			"FanBatchInput",
-			"FanFanRunInput",
-			"FanSweepInput",
-			"FanWantedInput",
-			"FanSquareOutput",
-			"FanDustOutput",
-			"FanMopOutput",
-			"FanBatchFinishOutput",
-			"FanFanRunFinishOutput",
-			"FanSweepFinishOutput",
-			"FanWantedFinishOutput",
-			"FanHold"
-		]
+		writes: {
+			FanScope: "write",
+			FanWithin: "write",
+			FanExclusiveKey: "write",
+			FanAdmitted: "write",
+			FanSkipped: "write",
+			FanStep: "write",
+			FanStartStep: "write",
+			FanStartScope: "write",
+			FanFinish: "write",
+			FanClaim: "write",
+			FanEnded: "write",
+			FanRetry: "write",
+			FanFenced: "write",
+			FanResult: "write",
+			FanDone: "write",
+			FanFailed: "write",
+			FanHeld: "write",
+			FanRefusal: "write",
+			FanExhausted: "write",
+			FanSquareInput: "write",
+			FanDustInput: "write",
+			FanMopInput: "write",
+			FanBatchInput: "write",
+			FanFanRunInput: "write",
+			FanSweepInput: "write",
+			FanWantedInput: "write",
+			FanSquareOutput: "write",
+			FanDustOutput: "write",
+			FanMopOutput: "write",
+			FanBatchFinishOutput: "write",
+			FanFanRunFinishOutput: "write",
+			FanSweepFinishOutput: "write",
+			FanWantedFinishOutput: "write",
+			FanHold: "write"
+		},
+		contexts: [],
+		scope: {}
 	}
 )
 
@@ -1252,7 +1266,13 @@ export const fanRequests = Object.freeze({
 		)
 })
 
-/** What each of the flow's requests inserts, by its root: a role whose write composes a request inserts these beside its write's own, and none of den's step commits; a role composing several of the flow's requests names each relation in its insert list once. */
+/** What each of the flow's requests inserts, by its root: a role whose write composes a request inserts these beside its write's own, and none of den's step commits; its writes record, spread beside the role's own, names each relation once. */
 export const fanRequestWrites = Object.freeze({
-	Wanted: ["FanScope", "FanExclusiveKey", "FanWantedKey", "FanWantedInput", "FanRoot"] as const
+	Wanted: {
+		FanScope: "insert",
+		FanExclusiveKey: "insert",
+		FanWantedKey: "insert",
+		FanWantedInput: "insert",
+		FanRoot: "insert"
+	} as const
 })

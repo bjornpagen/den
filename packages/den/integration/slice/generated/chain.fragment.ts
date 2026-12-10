@@ -612,31 +612,40 @@ export const chainCoordination = g.fragment(
 )
 
 /** The den relations the flow's app role `loader` inserts into: each step's commit's, and each app root's request's. */
-export const chainWriter = [
-	"ChainResult",
-	"ChainDone",
-	"ChainHeld",
-	"ChainPageOutput",
-	"ChainPageOutputNextLast",
-	"ChainPageOutputNextNext",
-	"ChainChainRunFinishOutput",
-	"ChainOrderedFinishOutput",
-	"ChainPageReadWeights",
-	"ChainPageReadEarlier",
-	"ChainPageReadTree",
-	"ChainStep",
-	"ChainScope",
-	"ChainAdmitted",
-	"ChainFinish",
-	"ChainStartStep",
-	"ChainPageInput",
-	"ChainPageInputFromStart",
-	"ChainPageInputFromAfter",
-	"ChainNext",
-	"ChainOrderedInput",
-	"ChainRequestedWith",
-	"ChainRoot",
-	...Arr.map(ChainPageReadWeightsRecords.relations, (rel) => rel.name),
-	...Arr.map(ChainPageReadEarlierRecords.relations, (rel) => rel.name),
-	...Arr.map(ChainPageReadTreeRecords.relations, (rel) => rel.name)
-] as const
+export const chainWriter = {
+	ChainResult: "insert",
+	ChainDone: "insert",
+	ChainHeld: "insert",
+	ChainPageOutput: "insert",
+	ChainPageOutputNextLast: "insert",
+	ChainPageOutputNextNext: "insert",
+	ChainChainRunFinishOutput: "insert",
+	ChainOrderedFinishOutput: "insert",
+	ChainPageReadWeights: "insert",
+	ChainPageReadEarlier: "insert",
+	ChainPageReadTree: "insert",
+	ChainStep: "insert",
+	ChainScope: "insert",
+	ChainAdmitted: "insert",
+	ChainFinish: "insert",
+	ChainStartStep: "insert",
+	ChainPageInput: "insert",
+	ChainPageInputFromStart: "insert",
+	ChainPageInputFromAfter: "insert",
+	ChainNext: "insert",
+	ChainOrderedInput: "insert",
+	ChainRequestedWith: "insert",
+	ChainRoot: "insert",
+	...g.writesUnder(
+		"insert",
+		Arr.map(ChainPageReadWeightsRecords.relations, (rel) => rel.name)
+	),
+	...g.writesUnder(
+		"insert",
+		Arr.map(ChainPageReadEarlierRecords.relations, (rel) => rel.name)
+	),
+	...g.writesUnder(
+		"insert",
+		Arr.map(ChainPageReadTreeRecords.relations, (rel) => rel.name)
+	)
+} as const

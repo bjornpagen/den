@@ -317,11 +317,11 @@ export const retryLedger = (h: RetryHandles) => {
 		})
 	const pauseChains: PauseChains<(typeof RetryPausable)["handles"][number]> = {
 		taken: refusedOf<Laws>(["RetryPaused"]),
-		turns: h.coordinator.retryPauseTurns.once({ params: {}, facts: {} }).pipe(
+		turns: h.coordinator.retryPauseTurns.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
-		live: h.coordinator.retryPausedAll.once({ params: {}, facts: {} }).pipe(
+		live: h.coordinator.retryPausedAll.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => ({ target: row.target, turn: row.turn })))
 		),
@@ -1045,7 +1045,7 @@ export const retryLedger = (h: RetryHandles) => {
 			"RetryClaimAfterEnd"
 		]),
 		seatTaken: () => false,
-		now: h.den.retryNow.once({ params: {}, facts: {} }).pipe(settled, Effect.flatMap(readingOf)),
+		now: h.den.retryNow.once().pipe(settled, Effect.flatMap(readingOf)),
 		reading: (environment) =>
 			h.den.retryReading
 				.once({ params: { "serving.environment": mintEnvironment(environment) }, facts: {} })
@@ -1084,9 +1084,7 @@ export const retryLedger = (h: RetryHandles) => {
 				}),
 				Effect.asVoid
 			),
-		authenticated: h.commits.retryAuthenticated
-			.once({ params: {}, facts: {} })
-			.pipe(settled, Effect.asVoid),
+		authenticated: h.commits.retryAuthenticated.once().pipe(settled, Effect.asVoid),
 		holds: Effect.succeed([]),
 		stepOf: (at) =>
 			h.den.retryStepOf.once({ params: { root: at.root, step: at.step }, facts: {} }).pipe(
@@ -1239,12 +1237,12 @@ export const retryLedger = (h: RetryHandles) => {
 				})
 			),
 		queueHead: () => Effect.succeedNone,
-		finishedRoots: h.den.retryFinishedRoots.once({ params: {}, facts: {} }).pipe(
+		finishedRoots: h.den.retryFinishedRoots.once().pipe(
 			settled,
 			Effect.map((rows) => Arr.map(rowsOf(rows), (row) => row.scope))
 		),
 		retire: (root) => settled(h.retirer.retryRetire.once({ params: { root }, facts: {} })),
-		snapshot: h.den.retrySnapshot.once({ params: {}, facts: {} }).pipe(
+		snapshot: h.den.retrySnapshot.once().pipe(
 			settled,
 			Effect.flatMap((rows) =>
 				Effect.map(only(rows), (read): Snapshot<FlowNeeds<typeof retry>> => {
@@ -1293,10 +1291,10 @@ export const retryLedger = (h: RetryHandles) => {
 		),
 		changes: Stream.mergeAll(
 			[
-				signals(h.den.retryPending.watch({ params: {}, facts: {} })),
-				signals(h.den.retryRequested.watch({ params: {}, facts: {} })),
-				signals(h.den.retryRunning.watch({ params: {}, facts: {} })),
-				signals(h.coordinator.retryPausedAll.watch({ params: {}, facts: {} }))
+				signals(h.den.retryPending.watch()),
+				signals(h.den.retryRequested.watch()),
+				signals(h.den.retryRunning.watch()),
+				signals(h.coordinator.retryPausedAll.watch())
 			],
 			{ concurrency: "unbounded" }
 		),

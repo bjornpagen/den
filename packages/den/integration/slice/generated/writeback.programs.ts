@@ -45,29 +45,31 @@ export const WritebackDen = g.role(
 	"writeback_den",
 	{ ...writebackGraph.relations, WritebackPaused, WritebackResumed, WritebackServed },
 	{
-		insert: [
-			"WritebackScope",
-			"WritebackRoot",
-			"WritebackRequestedWith",
-			"WritebackAdmitted",
-			"WritebackSkipped",
-			"WritebackStep",
-			"WritebackStartStep",
-			"WritebackFinish",
-			"WritebackClaim",
-			"WritebackEnded",
-			"WritebackRetry",
-			"WritebackFenced",
-			"WritebackResult",
-			"WritebackDone",
-			"WritebackFailed",
-			"WritebackHeld",
-			"WritebackRefusal",
-			"WritebackExhausted",
-			"WritebackDeliverInput",
-			"WritebackWritebackInput",
-			"WritebackWritebackFinishOutput"
-		]
+		writes: {
+			WritebackScope: "insert",
+			WritebackRoot: "insert",
+			WritebackRequestedWith: "insert",
+			WritebackAdmitted: "insert",
+			WritebackSkipped: "insert",
+			WritebackStep: "insert",
+			WritebackStartStep: "insert",
+			WritebackFinish: "insert",
+			WritebackClaim: "insert",
+			WritebackEnded: "insert",
+			WritebackRetry: "insert",
+			WritebackFenced: "insert",
+			WritebackResult: "insert",
+			WritebackDone: "insert",
+			WritebackFailed: "insert",
+			WritebackHeld: "insert",
+			WritebackRefusal: "insert",
+			WritebackExhausted: "insert",
+			WritebackDeliverInput: "insert",
+			WritebackWritebackInput: "insert",
+			WritebackWritebackFinishOutput: "insert"
+		},
+		contexts: [],
+		scope: {}
 	}
 )
 
@@ -85,7 +87,11 @@ export const WritebackCoordinator = g.role(
 		WritebackResumed,
 		WritebackServed
 	},
-	{ insert: ["WritebackPaused", "WritebackResumed", "WritebackServed"] }
+	{
+		writes: { WritebackPaused: "insert", WritebackResumed: "insert", WritebackServed: "insert" },
+		contexts: [],
+		scope: {}
+	}
 )
 
 const writebackPendingRead = g.query(WritebackDen).rule((r) => {
@@ -598,28 +604,30 @@ export const WritebackRetirer = g.role(
 	"writeback_retirer",
 	{ ...writebackGraph.relations },
 	{
-		write: [
-			"WritebackScope",
-			"WritebackAdmitted",
-			"WritebackSkipped",
-			"WritebackStep",
-			"WritebackStartStep",
-			"WritebackFinish",
-			"WritebackClaim",
-			"WritebackEnded",
-			"WritebackRetry",
-			"WritebackFenced",
-			"WritebackResult",
-			"WritebackDone",
-			"WritebackFailed",
-			"WritebackHeld",
-			"WritebackRefusal",
-			"WritebackExhausted",
-			"WritebackDeliverInput",
-			"WritebackWritebackInput",
-			"WritebackDeliverOutput",
-			"WritebackWritebackFinishOutput"
-		]
+		writes: {
+			WritebackScope: "write",
+			WritebackAdmitted: "write",
+			WritebackSkipped: "write",
+			WritebackStep: "write",
+			WritebackStartStep: "write",
+			WritebackFinish: "write",
+			WritebackClaim: "write",
+			WritebackEnded: "write",
+			WritebackRetry: "write",
+			WritebackFenced: "write",
+			WritebackResult: "write",
+			WritebackDone: "write",
+			WritebackFailed: "write",
+			WritebackHeld: "write",
+			WritebackRefusal: "write",
+			WritebackExhausted: "write",
+			WritebackDeliverInput: "write",
+			WritebackWritebackInput: "write",
+			WritebackDeliverOutput: "write",
+			WritebackWritebackFinishOutput: "write"
+		},
+		contexts: [],
+		scope: {}
 	}
 )
 
