@@ -1,6 +1,6 @@
 import * as g from "@bjornpagen/grizzle"
 import * as gRuntime from "@bjornpagen/grizzle/runtime"
-import { Array as Arr, Cause, Duration, Effect, Exit, Option } from "effect"
+import { Array as Arr, Cause, Duration, Effect, Exit, Option, Record } from "effect"
 import type { Again, Resource, Use } from "#algebra/kinds.ts"
 import { censusPeriodSeconds, goesAgain, seatedOf } from "#algebra/kinds.ts"
 import { Later } from "#algebra/later.ts"
@@ -336,7 +336,7 @@ export interface StepPort<I, Rows, D, E> {
 		readonly input: I
 		readonly rows: Rows
 		readonly error: E
-	}) => Effect.Effect<gRuntime.WriteOutcome<unknown>, Settled>
+	}) => Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled>
 }
 
 /**
@@ -690,7 +690,7 @@ const ended = <R, F extends string>(
 /** The ending a write's outcome gives: `ok` once written, lost when another fact holds its key, else a wait. */
 const recorded = <R, F extends string>(
 	ledger: Ledger<R, F>,
-	write: Effect.Effect<gRuntime.WriteOutcome<unknown>, Settled>,
+	write: Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled>,
 	wake: Wake<F>,
 	ok: Ending<F>
 ): Effect.Effect<Ending<F>> =>
@@ -935,11 +935,10 @@ const serveStep = <R, F extends string>(
  * The app's relations a commit's outcome added rows to or put rows into, whose rows may complete a step's awaited fact:
  * read off what the commit did, so a commit through a ChangeSet rings what its rows touched, whatever members it holds.
  */
-const writtenBy = (outcome: gRuntime.WriteOutcome<unknown>): ReadonlyArray<string> =>
+const writtenBy = (outcome: gRuntime.WriteOutcome<unknown, string>): ReadonlyArray<string> =>
 	outcome._tag === "accepted"
-		? Arr.map(
-				Arr.filter(outcome.counts, (c) => c.added > 0n || c.put > 0n),
-				(c) => c.relation
+		? Arr.flatMap(Record.toEntries(outcome.counts), ([relation, c]) =>
+				c.added > 0n || c.put > 0n ? [relation] : []
 			)
 		: []
 

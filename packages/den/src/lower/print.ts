@@ -13,6 +13,7 @@ import {
 	type LawIR,
 	type Lowered,
 	type NamingIR,
+	type RosterNamingIR,
 	type ReadIR,
 	type RelationIR,
 	type SeatsIR,
@@ -116,16 +117,22 @@ const brandKey = (brand: string): string => `${lower1(brand)}Key`
  * The builder a lowered name is printed by: the root's `declared` builder for a declared name, or the one of grizzle's
  * `derivedName` of its naming, its identifiers hashed over it, for a derived one.
  */
-const namedBy = (
-	naming: NamingIR,
-	declared: string,
-	derived: "relation" | "generated" | "unordered"
-): string => {
+const namedBy = (naming: NamingIR, declared: string, derived: "relation" | "generated"): string => {
 	switch (naming.kind) {
 		case "declared":
 			return declared
 		case "derived":
 			return `g.derivedName({ stem: ${q(naming.stem)}, path: [${commas(Arr.map(naming.path, q))}] }).${derived}`
+	}
+}
+
+/** The builder of a roster under its naming: closed.unordered, or derivedRoster over its name alone. */
+const rosterBy = (naming: RosterNamingIR): string => {
+	switch (naming.kind) {
+		case "declared":
+			return "g.closed.unordered"
+		case "derived":
+			return "g.derivedRoster"
 	}
 }
 
@@ -937,7 +944,7 @@ export const printFragment = (l: Lowered, place: Placement): string => {
 		...Arr.map(
 			l.rosters,
 			(r) =>
-				`export const ${r.name} = ${namedBy(r.naming, "g.closed.unordered", "unordered")}(${q(r.name)}, [${commas(Arr.map(r.handles, q))}])`
+				`export const ${r.name} = ${rosterBy(r.naming)}(${q(r.name)}, [${commas(Arr.map(r.handles, q))}])`
 		),
 		...Arr.map(counts, countsExpr),
 		"",

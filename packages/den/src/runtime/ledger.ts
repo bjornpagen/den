@@ -67,7 +67,7 @@ export interface Spawned {
 
 /** What a commit or an admission wrote: grizzle's outcome, and the children it spawned. */
 export interface Committed {
-	readonly outcome: gRuntime.WriteOutcome<unknown>
+	readonly outcome: gRuntime.WriteOutcome<unknown, string>
 	readonly spawned: Spawned
 }
 
@@ -418,20 +418,22 @@ export interface Ledger<R, F extends string> {
 	readonly claim: (claim: Rooted<ClaimOf>) => Effect.Effect<bigint, Settled>
 	/** The live holds of the flow's seats, each with its claim and its claim's lease. */
 	readonly holds: Effect.Effect<ReadonlyArray<HoldRow>, Settled>
-	readonly retry: (retry: Rooted<RetryOf>) => Effect.Effect<gRuntime.WriteOutcome<unknown>, Settled>
+	readonly retry: (
+		retry: Rooted<RetryOf>
+	) => Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled>
 	readonly fence: (
 		fenced: Rooted<FencedRow>
-	) => Effect.Effect<gRuntime.WriteOutcome<unknown>, Settled>
+	) => Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled>
 	readonly refuse: (
 		at: StepAt,
 		law: string
-	) => Effect.Effect<gRuntime.WriteOutcome<unknown>, Settled>
-	readonly exhaust: (at: StepAt) => Effect.Effect<gRuntime.WriteOutcome<unknown>, Settled>
+	) => Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled>
+	readonly exhaust: (at: StepAt) => Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled>
 	/** Records a root not admitted because another live root of its kind, `by`, holds its exclusivity seat. */
 	readonly skip: (
 		scope: g.Sha256,
 		by: g.Sha256
-	) => Effect.Effect<gRuntime.WriteOutcome<unknown>, Settled>
+	) => Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled>
 	/**
 	 * The head of an exclusivity seat's queue from the instant `from`: its first requested root, by request instant then
 	 * root key, at or after `from`, none when no root waits there. One probe of the seat's key rows by instant.
@@ -450,7 +452,9 @@ export interface Ledger<R, F extends string> {
 	 * stays, and its key never starts a graph again. An app row that references one of its rows refuses it, naming the
 	 * relation.
 	 */
-	readonly retire: (root: g.Sha256) => Effect.Effect<gRuntime.WriteOutcome<unknown>, Settled>
+	readonly retire: (
+		root: g.Sha256
+	) => Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled>
 	readonly snapshot: Effect.Effect<Snapshot<R>, Settled>
 	/**
 	 * The relay's watch: one signal per change of the served reads eligibility depends on (pending steps, live scopes,

@@ -215,7 +215,7 @@ export const signals = <E extends { readonly _tag: string; readonly error?: gRun
  * input under its kind's same input heading is refused on its record's key (RequestedWith).
  */
 export const fresh = (
-	write: Effect.Effect<gRuntime.WriteOutcome<unknown>, Settled>
+	write: Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled>
 ): Effect.Effect<boolean, Settled> => Effect.map(write, (outcome) => outcome._tag === "accepted")
 
 /** Whether a read found any row. */

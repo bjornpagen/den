@@ -284,3 +284,16 @@ Still to come from the grizzle session: GUARD and SCHEMAMAP.
 - **A credential provider's failure is refused or unavailable (grizzle b319f520).** The slice's password and sign-in
   Effects fail with `g.CredentialRefused` when the configured password is missing. The slice is regenerated: its
   snapshot, served files and OpenAPI documents move. Its init migration, drafted anew, is byte-identical.
+
+- **records takes four arguments, and an attachment's relation is named by its path (grizzle 3c54eaa2).** den's
+  fragment, names and variant-read build a read's records as `records(stem, query, { digest: sha256 }, ["digest"])`;
+  `recordPaths` is gone, so names.test reads a read's readable records names off the relations `records` makes.
+- **A derived roster is named by its name alone (grizzle 2c94b925).** A column's roster prints as
+  `g.derivedRoster(name, handles)`; a roster's naming (`RosterNamingIR`) is declared or derived and holds no stem or
+  path, which only a relation's derived naming reads.
+- **An outcome's counts are a record of the relations written (grizzle 9c98ae8b).** den's outcomes are
+  `WriteOutcome<unknown, string>`, and the relations a commit added or put rows into are read off the record's entries.
+- **A connection's inputs are tagged records (grizzle c7a3777d).** The slice's transport holds its credential,
+  `{ kind: "password", password }`, and its role space is `{ kind: "prefixed", prefix }`, the prefix parsed once by
+  `rolePrefixOf` and refused as `RolePrefixRefused`. The slice is regenerated: its migrations were purged and drafted
+  anew, and its snapshot, init migration, served files and OpenAPI documents move.

@@ -1,7 +1,11 @@
 import net from "node:net"
 import * as g from "@bjornpagen/grizzle"
-import { Config, Effect, Redacted } from "effect"
+import * as gRuntime from "@bjornpagen/grizzle/runtime"
+import { Config, Data, Effect, Redacted } from "effect"
 import pgDriver from "pg"
+
+/** The suite's role prefix in DEN_ROLE_PREFIX is no role prefix grizzle admits, `why` its rule's words. */
+class RolePrefixRefused extends Data.TaggedError("RolePrefixRefused")<{ readonly why: string }> {}
 
 /**
  * The slice's configuration. `grizzle generate` and `grizzle check` never call its connection; `grizzle migrate` and
@@ -18,6 +22,7 @@ export default g.defineConfig({
 	migrations: "migrations",
 	rolePrefixBytes: 13,
 	connection: Effect.gen(function* () {
+		const prefixText = yield* Config.String("DEN_ROLE_PREFIX")
 		const connection: g.MigrationConnectionConfig = {
 			driver: pgDriver,
 			transport: {
@@ -26,15 +31,26 @@ export default g.defineConfig({
 				port: yield* Config.Int("DEN_PG_PORT"),
 				open: () => new net.Socket(),
 				ca: yield* Config.String("DEN_PG_CA"),
-				servername: "localhost"
+				servername: "localhost",
+				credential: {
+					kind: "password",
+					password: () =>
+						Config.Redacted("DEN_PG_PASSWORD").pipe(
+							Effect.mapError((cause) => new g.CredentialRefused({ cause }))
+						)
+				}
 			},
 			database: yield* Config.String("DEN_DATABASE"),
 			role: yield* Config.String("DEN_PG_ROLE"),
-			rolePrefix: yield* Config.String("DEN_ROLE_PREFIX"),
-			password: () =>
-				Config.Redacted("DEN_PG_PASSWORD").pipe(
-					Effect.mapError((cause) => new g.CredentialRefused({ cause }))
-				),
+			roleSpace: {
+				kind: "prefixed",
+				prefix: yield* gRuntime.rolePrefixOf(prefixText).pipe(
+					Effect.fromResult,
+					Effect.mapError(
+						(fault) => new RolePrefixRefused({ why: gRuntime.rolePrefixFaultText(fault) })
+					)
+				)
+			},
 			signIn: (login) =>
 				Config.Redacted("DEN_PG_PASSWORD").pipe(
 					Effect.mapBoth({

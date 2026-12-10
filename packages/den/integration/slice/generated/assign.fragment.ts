@@ -13,18 +13,13 @@ export const AssignRootKind = g.closed.unordered("AssignRootKind", ["Assignment"
 export const AssignOutcome = g.closed.unordered("AssignOutcome", ["done", "failed"])
 export const AssignRetryWhy = g.closed.unordered("AssignRetryWhy", ["spent", "transient", "later"])
 export const AssignPausable = g.closed.unordered("AssignPausable", ["Assignment"])
-export const AssignEmbedInputMode = g
-	.derivedName({ stem: "Assign", path: ["EmbedInputMode"] })
-	.unordered("AssignEmbedInputMode", ["Nearest", "Within"])
-export const AssignDecideInputMode = g
-	.derivedName({ stem: "Assign", path: ["DecideInputMode"] })
-	.unordered("AssignDecideInputMode", ["Nearest", "Within"])
-export const AssignAssignmentInputMode = g
-	.derivedName({ stem: "Assign", path: ["AssignmentInputMode"] })
-	.unordered("AssignAssignmentInputMode", ["Nearest", "Within"])
-export const AssignDecideOutputStage = g
-	.derivedName({ stem: "Assign", path: ["DecideOutputStage"] })
-	.unordered("AssignDecideOutputStage", ["Serve", "Rest"])
+export const AssignEmbedInputMode = g.derivedRoster("AssignEmbedInputMode", ["Nearest", "Within"])
+export const AssignDecideInputMode = g.derivedRoster("AssignDecideInputMode", ["Nearest", "Within"])
+export const AssignAssignmentInputMode = g.derivedRoster("AssignAssignmentInputMode", [
+	"Nearest",
+	"Within"
+])
+export const AssignDecideOutputStage = g.derivedRoster("AssignDecideOutputStage", ["Serve", "Rest"])
 
 export const AssignScope = g.law(
 	{ name: "AssignScope", source: "den lower/fragment.ts" },

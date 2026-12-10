@@ -22,21 +22,11 @@ export const ChainRootKind = g.closed.unordered("ChainRootKind", ["ChainRun", "O
 export const ChainOutcome = g.closed.unordered("ChainOutcome", ["done", "failed"])
 export const ChainRetryWhy = g.closed.unordered("ChainRetryWhy", ["spent", "transient", "later"])
 export const ChainPausable = g.closed.unordered("ChainPausable", ["ChainRun", "Ordered"])
-export const ChainPageInputFeed = g
-	.derivedName({ stem: "Chain", path: ["PageInputFeed"] })
-	.unordered("ChainPageInputFeed", ["news", "sport"])
-export const ChainPageInputFrom = g
-	.derivedName({ stem: "Chain", path: ["PageInputFrom"] })
-	.unordered("ChainPageInputFrom", ["Start", "After"])
-export const ChainChainRunInputFeed = g
-	.derivedName({ stem: "Chain", path: ["ChainRunInputFeed"] })
-	.unordered("ChainChainRunInputFeed", ["news", "sport"])
-export const ChainOrderedInputFeed = g
-	.derivedName({ stem: "Chain", path: ["OrderedInputFeed"] })
-	.unordered("ChainOrderedInputFeed", ["news", "sport"])
-export const ChainPageOutputNext = g
-	.derivedName({ stem: "Chain", path: ["PageOutputNext"] })
-	.unordered("ChainPageOutputNext", ["Last", "Next"])
+export const ChainPageInputFeed = g.derivedRoster("ChainPageInputFeed", ["news", "sport"])
+export const ChainPageInputFrom = g.derivedRoster("ChainPageInputFrom", ["Start", "After"])
+export const ChainChainRunInputFeed = g.derivedRoster("ChainChainRunInputFeed", ["news", "sport"])
+export const ChainOrderedInputFeed = g.derivedRoster("ChainOrderedInputFeed", ["news", "sport"])
+export const ChainPageOutputNext = g.derivedRoster("ChainPageOutputNext", ["Last", "Next"])
 
 export const ChainScope = g.law(
 	{ name: "ChainScope", source: "den lower/fragment.ts" },

@@ -115,10 +115,16 @@ export interface RelationIR {
 	readonly key: readonly [string, ...Array<string>]
 }
 
+/**
+ * How grizzle holds a lowered roster's name: declared, its identifier its conversion, or derived, its identifiers hashed
+ * over its name alone, grizzle's `derivedRoster`.
+ */
+export type RosterNamingIR = { readonly kind: "declared" } | { readonly kind: "derived" }
+
 /** A roster: its name and naming, and its handles, in code order. */
 export interface RosterIR {
 	readonly name: string
-	readonly naming: NamingIR
+	readonly naming: RosterNamingIR
 	readonly handles: readonly [string, ...Array<string>]
 }
 
@@ -510,7 +516,7 @@ export const lower = (flow: AnyFlow): Lowered => {
 		minted.push(namedDerived(derived))
 		return derived
 	}
-	const declaredNaming: NamingIR = { kind: "declared" }
+	const declaredNaming = { kind: "declared" } as const
 	/**
 	 * The name of one of the claim's laws a turn reads a lost race by, `<P><Law>` as the flow's singletons are named. A
 	 * law's name is installed as no identifier, so it is bound by no PostgreSQL bytes and minted outside the census.
@@ -562,7 +568,7 @@ export const lower = (flow: AnyFlow): Lowered => {
 				const roster = derive("roster", [under(owner), declared(column.name)])
 				rosters.push({
 					name: roster.name,
-					naming: derivedNaming(roster),
+					naming: { kind: "derived" },
 					handles: column.type.handles
 				})
 				return { kind: "closed", roster: roster.name }
@@ -1267,7 +1273,7 @@ export const lower = (flow: AnyFlow): Lowered => {
 			const read = derive("read", [declared(p), declared(s.name), word("Read"), declared(readName)])
 			const stem = read.name
 			Arr.forEach(
-				gDynamic.records(stem, query, { digest: g.sha256 }, ["digest"], { names: {} }).relations,
+				gDynamic.records(stem, query, { digest: g.sha256 }, ["digest"]).relations,
 				(made) => minted.push(namedRecords(stem, made.name))
 			)
 			const record = derivedRelation(read, {

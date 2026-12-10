@@ -342,7 +342,7 @@ const rosterOf = (r: Lowered["rosters"][number]): g.AnyRoster => {
 		case "declared":
 			return gDynamic.closed.unordered(r.name, r.handles)
 		case "derived":
-			return gDynamic.derivedName(r.naming).unordered(r.name, r.handles)
+			return gDynamic.derivedRoster(r.name, r.handles)
 	}
 }
 
@@ -409,11 +409,7 @@ const namesHold = (d: Drawn, declaredFlow: AnyFlow, lowered: Lowered, what: stri
 					s.name === kind.name
 						? Arr.flatMap(s.reads, (read) =>
 								read.name === readName
-									? [
-											gDynamic.records(read.stem, readQuery, { digest: g.sha256 }, ["digest"], {
-												names: {}
-											})
-										]
+									? [gDynamic.records(read.stem, readQuery, { digest: g.sha256 }, ["digest"])]
 									: []
 							)
 						: []
@@ -501,17 +497,22 @@ type Feature =
 	| "a records path whose readable name passes PostgreSQL's bytes"
 
 /**
- * The readable name den once composed for the records at `path` of the read `read` of `stepName` of `flowName`: the
- * flow's, the step's, `Read`, the read's and each attachment's names, capitalized and joined, which passes PostgreSQL's
- * bytes where nesting runs deep.
+ * The readable names den once composed for the records of `query`, the read `read` of `stepName` of `flowName`: the
+ * flow's, the step's, `Read` and the read's names, capitalized and joined, then each relation's name past grizzle's stem
+ * (its path's attachment names, capitalized), which passes PostgreSQL's bytes where nesting runs deep.
  */
-const readableRecordsName = (
+const readableRecordsNames = (
 	flowName: string,
 	stepName: string,
 	read: string,
-	path: string
-): string =>
-	Arr.join(Arr.map([flowName, stepName, "Read", read, ...Str.split(path, ".")], Str.capitalize), "")
+	query: Parameters<typeof gDynamic.records>[1]
+): ReadonlyArray<string> => {
+	const stem = Arr.join(Arr.map([flowName, stepName, "Read", read], Str.capitalize), "")
+	return Arr.map(
+		gDynamic.records("S", query, { digest: g.sha256 }, ["digest"]).relations,
+		(made) => `${stem}${Str.slice(1)(made.name)}`
+	)
+}
 
 /** Lowers a drawn flow: its refusal at den's door, or its names held against grizzle. */
 const lowersWithin = (d: Drawn, note: (feature: Feature) => void): Effect.Effect<void> =>
@@ -564,9 +565,8 @@ const lowersWithin = (d: Drawn, note: (feature: Feature) => void): Effect.Effect
 		if (
 			Arr.some(d.reads, (read) =>
 				Arr.some(
-					g.recordPaths(Arr.getUnsafe(box, read.query)),
-					(path) =>
-						!g.parseDeclaredName(readableRecordsName(d.flow, d.steps[0], read.name, path)).ok
+					readableRecordsNames(d.flow, d.steps[0], read.name, Arr.getUnsafe(box, read.query)),
+					(name) => !g.parseDeclaredName(name).ok
 				)
 			)
 		) {

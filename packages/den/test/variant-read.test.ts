@@ -56,7 +56,7 @@ type Place = typeof Place.Type
 const holderOf: { readonly [P in Place]: string } = {
 	row: "Row",
 	array: "Carried",
-	nested: "Multiple"
+	nested: "CarriedMultiple"
 }
 
 /** A learner or an item path: a short word, so a key holds it. */
@@ -270,9 +270,7 @@ describe("a step's read of variant cells", () => {
 								)(fragmentText),
 								"den's fragment builds the read's records from the reads export"
 							)
-							const made = gDynamic.records(read.stem, sitting, { digest: g.sha256 }, ["digest"], {
-								names: {}
-							})
+							const made = gDynamic.records(read.stem, sitting, { digest: g.sha256 }, ["digest"])
 							const holder = `${read.stem}${holderOf[place]}`
 							assert.isTrue(
 								Arr.some(made.relations, (r) => r.name === holder && Rec.has(r.fields, "value")),
