@@ -169,24 +169,24 @@ const chainLatestServed = g.query(chainCoordination).rule((r) => {
 	const { environment, at } = g.v(ChainServed, "served")
 	return r
 		.match(ChainServed, { environment, at })
-		.where(r.eq(environment, r.param("environment", ChainServed.fields.environment)))
+		.where(g.Logic.eq(environment, g.param("environment", ChainServed.fields.environment)))
 		.find({ environment, at: r.max(at) })
 })
 
 export const chainDenPrograms = Object.freeze({
 	chainNow: g.clocked(
-		g.query(chainGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(chainGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	chainReading: g.clocked(
 		g.query(ChainDen).reads({
-			now: g.query(chainGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+			now: g.query(chainGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 			serving: g.query(ChainDen).rule((r) => {
 				const { environment, at, deployment } = g.v(ChainServed, "served")
 				return r
 					.match(
 						chainLatestServed.bind({
-							environment: r.param("environment", ChainServed.fields.environment)
+							environment: g.param("environment", ChainServed.fields.environment)
 						}),
 						{ environment, at }
 					)
@@ -229,18 +229,18 @@ export const chainDenPrograms = Object.freeze({
 				ChainRetry,
 				g.query(chainGraph).rule((r) =>
 					r.find({
-						step: r.param("step", ChainRetry.fields.step),
-						attempt: r.param("attempt", ChainRetry.fields.attempt),
+						step: g.param("step", ChainRetry.fields.step),
+						attempt: g.param("attempt", ChainRetry.fields.attempt),
 						at: g.Type.cast(
 							g.Num.add(
-								g.Type.base(r.param("denNow", DenInstant)),
-								g.Type.base(r.param("delay", DenDelay))
+								g.Type.base(g.param("denNow", DenInstant)),
+								g.Type.base(g.param("delay", DenDelay))
 							),
 							DenInstant,
 							denInstantKey
 						),
-						why: r.param("why", ChainRetry.fields.why),
-						root: r.param("root", ChainRetry.fields.root)
+						why: g.param("why", ChainRetry.fields.why),
+						root: g.param("root", ChainRetry.fields.root)
 					})
 				)
 			),
@@ -281,11 +281,11 @@ export const chainDenPrograms = Object.freeze({
 						kind,
 						scope,
 						due: g.Type.cast(
-							g.Num.add(g.Type.base(r.param("denNow", DenInstant)), g.Type.base(delay)),
+							g.Num.add(g.Type.base(g.param("denNow", DenInstant)), g.Type.base(delay)),
 							DenInstant,
 							denInstantKey
 						),
-						root: r.param("root", ChainStep.fields.root)
+						root: g.param("root", ChainStep.fields.root)
 					})
 				})
 			),
@@ -297,8 +297,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainSkipped, { root, scope, by })
 			.where(
-				r.eq(root, r.param("root", ChainSkipped.fields.root)),
-				r.eq(scope, r.param("scope", ChainSkipped.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainSkipped.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainSkipped.fields.scope))
 			)
 			.find({ root, scope, by })
 	}),
@@ -307,8 +307,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainStep, { root, step, kind, scope, due })
 			.where(
-				r.eq(root, r.param("root", ChainStep.fields.root)),
-				r.eq(step, r.param("step", ChainStep.fields.step))
+				g.Logic.eq(root, g.param("root", ChainStep.fields.root)),
+				g.Logic.eq(step, g.param("step", ChainStep.fields.step))
 			)
 			.find({ root, step, kind, scope, due })
 	}),
@@ -317,8 +317,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainResult, { root, step, outcome })
 			.where(
-				r.eq(root, r.param("root", ChainResult.fields.root)),
-				r.eq(step, r.param("step", ChainResult.fields.step))
+				g.Logic.eq(root, g.param("root", ChainResult.fields.root)),
+				g.Logic.eq(step, g.param("step", ChainResult.fields.step))
 			)
 			.find({ root, step, outcome })
 	}),
@@ -327,8 +327,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainHeld, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", ChainHeld.fields.root)),
-				r.eq(step, r.param("step", ChainHeld.fields.step))
+				g.Logic.eq(root, g.param("root", ChainHeld.fields.root)),
+				g.Logic.eq(step, g.param("step", ChainHeld.fields.step))
 			)
 			.find({ root, step, attempt })
 	}),
@@ -337,8 +337,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainAdmitted, { root, scope })
 			.where(
-				r.eq(root, r.param("root", ChainAdmitted.fields.root)),
-				r.eq(scope, r.param("scope", ChainAdmitted.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainAdmitted.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainAdmitted.fields.scope))
 			)
 			.find({ root, scope })
 	}),
@@ -348,7 +348,7 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainRoot, { root: scope, kind, key, at })
 			.match(ChainScope, { root: scope, scope })
-			.where(r.eq(scope, r.param("root", ChainRoot.fields.root)))
+			.where(g.Logic.eq(scope, g.param("root", ChainRoot.fields.root)))
 			.find({ scope, kind, key, at })
 	}),
 	chainFinishedRoots: g
@@ -369,8 +369,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainClaim, { root, step, attempt, until })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(step, r.param("step", ChainStep.fields.step))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(step, g.param("step", ChainStep.fields.step))
 			)
 			.find({ step, attempt, until })
 	}),
@@ -379,8 +379,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainRetry, { root, step, attempt, at, why })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(step, r.param("step", ChainStep.fields.step))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(step, g.param("step", ChainStep.fields.step))
 			)
 			.find({ step, attempt, at, why })
 	}),
@@ -389,8 +389,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainFenced, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(step, r.param("step", ChainStep.fields.step))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(step, g.param("step", ChainStep.fields.step))
 			)
 			.find({ step, attempt })
 	}),
@@ -399,8 +399,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainStep, { root, step, scope })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope)),
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope)),
 				r.not(ChainResult, { root, step }),
 				r.not(ChainFinish, { root, scope, step })
 			)
@@ -412,8 +412,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainFinish, { root, scope, step })
 			.match(ChainResult, { root, step })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -466,8 +466,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainPageInput, { root, step, feed, seq, pages, from })
 			.where(
-				r.eq(root, r.param("root", ChainPageInput.fields.root)),
-				r.eq(step, r.param("step", ChainPageInput.fields.step))
+				g.Logic.eq(root, g.param("root", ChainPageInput.fields.root)),
+				g.Logic.eq(step, g.param("step", ChainPageInput.fields.step))
 			)
 			.find({ root, step, feed, seq, pages, from })
 	}),
@@ -476,8 +476,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainPageInputFromStart, { root, step })
 			.where(
-				r.eq(root, r.param("root", ChainPageInputFromStart.fields.root)),
-				r.eq(step, r.param("step", ChainPageInputFromStart.fields.step))
+				g.Logic.eq(root, g.param("root", ChainPageInputFromStart.fields.root)),
+				g.Logic.eq(step, g.param("step", ChainPageInputFromStart.fields.step))
 			)
 			.find({ root, step })
 	}),
@@ -486,8 +486,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainPageInputFromAfter, { root, step, cursor })
 			.where(
-				r.eq(root, r.param("root", ChainPageInputFromAfter.fields.root)),
-				r.eq(step, r.param("step", ChainPageInputFromAfter.fields.step))
+				g.Logic.eq(root, g.param("root", ChainPageInputFromAfter.fields.root)),
+				g.Logic.eq(step, g.param("step", ChainPageInputFromAfter.fields.step))
 			)
 			.find({ root, step, cursor })
 	}),
@@ -496,8 +496,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainChainRunInput, { root, scope, feed, pages })
 			.where(
-				r.eq(root, r.param("root", ChainChainRunInput.fields.root)),
-				r.eq(scope, r.param("scope", ChainChainRunInput.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainChainRunInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainChainRunInput.fields.scope))
 			)
 			.find({ root, scope, feed, pages })
 	}),
@@ -574,15 +574,15 @@ export const chainDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("chainChainRunScope", ChainRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("chainChainRunScope", ChainRoot.fields.root)),
 							r.not(ChainRoot, { root })
 						)
 						.find({
 							root,
 							kind: ChainRootKind.handle("ChainRun"),
-							key: r.param("chainChainRunKey", ChainRoot.fields.key),
-							at: r.param("denNow", ChainRoot.fields.at)
+							key: g.param("chainChainRunKey", ChainRoot.fields.key),
+							at: g.param("denNow", ChainRoot.fields.at)
 						})
 				})
 			),
@@ -595,8 +595,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainPageOutput, { root, step, seq, items, earlier, next })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step, seq, items, earlier, next })
 	}),
@@ -606,8 +606,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainPageOutputNextLast, { root, step })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -618,8 +618,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainPageOutputNextNext, { root, step, cursor })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step, cursor })
 	}),
@@ -630,8 +630,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainPageInput, { root, step, feed, seq, pages, from })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step, feed, seq, pages, from })
 	}),
@@ -641,8 +641,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainPageInputFromStart, { root, step })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -653,8 +653,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainPageInputFromAfter, { root, step, cursor })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step, cursor })
 	}),
@@ -664,8 +664,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -674,8 +674,8 @@ export const chainDenPrograms = Object.freeze({
 		return r
 			.match(ChainOrderedInput, { root, scope, feed, pages })
 			.where(
-				r.eq(root, r.param("root", ChainOrderedInput.fields.root)),
-				r.eq(scope, r.param("scope", ChainOrderedInput.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainOrderedInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainOrderedInput.fields.scope))
 			)
 			.find({ root, scope, feed, pages })
 	}),
@@ -686,8 +686,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainPageOutput, { root, step, seq, items, earlier, next })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step, seq, items, earlier, next })
 	}),
@@ -697,8 +697,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainPageOutputNextLast, { root, step })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -709,8 +709,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainPageOutputNextNext, { root, step, cursor })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step, cursor })
 	}),
@@ -721,8 +721,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainPageInput, { root, step, feed, seq, pages, from })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step, feed, seq, pages, from })
 	}),
@@ -732,8 +732,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainPageInputFromStart, { root, step })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -744,8 +744,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainPageInputFromAfter, { root, step, cursor })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step, cursor })
 	}),
@@ -755,8 +755,8 @@ export const chainDenPrograms = Object.freeze({
 			.match(ChainStep, { root, step, kind: "Page", scope })
 			.match(ChainResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", ChainScope.fields.root)),
-				r.eq(scope, r.param("scope", ChainScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ChainScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ChainScope.fields.scope))
 			)
 			.find({ step })
 	})
@@ -772,13 +772,13 @@ export const chainCoordinatorPrograms = Object.freeze({
 				r
 					.where(
 						r.not(ChainServed, {
-							environment: r.param("environment", ChainServed.fields.environment)
+							environment: g.param("environment", ChainServed.fields.environment)
 						})
 					)
 					.find({
-						environment: r.param("environment", ChainServed.fields.environment),
-						at: r.param("denNow", ChainServed.fields.at),
-						deployment: r.param("deployment", ChainServed.fields.deployment)
+						environment: g.param("environment", ChainServed.fields.environment),
+						at: g.param("denNow", ChainServed.fields.at),
+						deployment: g.param("deployment", ChainServed.fields.deployment)
 					})
 			)
 		),
@@ -792,15 +792,15 @@ export const chainCoordinatorPrograms = Object.freeze({
 				return r
 					.match(
 						chainLatestServed.bind({
-							environment: r.param("environment", ChainServed.fields.environment)
+							environment: g.param("environment", ChainServed.fields.environment)
 						}),
 						{ environment, at: latest }
 					)
-					.where(r.eq(latest, r.param("after", ChainServed.fields.at)))
+					.where(g.Logic.eq(latest, g.param("after", ChainServed.fields.at)))
 					.find({
 						environment,
-						at: r.param("denNow", ChainServed.fields.at),
-						deployment: r.param("deployment", ChainServed.fields.deployment)
+						at: g.param("denNow", ChainServed.fields.at),
+						deployment: g.param("deployment", ChainServed.fields.deployment)
 					})
 			})
 		),
@@ -906,7 +906,7 @@ export const chainRetirerWorkload = g.workload(ChainRetirer, chainRetirerProgram
 /** The commits and declared reads of the flow Chain, over its app role Loader, and a read of the database's instant that says the role's login is let in. */
 export const chainCommitPrograms = Object.freeze({
 	chainAuthenticated: g.clocked(
-		g.query(chainGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(chainGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	chainCommitPage: g.clocked(
@@ -947,11 +947,11 @@ export const chainCommitPrograms = Object.freeze({
 							kind,
 							scope,
 							due: g.Type.cast(
-								g.Num.add(g.Type.base(r.param("denNow", DenInstant)), g.Type.base(delay)),
+								g.Num.add(g.Type.base(g.param("denNow", DenInstant)), g.Type.base(delay)),
 								DenInstant,
 								denInstantKey
 							),
-							root: r.param("root", ChainStep.fields.root)
+							root: g.param("root", ChainStep.fields.root)
 						})
 					})
 				),
@@ -1054,15 +1054,15 @@ export const chainRequests = Object.freeze({
 				return r
 					.match(requested, { root, scope })
 					.where(
-						r.eq(scope, root),
-						r.eq(root, r.param("chainOrderedScope", ChainRoot.fields.root)),
+						g.Logic.eq(scope, root),
+						g.Logic.eq(root, g.param("chainOrderedScope", ChainRoot.fields.root)),
 						r.not(ChainRoot, { root })
 					)
 					.find({
 						root,
 						kind: ChainRootKind.handle("Ordered"),
-						key: r.param("chainOrderedKey", ChainRoot.fields.key),
-						at: r.param("denNow", ChainRoot.fields.at)
+						key: g.param("chainOrderedKey", ChainRoot.fields.key),
+						at: g.param("denNow", ChainRoot.fields.at)
 					})
 			})
 		)

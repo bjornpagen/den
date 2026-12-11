@@ -337,7 +337,7 @@ export const fanGraph = g.fragment(
 		FanHold
 	],
 	[
-		g.unit("DenRoot", { root: g.sha256 }),
+		g.unit("DenRoot", { root: g.sha256 }, "keyed"),
 		g.key(g.on(FanScope, "scope")),
 		g.key(g.on(FanStep, "step")),
 		g.contained(g.on(FanExclusiveKey, "root", "scope"), g.on(FanScope, "root", "scope")),
@@ -369,7 +369,7 @@ export const fanGraph = g.fragment(
 			{ name: "FanClaimAfterEnd", source: "den lower/fragment.ts" },
 			g.contained(
 				g.on(
-					g.select(FanClaim, (row) => row.ge(row.attempt, 1n)),
+					g.select(FanClaim, (row) => g.Logic.ge(row.attempt, 1n)),
 					"root",
 					"step",
 					g.pred("attempt")
@@ -394,7 +394,7 @@ export const fanGraph = g.fragment(
 		g.contained(
 			g.on(FanDone, "root", "step"),
 			g.on(
-				g.select(FanResult, (row) => row.eq(row.outcome, "done")),
+				g.select(FanResult, (row) => g.Logic.eq(row.outcome, "done")),
 				"root",
 				"step"
 			)
@@ -402,7 +402,7 @@ export const fanGraph = g.fragment(
 		g.contained(
 			g.on(FanFailed, "root", "step"),
 			g.on(
-				g.select(FanResult, (row) => row.eq(row.outcome, "failed")),
+				g.select(FanResult, (row) => g.Logic.eq(row.outcome, "failed")),
 				"root",
 				"step"
 			)
@@ -411,14 +411,14 @@ export const fanGraph = g.fragment(
 		g.contained(g.on(FanExhausted, "root", "step"), g.on(FanFailed, "root", "step")),
 		g.contained(
 			g.on(
-				g.select(FanRoot, (row) => row.eq(row.kind, "FanRun")),
+				g.select(FanRoot, (row) => g.Logic.eq(row.kind, "FanRun")),
 				"root"
 			),
 			g.on(FanRequestedWith, "root")
 		),
 		g.contained(
 			g.on(
-				g.select(FanRoot, (row) => row.eq(row.kind, "Sweep")),
+				g.select(FanRoot, (row) => g.Logic.eq(row.kind, "Sweep")),
 				"root"
 			),
 			g.on(FanRequestedWith, "root")
@@ -426,7 +426,7 @@ export const fanGraph = g.fragment(
 		g.contained(
 			g.on(FanSquareInput, "root", "step"),
 			g.on(
-				g.select(FanStep, (row) => row.eq(row.kind, "Square")),
+				g.select(FanStep, (row) => g.Logic.eq(row.kind, "Square")),
 				"root",
 				"step"
 			)
@@ -434,7 +434,7 @@ export const fanGraph = g.fragment(
 		g.contained(
 			g.on(FanDustInput, "root", "step"),
 			g.on(
-				g.select(FanStep, (row) => row.eq(row.kind, "Dust")),
+				g.select(FanStep, (row) => g.Logic.eq(row.kind, "Dust")),
 				"root",
 				"step"
 			)
@@ -442,7 +442,7 @@ export const fanGraph = g.fragment(
 		g.contained(
 			g.on(FanMopInput, "root", "step"),
 			g.on(
-				g.select(FanStep, (row) => row.eq(row.kind, "Mop")),
+				g.select(FanStep, (row) => g.Logic.eq(row.kind, "Mop")),
 				"root",
 				"step"
 			)
@@ -450,7 +450,7 @@ export const fanGraph = g.fragment(
 		g.contained(
 			g.on(FanBatchInput, "root", "scope"),
 			g.on(
-				g.select(FanWithin, (row) => row.eq(row.kind, "Batch")),
+				g.select(FanWithin, (row) => g.Logic.eq(row.kind, "Batch")),
 				"root",
 				"scope"
 			)
@@ -458,21 +458,21 @@ export const fanGraph = g.fragment(
 		g.contained(
 			g.on(FanFanRunInput, "scope"),
 			g.on(
-				g.select(FanRoot, (row) => row.eq(row.kind, "FanRun")),
+				g.select(FanRoot, (row) => g.Logic.eq(row.kind, "FanRun")),
 				"root"
 			)
 		),
 		g.contained(
 			g.on(FanSweepInput, "scope"),
 			g.on(
-				g.select(FanRoot, (row) => row.eq(row.kind, "Sweep")),
+				g.select(FanRoot, (row) => g.Logic.eq(row.kind, "Sweep")),
 				"root"
 			)
 		),
 		g.contained(
 			g.on(FanWantedInput, "scope"),
 			g.on(
-				g.select(FanRoot, (row) => row.eq(row.kind, "Wanted")),
+				g.select(FanRoot, (row) => g.Logic.eq(row.kind, "Wanted")),
 				"root"
 			)
 		),
@@ -480,13 +480,13 @@ export const fanGraph = g.fragment(
 		g.contained(
 			g.on(FanWantedKey, "root"),
 			g.on(
-				g.select(FanRoot, (row) => row.eq(row.kind, "Wanted")),
+				g.select(FanRoot, (row) => g.Logic.eq(row.kind, "Wanted")),
 				"root"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(FanRoot, (row) => row.eq(row.kind, "Wanted")),
+				g.select(FanRoot, (row) => g.Logic.eq(row.kind, "Wanted")),
 				"root"
 			),
 			g.on(FanWantedKey, "root")
@@ -501,7 +501,7 @@ export const fanGraph = g.fragment(
 		g.contained(g.on(FanFanRunFinishOutput, "root", "step"), g.on(FanDone, "root", "step")),
 		g.contained(g.on(FanSweepFinishOutput, "root", "step"), g.on(FanDone, "root", "step")),
 		g.contained(g.on(FanWantedFinishOutput, "root", "step"), g.on(FanDone, "root", "step")),
-		g.unit("FanSeat", { resource: g.closedId(FanResource) }),
+		g.unit("FanSeat", { resource: g.closedId(FanResource) }, "keyed"),
 		g.ordered(g.on(FanHold, "root", "step", "attempt", "at"), g.fin(FanClaim, "holds")),
 		g.mutable(FanHold),
 		g.contained(g.on(FanScope, "root"), g.on(FanRoot, "root")),
@@ -596,7 +596,7 @@ export const fanCoordination = g.fragment(
 		),
 		g.contained(g.on(FanResumed, "target", "turn"), g.on(FanPaused, "target", "turn")),
 		g.contained(g.on(FanPaused, "target", g.pred("turn")), g.on(FanResumed, "target", "turn")),
-		g.unit("DenPromotion", { environment: DenEnvironment })
+		g.unit("DenPromotion", { environment: DenEnvironment }, "keyed")
 	]
 )
 
@@ -623,7 +623,7 @@ export const fanSeatLevel = {
 			g.key(g.on(FanLive, "resource", "seat"))
 		),
 		g.check("FanSeatBelowCount", FanLive, (row) =>
-			row.lt(row.seat, FanSeats.at("seats", row.resource))
+			g.Logic.lt(row.seat, FanSeats.at("seats", row.resource))
 		)
 	]
 } as const

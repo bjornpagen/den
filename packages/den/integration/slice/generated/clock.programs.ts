@@ -148,24 +148,24 @@ const clockLatestServed = g.query(clockCoordination).rule((r) => {
 	const { environment, at } = g.v(ClockServed, "served")
 	return r
 		.match(ClockServed, { environment, at })
-		.where(r.eq(environment, r.param("environment", ClockServed.fields.environment)))
+		.where(g.Logic.eq(environment, g.param("environment", ClockServed.fields.environment)))
 		.find({ environment, at: r.max(at) })
 })
 
 export const clockDenPrograms = Object.freeze({
 	clockNow: g.clocked(
-		g.query(clockGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(clockGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	clockReading: g.clocked(
 		g.query(ClockDen).reads({
-			now: g.query(clockGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+			now: g.query(clockGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 			serving: g.query(ClockDen).rule((r) => {
 				const { environment, at, deployment } = g.v(ClockServed, "served")
 				return r
 					.match(
 						clockLatestServed.bind({
-							environment: r.param("environment", ClockServed.fields.environment)
+							environment: g.param("environment", ClockServed.fields.environment)
 						}),
 						{ environment, at }
 					)
@@ -208,18 +208,18 @@ export const clockDenPrograms = Object.freeze({
 				ClockRetry,
 				g.query(clockGraph).rule((r) =>
 					r.find({
-						step: r.param("step", ClockRetry.fields.step),
-						attempt: r.param("attempt", ClockRetry.fields.attempt),
+						step: g.param("step", ClockRetry.fields.step),
+						attempt: g.param("attempt", ClockRetry.fields.attempt),
 						at: g.Type.cast(
 							g.Num.add(
-								g.Type.base(r.param("denNow", DenInstant)),
-								g.Type.base(r.param("delay", DenDelay))
+								g.Type.base(g.param("denNow", DenInstant)),
+								g.Type.base(g.param("delay", DenDelay))
 							),
 							DenInstant,
 							denInstantKey
 						),
-						why: r.param("why", ClockRetry.fields.why),
-						root: r.param("root", ClockRetry.fields.root)
+						why: g.param("why", ClockRetry.fields.why),
+						root: g.param("root", ClockRetry.fields.root)
 					})
 				)
 			),
@@ -261,11 +261,11 @@ export const clockDenPrograms = Object.freeze({
 							kind,
 							scope,
 							due: g.Type.cast(
-								g.Num.add(g.Type.base(r.param("denNow", DenInstant)), g.Type.base(delay)),
+								g.Num.add(g.Type.base(g.param("denNow", DenInstant)), g.Type.base(delay)),
 								DenInstant,
 								denInstantKey
 							),
-							root: r.param("root", ClockStep.fields.root)
+							root: g.param("root", ClockStep.fields.root)
 						})
 					})
 					.rule((r) => {
@@ -278,7 +278,7 @@ export const clockDenPrograms = Object.freeze({
 						const { step, kind, scope, due } = g.v(timed, "timed")
 						return r
 							.match(timed, { step, kind, scope, due })
-							.find({ step, kind, scope, due, root: r.param("root", ClockStep.fields.root) })
+							.find({ step, kind, scope, due, root: g.param("root", ClockStep.fields.root) })
 					})
 			),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
@@ -289,8 +289,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockSkipped, { root, scope, by })
 			.where(
-				r.eq(root, r.param("root", ClockSkipped.fields.root)),
-				r.eq(scope, r.param("scope", ClockSkipped.fields.scope))
+				g.Logic.eq(root, g.param("root", ClockSkipped.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ClockSkipped.fields.scope))
 			)
 			.find({ root, scope, by })
 	}),
@@ -299,8 +299,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockStep, { root, step, kind, scope, due })
 			.where(
-				r.eq(root, r.param("root", ClockStep.fields.root)),
-				r.eq(step, r.param("step", ClockStep.fields.step))
+				g.Logic.eq(root, g.param("root", ClockStep.fields.root)),
+				g.Logic.eq(step, g.param("step", ClockStep.fields.step))
 			)
 			.find({ root, step, kind, scope, due })
 	}),
@@ -309,8 +309,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockResult, { root, step, outcome })
 			.where(
-				r.eq(root, r.param("root", ClockResult.fields.root)),
-				r.eq(step, r.param("step", ClockResult.fields.step))
+				g.Logic.eq(root, g.param("root", ClockResult.fields.root)),
+				g.Logic.eq(step, g.param("step", ClockResult.fields.step))
 			)
 			.find({ root, step, outcome })
 	}),
@@ -319,8 +319,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockHeld, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", ClockHeld.fields.root)),
-				r.eq(step, r.param("step", ClockHeld.fields.step))
+				g.Logic.eq(root, g.param("root", ClockHeld.fields.root)),
+				g.Logic.eq(step, g.param("step", ClockHeld.fields.step))
 			)
 			.find({ root, step, attempt })
 	}),
@@ -329,8 +329,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockAdmitted, { root, scope })
 			.where(
-				r.eq(root, r.param("root", ClockAdmitted.fields.root)),
-				r.eq(scope, r.param("scope", ClockAdmitted.fields.scope))
+				g.Logic.eq(root, g.param("root", ClockAdmitted.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ClockAdmitted.fields.scope))
 			)
 			.find({ root, scope })
 	}),
@@ -340,7 +340,7 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockRoot, { root: scope, kind, key, at })
 			.match(ClockScope, { root: scope, scope })
-			.where(r.eq(scope, r.param("root", ClockRoot.fields.root)))
+			.where(g.Logic.eq(scope, g.param("root", ClockRoot.fields.root)))
 			.find({ scope, kind, key, at })
 	}),
 	clockFinishedRoots: g
@@ -361,8 +361,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockClaim, { root, step, attempt, until })
 			.where(
-				r.eq(root, r.param("root", ClockScope.fields.root)),
-				r.eq(step, r.param("step", ClockStep.fields.step))
+				g.Logic.eq(root, g.param("root", ClockScope.fields.root)),
+				g.Logic.eq(step, g.param("step", ClockStep.fields.step))
 			)
 			.find({ step, attempt, until })
 	}),
@@ -371,8 +371,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockRetry, { root, step, attempt, at, why })
 			.where(
-				r.eq(root, r.param("root", ClockScope.fields.root)),
-				r.eq(step, r.param("step", ClockStep.fields.step))
+				g.Logic.eq(root, g.param("root", ClockScope.fields.root)),
+				g.Logic.eq(step, g.param("step", ClockStep.fields.step))
 			)
 			.find({ step, attempt, at, why })
 	}),
@@ -381,8 +381,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockFenced, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", ClockScope.fields.root)),
-				r.eq(step, r.param("step", ClockStep.fields.step))
+				g.Logic.eq(root, g.param("root", ClockScope.fields.root)),
+				g.Logic.eq(step, g.param("step", ClockStep.fields.step))
 			)
 			.find({ step, attempt })
 	}),
@@ -391,8 +391,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockStep, { root, step, scope })
 			.where(
-				r.eq(root, r.param("root", ClockScope.fields.root)),
-				r.eq(scope, r.param("scope", ClockScope.fields.scope)),
+				g.Logic.eq(root, g.param("root", ClockScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ClockScope.fields.scope)),
 				r.not(ClockResult, { root, step }),
 				r.not(ClockFinish, { root, scope, step })
 			)
@@ -404,8 +404,8 @@ export const clockDenPrograms = Object.freeze({
 			.match(ClockFinish, { root, scope, step })
 			.match(ClockResult, { root, step })
 			.where(
-				r.eq(root, r.param("root", ClockScope.fields.root)),
-				r.eq(scope, r.param("scope", ClockScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ClockScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ClockScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -458,8 +458,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockChimeInput, { root, step, hour, bell })
 			.where(
-				r.eq(root, r.param("root", ClockChimeInput.fields.root)),
-				r.eq(step, r.param("step", ClockChimeInput.fields.step))
+				g.Logic.eq(root, g.param("root", ClockChimeInput.fields.root)),
+				g.Logic.eq(step, g.param("step", ClockChimeInput.fields.step))
 			)
 			.find({ root, step, hour, bell })
 	}),
@@ -468,8 +468,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockCloseInput, { root, step, sitting, deadline })
 			.where(
-				r.eq(root, r.param("root", ClockCloseInput.fields.root)),
-				r.eq(step, r.param("step", ClockCloseInput.fields.step))
+				g.Logic.eq(root, g.param("root", ClockCloseInput.fields.root)),
+				g.Logic.eq(step, g.param("step", ClockCloseInput.fields.step))
 			)
 			.find({ root, step, sitting, deadline })
 	}),
@@ -478,8 +478,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockHourlyInput, { root, scope, hour, bell })
 			.where(
-				r.eq(root, r.param("root", ClockHourlyInput.fields.root)),
-				r.eq(scope, r.param("scope", ClockHourlyInput.fields.scope))
+				g.Logic.eq(root, g.param("root", ClockHourlyInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ClockHourlyInput.fields.scope))
 			)
 			.find({ root, scope, hour, bell })
 	}),
@@ -494,8 +494,8 @@ export const clockDenPrograms = Object.freeze({
 					})
 					const { root, scope } = g.v(requested, "requested")
 					const derived = declaredFlow.kinds[1].from.read.bind({
-						at: r.param("clockHourlyKeyAt", ClockHourlyKey.fields.at),
-						member: r.param("clockHourlyKeyMember", ClockHourlyKey.fields.member)
+						at: g.param("clockHourlyKeyAt", ClockHourlyKey.fields.at),
+						member: g.param("clockHourlyKeyMember", ClockHourlyKey.fields.member)
 					})
 					const { hour: derivedHour, bell: derivedBell } = g.v(derived, "derived")
 					return r
@@ -514,18 +514,18 @@ export const clockDenPrograms = Object.freeze({
 					})
 					const { root, scope } = g.v(requested, "requested")
 					const derived = declaredFlow.kinds[1].from.read.bind({
-						at: r.param("clockHourlyKeyAt", ClockHourlyKey.fields.at),
-						member: r.param("clockHourlyKeyMember", ClockHourlyKey.fields.member)
+						at: g.param("clockHourlyKeyAt", ClockHourlyKey.fields.at),
+						member: g.param("clockHourlyKeyMember", ClockHourlyKey.fields.member)
 					})
 					const { hour: derivedHour, bell: derivedBell } = g.v(derived, "derived")
 					return r
 						.match(requested, { root, scope })
 						.match(derived, { hour: derivedHour, bell: derivedBell })
-						.where(r.eq(scope, root), r.not(ClockRoot, { root }))
+						.where(g.Logic.eq(scope, root), r.not(ClockRoot, { root }))
 						.find({
 							root,
-							at: r.param("clockHourlyKeyAt", ClockHourlyKey.fields.at),
-							member: r.param("clockHourlyKeyMember", ClockHourlyKey.fields.member)
+							at: g.param("clockHourlyKeyAt", ClockHourlyKey.fields.at),
+							member: g.param("clockHourlyKeyMember", ClockHourlyKey.fields.member)
 						})
 				})
 			)
@@ -538,14 +538,14 @@ export const clockDenPrograms = Object.freeze({
 					})
 					const { root, scope } = g.v(requested, "requested")
 					const derived = declaredFlow.kinds[1].from.read.bind({
-						at: r.param("clockHourlyKeyAt", ClockHourlyKey.fields.at),
-						member: r.param("clockHourlyKeyMember", ClockHourlyKey.fields.member)
+						at: g.param("clockHourlyKeyAt", ClockHourlyKey.fields.at),
+						member: g.param("clockHourlyKeyMember", ClockHourlyKey.fields.member)
 					})
 					const { hour: derivedHour, bell: derivedBell } = g.v(derived, "derived")
 					return r
 						.match(requested, { root, scope })
 						.match(derived, { hour: derivedHour, bell: derivedBell })
-						.where(r.eq(scope, root), r.not(ClockRoot, { root }))
+						.where(g.Logic.eq(scope, root), r.not(ClockRoot, { root }))
 						.find({ scope, root, hour: derivedHour, bell: derivedBell })
 				})
 			)
@@ -558,23 +558,23 @@ export const clockDenPrograms = Object.freeze({
 					})
 					const { root, scope } = g.v(requested, "requested")
 					const derived = declaredFlow.kinds[1].from.read.bind({
-						at: r.param("clockHourlyKeyAt", ClockHourlyKey.fields.at),
-						member: r.param("clockHourlyKeyMember", ClockHourlyKey.fields.member)
+						at: g.param("clockHourlyKeyAt", ClockHourlyKey.fields.at),
+						member: g.param("clockHourlyKeyMember", ClockHourlyKey.fields.member)
 					})
 					const { hour: derivedHour, bell: derivedBell } = g.v(derived, "derived")
 					return r
 						.match(requested, { root, scope })
 						.match(derived, { hour: derivedHour, bell: derivedBell })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("clockHourlyScope", ClockRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("clockHourlyScope", ClockRoot.fields.root)),
 							r.not(ClockRoot, { root })
 						)
 						.find({
 							root,
 							kind: ClockRootKind.handle("Hourly"),
-							key: r.param("clockHourlyKey", ClockRoot.fields.key),
-							at: r.param("denNow", ClockRoot.fields.at)
+							key: g.param("clockHourlyKey", ClockRoot.fields.key),
+							at: g.param("denNow", ClockRoot.fields.at)
 						})
 				})
 			),
@@ -585,8 +585,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockRechimeInput, { root, scope, hour, bell })
 			.where(
-				r.eq(root, r.param("root", ClockRechimeInput.fields.root)),
-				r.eq(scope, r.param("scope", ClockRechimeInput.fields.scope))
+				g.Logic.eq(root, g.param("root", ClockRechimeInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ClockRechimeInput.fields.scope))
 			)
 			.find({ root, scope, hour, bell })
 	}),
@@ -601,8 +601,8 @@ export const clockDenPrograms = Object.freeze({
 					})
 					const { root, scope } = g.v(requested, "requested")
 					const derived = declaredFlow.kinds[2].from.read.bind({
-						hour: r.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
-						bell: r.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
+						hour: g.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
+						bell: g.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
 					})
 					const { hour: derivedHour, bell: derivedBell } = g.v(derived, "derived")
 					return r
@@ -621,18 +621,18 @@ export const clockDenPrograms = Object.freeze({
 					})
 					const { root, scope } = g.v(requested, "requested")
 					const derived = declaredFlow.kinds[2].from.read.bind({
-						hour: r.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
-						bell: r.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
+						hour: g.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
+						bell: g.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
 					})
 					const { hour: derivedHour, bell: derivedBell } = g.v(derived, "derived")
 					return r
 						.match(requested, { root, scope })
 						.match(derived, { hour: derivedHour, bell: derivedBell })
-						.where(r.eq(scope, root), r.not(ClockRoot, { root }))
+						.where(g.Logic.eq(scope, root), r.not(ClockRoot, { root }))
 						.find({
 							root,
-							hour: r.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
-							bell: r.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
+							hour: g.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
+							bell: g.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
 						})
 				})
 			)
@@ -645,14 +645,14 @@ export const clockDenPrograms = Object.freeze({
 					})
 					const { root, scope } = g.v(requested, "requested")
 					const derived = declaredFlow.kinds[2].from.read.bind({
-						hour: r.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
-						bell: r.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
+						hour: g.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
+						bell: g.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
 					})
 					const { hour: derivedHour, bell: derivedBell } = g.v(derived, "derived")
 					return r
 						.match(requested, { root, scope })
 						.match(derived, { hour: derivedHour, bell: derivedBell })
-						.where(r.eq(scope, root), r.not(ClockRoot, { root }))
+						.where(g.Logic.eq(scope, root), r.not(ClockRoot, { root }))
 						.find({ scope, root, hour: derivedHour, bell: derivedBell })
 				})
 			)
@@ -665,23 +665,23 @@ export const clockDenPrograms = Object.freeze({
 					})
 					const { root, scope } = g.v(requested, "requested")
 					const derived = declaredFlow.kinds[2].from.read.bind({
-						hour: r.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
-						bell: r.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
+						hour: g.param("clockRechimeKeyHour", ClockRechimeKey.fields.hour),
+						bell: g.param("clockRechimeKeyBell", ClockRechimeKey.fields.bell)
 					})
 					const { hour: derivedHour, bell: derivedBell } = g.v(derived, "derived")
 					return r
 						.match(requested, { root, scope })
 						.match(derived, { hour: derivedHour, bell: derivedBell })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("clockRechimeScope", ClockRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("clockRechimeScope", ClockRoot.fields.root)),
 							r.not(ClockRoot, { root })
 						)
 						.find({
 							root,
 							kind: ClockRootKind.handle("Rechime"),
-							key: r.param("clockRechimeKey", ClockRoot.fields.key),
-							at: r.param("denNow", ClockRoot.fields.at)
+							key: g.param("clockRechimeKey", ClockRoot.fields.key),
+							at: g.param("denNow", ClockRoot.fields.at)
 						})
 				})
 			),
@@ -692,8 +692,8 @@ export const clockDenPrograms = Object.freeze({
 		return r
 			.match(ClockSittingInput, { root, scope, sitting, deadline })
 			.where(
-				r.eq(root, r.param("root", ClockSittingInput.fields.root)),
-				r.eq(scope, r.param("scope", ClockSittingInput.fields.scope))
+				g.Logic.eq(root, g.param("root", ClockSittingInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ClockSittingInput.fields.scope))
 			)
 			.find({ root, scope, sitting, deadline })
 	}),
@@ -770,15 +770,15 @@ export const clockDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("clockSittingScope", ClockRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("clockSittingScope", ClockRoot.fields.root)),
 							r.not(ClockRoot, { root })
 						)
 						.find({
 							root,
 							kind: ClockRootKind.handle("Sitting"),
-							key: r.param("clockSittingKey", ClockRoot.fields.key),
-							at: r.param("denNow", ClockRoot.fields.at)
+							key: g.param("clockSittingKey", ClockRoot.fields.key),
+							at: g.param("denNow", ClockRoot.fields.at)
 						})
 				})
 			),
@@ -796,13 +796,13 @@ export const clockCoordinatorPrograms = Object.freeze({
 				r
 					.where(
 						r.not(ClockServed, {
-							environment: r.param("environment", ClockServed.fields.environment)
+							environment: g.param("environment", ClockServed.fields.environment)
 						})
 					)
 					.find({
-						environment: r.param("environment", ClockServed.fields.environment),
-						at: r.param("denNow", ClockServed.fields.at),
-						deployment: r.param("deployment", ClockServed.fields.deployment)
+						environment: g.param("environment", ClockServed.fields.environment),
+						at: g.param("denNow", ClockServed.fields.at),
+						deployment: g.param("deployment", ClockServed.fields.deployment)
 					})
 			)
 		),
@@ -816,15 +816,15 @@ export const clockCoordinatorPrograms = Object.freeze({
 				return r
 					.match(
 						clockLatestServed.bind({
-							environment: r.param("environment", ClockServed.fields.environment)
+							environment: g.param("environment", ClockServed.fields.environment)
 						}),
 						{ environment, at: latest }
 					)
-					.where(r.eq(latest, r.param("after", ClockServed.fields.at)))
+					.where(g.Logic.eq(latest, g.param("after", ClockServed.fields.at)))
 					.find({
 						environment,
-						at: r.param("denNow", ClockServed.fields.at),
-						deployment: r.param("deployment", ClockServed.fields.deployment)
+						at: g.param("denNow", ClockServed.fields.at),
+						deployment: g.param("deployment", ClockServed.fields.deployment)
 					})
 			})
 		),
@@ -922,7 +922,7 @@ export const clockRetirerWorkload = g.workload(ClockRetirer, clockRetirerProgram
 /** The commits and declared reads of the flow Clock, over its app role Loader, and a read of the database's instant that says the role's login is let in. */
 export const clockCommitPrograms = Object.freeze({
 	clockAuthenticated: g.clocked(
-		g.query(clockGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(clockGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	clockCommitChime: g.ChangeSet.union(

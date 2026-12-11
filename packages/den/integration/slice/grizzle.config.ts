@@ -14,13 +14,15 @@ class RolePrefixRefused extends Data.TaggedError("RolePrefixRefused")<{ readonly
  * under its template's role prefix, `t` and the last twelve hex digits of its build's key (support/slice.ts
  * templatePrefixOf), so the longest prefix is 13 bytes (rolePrefixBytes). Each login signs in by a password the owner's
  * derives, the owner's password and then the login's role, so only who holds the owner's password knows it and each
- * login's differs from every other's. Its installations (installations.ts) are imported only by the commands that
+ * login's differs from every other's. Its database is a suite's on this machine's PostgreSQL 19, which preloads
+ * pg_plan_advice (planAdvice). Its installations (installations.ts) are imported only by the commands that
  * compile them.
  */
 export default g.defineConfig({
 	installations: () => import("#integration/slice/installations.ts"),
 	migrations: "migrations",
 	rolePrefixBytes: 13,
+	planAdvice: "pinned",
 	connection: Effect.gen(function* () {
 		const prefixText = yield* Config.String("DEN_ROLE_PREFIX")
 		const connection: g.MigrationConnectionConfig = {
@@ -32,6 +34,7 @@ export default g.defineConfig({
 				open: () => new net.Socket(),
 				ca: yield* Config.String("DEN_PG_CA"),
 				servername: "localhost",
+				routing: { kind: "direct" },
 				credential: {
 					kind: "password",
 					password: () =>

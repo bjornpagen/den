@@ -262,7 +262,7 @@ export const clockGraph = g.fragment(
 		ClockSittingFinishOutput
 	],
 	[
-		g.unit("DenRoot", { root: g.sha256 }),
+		g.unit("DenRoot", { root: g.sha256 }, "keyed"),
 		g.key(g.on(ClockScope, "scope")),
 		g.key(g.on(ClockStep, "step")),
 		g.contained(g.on(ClockAdmitted, "root", "scope"), g.on(ClockScope, "root", "scope")),
@@ -288,7 +288,7 @@ export const clockGraph = g.fragment(
 			{ name: "ClockClaimAfterEnd", source: "den lower/fragment.ts" },
 			g.contained(
 				g.on(
-					g.select(ClockClaim, (row) => row.ge(row.attempt, 1n)),
+					g.select(ClockClaim, (row) => g.Logic.ge(row.attempt, 1n)),
 					"root",
 					"step",
 					g.pred("attempt")
@@ -313,7 +313,7 @@ export const clockGraph = g.fragment(
 		g.contained(
 			g.on(ClockDone, "root", "step"),
 			g.on(
-				g.select(ClockResult, (row) => row.eq(row.outcome, "done")),
+				g.select(ClockResult, (row) => g.Logic.eq(row.outcome, "done")),
 				"root",
 				"step"
 			)
@@ -321,7 +321,7 @@ export const clockGraph = g.fragment(
 		g.contained(
 			g.on(ClockFailed, "root", "step"),
 			g.on(
-				g.select(ClockResult, (row) => row.eq(row.outcome, "failed")),
+				g.select(ClockResult, (row) => g.Logic.eq(row.outcome, "failed")),
 				"root",
 				"step"
 			)
@@ -330,7 +330,7 @@ export const clockGraph = g.fragment(
 		g.contained(g.on(ClockExhausted, "root", "step"), g.on(ClockFailed, "root", "step")),
 		g.contained(
 			g.on(
-				g.select(ClockRoot, (row) => row.eq(row.kind, "Sitting")),
+				g.select(ClockRoot, (row) => g.Logic.eq(row.kind, "Sitting")),
 				"root"
 			),
 			g.on(ClockRequestedWith, "root")
@@ -338,7 +338,7 @@ export const clockGraph = g.fragment(
 		g.contained(
 			g.on(ClockChimeInput, "root", "step"),
 			g.on(
-				g.select(ClockStep, (row) => row.eq(row.kind, "Chime")),
+				g.select(ClockStep, (row) => g.Logic.eq(row.kind, "Chime")),
 				"root",
 				"step"
 			)
@@ -346,7 +346,7 @@ export const clockGraph = g.fragment(
 		g.contained(
 			g.on(ClockCloseInput, "root", "step"),
 			g.on(
-				g.select(ClockStep, (row) => row.eq(row.kind, "Close")),
+				g.select(ClockStep, (row) => g.Logic.eq(row.kind, "Close")),
 				"root",
 				"step"
 			)
@@ -354,21 +354,21 @@ export const clockGraph = g.fragment(
 		g.contained(
 			g.on(ClockHourlyInput, "scope"),
 			g.on(
-				g.select(ClockRoot, (row) => row.eq(row.kind, "Hourly")),
+				g.select(ClockRoot, (row) => g.Logic.eq(row.kind, "Hourly")),
 				"root"
 			)
 		),
 		g.contained(
 			g.on(ClockRechimeInput, "scope"),
 			g.on(
-				g.select(ClockRoot, (row) => row.eq(row.kind, "Rechime")),
+				g.select(ClockRoot, (row) => g.Logic.eq(row.kind, "Rechime")),
 				"root"
 			)
 		),
 		g.contained(
 			g.on(ClockSittingInput, "scope"),
 			g.on(
-				g.select(ClockRoot, (row) => row.eq(row.kind, "Sitting")),
+				g.select(ClockRoot, (row) => g.Logic.eq(row.kind, "Sitting")),
 				"root"
 			)
 		),
@@ -376,13 +376,13 @@ export const clockGraph = g.fragment(
 		g.contained(
 			g.on(ClockHourlyKey, "root"),
 			g.on(
-				g.select(ClockRoot, (row) => row.eq(row.kind, "Hourly")),
+				g.select(ClockRoot, (row) => g.Logic.eq(row.kind, "Hourly")),
 				"root"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(ClockRoot, (row) => row.eq(row.kind, "Hourly")),
+				g.select(ClockRoot, (row) => g.Logic.eq(row.kind, "Hourly")),
 				"root"
 			),
 			g.on(ClockHourlyKey, "root")
@@ -391,13 +391,13 @@ export const clockGraph = g.fragment(
 		g.contained(
 			g.on(ClockRechimeKey, "root"),
 			g.on(
-				g.select(ClockRoot, (row) => row.eq(row.kind, "Rechime")),
+				g.select(ClockRoot, (row) => g.Logic.eq(row.kind, "Rechime")),
 				"root"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(ClockRoot, (row) => row.eq(row.kind, "Rechime")),
+				g.select(ClockRoot, (row) => g.Logic.eq(row.kind, "Rechime")),
 				"root"
 			),
 			g.on(ClockRechimeKey, "root")
@@ -476,7 +476,7 @@ export const clockCoordination = g.fragment(
 	[
 		g.contained(g.on(ClockResumed, "target", "turn"), g.on(ClockPaused, "target", "turn")),
 		g.contained(g.on(ClockPaused, "target", g.pred("turn")), g.on(ClockResumed, "target", "turn")),
-		g.unit("DenPromotion", { environment: DenEnvironment })
+		g.unit("DenPromotion", { environment: DenEnvironment }, "keyed")
 	]
 )
 

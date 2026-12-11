@@ -177,24 +177,24 @@ const fanLatestServed = g.query(fanCoordination).rule((r) => {
 	const { environment, at } = g.v(FanServed, "served")
 	return r
 		.match(FanServed, { environment, at })
-		.where(r.eq(environment, r.param("environment", FanServed.fields.environment)))
+		.where(g.Logic.eq(environment, g.param("environment", FanServed.fields.environment)))
 		.find({ environment, at: r.max(at) })
 })
 
 export const fanDenPrograms = Object.freeze({
 	fanNow: g.clocked(
-		g.query(fanGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(fanGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	fanReading: g.clocked(
 		g.query(FanDen).reads({
-			now: g.query(fanGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+			now: g.query(fanGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 			serving: g.query(FanDen).rule((r) => {
 				const { environment, at, deployment } = g.v(FanServed, "served")
 				return r
 					.match(
 						fanLatestServed.bind({
-							environment: r.param("environment", FanServed.fields.environment)
+							environment: g.param("environment", FanServed.fields.environment)
 						}),
 						{ environment, at }
 					)
@@ -237,18 +237,18 @@ export const fanDenPrograms = Object.freeze({
 				FanRetry,
 				g.query(fanGraph).rule((r) =>
 					r.find({
-						step: r.param("step", FanRetry.fields.step),
-						attempt: r.param("attempt", FanRetry.fields.attempt),
+						step: g.param("step", FanRetry.fields.step),
+						attempt: g.param("attempt", FanRetry.fields.attempt),
 						at: g.Type.cast(
 							g.Num.add(
-								g.Type.base(r.param("denNow", DenInstant)),
-								g.Type.base(r.param("delay", DenDelay))
+								g.Type.base(g.param("denNow", DenInstant)),
+								g.Type.base(g.param("delay", DenDelay))
 							),
 							DenInstant,
 							denInstantKey
 						),
-						why: r.param("why", FanRetry.fields.why),
-						root: r.param("root", FanRetry.fields.root)
+						why: g.param("why", FanRetry.fields.why),
+						root: g.param("root", FanRetry.fields.root)
 					})
 				)
 			),
@@ -298,11 +298,11 @@ export const fanDenPrograms = Object.freeze({
 						kind,
 						scope,
 						due: g.Type.cast(
-							g.Num.add(g.Type.base(r.param("denNow", DenInstant)), g.Type.base(delay)),
+							g.Num.add(g.Type.base(g.param("denNow", DenInstant)), g.Type.base(delay)),
 							DenInstant,
 							denInstantKey
 						),
-						root: r.param("root", FanStep.fields.root)
+						root: g.param("root", FanStep.fields.root)
 					})
 				})
 			),
@@ -314,8 +314,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanSkipped, { root, scope, by })
 			.where(
-				r.eq(root, r.param("root", FanSkipped.fields.root)),
-				r.eq(scope, r.param("scope", FanSkipped.fields.scope))
+				g.Logic.eq(root, g.param("root", FanSkipped.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanSkipped.fields.scope))
 			)
 			.find({ root, scope, by })
 	}),
@@ -324,8 +324,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanStep, { root, step, kind, scope, due })
 			.where(
-				r.eq(root, r.param("root", FanStep.fields.root)),
-				r.eq(step, r.param("step", FanStep.fields.step))
+				g.Logic.eq(root, g.param("root", FanStep.fields.root)),
+				g.Logic.eq(step, g.param("step", FanStep.fields.step))
 			)
 			.find({ root, step, kind, scope, due })
 	}),
@@ -334,8 +334,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanResult, { root, step, outcome })
 			.where(
-				r.eq(root, r.param("root", FanResult.fields.root)),
-				r.eq(step, r.param("step", FanResult.fields.step))
+				g.Logic.eq(root, g.param("root", FanResult.fields.root)),
+				g.Logic.eq(step, g.param("step", FanResult.fields.step))
 			)
 			.find({ root, step, outcome })
 	}),
@@ -344,8 +344,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanHeld, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", FanHeld.fields.root)),
-				r.eq(step, r.param("step", FanHeld.fields.step))
+				g.Logic.eq(root, g.param("root", FanHeld.fields.root)),
+				g.Logic.eq(step, g.param("step", FanHeld.fields.step))
 			)
 			.find({ root, step, attempt })
 	}),
@@ -354,8 +354,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanWithin, { root, scope, parent, kind })
 			.where(
-				r.eq(root, r.param("root", FanWithin.fields.root)),
-				r.eq(scope, r.param("scope", FanWithin.fields.scope))
+				g.Logic.eq(root, g.param("root", FanWithin.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanWithin.fields.scope))
 			)
 			.find({ root, scope, parent, kind })
 	}),
@@ -364,8 +364,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanAdmitted, { root, scope })
 			.where(
-				r.eq(root, r.param("root", FanAdmitted.fields.root)),
-				r.eq(scope, r.param("scope", FanAdmitted.fields.scope))
+				g.Logic.eq(root, g.param("root", FanAdmitted.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanAdmitted.fields.scope))
 			)
 			.find({ root, scope })
 	}),
@@ -375,7 +375,7 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanRoot, { root: scope, kind, key, at })
 			.match(FanScope, { root: scope, scope })
-			.where(r.eq(scope, r.param("root", FanRoot.fields.root)))
+			.where(g.Logic.eq(scope, g.param("root", FanRoot.fields.root)))
 			.find({ scope, kind, key, at })
 	}),
 	fanExclusiveKeyOf: g.query(fanGraph).rule((r) => {
@@ -383,8 +383,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanExclusiveKey, { root, scope, key, id, at })
 			.where(
-				r.eq(root, r.param("root", FanExclusiveKey.fields.root)),
-				r.eq(scope, r.param("scope", FanExclusiveKey.fields.scope))
+				g.Logic.eq(root, g.param("root", FanExclusiveKey.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanExclusiveKey.fields.scope))
 			)
 			.find({ root, scope, key, id, at })
 	}),
@@ -395,9 +395,9 @@ export const fanDenPrograms = Object.freeze({
 			return r
 				.match(FanExclusiveKey, { root, scope, key, id, at })
 				.where(
-					r.eq(scope, root),
-					r.eq(id, r.param("id", FanExclusiveKey.fields.id)),
-					r.ge(at, r.param("from", FanExclusiveKey.fields.at)),
+					g.Logic.eq(scope, root),
+					g.Logic.eq(id, g.param("id", FanExclusiveKey.fields.id)),
+					g.Logic.ge(at, g.param("from", FanExclusiveKey.fields.at)),
 					r.not(FanAdmitted, { root, scope: root }),
 					r.not(FanSkipped, { root, scope: root })
 				)
@@ -423,8 +423,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanClaim, { root, step, attempt, until })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(step, r.param("step", FanStep.fields.step))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(step, g.param("step", FanStep.fields.step))
 			)
 			.find({ step, attempt, until })
 	}),
@@ -433,8 +433,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanRetry, { root, step, attempt, at, why })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(step, r.param("step", FanStep.fields.step))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(step, g.param("step", FanStep.fields.step))
 			)
 			.find({ step, attempt, at, why })
 	}),
@@ -443,8 +443,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanFenced, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(step, r.param("step", FanStep.fields.step))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(step, g.param("step", FanStep.fields.step))
 			)
 			.find({ step, attempt })
 	}),
@@ -453,8 +453,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanStep, { root, step, scope })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(scope, r.param("scope", FanScope.fields.scope)),
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanScope.fields.scope)),
 				r.not(FanResult, { root, step }),
 				r.not(FanFinish, { root, scope, step })
 			)
@@ -467,8 +467,8 @@ export const fanDenPrograms = Object.freeze({
 			.match(FanWithin, { root, scope, parent })
 			.match(FanFinish, { root, scope, step })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(parent, r.param("scope", FanScope.fields.scope)),
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(parent, g.param("scope", FanScope.fields.scope)),
 				r.not(FanResult, { root, step })
 			)
 			.find({ child: scope })
@@ -479,8 +479,8 @@ export const fanDenPrograms = Object.freeze({
 			.match(FanFinish, { root, scope, step })
 			.match(FanResult, { root, step })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(scope, r.param("scope", FanScope.fields.scope))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -554,8 +554,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanSquareInput, { root, step, batch, n })
 			.where(
-				r.eq(root, r.param("root", FanSquareInput.fields.root)),
-				r.eq(step, r.param("step", FanSquareInput.fields.step))
+				g.Logic.eq(root, g.param("root", FanSquareInput.fields.root)),
+				g.Logic.eq(step, g.param("step", FanSquareInput.fields.step))
 			)
 			.find({ root, step, batch, n })
 	}),
@@ -564,8 +564,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanDustInput, { root, step, sweep })
 			.where(
-				r.eq(root, r.param("root", FanDustInput.fields.root)),
-				r.eq(step, r.param("step", FanDustInput.fields.step))
+				g.Logic.eq(root, g.param("root", FanDustInput.fields.root)),
+				g.Logic.eq(step, g.param("step", FanDustInput.fields.step))
 			)
 			.find({ root, step, sweep })
 	}),
@@ -574,8 +574,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanMopInput, { root, step, sweep })
 			.where(
-				r.eq(root, r.param("root", FanMopInput.fields.root)),
-				r.eq(step, r.param("step", FanMopInput.fields.step))
+				g.Logic.eq(root, g.param("root", FanMopInput.fields.root)),
+				g.Logic.eq(step, g.param("step", FanMopInput.fields.step))
 			)
 			.find({ root, step, sweep })
 	}),
@@ -584,8 +584,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanBatchInput, { root, scope, batch, size })
 			.where(
-				r.eq(root, r.param("root", FanBatchInput.fields.root)),
-				r.eq(scope, r.param("scope", FanBatchInput.fields.scope))
+				g.Logic.eq(root, g.param("root", FanBatchInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanBatchInput.fields.scope))
 			)
 			.find({ root, scope, batch, size })
 	}),
@@ -596,8 +596,8 @@ export const fanDenPrograms = Object.freeze({
 			.match(FanStep, { root, step, kind: "Square", scope })
 			.match(FanSquareOutput, { root, step, square })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(scope, r.param("scope", FanScope.fields.scope))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanScope.fields.scope))
 			)
 			.find({ step, square })
 	}),
@@ -608,8 +608,8 @@ export const fanDenPrograms = Object.freeze({
 			.match(FanStep, { root, step, kind: "Square", scope })
 			.match(FanSquareInput, { root, step, batch, n })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(scope, r.param("scope", FanScope.fields.scope))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanScope.fields.scope))
 			)
 			.find({ step, batch, n })
 	}),
@@ -619,8 +619,8 @@ export const fanDenPrograms = Object.freeze({
 			.match(FanStep, { root, step, kind: "Square", scope })
 			.match(FanResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(scope, r.param("scope", FanScope.fields.scope))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -629,8 +629,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanFanRunInput, { root, scope, batch, size })
 			.where(
-				r.eq(root, r.param("root", FanFanRunInput.fields.root)),
-				r.eq(scope, r.param("scope", FanFanRunInput.fields.scope))
+				g.Logic.eq(root, g.param("root", FanFanRunInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanFanRunInput.fields.scope))
 			)
 			.find({ root, scope, batch, size })
 	}),
@@ -707,15 +707,15 @@ export const fanDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("fanFanRunScope", FanRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("fanFanRunScope", FanRoot.fields.root)),
 							r.not(FanRoot, { root })
 						)
 						.find({
 							root,
 							kind: FanRootKind.handle("FanRun"),
-							key: r.param("fanFanRunKey", FanRoot.fields.key),
-							at: r.param("denNow", FanRoot.fields.at)
+							key: g.param("fanFanRunKey", FanRoot.fields.key),
+							at: g.param("denNow", FanRoot.fields.at)
 						})
 				})
 			),
@@ -729,8 +729,8 @@ export const fanDenPrograms = Object.freeze({
 			.match(FanFinish, { root, scope, step })
 			.match(FanBatchFinishOutput, { root, step })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(parent, r.param("scope", FanScope.fields.scope))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(parent, g.param("scope", FanScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -743,8 +743,8 @@ export const fanDenPrograms = Object.freeze({
 			.match(FanFinish, { root, scope, step })
 			.match(FanBatchInput, { root, scope, batch, size })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(parent, r.param("scope", FanScope.fields.scope))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(parent, g.param("scope", FanScope.fields.scope))
 			)
 			.find({ step, batch, size })
 	}),
@@ -756,8 +756,8 @@ export const fanDenPrograms = Object.freeze({
 			.match(FanFinish, { root, scope, step })
 			.match(FanResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(parent, r.param("scope", FanScope.fields.scope))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(parent, g.param("scope", FanScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -766,8 +766,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanSweepInput, { root, scope, sweep })
 			.where(
-				r.eq(root, r.param("root", FanSweepInput.fields.root)),
-				r.eq(scope, r.param("scope", FanSweepInput.fields.scope))
+				g.Logic.eq(root, g.param("root", FanSweepInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanSweepInput.fields.scope))
 			)
 			.find({ root, scope, sweep })
 	}),
@@ -843,15 +843,15 @@ export const fanDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("fanSweepScope", FanRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("fanSweepScope", FanRoot.fields.root)),
 							r.not(FanRoot, { root })
 						)
 						.find({
 							root,
 							kind: FanRootKind.handle("Sweep"),
-							key: r.param("fanSweepKey", FanRoot.fields.key),
-							at: r.param("denNow", FanRoot.fields.at)
+							key: g.param("fanSweepKey", FanRoot.fields.key),
+							at: g.param("denNow", FanRoot.fields.at)
 						})
 				})
 			),
@@ -862,8 +862,8 @@ export const fanDenPrograms = Object.freeze({
 		return r
 			.match(FanWantedInput, { root, scope, batch, size })
 			.where(
-				r.eq(root, r.param("root", FanWantedInput.fields.root)),
-				r.eq(scope, r.param("scope", FanWantedInput.fields.scope))
+				g.Logic.eq(root, g.param("root", FanWantedInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", FanWantedInput.fields.scope))
 			)
 			.find({ root, scope, batch, size })
 	}),
@@ -875,8 +875,8 @@ export const fanDenPrograms = Object.freeze({
 			.match(FanFinish, { root, scope, step })
 			.match(FanBatchFinishOutput, { root, step })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(parent, r.param("scope", FanScope.fields.scope))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(parent, g.param("scope", FanScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -889,8 +889,8 @@ export const fanDenPrograms = Object.freeze({
 			.match(FanFinish, { root, scope, step })
 			.match(FanBatchInput, { root, scope, batch, size })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(parent, r.param("scope", FanScope.fields.scope))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(parent, g.param("scope", FanScope.fields.scope))
 			)
 			.find({ step, batch, size })
 	}),
@@ -902,8 +902,8 @@ export const fanDenPrograms = Object.freeze({
 			.match(FanFinish, { root, scope, step })
 			.match(FanResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", FanScope.fields.root)),
-				r.eq(parent, r.param("scope", FanScope.fields.scope))
+				g.Logic.eq(root, g.param("root", FanScope.fields.root)),
+				g.Logic.eq(parent, g.param("scope", FanScope.fields.scope))
 			)
 			.find({ step })
 	})
@@ -921,8 +921,8 @@ export const fanCoordinatorPrograms = Object.freeze({
 			return r
 				.match(FanExclusive, { kind, key, turn, scope, at })
 				.where(
-					r.eq(kind, r.param("kind", FanExclusive.fields.kind)),
-					r.eq(key, r.param("key", FanExclusive.fields.key))
+					g.Logic.eq(kind, g.param("kind", FanExclusive.fields.kind)),
+					g.Logic.eq(key, g.param("key", FanExclusive.fields.key))
 				)
 				.find({ turn, scope, at })
 		})
@@ -933,9 +933,9 @@ export const fanCoordinatorPrograms = Object.freeze({
 		return r
 			.match(FanReleased, { kind, key, turn })
 			.where(
-				r.eq(kind, r.param("kind", FanReleased.fields.kind)),
-				r.eq(key, r.param("key", FanReleased.fields.key)),
-				r.eq(turn, r.param("turn", FanReleased.fields.turn))
+				g.Logic.eq(kind, g.param("kind", FanReleased.fields.kind)),
+				g.Logic.eq(key, g.param("key", FanReleased.fields.key)),
+				g.Logic.eq(turn, g.param("turn", FanReleased.fields.turn))
 			)
 			.find({ turn })
 	}),
@@ -953,13 +953,13 @@ export const fanCoordinatorPrograms = Object.freeze({
 				r
 					.where(
 						r.not(FanServed, {
-							environment: r.param("environment", FanServed.fields.environment)
+							environment: g.param("environment", FanServed.fields.environment)
 						})
 					)
 					.find({
-						environment: r.param("environment", FanServed.fields.environment),
-						at: r.param("denNow", FanServed.fields.at),
-						deployment: r.param("deployment", FanServed.fields.deployment)
+						environment: g.param("environment", FanServed.fields.environment),
+						at: g.param("denNow", FanServed.fields.at),
+						deployment: g.param("deployment", FanServed.fields.deployment)
 					})
 			)
 		),
@@ -973,15 +973,15 @@ export const fanCoordinatorPrograms = Object.freeze({
 				return r
 					.match(
 						fanLatestServed.bind({
-							environment: r.param("environment", FanServed.fields.environment)
+							environment: g.param("environment", FanServed.fields.environment)
 						}),
 						{ environment, at: latest }
 					)
-					.where(r.eq(latest, r.param("after", FanServed.fields.at)))
+					.where(g.Logic.eq(latest, g.param("after", FanServed.fields.at)))
 					.find({
 						environment,
-						at: r.param("denNow", FanServed.fields.at),
-						deployment: r.param("deployment", FanServed.fields.deployment)
+						at: g.param("denNow", FanServed.fields.at),
+						deployment: g.param("deployment", FanServed.fields.deployment)
 					})
 			})
 		),
@@ -1094,7 +1094,7 @@ export const fanRetirerWorkload = g.workload(FanRetirer, fanRetirerPrograms)
 /** The commits and declared reads of the flow Fan, over its app role Loader, and a read of the database's instant that says the role's login is let in. */
 export const fanCommitPrograms = Object.freeze({
 	fanAuthenticated: g.clocked(
-		g.query(fanGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(fanGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	fanCommitSquare: g.ChangeSet.empty(fanGraph)
@@ -1157,7 +1157,7 @@ export const fanRequests = Object.freeze({
 				})
 				const { root, scope } = g.v(requested, "requested")
 				const derived = declaredFlow.kinds[6].from.read.bind({
-					batch: r.param("fanWantedKeyBatch", FanWantedKey.fields.batch)
+					batch: g.param("fanWantedKeyBatch", FanWantedKey.fields.batch)
 				})
 				const { batch: derivedBatch, size: derivedSize } = g.v(derived, "derived")
 				return r
@@ -1178,14 +1178,14 @@ export const fanRequests = Object.freeze({
 				})
 				const { root, scope, key, id } = g.v(requested, "requested")
 				const derived = declaredFlow.kinds[6].from.read.bind({
-					batch: r.param("fanWantedKeyBatch", FanWantedKey.fields.batch)
+					batch: g.param("fanWantedKeyBatch", FanWantedKey.fields.batch)
 				})
 				const { batch: derivedBatch, size: derivedSize } = g.v(derived, "derived")
 				return r
 					.match(requested, { root, scope, key, id })
 					.match(derived, { batch: derivedBatch, size: derivedSize })
 					.where(r.not(FanRoot, { root }))
-					.find({ root, scope, key, id, at: r.param("denNow", FanExclusiveKey.fields.at) })
+					.find({ root, scope, key, id, at: g.param("denNow", FanExclusiveKey.fields.at) })
 			})
 		)
 		.insert(
@@ -1197,14 +1197,14 @@ export const fanRequests = Object.freeze({
 				})
 				const { root, scope } = g.v(requested, "requested")
 				const derived = declaredFlow.kinds[6].from.read.bind({
-					batch: r.param("fanWantedKeyBatch", FanWantedKey.fields.batch)
+					batch: g.param("fanWantedKeyBatch", FanWantedKey.fields.batch)
 				})
 				const { batch: derivedBatch, size: derivedSize } = g.v(derived, "derived")
 				return r
 					.match(requested, { root, scope })
 					.match(derived, { batch: derivedBatch, size: derivedSize })
-					.where(r.eq(scope, root), r.not(FanRoot, { root }))
-					.find({ root, batch: r.param("fanWantedKeyBatch", FanWantedKey.fields.batch) })
+					.where(g.Logic.eq(scope, root), r.not(FanRoot, { root }))
+					.find({ root, batch: g.param("fanWantedKeyBatch", FanWantedKey.fields.batch) })
 			})
 		)
 		.insert(
@@ -1216,13 +1216,13 @@ export const fanRequests = Object.freeze({
 				})
 				const { root, scope } = g.v(requested, "requested")
 				const derived = declaredFlow.kinds[6].from.read.bind({
-					batch: r.param("fanWantedKeyBatch", FanWantedKey.fields.batch)
+					batch: g.param("fanWantedKeyBatch", FanWantedKey.fields.batch)
 				})
 				const { batch: derivedBatch, size: derivedSize } = g.v(derived, "derived")
 				return r
 					.match(requested, { root, scope })
 					.match(derived, { batch: derivedBatch, size: derivedSize })
-					.where(r.eq(scope, root), r.not(FanRoot, { root }))
+					.where(g.Logic.eq(scope, root), r.not(FanRoot, { root }))
 					.find({ scope, root, batch: derivedBatch, size: derivedSize })
 			})
 		)
@@ -1235,22 +1235,22 @@ export const fanRequests = Object.freeze({
 				})
 				const { root, scope } = g.v(requested, "requested")
 				const derived = declaredFlow.kinds[6].from.read.bind({
-					batch: r.param("fanWantedKeyBatch", FanWantedKey.fields.batch)
+					batch: g.param("fanWantedKeyBatch", FanWantedKey.fields.batch)
 				})
 				const { batch: derivedBatch, size: derivedSize } = g.v(derived, "derived")
 				return r
 					.match(requested, { root, scope })
 					.match(derived, { batch: derivedBatch, size: derivedSize })
 					.where(
-						r.eq(scope, root),
-						r.eq(root, r.param("fanWantedScope", FanRoot.fields.root)),
+						g.Logic.eq(scope, root),
+						g.Logic.eq(root, g.param("fanWantedScope", FanRoot.fields.root)),
 						r.not(FanRoot, { root })
 					)
 					.find({
 						root,
 						kind: FanRootKind.handle("Wanted"),
-						key: r.param("fanWantedKey", FanRoot.fields.key),
-						at: r.param("denNow", FanRoot.fields.at)
+						key: g.param("fanWantedKey", FanRoot.fields.key),
+						at: g.param("denNow", FanRoot.fields.at)
 					})
 			})
 		)

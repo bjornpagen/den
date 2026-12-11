@@ -5,7 +5,7 @@ CREATE PUBLICATION "__live_wzkq6p2yii"
 SELECT "r1"."c1"::"slice"."__domain_4rhue24ldm" AS "value"
 FROM (VALUES (2::bigint) OFFSET 0) AS "r1"("c1");
 
-CREATE ROLE :"slice_seats__app" LOGIN NOINHERIT;
+CREATE ROLE :"slice_seats__app" LOGIN NOINHERIT CONNECTION LIMIT 2;
 
 GRANT :"slice_seats__app" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
@@ -53,7 +53,7 @@ CREATE ROLE :"slice_seats__composer" NOLOGIN;
 
 GRANT :"slice_seats__composer" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
-CREATE ROLE :"slice_seats__composing" LOGIN NOINHERIT;
+CREATE ROLE :"slice_seats__composing" LOGIN NOINHERIT CONNECTION LIMIT 2;
 
 GRANT :"slice_seats__composing" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
@@ -113,7 +113,7 @@ CREATE ROLE :"slice_seats__sync_retirer" NOLOGIN;
 
 GRANT :"slice_seats__sync_retirer" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
-CREATE ROLE :"slice_seats__worker" LOGIN NOINHERIT;
+CREATE ROLE :"slice_seats__worker" LOGIN NOINHERIT CONNECTION LIMIT 2;
 
 GRANT :"slice_seats__worker" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
@@ -129,7 +129,7 @@ CREATE ROLE :"slice_seats__writeback_retirer" NOLOGIN;
 
 GRANT :"slice_seats__writeback_retirer" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
-CREATE ROLE :"__live_wzkq6p2yii" LOGIN NOINHERIT;
+CREATE ROLE :"__live_wzkq6p2yii" LOGIN NOINHERIT CONNECTION LIMIT -1;
 
 GRANT :"__live_wzkq6p2yii" TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
 
@@ -1463,7 +1463,7 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."assign_served" TO :"slice_seats__assi
 
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__assign_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__assign_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__assign_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__assign_coordinator";
 
@@ -1551,13 +1551,31 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."assign_start_step" TO :"slice_seats__
 
 GRANT SELECT, INSERT ON TABLE "slice_den"."assign_step" TO :"slice_seats__assign_den";
 
+GRANT SELECT ("root", "from", "ordinal", "to") ON TABLE "slice_den"."__assign_asked_ydsj2i3eaz" TO :"slice_seats__assign_den";
+
+GRANT SELECT ("root", "step", "confidence", "stage") ON TABLE "slice_den"."__assign_decide_output_lzpgzlkjyw" TO :"slice_seats__assign_den";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__assign_decide_output_stage_rest_zhvgamofet" TO :"slice_seats__assign_den";
+
+GRANT SELECT ("root", "step", "passage", "distance") ON TABLE "slice_den"."__assign_decide_output_stage_serve_t5rc4e7rkh" TO :"slice_seats__assign_den";
+
+GRANT SELECT ("root", "step", "ordinal", "passage", "distance", "passed") ON TABLE "slice_den"."__assign_decide_output_weighed_3owmsgm56c" TO :"slice_seats__assign_den";
+
+GRANT SELECT ("root", "step", "vector") ON TABLE "slice_den"."__assign_embed_output_outjkqxuwn" TO :"slice_seats__assign_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."assign_paused" TO :"slice_seats__assign_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."assign_resumed" TO :"slice_seats__assign_den";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."assign_served" TO :"slice_seats__assign_den";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__assign_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__assign_den";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__assign_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__assign_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"() TO :"slice_seats__assign_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__assign_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_assign_claim_attempt_wafvnidpqp"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__assign_den";
 
@@ -1647,17 +1665,23 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."assign_start_step" TO
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."assign_step" TO :"slice_seats__assign_retirer";
 
+GRANT SELECT ("digest", "passage", "topic", "distance") ON TABLE "slice_den"."__assign_decide_read_nearest_rgphb72gov" TO :"slice_seats__assign_retirer";
+
+GRANT SELECT ("digest", "learner", "passage") ON TABLE "slice_den"."__assign_decide_read_seen_74cjs74p4e" TO :"slice_seats__assign_retirer";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."assign_requested_with" TO :"slice_seats__assign_retirer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."assign_root" TO :"slice_seats__assign_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__assign_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__assign_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__assign_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__assign_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"() TO :"slice_seats__assign_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__assign_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_assign_claim_attempt_wafvnidpqp"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__assign_retirer";
-
-GRANT SELECT, DELETE ON TABLE "slice_den"."__head_assign_claim_attempt_h744pvqs3v" TO :"slice_seats__assign_retirer";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_derived", "slice_den", "slice_seats", "__slice_den_zf62edmsun", "__slice_iw23ibkjt5" TO :"slice_seats__auditor";
@@ -1666,13 +1690,197 @@ GRANT SELECT ON TABLE "__slice_den_zf62edmsun"."__assign_decide_output_ei23llh76
 
 GRANT SELECT, INSERT ON TABLE "slice_den"."audit" TO :"slice_seats__auditor";
 
+GRANT SELECT ("root", "step", "confidence", "stage") ON TABLE "slice_den"."__assign_decide_output_lzpgzlkjyw" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "passage", "distance") ON TABLE "slice_den"."__assign_decide_output_stage_serve_t5rc4e7rkh" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "ordinal", "passage", "distance", "passed") ON TABLE "slice_den"."__assign_decide_output_weighed_3owmsgm56c" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "ordinal", "digest") ON TABLE "slice_den"."__assign_decide_read_nearest_rpgjzn2izt" TO :"slice_seats__auditor";
+
+GRANT SELECT ("digest", "passage", "topic", "distance") ON TABLE "slice_den"."__assign_decide_read_nearest_rgphb72gov" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "ordinal", "digest") ON TABLE "slice_den"."__assign_decide_read_seen_imbphpples" TO :"slice_seats__auditor";
+
+GRANT SELECT ("digest", "learner", "passage") ON TABLE "slice_den"."__assign_decide_read_seen_74cjs74p4e" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."assign_result" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."assign_step" TO :"slice_seats__auditor";
+
+GRANT SELECT ("learner", "passage") ON TABLE "slice"."assigned" TO :"slice_seats__auditor";
+
+GRANT SELECT ("build", "at") ON TABLE "slice"."built" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."chain_admitted" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__chain_chain_run_finish_output_c5x6npov3q" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "feed", "pages") ON TABLE "slice_den"."__chain_chain_run_input_bmdsmqbrk2" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."chain_claim" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."chain_done" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."chain_ended" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."chain_exhausted" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."chain_failed" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."chain_fenced" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."chain_finish" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."chain_held" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "from", "ordinal", "to") ON TABLE "slice_den"."__chain_next_hix6yqf25z" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__chain_ordered_finish_output_v4b6b7jaop" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "feed", "pages") ON TABLE "slice_den"."__chain_ordered_input_tlj4ihbubo" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "feed", "seq", "pages", "from") ON TABLE "slice_den"."__chain_page_input_kbmuk2fo2o" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "cursor") ON TABLE "slice_den"."__chain_page_input_from_after_qvwx42yn2m" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__chain_page_input_from_start_wbzkwsuky7" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "seq", "items", "earlier", "next") ON TABLE "slice_den"."__chain_page_output_ar56neu7kw" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__chain_page_output_next_last_tgx42zdcar" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "cursor") ON TABLE "slice_den"."__chain_page_output_next_next_7terkuywkv" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "ordinal", "digest") ON TABLE "slice_den"."__chain_page_read_earlier_33grnly7mg" TO :"slice_seats__auditor";
+
+GRANT SELECT ("digest", "feed", "seq", "n") ON TABLE "slice_den"."__chain_page_read_earlier_z5dqatdfnb" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "ordinal", "digest") ON TABLE "slice_den"."__chain_page_read_tree_mt76djloc5" TO :"slice_seats__auditor";
+
+GRANT SELECT ("digest", "at", "feed", "seq", "n", "page") ON TABLE "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" TO :"slice_seats__auditor";
+
+GRANT SELECT ("digest", "at", "at_2", "n") ON TABLE "slice_den"."__chain_page_read_tree_items_page_ilyr2jahfp" TO :"slice_seats__auditor";
+
+GRANT SELECT ("digest", "feed", "factor", "items") ON TABLE "slice_den"."__chain_page_read_tree_nd6esoa3d3" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "ordinal", "digest") ON TABLE "slice_den"."__chain_page_read_weights_fcely5x3ye" TO :"slice_seats__auditor";
+
+GRANT SELECT ("digest", "feed", "factor") ON TABLE "slice_den"."__chain_page_read_weights_as4vhffas4" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."chain_refusal" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."chain_requested_with" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."chain_result" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."chain_retry" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."chain_root" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."chain_scope" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."chain_skipped" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."chain_start_step" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."chain_step" TO :"slice_seats__auditor";
+
+GRANT SELECT ("hour", "bell") ON TABLE "slice"."chimed" TO :"slice_seats__auditor";
+
+GRANT SELECT ("learner", "served", "weighed") ON TABLE "slice"."concluded" TO :"slice_seats__auditor";
+
+GRANT SELECT ("relation", "run") ON TABLE "slice"."copied" TO :"slice_seats__auditor";
+
+GRANT SELECT ("feed", "position") ON TABLE "slice"."cursor" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."fan_admitted" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "batch", "size") ON TABLE "slice_den"."__fan_batch_input_g7ltcwxihg" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "attempt", "until", "holds") ON TABLE "slice_den"."fan_claim" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "batch", "size") ON TABLE "slice_den"."__fan_fan_run_input_lbk743wucv" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."fan_finish" TO :"slice_seats__auditor";
+
+GRANT SELECT ("resource", "root", "step", "attempt", "at", "seat") ON TABLE "slice_den"."fan_hold" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."fan_result" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."fan_root" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."fan_scope" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "batch", "n") ON TABLE "slice_den"."__fan_square_input_nrma7ymfpq" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "square") ON TABLE "slice_den"."__fan_square_output_gjyqmfzpg4" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "ordinal", "child") ON TABLE "slice_den"."fan_start_scope" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."fan_start_step" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."fan_step" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "batch", "size") ON TABLE "slice_den"."__fan_wanted_input_chczog66p4" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "batch", "batch_digest") ON TABLE "slice_den"."__fan_wanted_key_zqopchzdok" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "parent", "kind") ON TABLE "slice_den"."fan_within" TO :"slice_seats__auditor";
+
+GRANT SELECT ("key", "answered") ON TABLE "slice"."heard" TO :"slice_seats__auditor";
+
+GRANT SELECT ("feed", "seq", "n") ON TABLE "slice"."item" TO :"slice_seats__auditor";
+
+GRANT SELECT ("order", "feed") ON TABLE "slice"."order" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."retry_claim" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."retry_exhausted" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."retry_result" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."retry_step" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."review_finish" TO :"slice_seats__auditor";
+
+GRANT SELECT ("resource", "root", "step", "attempt", "at", "seat") ON TABLE "slice_den"."review_hold" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."review_result" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."review_step" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "parent", "kind") ON TABLE "slice_den"."review_within" TO :"slice_seats__auditor";
+
+GRANT SELECT ("review", "group", "count", "total") ON TABLE "slice"."reviewed" TO :"slice_seats__auditor";
+
+GRANT SELECT ("batch") ON TABLE "slice"."settled" TO :"slice_seats__auditor";
+
+GRANT SELECT ("review", "groups", "total") ON TABLE "slice"."summary" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."sync_admitted" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."sync_finish" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."sync_result" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."sync_scope" TO :"slice_seats__auditor";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."sync_skipped" TO :"slice_seats__auditor";
+
+GRANT SELECT ("batch", "count", "total") ON TABLE "slice"."tally" TO :"slice_seats__auditor";
+
+GRANT SELECT ("batch", "size") ON TABLE "slice"."want" TO :"slice_seats__auditor";
+
+GRANT SELECT ("feed", "factor") ON TABLE "slice"."weight" TO :"slice_seats__auditor";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__auditor";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__auditor";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__auditor";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__auditor";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_page_input_from_names_ku2qtoe6pd"(), "slice"."__chain_page_output_next_names_3ixodf7sbn"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_page_input_from_live_r35s66wk4y"(), "slice"."__chain_page_output_next_live_3bxlnze7vj"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__sync_outcome_live_7gndrvrenw"() TO :"slice_seats__auditor";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_page_input_from_names_ku2qtoe6pd"(), "slice"."__chain_page_output_next_names_3ixodf7sbn"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_page_input_from_live_r35s66wk4y"(), "slice"."__chain_page_output_next_live_3bxlnze7vj"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__auditor";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_derived", "slice_den", "slice_seats", "__slice_den_zf62edmsun" TO :"slice_seats__chain_coordinator";
@@ -1687,7 +1895,7 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."chain_served" TO :"slice_seats__chain
 
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__chain_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__chain_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__chain_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__chain_coordinator";
 
@@ -1764,13 +1972,27 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."chain_start_step" TO :"slice_seats__c
 
 GRANT SELECT, INSERT ON TABLE "slice_den"."chain_step" TO :"slice_seats__chain_den";
 
+GRANT SELECT ("root", "from", "ordinal", "to") ON TABLE "slice_den"."__chain_next_hix6yqf25z" TO :"slice_seats__chain_den";
+
+GRANT SELECT ("root", "step", "seq", "items", "earlier", "next") ON TABLE "slice_den"."__chain_page_output_ar56neu7kw" TO :"slice_seats__chain_den";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__chain_page_output_next_last_tgx42zdcar" TO :"slice_seats__chain_den";
+
+GRANT SELECT ("root", "step", "cursor") ON TABLE "slice_den"."__chain_page_output_next_next_7terkuywkv" TO :"slice_seats__chain_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."chain_paused" TO :"slice_seats__chain_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."chain_resumed" TO :"slice_seats__chain_den";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."chain_served" TO :"slice_seats__chain_den";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__chain_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__chain_den";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__chain_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__chain_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_page_input_from_names_ku2qtoe6pd"(), "slice"."__chain_page_output_next_names_3ixodf7sbn"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_page_input_from_live_r35s66wk4y"(), "slice"."__chain_page_output_next_live_3bxlnze7vj"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__feed_live_pfwkvulieq"() TO :"slice_seats__chain_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_page_input_from_names_ku2qtoe6pd"(), "slice"."__chain_page_output_next_names_3ixodf7sbn"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_page_input_from_live_r35s66wk4y"(), "slice"."__chain_page_output_next_live_3bxlnze7vj"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__chain_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_chain_claim_attempt_fn4w5elo4b"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__chain_den";
 
@@ -1839,17 +2061,29 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."chain_start_step" TO 
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."chain_step" TO :"slice_seats__chain_retirer";
 
+GRANT SELECT ("digest", "feed", "seq", "n") ON TABLE "slice_den"."__chain_page_read_earlier_z5dqatdfnb" TO :"slice_seats__chain_retirer";
+
+GRANT SELECT ("digest", "at", "feed", "seq", "n", "page") ON TABLE "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" TO :"slice_seats__chain_retirer";
+
+GRANT SELECT ("digest", "at", "at_2", "n") ON TABLE "slice_den"."__chain_page_read_tree_items_page_ilyr2jahfp" TO :"slice_seats__chain_retirer";
+
+GRANT SELECT ("digest", "feed", "factor", "items") ON TABLE "slice_den"."__chain_page_read_tree_nd6esoa3d3" TO :"slice_seats__chain_retirer";
+
+GRANT SELECT ("digest", "feed", "factor") ON TABLE "slice_den"."__chain_page_read_weights_as4vhffas4" TO :"slice_seats__chain_retirer";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."chain_requested_with" TO :"slice_seats__chain_retirer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."chain_root" TO :"slice_seats__chain_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__chain_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__chain_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__chain_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__chain_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_page_input_from_names_ku2qtoe6pd"(), "slice"."__chain_page_output_next_names_3ixodf7sbn"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_page_input_from_live_r35s66wk4y"(), "slice"."__chain_page_output_next_live_3bxlnze7vj"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__feed_live_pfwkvulieq"() TO :"slice_seats__chain_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_page_input_from_names_ku2qtoe6pd"(), "slice"."__chain_page_output_next_names_3ixodf7sbn"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_page_input_from_live_r35s66wk4y"(), "slice"."__chain_page_output_next_live_3bxlnze7vj"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__chain_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_chain_claim_attempt_fn4w5elo4b"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__chain_retirer";
-
-GRANT SELECT, DELETE ON TABLE "slice_den"."__head_chain_claim_attempt_n5yg3h2b6a" TO :"slice_seats__chain_retirer";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_derived", "slice_den", "slice_seats", "__slice_den_zf62edmsun" TO :"slice_seats__clock_coordinator";
@@ -1864,7 +2098,7 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."clock_served" TO :"slice_seats__clock
 
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__clock_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__clock_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__clock_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__clock_coordinator";
 
@@ -1934,13 +2168,59 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."clock_start_step" TO :"slice_seats__c
 
 GRANT SELECT, INSERT ON TABLE "slice_den"."clock_step" TO :"slice_seats__clock_den";
 
+GRANT SELECT ("learner", "passage") ON TABLE "slice"."assigned" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("build", "at") ON TABLE "slice"."built" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("hour", "bell") ON TABLE "slice"."chimed" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("root", "step", "hour", "bell") ON TABLE "slice_den"."__clock_chime_output_yk3jszl3nz" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("root", "step", "sitting", "deadline") ON TABLE "slice_den"."__clock_close_output_eburj7fb27" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."clock_paused" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."clock_resumed" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."clock_served" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("learner", "served", "weighed") ON TABLE "slice"."concluded" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("relation", "run") ON TABLE "slice"."copied" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("feed", "position") ON TABLE "slice"."cursor" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("attempt") ON TABLE "slice"."delivered" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("key", "answered") ON TABLE "slice"."heard" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("feed", "seq", "n") ON TABLE "slice"."item" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("order", "feed") ON TABLE "slice"."order" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("passage", "topic", "embedding") ON TABLE "slice"."passage" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("review", "group", "count", "total") ON TABLE "slice"."reviewed" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("learner", "passage") ON TABLE "slice"."seen" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("batch") ON TABLE "slice"."settled" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("review", "groups", "total") ON TABLE "slice"."summary" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("batch", "count", "total") ON TABLE "slice"."tally" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("batch", "size") ON TABLE "slice"."want" TO :"slice_seats__clock_den";
+
+GRANT SELECT ("feed", "factor") ON TABLE "slice"."weight" TO :"slice_seats__clock_den";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__clock_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__clock_den";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__clock_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__clock_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__clock_kind_names_lxfobcij5m"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_iyjmsksr2j"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_fup7pv6wxg"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__clock_kind_live_g4iaspitem"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_ls4ahapzxe"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_mujq3yqac3"(), "slice"."__feed_live_pfwkvulieq"() TO :"slice_seats__clock_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__clock_kind_names_lxfobcij5m"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_iyjmsksr2j"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_fup7pv6wxg"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__clock_kind_live_g4iaspitem"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_ls4ahapzxe"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_mujq3yqac3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__clock_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_clock_claim_attempt_ofrgvxuwnp"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__clock_den";
 
@@ -2001,17 +2281,23 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."clock_start_step" TO 
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."clock_step" TO :"slice_seats__clock_retirer";
 
+GRANT SELECT ("root", "at", "member", "member_digest") ON TABLE "slice_den"."__clock_hourly_key_ntq5bjzb5f" TO :"slice_seats__clock_retirer";
+
+GRANT SELECT ("root", "hour", "bell", "bell_digest") ON TABLE "slice_den"."__clock_rechime_key_klesyahidt" TO :"slice_seats__clock_retirer";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."clock_requested_with" TO :"slice_seats__clock_retirer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."clock_root" TO :"slice_seats__clock_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__clock_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__clock_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__clock_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__clock_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__clock_kind_names_lxfobcij5m"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_fup7pv6wxg"(), "slice"."__clock_kind_live_g4iaspitem"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_ls4ahapzxe"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_mujq3yqac3"() TO :"slice_seats__clock_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__clock_kind_names_lxfobcij5m"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_fup7pv6wxg"(), "slice"."__clock_kind_live_g4iaspitem"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_ls4ahapzxe"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_mujq3yqac3"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__clock_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_clock_claim_attempt_ofrgvxuwnp"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__clock_retirer";
-
-GRANT SELECT, DELETE ON TABLE "slice_den"."__head_clock_claim_attempt_ddh5rjlfkk" TO :"slice_seats__clock_retirer";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_derived", "slice_den", "slice_seats", "__slice_den_zf62edmsun", "__slice_iw23ibkjt5" TO :"slice_seats__composer";
@@ -2043,13 +2329,611 @@ GRANT SELECT, INSERT ON TABLE "slice"."order" TO :"slice_seats__composer";
 
 GRANT SELECT, INSERT ON TABLE "slice"."want" TO :"slice_seats__composer";
 
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."assign_admitted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "from", "ordinal", "to") ON TABLE "slice_den"."__assign_asked_ydsj2i3eaz" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__assign_assignment_finish_output_tgx2l6dcwa" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "learner", "topic", "mode") ON TABLE "slice_den"."__assign_assignment_input_jkityquzjz" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "value") ON TABLE "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."__assign_assignment_input_mode_nearest_rphbo3zi77" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "radius") ON TABLE "slice_den"."__assign_assignment_input_mode_within_ct54emb5dy" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "value") ON TABLE "slice_den"."__assign_assignment_input_near_6teditkssg" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."assign_claim" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "learner", "topic", "vector", "mode") ON TABLE "slice_den"."__assign_decide_input_x2ivfl6dr6" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "ordinal", "value") ON TABLE "slice_den"."__assign_decide_input_exclude_hsjt7zirht" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__assign_decide_input_mode_nearest_cl7wnjtnl6" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "radius") ON TABLE "slice_den"."__assign_decide_input_mode_within_wyrtyk7xxz" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "confidence", "stage") ON TABLE "slice_den"."__assign_decide_output_lzpgzlkjyw" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__assign_decide_output_stage_rest_zhvgamofet" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "passage", "distance") ON TABLE "slice_den"."__assign_decide_output_stage_serve_t5rc4e7rkh" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "ordinal", "passage", "distance", "passed") ON TABLE "slice_den"."__assign_decide_output_weighed_3owmsgm56c" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "ordinal", "digest") ON TABLE "slice_den"."__assign_decide_read_nearest_rpgjzn2izt" TO :"slice_seats__composer";
+
+GRANT SELECT ("digest", "passage", "topic", "distance") ON TABLE "slice_den"."__assign_decide_read_nearest_rgphb72gov" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "ordinal", "digest") ON TABLE "slice_den"."__assign_decide_read_seen_imbphpples" TO :"slice_seats__composer";
+
+GRANT SELECT ("digest", "learner", "passage") ON TABLE "slice_den"."__assign_decide_read_seen_74cjs74p4e" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."assign_done" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "learner", "topic", "mode") ON TABLE "slice_den"."__assign_embed_input_plsl5oyfme" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "ordinal", "value") ON TABLE "slice_den"."__assign_embed_input_exclude_jck2tra3om" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__assign_embed_input_mode_nearest_arzebnvbjm" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "radius") ON TABLE "slice_den"."__assign_embed_input_mode_within_ngfsonab43" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "ordinal", "value") ON TABLE "slice_den"."__assign_embed_input_near_jmllazcmpe" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "vector") ON TABLE "slice_den"."__assign_embed_output_outjkqxuwn" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."assign_ended" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."assign_exhausted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."assign_failed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."assign_fenced" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."assign_finish" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."assign_held" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."assign_paused" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."assign_refusal" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."assign_requested_with" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."assign_result" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."assign_resumed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."assign_retry" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."assign_root" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."assign_scope" TO :"slice_seats__composer";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."assign_served" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."assign_skipped" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."assign_start_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."assign_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("learner", "passage") ON TABLE "slice"."assigned" TO :"slice_seats__composer";
+
+GRANT SELECT ("step", "root", "note") ON TABLE "slice_den"."audit" TO :"slice_seats__composer";
+
+GRANT SELECT ("build", "at") ON TABLE "slice"."built" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."chain_admitted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__chain_chain_run_finish_output_c5x6npov3q" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "feed", "pages") ON TABLE "slice_den"."__chain_chain_run_input_bmdsmqbrk2" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."chain_claim" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."chain_done" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."chain_ended" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."chain_exhausted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."chain_failed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."chain_fenced" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."chain_finish" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."chain_held" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "from", "ordinal", "to") ON TABLE "slice_den"."__chain_next_hix6yqf25z" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__chain_ordered_finish_output_v4b6b7jaop" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "feed", "seq", "pages", "from") ON TABLE "slice_den"."__chain_page_input_kbmuk2fo2o" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "cursor") ON TABLE "slice_den"."__chain_page_input_from_after_qvwx42yn2m" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__chain_page_input_from_start_wbzkwsuky7" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "seq", "items", "earlier", "next") ON TABLE "slice_den"."__chain_page_output_ar56neu7kw" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__chain_page_output_next_last_tgx42zdcar" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "cursor") ON TABLE "slice_den"."__chain_page_output_next_next_7terkuywkv" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "ordinal", "digest") ON TABLE "slice_den"."__chain_page_read_earlier_33grnly7mg" TO :"slice_seats__composer";
+
+GRANT SELECT ("digest", "feed", "seq", "n") ON TABLE "slice_den"."__chain_page_read_earlier_z5dqatdfnb" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "ordinal", "digest") ON TABLE "slice_den"."__chain_page_read_tree_mt76djloc5" TO :"slice_seats__composer";
+
+GRANT SELECT ("digest", "at", "feed", "seq", "n", "page") ON TABLE "slice_den"."__chain_page_read_tree_items_57d6r2rrdd" TO :"slice_seats__composer";
+
+GRANT SELECT ("digest", "at", "at_2", "n") ON TABLE "slice_den"."__chain_page_read_tree_items_page_ilyr2jahfp" TO :"slice_seats__composer";
+
+GRANT SELECT ("digest", "feed", "factor", "items") ON TABLE "slice_den"."__chain_page_read_tree_nd6esoa3d3" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "ordinal", "digest") ON TABLE "slice_den"."__chain_page_read_weights_fcely5x3ye" TO :"slice_seats__composer";
+
+GRANT SELECT ("digest", "feed", "factor") ON TABLE "slice_den"."__chain_page_read_weights_as4vhffas4" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."chain_paused" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."chain_refusal" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."chain_result" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."chain_resumed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."chain_retry" TO :"slice_seats__composer";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."chain_served" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."chain_skipped" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."chain_start_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."chain_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("hour", "bell") ON TABLE "slice"."chimed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."clock_admitted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "hour", "bell") ON TABLE "slice_den"."__clock_chime_input_nc7szz5fdz" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "hour", "bell") ON TABLE "slice_den"."__clock_chime_output_yk3jszl3nz" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."clock_claim" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "sitting", "deadline") ON TABLE "slice_den"."__clock_close_input_h75u27cqtv" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "sitting", "deadline") ON TABLE "slice_den"."__clock_close_output_eburj7fb27" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."clock_done" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."clock_ended" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."clock_exhausted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."clock_failed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."clock_fenced" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."clock_finish" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."clock_held" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__clock_hourly_finish_output_4z7ppwlpey" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "hour", "bell") ON TABLE "slice_den"."__clock_hourly_input_nq4knj5mda" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "at", "member", "member_digest") ON TABLE "slice_den"."__clock_hourly_key_ntq5bjzb5f" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."clock_paused" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__clock_rechime_finish_output_gwjpsb53d7" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "hour", "bell") ON TABLE "slice_den"."__clock_rechime_input_4apbico7xo" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "hour", "bell", "bell_digest") ON TABLE "slice_den"."__clock_rechime_key_klesyahidt" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."clock_refusal" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."clock_requested_with" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."clock_result" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."clock_resumed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."clock_retry" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."clock_root" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."clock_scope" TO :"slice_seats__composer";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."clock_served" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__clock_sitting_finish_output_fwh455o2k3" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "sitting", "deadline") ON TABLE "slice_den"."__clock_sitting_input_rjgg4hnzuz" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."clock_skipped" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."clock_start_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."clock_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("learner", "served", "weighed") ON TABLE "slice"."concluded" TO :"slice_seats__composer";
+
+GRANT SELECT ("relation", "run") ON TABLE "slice"."copied" TO :"slice_seats__composer";
+
+GRANT SELECT ("feed", "position") ON TABLE "slice"."cursor" TO :"slice_seats__composer";
+
+GRANT SELECT ("attempt") ON TABLE "slice"."delivered" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."fan_admitted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__fan_batch_finish_output_w3ybhcpn32" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "batch", "size") ON TABLE "slice_den"."__fan_batch_input_g7ltcwxihg" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "until", "holds") ON TABLE "slice_den"."fan_claim" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."fan_done" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "sweep") ON TABLE "slice_den"."__fan_dust_input_nl5ryyxwda" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "sweep") ON TABLE "slice_den"."__fan_dust_output_g3a5zvfwyn" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."fan_ended" TO :"slice_seats__composer";
+
+GRANT SELECT ("kind", "key", "turn", "scope", "at") ON TABLE "slice_den"."fan_exclusive" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."fan_exhausted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."fan_failed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__fan_fan_run_finish_output_tihwjhg4ga" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "batch", "size") ON TABLE "slice_den"."__fan_fan_run_input_lbk743wucv" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."fan_fenced" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."fan_finish" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."fan_held" TO :"slice_seats__composer";
+
+GRANT SELECT ("resource", "root", "step", "attempt", "at", "seat") ON TABLE "slice_den"."fan_hold" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "sweep") ON TABLE "slice_den"."__fan_mop_input_dygkjxsbxg" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "sweep") ON TABLE "slice_den"."__fan_mop_output_tpbr6xzihr" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."fan_paused" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."fan_refusal" TO :"slice_seats__composer";
+
+GRANT SELECT ("kind", "key", "turn") ON TABLE "slice_den"."fan_released" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."fan_requested_with" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."fan_result" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."fan_resumed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."fan_retry" TO :"slice_seats__composer";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."fan_served" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."fan_skipped" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "batch", "n") ON TABLE "slice_den"."__fan_square_input_nrma7ymfpq" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "square") ON TABLE "slice_den"."__fan_square_output_gjyqmfzpg4" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "child") ON TABLE "slice_den"."fan_start_scope" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."fan_start_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."fan_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__fan_sweep_finish_output_x6kmrogoe4" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "sweep") ON TABLE "slice_den"."__fan_sweep_input_zh2fwcaxpj" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__fan_wanted_finish_output_fbbbpc7sk2" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "parent", "kind") ON TABLE "slice_den"."fan_within" TO :"slice_seats__composer";
+
+GRANT SELECT ("key", "answered") ON TABLE "slice"."heard" TO :"slice_seats__composer";
+
+GRANT SELECT ("feed", "seq", "n") ON TABLE "slice"."item" TO :"slice_seats__composer";
+
+GRANT SELECT ("passage", "topic", "embedding") ON TABLE "slice"."passage" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."retry_admitted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_brittle_input_zxa27dfpcf" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_brittle_output_bvdj5xglgr" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."retry_claim" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."retry_done" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."retry_ended" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."retry_exhausted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."retry_failed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."retry_fenced" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."retry_finish" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."retry_held" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__retry_ladders_finish_output_lamvpr56cy" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "steadfast", "brittle") ON TABLE "slice_den"."__retry_ladders_input_kwlnpvmkji" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_patient_input_jgz2ypwo6h" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_patient_output_4efhqtb55s" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."retry_paused" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_polite_input_i6nfplmbrq" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_polite_output_5gkkilaesu" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."retry_refusal" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."retry_requested_with" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."retry_result" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."retry_resumed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."retry_retry" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."retry_root" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."retry_scope" TO :"slice_seats__composer";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."retry_served" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."retry_skipped" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."retry_start_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_steadfast_input_ktw6jkjsgs" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_steadfast_output_mluqjs7euo" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."retry_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__retry_throttled_finish_output_km4aldifvp" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "key") ON TABLE "slice_den"."__retry_throttled_input_khzxxl3wcp" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__retry_unhurried_finish_output_tvybo25flf" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "key") ON TABLE "slice_den"."__retry_unhurried_input_2o2io4czfn" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."review_admitted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "review", "group", "question") ON TABLE "slice_den"."__review_analyze_input_ihh24uynlq" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "score") ON TABLE "slice_den"."__review_analyze_output_q7frt4d7gx" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "until", "holds") ON TABLE "slice_den"."review_claim" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."review_done" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."review_ended" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."review_exhausted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."review_failed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."review_fenced" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."review_finish" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "review") ON TABLE "slice_den"."__review_gather_input_ctew4fh6k4" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "ordinal", "value") ON TABLE "slice_den"."__review_gather_input_sizes_bcltwv6ebr" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "groups") ON TABLE "slice_den"."__review_gather_output_wu55xueycd" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."review_held" TO :"slice_seats__composer";
+
+GRANT SELECT ("resource", "root", "step", "attempt", "at", "seat") ON TABLE "slice_den"."review_hold" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."review_paused" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "count", "total") ON TABLE "slice_den"."__review_questions_finish_output_fzoucv66df" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "review", "group", "size") ON TABLE "slice_den"."__review_questions_input_mdxrdossfi" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."review_refusal" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."review_requested_with" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."review_result" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."review_resumed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."review_retry" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__review_review_run_finish_output_t6i22fh3a6" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "review") ON TABLE "slice_den"."__review_review_run_input_jzp47telwo" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "value") ON TABLE "slice_den"."__review_review_run_input_sizes_cuh2lwogrl" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."review_root" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "review", "group", "count", "total") ON TABLE "slice_den"."__review_save_input_co47sfi2mr" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "total") ON TABLE "slice_den"."__review_save_output_lyuy6h4srf" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "from", "ordinal", "to") ON TABLE "slice_den"."__review_saved_5iq7m2fmyr" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."review_scope" TO :"slice_seats__composer";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."review_served" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."review_skipped" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "from", "ordinal", "to") ON TABLE "slice_den"."__review_split_ggs6ku5tr5" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "child") ON TABLE "slice_den"."review_start_scope" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."review_start_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."review_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "parent", "kind") ON TABLE "slice_den"."review_within" TO :"slice_seats__composer";
+
+GRANT SELECT ("review", "group", "count", "total") ON TABLE "slice"."reviewed" TO :"slice_seats__composer";
+
+GRANT SELECT ("learner", "passage") ON TABLE "slice"."seen" TO :"slice_seats__composer";
+
+GRANT SELECT ("batch") ON TABLE "slice"."settled" TO :"slice_seats__composer";
+
+GRANT SELECT ("review", "groups", "total") ON TABLE "slice"."summary" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."sync_admitted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "build") ON TABLE "slice_den"."__sync_build_input_2ax6pwgsaz" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "build") ON TABLE "slice_den"."__sync_build_output_q4gdmteauj" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."sync_claim" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "relation", "run") ON TABLE "slice_den"."__sync_copy_input_wrlz7dd6wx" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "run") ON TABLE "slice_den"."__sync_copy_output_bgyc3dxoz3" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."sync_done" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."sync_ended" TO :"slice_seats__composer";
+
+GRANT SELECT ("kind", "key", "turn", "scope", "at") ON TABLE "slice_den"."sync_exclusive" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "key", "id", "at") ON TABLE "slice_den"."sync_exclusive_key" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."sync_exhausted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."sync_failed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."sync_fenced" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."sync_finish" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__sync_gold_finish_output_bli5mgqtdu" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "build") ON TABLE "slice_den"."__sync_gold_input_3odt2l5j2i" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."sync_held" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."sync_paused" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."sync_refusal" TO :"slice_seats__composer";
+
+GRANT SELECT ("kind", "key", "turn") ON TABLE "slice_den"."sync_released" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."sync_requested_with" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."sync_result" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."sync_resumed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."sync_retry" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."sync_root" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."sync_scope" TO :"slice_seats__composer";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."sync_served" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."sync_skipped" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."sync_start_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."sync_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__sync_sync_run_finish_output_h7vi6bsoxq" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "relation", "run") ON TABLE "slice_den"."__sync_sync_run_input_qo4lf3kyiy" TO :"slice_seats__composer";
+
+GRANT SELECT ("batch", "count", "total") ON TABLE "slice"."tally" TO :"slice_seats__composer";
+
+GRANT SELECT ("feed", "factor") ON TABLE "slice"."weight" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."writeback_admitted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."writeback_claim" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."__writeback_deliver_input_ka7ox24nbt" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."__writeback_deliver_output_qjzukfor3j" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."writeback_done" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."writeback_ended" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."writeback_exhausted" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."writeback_failed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."writeback_fenced" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."writeback_finish" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."writeback_held" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."writeback_paused" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."writeback_refusal" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."writeback_requested_with" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."writeback_result" TO :"slice_seats__composer";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."writeback_resumed" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."writeback_retry" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."writeback_root" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."writeback_scope" TO :"slice_seats__composer";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."writeback_served" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."writeback_skipped" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."writeback_start_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."writeback_step" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."__writeback_writeback_finish_output_ckitnszwtc" TO :"slice_seats__composer";
+
+GRANT SELECT ("root", "scope", "attempt") ON TABLE "slice_den"."__writeback_writeback_input_zalrrn5ggs" TO :"slice_seats__composer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__composer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__composer";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__composer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__composer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_page_input_from_names_ku2qtoe6pd"(), "slice"."__chain_page_output_next_names_3ixodf7sbn"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__clock_kind_names_lxfobcij5m"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_iyjmsksr2j"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_fup7pv6wxg"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_page_input_from_live_r35s66wk4y"(), "slice"."__chain_page_output_next_live_3bxlnze7vj"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__clock_kind_live_g4iaspitem"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_ls4ahapzxe"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_mujq3yqac3"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__composer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_page_input_from_names_ku2qtoe6pd"(), "slice"."__chain_page_output_next_names_3ixodf7sbn"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__clock_kind_names_lxfobcij5m"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_iyjmsksr2j"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_fup7pv6wxg"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_page_input_from_live_r35s66wk4y"(), "slice"."__chain_page_output_next_live_3bxlnze7vj"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__clock_kind_live_g4iaspitem"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_ls4ahapzxe"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_mujq3yqac3"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__composer";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice" TO :"slice_seats__composing";
@@ -2070,7 +2954,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice"."seen" TO :"slice_seats__e
 
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__editor";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__editor";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__editor";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__editor";
 
@@ -2093,7 +2977,7 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."fan_served" TO :"slice_seats__fan_coo
 
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__fan_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__fan_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__fan_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__fan_coordinator";
 
@@ -2172,13 +3056,29 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."__fan_wanted_key_zqopchzdok" TO :"sli
 
 GRANT SELECT, INSERT ON TABLE "slice_den"."fan_within" TO :"slice_seats__fan_den";
 
+GRANT SELECT ("root", "step", "sweep") ON TABLE "slice_den"."__fan_dust_output_g3a5zvfwyn" TO :"slice_seats__fan_den";
+
+GRANT SELECT ("kind", "key", "turn", "scope", "at") ON TABLE "slice_den"."fan_exclusive" TO :"slice_seats__fan_den";
+
+GRANT SELECT ("root", "step", "sweep") ON TABLE "slice_den"."__fan_mop_output_tpbr6xzihr" TO :"slice_seats__fan_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."fan_paused" TO :"slice_seats__fan_den";
+
+GRANT SELECT ("kind", "key", "turn") ON TABLE "slice_den"."fan_released" TO :"slice_seats__fan_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."fan_resumed" TO :"slice_seats__fan_den";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."fan_served" TO :"slice_seats__fan_den";
+
+GRANT SELECT ("root", "step", "square") ON TABLE "slice_den"."__fan_square_output_gjyqmfzpg4" TO :"slice_seats__fan_den";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__fan_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__fan_den";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__fan_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__fan_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"() TO :"slice_seats__fan_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__fan_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_fan_claim_attempt_chhiwa5h36"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__fan_den";
 
@@ -2255,17 +3155,21 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."__fan_wanted_input_ch
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."fan_within" TO :"slice_seats__fan_retirer";
 
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."fan_requested_with" TO :"slice_seats__fan_retirer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."fan_root" TO :"slice_seats__fan_retirer";
+
+GRANT SELECT ("root", "batch", "batch_digest") ON TABLE "slice_den"."__fan_wanted_key_zqopchzdok" TO :"slice_seats__fan_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__fan_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__fan_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__fan_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__fan_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"() TO :"slice_seats__fan_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__fan_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_fan_claim_attempt_chhiwa5h36"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__fan_retirer";
-
-GRANT SELECT, DELETE ON TABLE "slice_den"."__head_fan_claim_attempt_u34lm72lgr" TO :"slice_seats__fan_retirer";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_derived", "slice_den", "slice_seats", "__slice_den_zf62edmsun", "__slice_iw23ibkjt5" TO :"slice_seats__loader";
@@ -2557,13 +3461,351 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."writeback_result" TO :"slice_seats__l
 
 GRANT SELECT, INSERT ON TABLE "slice_den"."__writeback_writeback_finish_output_ckitnszwtc" TO :"slice_seats__loader";
 
+GRANT SELECT ("root", "scope", "learner", "topic", "mode") ON TABLE "slice_den"."__assign_assignment_input_jkityquzjz" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "ordinal", "value") ON TABLE "slice_den"."__assign_assignment_input_exclude_wqrktw62ew" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."__assign_assignment_input_mode_nearest_rphbo3zi77" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "radius") ON TABLE "slice_den"."__assign_assignment_input_mode_within_ct54emb5dy" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "ordinal", "value") ON TABLE "slice_den"."__assign_assignment_input_near_6teditkssg" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."assign_claim" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."assign_ended" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."assign_exhausted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."assign_failed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."assign_fenced" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."assign_paused" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."assign_refusal" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."assign_requested_with" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."assign_resumed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."assign_retry" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."assign_root" TO :"slice_seats__loader";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."assign_served" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."assign_skipped" TO :"slice_seats__loader";
+
+GRANT SELECT ("step", "root", "note") ON TABLE "slice_den"."audit" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "feed", "pages") ON TABLE "slice_den"."__chain_chain_run_input_bmdsmqbrk2" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."chain_claim" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."chain_ended" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."chain_exhausted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."chain_failed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."chain_fenced" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."chain_paused" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."chain_refusal" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."chain_resumed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."chain_retry" TO :"slice_seats__loader";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."chain_served" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."chain_skipped" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."clock_admitted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "hour", "bell") ON TABLE "slice_den"."__clock_chime_input_nc7szz5fdz" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."clock_claim" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "sitting", "deadline") ON TABLE "slice_den"."__clock_close_input_h75u27cqtv" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."clock_ended" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."clock_exhausted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."clock_failed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."clock_fenced" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."clock_finish" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "hour", "bell") ON TABLE "slice_den"."__clock_hourly_input_nq4knj5mda" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "at", "member", "member_digest") ON TABLE "slice_den"."__clock_hourly_key_ntq5bjzb5f" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."clock_paused" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "hour", "bell") ON TABLE "slice_den"."__clock_rechime_input_4apbico7xo" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "hour", "bell", "bell_digest") ON TABLE "slice_den"."__clock_rechime_key_klesyahidt" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."clock_refusal" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."clock_requested_with" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."clock_resumed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."clock_retry" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."clock_root" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."clock_scope" TO :"slice_seats__loader";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."clock_served" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "sitting", "deadline") ON TABLE "slice_den"."__clock_sitting_input_rjgg4hnzuz" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."clock_skipped" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."clock_start_step" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."clock_step" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."fan_admitted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "batch", "size") ON TABLE "slice_den"."__fan_batch_input_g7ltcwxihg" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "until", "holds") ON TABLE "slice_den"."fan_claim" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "sweep") ON TABLE "slice_den"."__fan_dust_input_nl5ryyxwda" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."fan_ended" TO :"slice_seats__loader";
+
+GRANT SELECT ("kind", "key", "turn", "scope", "at") ON TABLE "slice_den"."fan_exclusive" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."fan_exhausted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."fan_failed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "batch", "size") ON TABLE "slice_den"."__fan_fan_run_input_lbk743wucv" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."fan_fenced" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."fan_finish" TO :"slice_seats__loader";
+
+GRANT SELECT ("resource", "root", "step", "attempt", "at", "seat") ON TABLE "slice_den"."fan_hold" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "sweep") ON TABLE "slice_den"."__fan_mop_input_dygkjxsbxg" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."fan_paused" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."fan_refusal" TO :"slice_seats__loader";
+
+GRANT SELECT ("kind", "key", "turn") ON TABLE "slice_den"."fan_released" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."fan_requested_with" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."fan_resumed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."fan_retry" TO :"slice_seats__loader";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."fan_served" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."fan_skipped" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "batch", "n") ON TABLE "slice_den"."__fan_square_input_nrma7ymfpq" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "ordinal", "child") ON TABLE "slice_den"."fan_start_scope" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."fan_start_step" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."fan_step" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "sweep") ON TABLE "slice_den"."__fan_sweep_input_zh2fwcaxpj" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "parent", "kind") ON TABLE "slice_den"."fan_within" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."retry_admitted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_brittle_input_zxa27dfpcf" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."retry_claim" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."retry_ended" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."retry_exhausted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."retry_failed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."retry_fenced" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."retry_finish" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "steadfast", "brittle") ON TABLE "slice_den"."__retry_ladders_input_kwlnpvmkji" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_patient_input_jgz2ypwo6h" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."retry_paused" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_polite_input_i6nfplmbrq" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."retry_refusal" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."retry_requested_with" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."retry_resumed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."retry_retry" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."retry_root" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."retry_scope" TO :"slice_seats__loader";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."retry_served" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."retry_skipped" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."retry_start_step" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_steadfast_input_ktw6jkjsgs" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."retry_step" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "key") ON TABLE "slice_den"."__retry_throttled_input_khzxxl3wcp" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "key") ON TABLE "slice_den"."__retry_unhurried_input_2o2io4czfn" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "until", "holds") ON TABLE "slice_den"."review_claim" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."review_ended" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."review_exhausted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."review_failed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."review_fenced" TO :"slice_seats__loader";
+
+GRANT SELECT ("resource", "root", "step", "attempt", "at", "seat") ON TABLE "slice_den"."review_hold" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."review_paused" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."review_refusal" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."review_requested_with" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."review_resumed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."review_retry" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "review") ON TABLE "slice_den"."__review_review_run_input_jzp47telwo" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "ordinal", "value") ON TABLE "slice_den"."__review_review_run_input_sizes_cuh2lwogrl" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."review_root" TO :"slice_seats__loader";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."review_served" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."review_skipped" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."sync_admitted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "build") ON TABLE "slice_den"."__sync_build_input_2ax6pwgsaz" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."sync_claim" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "relation", "run") ON TABLE "slice_den"."__sync_copy_input_wrlz7dd6wx" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."sync_ended" TO :"slice_seats__loader";
+
+GRANT SELECT ("kind", "key", "turn", "scope", "at") ON TABLE "slice_den"."sync_exclusive" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "key", "id", "at") ON TABLE "slice_den"."sync_exclusive_key" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."sync_exhausted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."sync_failed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."sync_fenced" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."sync_finish" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "build") ON TABLE "slice_den"."__sync_gold_input_3odt2l5j2i" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."sync_paused" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."sync_refusal" TO :"slice_seats__loader";
+
+GRANT SELECT ("kind", "key", "turn") ON TABLE "slice_den"."sync_released" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."sync_requested_with" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."sync_resumed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."sync_retry" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."sync_root" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."sync_scope" TO :"slice_seats__loader";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."sync_served" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."sync_skipped" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."sync_start_step" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."sync_step" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "relation", "run") ON TABLE "slice_den"."__sync_sync_run_input_qo4lf3kyiy" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."writeback_admitted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "until") ON TABLE "slice_den"."writeback_claim" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."__writeback_deliver_input_ka7ox24nbt" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."writeback_ended" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."writeback_exhausted" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step") ON TABLE "slice_den"."writeback_failed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."writeback_fenced" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "step") ON TABLE "slice_den"."writeback_finish" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."writeback_paused" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "law") ON TABLE "slice_den"."writeback_refusal" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."writeback_requested_with" TO :"slice_seats__loader";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."writeback_resumed" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "attempt", "at", "why") ON TABLE "slice_den"."writeback_retry" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."writeback_root" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope") ON TABLE "slice_den"."writeback_scope" TO :"slice_seats__loader";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."writeback_served" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "by") ON TABLE "slice_den"."writeback_skipped" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "ordinal", "step") ON TABLE "slice_den"."writeback_start_step" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."writeback_step" TO :"slice_seats__loader";
+
+GRANT SELECT ("root", "scope", "attempt") ON TABLE "slice_den"."__writeback_writeback_input_zalrrn5ggs" TO :"slice_seats__loader";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__loader";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__loader";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__loader";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__loader";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_page_input_from_names_ku2qtoe6pd"(), "slice"."__chain_page_output_next_names_3ixodf7sbn"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__clock_kind_names_lxfobcij5m"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_iyjmsksr2j"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_fup7pv6wxg"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_page_input_from_live_r35s66wk4y"(), "slice"."__chain_page_output_next_live_3bxlnze7vj"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__clock_kind_live_g4iaspitem"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_ls4ahapzxe"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_mujq3yqac3"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__loader";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__assign_assignment_input_mode_names_w3ldolcqbb"(), "slice"."__assign_decide_input_mode_names_zoydpw665o"(), "slice"."__assign_decide_output_stage_names_ehhgk5bunv"(), "slice"."__assign_embed_input_mode_names_5jkwmsqq3r"(), "slice"."__assign_kind_names_rtvscvwquk"(), "slice"."__assign_outcome_names_2mccfiah6k"(), "slice"."__assign_pausable_names_r7pjdx7o42"(), "slice"."__assign_retry_why_names_5ckzenntb2"(), "slice"."__assign_root_kind_names_opbaefdfbo"(), "slice"."__chain_chain_run_input_feed_names_byxgsvzik7"(), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_ordered_input_feed_names_dwtixlgyrd"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__chain_page_input_feed_names_dxuyhzkiur"(), "slice"."__chain_page_input_from_names_ku2qtoe6pd"(), "slice"."__chain_page_output_next_names_3ixodf7sbn"(), "slice"."__chain_pausable_names_vjdoymenyq"(), "slice"."__chain_retry_why_names_zmog33hzfy"(), "slice"."__chain_root_kind_names_ndmuh43zki"(), "slice"."__clock_kind_names_lxfobcij5m"(), "slice"."__clock_outcome_names_rqtqczot4q"(), "slice"."__clock_pausable_names_iyjmsksr2j"(), "slice"."__clock_retry_why_names_pjdgx4s6a4"(), "slice"."__clock_root_kind_names_fup7pv6wxg"(), "slice"."__fan_child_kind_names_i6k53d3e2e"(), "slice"."__fan_kind_names_6jgkvuzg33"(), "slice"."__fan_outcome_names_7pbhseigfj"(), "slice"."__fan_pausable_names_fpk6cvxfiv"(), "slice"."__fan_resource_names_tugc7yp6xo"(), "slice"."__fan_retry_why_names_shpypqrqhk"(), "slice"."__fan_root_kind_names_jqlbcidhe6"(), "slice"."__feed_names_azjbqebc6i"(), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__assign_assignment_input_mode_live_nvlduwhvfs"(), "slice"."__assign_decide_input_mode_live_bpk4ps2tf3"(), "slice"."__assign_decide_output_stage_live_j54g2pdkhy"(), "slice"."__assign_embed_input_mode_live_r26iyj4yp6"(), "slice"."__assign_kind_live_epoonlekfm"(), "slice"."__assign_outcome_live_3t7oirgwzl"(), "slice"."__assign_pausable_live_spku342qp6"(), "slice"."__assign_retry_why_live_qfzksuyq3m"(), "slice"."__assign_root_kind_live_nccqmed4lq"(), "slice"."__chain_chain_run_input_feed_live_iopwed3csj"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_ordered_input_feed_live_4rmnc5y7hz"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__chain_page_input_feed_live_zxgp5dub6j"(), "slice"."__chain_page_input_from_live_r35s66wk4y"(), "slice"."__chain_page_output_next_live_3bxlnze7vj"(), "slice"."__chain_pausable_live_ozpbw3gnsu"(), "slice"."__chain_retry_why_live_m5qnitynhz"(), "slice"."__chain_root_kind_live_mnlnztwbz2"(), "slice"."__clock_kind_live_g4iaspitem"(), "slice"."__clock_outcome_live_q7vjmi72sr"(), "slice"."__clock_pausable_live_ls4ahapzxe"(), "slice"."__clock_retry_why_live_auqnukeed5"(), "slice"."__clock_root_kind_live_mujq3yqac3"(), "slice"."__fan_child_kind_live_lzght2aqpn"(), "slice"."__fan_kind_live_wcuqzqhqwl"(), "slice"."__fan_outcome_live_nos3iqln54"(), "slice"."__fan_pausable_live_m2rf37xwjt"(), "slice"."__fan_resource_live_yqyw4ee5fp"(), "slice"."__fan_retry_why_live_yom5egfb4x"(), "slice"."__fan_root_kind_live_zwogjm2ro3"(), "slice"."__feed_live_pfwkvulieq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__loader";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_derived", "slice_den", "slice_seats", "__slice_den_zf62edmsun" TO :"slice_seats__retry_coordinator";
@@ -2578,7 +3820,7 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."retry_served" TO :"slice_seats__retry
 
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__retry_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__retry_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__retry_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__retry_coordinator";
 
@@ -2645,13 +3887,27 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."__retry_unhurried_finish_output_tvybo
 
 GRANT SELECT, INSERT ON TABLE "slice_den"."__retry_unhurried_input_2o2io4czfn" TO :"slice_seats__retry_den";
 
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_brittle_output_bvdj5xglgr" TO :"slice_seats__retry_den";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_patient_output_4efhqtb55s" TO :"slice_seats__retry_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."retry_paused" TO :"slice_seats__retry_den";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_polite_output_5gkkilaesu" TO :"slice_seats__retry_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."retry_resumed" TO :"slice_seats__retry_den";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."retry_served" TO :"slice_seats__retry_den";
+
+GRANT SELECT ("root", "step", "key") ON TABLE "slice_den"."__retry_steadfast_output_mluqjs7euo" TO :"slice_seats__retry_den";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__retry_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__retry_den";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__retry_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__retry_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"() TO :"slice_seats__retry_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_pausable_names_hen5ycf77m"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__retry_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_retry_claim_attempt_djs2c6uume"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__retry_den";
 
@@ -2720,17 +3976,19 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."__retry_unhurried_fin
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."__retry_unhurried_input_2o2io4czfn" TO :"slice_seats__retry_retirer";
 
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."retry_requested_with" TO :"slice_seats__retry_retirer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."retry_root" TO :"slice_seats__retry_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__retry_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__retry_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__retry_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__retry_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"() TO :"slice_seats__retry_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__retry_kind_names_yg2tu5rejg"(), "slice"."__retry_outcome_names_zzz2kawwsa"(), "slice"."__retry_retry_why_names_pwmdyzqghs"(), "slice"."__retry_root_kind_names_bhf4onc7wq"(), "slice"."__retry_kind_live_lujs5xc25d"(), "slice"."__retry_outcome_live_fdo5qezp4f"(), "slice"."__retry_pausable_live_buioe34fit"(), "slice"."__retry_retry_why_live_p4et7ysqjo"(), "slice"."__retry_root_kind_live_euautuyuhd"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__retry_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_retry_claim_attempt_djs2c6uume"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__retry_retirer";
-
-GRANT SELECT, DELETE ON TABLE "slice_den"."__head_retry_claim_attempt_exbl6vgycp" TO :"slice_seats__retry_retirer";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_derived", "slice_den", "slice_seats", "__slice_den_zf62edmsun" TO :"slice_seats__review_coordinator";
@@ -2745,7 +4003,7 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."review_served" TO :"slice_seats__revi
 
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__review_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__review_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__review_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__review_coordinator";
 
@@ -2816,13 +4074,31 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."review_step" TO :"slice_seats__review
 
 GRANT SELECT, INSERT ON TABLE "slice_den"."review_within" TO :"slice_seats__review_den";
 
+GRANT SELECT ("attempt") ON TABLE "slice"."delivered" TO :"slice_seats__review_den";
+
+GRANT SELECT ("root", "step", "score") ON TABLE "slice_den"."__review_analyze_output_q7frt4d7gx" TO :"slice_seats__review_den";
+
+GRANT SELECT ("root", "step", "groups") ON TABLE "slice_den"."__review_gather_output_wu55xueycd" TO :"slice_seats__review_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."review_paused" TO :"slice_seats__review_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."review_resumed" TO :"slice_seats__review_den";
+
+GRANT SELECT ("root", "step", "total") ON TABLE "slice_den"."__review_save_output_lyuy6h4srf" TO :"slice_seats__review_den";
+
+GRANT SELECT ("root", "from", "ordinal", "to") ON TABLE "slice_den"."__review_saved_5iq7m2fmyr" TO :"slice_seats__review_den";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."review_served" TO :"slice_seats__review_den";
+
+GRANT SELECT ("root", "from", "ordinal", "to") ON TABLE "slice_den"."__review_split_ggs6ku5tr5" TO :"slice_seats__review_den";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__review_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__review_den";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__review_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__review_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"() TO :"slice_seats__review_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_pausable_names_uhujnxcsz6"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__review_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_review_claim_attempt_xxo4vl3amg"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__review_den";
 
@@ -2897,17 +4173,19 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."review_step" TO :"sli
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."review_within" TO :"slice_seats__review_retirer";
 
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."review_requested_with" TO :"slice_seats__review_retirer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."review_root" TO :"slice_seats__review_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__review_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__review_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__review_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__review_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"() TO :"slice_seats__review_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__review_child_kind_names_jn3iwx7yal"(), "slice"."__review_kind_names_j4pukr2klj"(), "slice"."__review_outcome_names_nlfaf7zb7f"(), "slice"."__review_resource_names_ixi3gnpcnp"(), "slice"."__review_retry_why_names_4ux5dj2mh3"(), "slice"."__review_root_kind_names_uvxmjcavxb"(), "slice"."__review_child_kind_live_xb5v52t6gq"(), "slice"."__review_kind_live_3egbkjww5a"(), "slice"."__review_outcome_live_svq4irpcsp"(), "slice"."__review_pausable_live_at7bdrj2is"(), "slice"."__review_resource_live_bbskolaran"(), "slice"."__review_retry_why_live_sp7od4pwim"(), "slice"."__review_root_kind_live_vkjzjpusnp"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__review_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_review_claim_attempt_xxo4vl3amg"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__review_retirer";
-
-GRANT SELECT, DELETE ON TABLE "slice_den"."__head_review_claim_attempt_lsmvyy7ajm" TO :"slice_seats__review_retirer";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice", "slice_derived", "slice_den", "slice_seats", "__slice_den_zf62edmsun" TO :"slice_seats__sync_coordinator";
@@ -2926,7 +4204,7 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."sync_served" TO :"slice_seats__sync_c
 
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__sync_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__sync_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__sync_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__sync_coordinator";
 
@@ -2987,13 +4265,31 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."__sync_sync_run_finish_output_h7vi6bs
 
 GRANT SELECT, INSERT ON TABLE "slice_den"."__sync_sync_run_input_qo4lf3kyiy" TO :"slice_seats__sync_den";
 
+GRANT SELECT ("root", "step", "outcome") ON TABLE "slice_den"."chain_result" TO :"slice_seats__sync_den";
+
+GRANT SELECT ("root", "step", "kind", "scope", "due") ON TABLE "slice_den"."chain_step" TO :"slice_seats__sync_den";
+
+GRANT SELECT ("root", "step", "build") ON TABLE "slice_den"."__sync_build_output_q4gdmteauj" TO :"slice_seats__sync_den";
+
+GRANT SELECT ("root", "step", "run") ON TABLE "slice_den"."__sync_copy_output_bgyc3dxoz3" TO :"slice_seats__sync_den";
+
+GRANT SELECT ("kind", "key", "turn", "scope", "at") ON TABLE "slice_den"."sync_exclusive" TO :"slice_seats__sync_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."sync_paused" TO :"slice_seats__sync_den";
+
+GRANT SELECT ("kind", "key", "turn") ON TABLE "slice_den"."sync_released" TO :"slice_seats__sync_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."sync_resumed" TO :"slice_seats__sync_den";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."sync_served" TO :"slice_seats__sync_den";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__sync_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__sync_den";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__sync_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__sync_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"() TO :"slice_seats__sync_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__chain_kind_names_oubqrwjyau"(), "slice"."__chain_outcome_names_vo4tgqx6qh"(), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_pausable_names_3hzpsqgfjl"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__chain_kind_live_4t2tj7pchx"(), "slice"."__chain_outcome_live_azc7nb42gy"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__sync_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_sync_claim_attempt_26b5li3j4v"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__sync_den";
 
@@ -3052,17 +4348,19 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."__sync_sync_run_finis
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."__sync_sync_run_input_qo4lf3kyiy" TO :"slice_seats__sync_retirer";
 
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."sync_requested_with" TO :"slice_seats__sync_retirer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."sync_root" TO :"slice_seats__sync_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__sync_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__sync_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__sync_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__sync_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"() TO :"slice_seats__sync_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__sync_kind_names_oq6b66cstu"(), "slice"."__sync_outcome_names_xzb4y4xgki"(), "slice"."__sync_retry_why_names_o3uvvn3247"(), "slice"."__sync_root_kind_names_drp422srbk"(), "slice"."__sync_kind_live_mrzzgu2rqf"(), "slice"."__sync_outcome_live_7gndrvrenw"(), "slice"."__sync_pausable_live_7gx4kdgs6e"(), "slice"."__sync_retry_why_live_t6r5ysh2pa"(), "slice"."__sync_root_kind_live_vi4cdymudd"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__sync_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_sync_claim_attempt_26b5li3j4v"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__sync_retirer";
-
-GRANT SELECT, DELETE ON TABLE "slice_den"."__head_sync_claim_attempt_dtv5nw4b3m" TO :"slice_seats__sync_retirer";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice" TO :"slice_seats__worker";
@@ -3082,7 +4380,7 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."writeback_served" TO :"slice_seats__w
 
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__writeback_coordinator";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__writeback_coordinator";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__writeback_coordinator";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__writeback_coordinator";
 
@@ -3135,13 +4433,21 @@ GRANT SELECT, INSERT ON TABLE "slice_den"."__writeback_writeback_finish_output_c
 
 GRANT SELECT, INSERT ON TABLE "slice_den"."__writeback_writeback_input_zalrrn5ggs" TO :"slice_seats__writeback_den";
 
+GRANT SELECT ("root", "step", "attempt") ON TABLE "slice_den"."__writeback_deliver_output_qjzukfor3j" TO :"slice_seats__writeback_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."writeback_paused" TO :"slice_seats__writeback_den";
+
+GRANT SELECT ("target", "turn") ON TABLE "slice_den"."writeback_resumed" TO :"slice_seats__writeback_den";
+
+GRANT SELECT ("environment", "at", "deployment") ON TABLE "slice_den"."writeback_served" TO :"slice_seats__writeback_den";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__writeback_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__writeback_den";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__writeback_den";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__writeback_den";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__writeback_den";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_pausable_names_mqzeerbulh"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__writeback_den";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_writeback_claim_attempt_iasyjokmx7"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__writeback_den";
 
@@ -3190,24 +4496,26 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."__writeback_writeback
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "slice_den"."__writeback_writeback_input_zalrrn5ggs" TO :"slice_seats__writeback_retirer";
 
+GRANT SELECT ("root", "fingerprint", "input") ON TABLE "slice_den"."writeback_requested_with" TO :"slice_seats__writeback_retirer";
+
+GRANT SELECT ("root", "kind", "key", "at") ON TABLE "slice_den"."writeback_root" TO :"slice_seats__writeback_retirer";
+
 GRANT EXECUTE ON FUNCTION "slice"."__refuse"("pg_catalog"."text", "pg_catalog"."text", "pg_catalog"."text") TO :"slice_seats__writeback_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]) TO :"slice_seats__writeback_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__borrow"(bigint[], boolean[]), "slice"."__borrow_escalating"(bigint[], boolean[], bigint, bigint[]) TO :"slice_seats__writeback_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice"."__enter_claims"("pg_catalog"."uuid", "pg_catalog"."text"), "slice"."__claims"() TO :"slice_seats__writeback_retirer";
 
-GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"() TO :"slice_seats__writeback_retirer";
+GRANT EXECUTE ON FUNCTION "slice"."__constant_itgooamgwu"(), "slice"."__constant_eq577tindj"(), "slice"."__constant_ejkw66w2je"(), "slice"."__text_digest_t4dd2q37je"("pg_catalog"."text"), "slice"."__writeback_kind_names_dbe6fofbjq"(), "slice"."__writeback_outcome_names_oq43xsnmec"(), "slice"."__writeback_retry_why_names_7a7eowjbic"(), "slice"."__writeback_root_kind_names_bz7cmi256x"(), "slice"."__writeback_kind_live_gxqp25qbem"(), "slice"."__writeback_outcome_live_haxkgy2wa4"(), "slice"."__writeback_pausable_live_rwjxemvunq"(), "slice"."__writeback_retry_why_live_6vffrr6k2o"(), "slice"."__writeback_root_kind_live_ifibfl2f7i"(), "slice"."__row_satmyic4tj"("pg_catalog"."text") TO :"slice_seats__writeback_retirer";
 
 GRANT EXECUTE ON FUNCTION "slice_den"."__stamp_writeback_claim_attempt_iasyjokmx7"("slice"."__sha256"[], "slice"."__sha256"[]) TO :"slice_seats__writeback_retirer";
-
-GRANT SELECT, DELETE ON TABLE "slice_den"."__head_writeback_claim_attempt_pk673p2jar" TO :"slice_seats__writeback_retirer";
 
 SELECT "pg_catalog"."pg_advisory_xact_lock"(5448515225636816524::bigint);
 GRANT USAGE ON SCHEMA "slice" TO :"__live_wzkq6p2yii";
 
 GRANT SELECT ON TABLE "slice"."__live_secret" TO :"__live_wzkq6p2yii";
 
-GRANT SELECT ON TABLE "slice"."__ledger" TO :"slice_seats__app", :"slice_seats__composing", :"slice_seats__worker";
+GRANT SELECT ON TABLE "slice"."__ledger", "slice"."__ledger_head" TO :"slice_seats__app", :"slice_seats__composing", :"slice_seats__worker";
 
 ALTER ROLE :"slice_seats__app" SET search_path = "pg_catalog", "pg_temp";
 
@@ -3225,6 +4533,10 @@ ALTER ROLE :"slice_seats__app" SET lc_time = 'C.UTF-8';
 
 ALTER ROLE :"slice_seats__app" SET plan_cache_mode = 'force_generic_plan';
 
+ALTER ROLE :"slice_seats__app" SET transaction_timeout = 800001;
+
+ALTER ROLE :"slice_seats__app" SET idle_in_transaction_session_timeout = 800000;
+
 ALTER ROLE :"slice_seats__composing" SET search_path = "pg_catalog", "pg_temp";
 
 ALTER ROLE :"slice_seats__composing" SET extra_float_digits = '1';
@@ -3241,6 +4553,10 @@ ALTER ROLE :"slice_seats__composing" SET lc_time = 'C.UTF-8';
 
 ALTER ROLE :"slice_seats__composing" SET plan_cache_mode = 'force_generic_plan';
 
+ALTER ROLE :"slice_seats__composing" SET transaction_timeout = 800001;
+
+ALTER ROLE :"slice_seats__composing" SET idle_in_transaction_session_timeout = 800000;
+
 ALTER ROLE :"slice_seats__worker" SET search_path = "pg_catalog", "pg_temp";
 
 ALTER ROLE :"slice_seats__worker" SET extra_float_digits = '1';
@@ -3256,6 +4572,10 @@ ALTER ROLE :"slice_seats__worker" SET lc_numeric = 'C.UTF-8';
 ALTER ROLE :"slice_seats__worker" SET lc_time = 'C.UTF-8';
 
 ALTER ROLE :"slice_seats__worker" SET plan_cache_mode = 'force_generic_plan';
+
+ALTER ROLE :"slice_seats__worker" SET transaction_timeout = 800001;
+
+ALTER ROLE :"slice_seats__worker" SET idle_in_transaction_session_timeout = 800000;
 
 SELECT "vector_ext"."vector_dims"('[1]'::"vector_ext"."vector");
 

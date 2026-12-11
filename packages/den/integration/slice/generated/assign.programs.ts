@@ -178,24 +178,24 @@ const assignLatestServed = g.query(assignCoordination).rule((r) => {
 	const { environment, at } = g.v(AssignServed, "served")
 	return r
 		.match(AssignServed, { environment, at })
-		.where(r.eq(environment, r.param("environment", AssignServed.fields.environment)))
+		.where(g.Logic.eq(environment, g.param("environment", AssignServed.fields.environment)))
 		.find({ environment, at: r.max(at) })
 })
 
 export const assignDenPrograms = Object.freeze({
 	assignNow: g.clocked(
-		g.query(assignGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(assignGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	assignReading: g.clocked(
 		g.query(AssignDen).reads({
-			now: g.query(assignGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+			now: g.query(assignGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 			serving: g.query(AssignDen).rule((r) => {
 				const { environment, at, deployment } = g.v(AssignServed, "served")
 				return r
 					.match(
 						assignLatestServed.bind({
-							environment: r.param("environment", AssignServed.fields.environment)
+							environment: g.param("environment", AssignServed.fields.environment)
 						}),
 						{ environment, at }
 					)
@@ -238,18 +238,18 @@ export const assignDenPrograms = Object.freeze({
 				AssignRetry,
 				g.query(assignGraph).rule((r) =>
 					r.find({
-						step: r.param("step", AssignRetry.fields.step),
-						attempt: r.param("attempt", AssignRetry.fields.attempt),
+						step: g.param("step", AssignRetry.fields.step),
+						attempt: g.param("attempt", AssignRetry.fields.attempt),
 						at: g.Type.cast(
 							g.Num.add(
-								g.Type.base(r.param("denNow", DenInstant)),
-								g.Type.base(r.param("delay", DenDelay))
+								g.Type.base(g.param("denNow", DenInstant)),
+								g.Type.base(g.param("delay", DenDelay))
 							),
 							DenInstant,
 							denInstantKey
 						),
-						why: r.param("why", AssignRetry.fields.why),
-						root: r.param("root", AssignRetry.fields.root)
+						why: g.param("why", AssignRetry.fields.why),
+						root: g.param("root", AssignRetry.fields.root)
 					})
 				)
 			),
@@ -296,11 +296,11 @@ export const assignDenPrograms = Object.freeze({
 						kind,
 						scope,
 						due: g.Type.cast(
-							g.Num.add(g.Type.base(r.param("denNow", DenInstant)), g.Type.base(delay)),
+							g.Num.add(g.Type.base(g.param("denNow", DenInstant)), g.Type.base(delay)),
 							DenInstant,
 							denInstantKey
 						),
-						root: r.param("root", AssignStep.fields.root)
+						root: g.param("root", AssignStep.fields.root)
 					})
 				})
 			),
@@ -312,8 +312,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignSkipped, { root, scope, by })
 			.where(
-				r.eq(root, r.param("root", AssignSkipped.fields.root)),
-				r.eq(scope, r.param("scope", AssignSkipped.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignSkipped.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignSkipped.fields.scope))
 			)
 			.find({ root, scope, by })
 	}),
@@ -322,8 +322,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignStep, { root, step, kind, scope, due })
 			.where(
-				r.eq(root, r.param("root", AssignStep.fields.root)),
-				r.eq(step, r.param("step", AssignStep.fields.step))
+				g.Logic.eq(root, g.param("root", AssignStep.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignStep.fields.step))
 			)
 			.find({ root, step, kind, scope, due })
 	}),
@@ -332,8 +332,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignResult, { root, step, outcome })
 			.where(
-				r.eq(root, r.param("root", AssignResult.fields.root)),
-				r.eq(step, r.param("step", AssignResult.fields.step))
+				g.Logic.eq(root, g.param("root", AssignResult.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignResult.fields.step))
 			)
 			.find({ root, step, outcome })
 	}),
@@ -342,8 +342,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignHeld, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", AssignHeld.fields.root)),
-				r.eq(step, r.param("step", AssignHeld.fields.step))
+				g.Logic.eq(root, g.param("root", AssignHeld.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignHeld.fields.step))
 			)
 			.find({ root, step, attempt })
 	}),
@@ -352,8 +352,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignAdmitted, { root, scope })
 			.where(
-				r.eq(root, r.param("root", AssignAdmitted.fields.root)),
-				r.eq(scope, r.param("scope", AssignAdmitted.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignAdmitted.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignAdmitted.fields.scope))
 			)
 			.find({ root, scope })
 	}),
@@ -363,7 +363,7 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignRoot, { root: scope, kind, key, at })
 			.match(AssignScope, { root: scope, scope })
-			.where(r.eq(scope, r.param("root", AssignRoot.fields.root)))
+			.where(g.Logic.eq(scope, g.param("root", AssignRoot.fields.root)))
 			.find({ scope, kind, key, at })
 	}),
 	assignFinishedRoots: g
@@ -384,8 +384,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignClaim, { root, step, attempt, until })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(step, r.param("step", AssignStep.fields.step))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignStep.fields.step))
 			)
 			.find({ step, attempt, until })
 	}),
@@ -394,8 +394,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignRetry, { root, step, attempt, at, why })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(step, r.param("step", AssignStep.fields.step))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignStep.fields.step))
 			)
 			.find({ step, attempt, at, why })
 	}),
@@ -404,8 +404,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignFenced, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(step, r.param("step", AssignStep.fields.step))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignStep.fields.step))
 			)
 			.find({ step, attempt })
 	}),
@@ -414,8 +414,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignStep, { root, step, scope })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(scope, r.param("scope", AssignScope.fields.scope)),
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignScope.fields.scope)),
 				r.not(AssignResult, { root, step }),
 				r.not(AssignFinish, { root, scope, step })
 			)
@@ -427,8 +427,8 @@ export const assignDenPrograms = Object.freeze({
 			.match(AssignFinish, { root, scope, step })
 			.match(AssignResult, { root, step })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(scope, r.param("scope", AssignScope.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -481,8 +481,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignEmbedInput, { root, step, learner, topic, mode })
 			.where(
-				r.eq(root, r.param("root", AssignEmbedInput.fields.root)),
-				r.eq(step, r.param("step", AssignEmbedInput.fields.step))
+				g.Logic.eq(root, g.param("root", AssignEmbedInput.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignEmbedInput.fields.step))
 			)
 			.find({ root, step, learner, topic, mode })
 	}),
@@ -491,8 +491,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignEmbedInputModeNearest, { root, step })
 			.where(
-				r.eq(root, r.param("root", AssignEmbedInputModeNearest.fields.root)),
-				r.eq(step, r.param("step", AssignEmbedInputModeNearest.fields.step))
+				g.Logic.eq(root, g.param("root", AssignEmbedInputModeNearest.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignEmbedInputModeNearest.fields.step))
 			)
 			.find({ root, step })
 	}),
@@ -501,8 +501,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignEmbedInputModeWithin, { root, step, radius })
 			.where(
-				r.eq(root, r.param("root", AssignEmbedInputModeWithin.fields.root)),
-				r.eq(step, r.param("step", AssignEmbedInputModeWithin.fields.step))
+				g.Logic.eq(root, g.param("root", AssignEmbedInputModeWithin.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignEmbedInputModeWithin.fields.step))
 			)
 			.find({ root, step, radius })
 	}),
@@ -511,8 +511,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignEmbedInputNear, { root, step, ordinal, value })
 			.where(
-				r.eq(root, r.param("root", AssignEmbedInputNear.fields.root)),
-				r.eq(step, r.param("step", AssignEmbedInputNear.fields.step))
+				g.Logic.eq(root, g.param("root", AssignEmbedInputNear.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignEmbedInputNear.fields.step))
 			)
 			.find({ root, step, ordinal, value })
 	}),
@@ -521,8 +521,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignEmbedInputExclude, { root, step, ordinal, value })
 			.where(
-				r.eq(root, r.param("root", AssignEmbedInputExclude.fields.root)),
-				r.eq(step, r.param("step", AssignEmbedInputExclude.fields.step))
+				g.Logic.eq(root, g.param("root", AssignEmbedInputExclude.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignEmbedInputExclude.fields.step))
 			)
 			.find({ root, step, ordinal, value })
 	}),
@@ -531,8 +531,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignDecideInput, { root, step, learner, topic, vector, mode })
 			.where(
-				r.eq(root, r.param("root", AssignDecideInput.fields.root)),
-				r.eq(step, r.param("step", AssignDecideInput.fields.step))
+				g.Logic.eq(root, g.param("root", AssignDecideInput.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignDecideInput.fields.step))
 			)
 			.find({ root, step, learner, topic, vector, mode })
 	}),
@@ -541,8 +541,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignDecideInputModeNearest, { root, step })
 			.where(
-				r.eq(root, r.param("root", AssignDecideInputModeNearest.fields.root)),
-				r.eq(step, r.param("step", AssignDecideInputModeNearest.fields.step))
+				g.Logic.eq(root, g.param("root", AssignDecideInputModeNearest.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignDecideInputModeNearest.fields.step))
 			)
 			.find({ root, step })
 	}),
@@ -551,8 +551,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignDecideInputModeWithin, { root, step, radius })
 			.where(
-				r.eq(root, r.param("root", AssignDecideInputModeWithin.fields.root)),
-				r.eq(step, r.param("step", AssignDecideInputModeWithin.fields.step))
+				g.Logic.eq(root, g.param("root", AssignDecideInputModeWithin.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignDecideInputModeWithin.fields.step))
 			)
 			.find({ root, step, radius })
 	}),
@@ -561,8 +561,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignDecideInputExclude, { root, step, ordinal, value })
 			.where(
-				r.eq(root, r.param("root", AssignDecideInputExclude.fields.root)),
-				r.eq(step, r.param("step", AssignDecideInputExclude.fields.step))
+				g.Logic.eq(root, g.param("root", AssignDecideInputExclude.fields.root)),
+				g.Logic.eq(step, g.param("step", AssignDecideInputExclude.fields.step))
 			)
 			.find({ root, step, ordinal, value })
 	}),
@@ -574,8 +574,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignAssignmentInput, { root, scope, learner, topic, mode })
 			.where(
-				r.eq(root, r.param("root", AssignAssignmentInput.fields.root)),
-				r.eq(scope, r.param("scope", AssignAssignmentInput.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignAssignmentInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignAssignmentInput.fields.scope))
 			)
 			.find({ root, scope, learner, topic, mode })
 	}),
@@ -587,8 +587,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignAssignmentInputModeNearest, { root, scope })
 			.where(
-				r.eq(root, r.param("root", AssignAssignmentInputModeNearest.fields.root)),
-				r.eq(scope, r.param("scope", AssignAssignmentInputModeNearest.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignAssignmentInputModeNearest.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignAssignmentInputModeNearest.fields.scope))
 			)
 			.find({ root, scope })
 	}),
@@ -600,8 +600,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignAssignmentInputModeWithin, { root, scope, radius })
 			.where(
-				r.eq(root, r.param("root", AssignAssignmentInputModeWithin.fields.root)),
-				r.eq(scope, r.param("scope", AssignAssignmentInputModeWithin.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignAssignmentInputModeWithin.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignAssignmentInputModeWithin.fields.scope))
 			)
 			.find({ root, scope, radius })
 	}),
@@ -610,8 +610,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignAssignmentInputNear, { root, scope, ordinal, value })
 			.where(
-				r.eq(root, r.param("root", AssignAssignmentInputNear.fields.root)),
-				r.eq(scope, r.param("scope", AssignAssignmentInputNear.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignAssignmentInputNear.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignAssignmentInputNear.fields.scope))
 			)
 			.find({ root, scope, ordinal, value })
 	}),
@@ -620,8 +620,8 @@ export const assignDenPrograms = Object.freeze({
 		return r
 			.match(AssignAssignmentInputExclude, { root, scope, ordinal, value })
 			.where(
-				r.eq(root, r.param("root", AssignAssignmentInputExclude.fields.root)),
-				r.eq(scope, r.param("scope", AssignAssignmentInputExclude.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignAssignmentInputExclude.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignAssignmentInputExclude.fields.scope))
 			)
 			.find({ root, scope, ordinal, value })
 	}),
@@ -760,15 +760,15 @@ export const assignDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("assignAssignmentScope", AssignRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("assignAssignmentScope", AssignRoot.fields.root)),
 							r.not(AssignRoot, { root })
 						)
 						.find({
 							root,
 							kind: AssignRootKind.handle("Assignment"),
-							key: r.param("assignAssignmentKey", AssignRoot.fields.key),
-							at: r.param("denNow", AssignRoot.fields.at)
+							key: g.param("assignAssignmentKey", AssignRoot.fields.key),
+							at: g.param("denNow", AssignRoot.fields.at)
 						})
 				})
 			),
@@ -781,8 +781,8 @@ export const assignDenPrograms = Object.freeze({
 			.match(AssignStep, { root, step, kind: "Decide", scope })
 			.match(AssignDecideOutput, { root, step, confidence, stage })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(scope, r.param("scope", AssignScope.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignScope.fields.scope))
 			)
 			.find({ step, confidence, stage })
 	}),
@@ -793,8 +793,8 @@ export const assignDenPrograms = Object.freeze({
 			.match(AssignStep, { root, step, kind: "Decide", scope })
 			.match(AssignDecideOutputWeighed, { root, step, ordinal, passage, distance, passed })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(scope, r.param("scope", AssignScope.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignScope.fields.scope))
 			)
 			.find({ step, ordinal, passage, distance, passed })
 	}),
@@ -805,8 +805,8 @@ export const assignDenPrograms = Object.freeze({
 			.match(AssignStep, { root, step, kind: "Decide", scope })
 			.match(AssignDecideOutputStageServe, { root, step, passage, distance })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(scope, r.param("scope", AssignScope.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignScope.fields.scope))
 			)
 			.find({ step, passage, distance })
 	}),
@@ -816,8 +816,8 @@ export const assignDenPrograms = Object.freeze({
 			.match(AssignStep, { root, step, kind: "Decide", scope })
 			.match(AssignDecideOutputStageRest, { root, step })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(scope, r.param("scope", AssignScope.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -828,8 +828,8 @@ export const assignDenPrograms = Object.freeze({
 			.match(AssignStep, { root, step, kind: "Decide", scope })
 			.match(AssignDecideInput, { root, step, learner, topic, vector, mode })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(scope, r.param("scope", AssignScope.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignScope.fields.scope))
 			)
 			.find({ step, learner, topic, vector, mode })
 	}),
@@ -840,8 +840,8 @@ export const assignDenPrograms = Object.freeze({
 			.match(AssignStep, { root, step, kind: "Decide", scope })
 			.match(AssignDecideInputExclude, { root, step, ordinal, value })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(scope, r.param("scope", AssignScope.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignScope.fields.scope))
 			)
 			.find({ step, ordinal, value })
 	}),
@@ -851,8 +851,8 @@ export const assignDenPrograms = Object.freeze({
 			.match(AssignStep, { root, step, kind: "Decide", scope })
 			.match(AssignDecideInputModeNearest, { root, step })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(scope, r.param("scope", AssignScope.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -863,8 +863,8 @@ export const assignDenPrograms = Object.freeze({
 			.match(AssignStep, { root, step, kind: "Decide", scope })
 			.match(AssignDecideInputModeWithin, { root, step, radius })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(scope, r.param("scope", AssignScope.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignScope.fields.scope))
 			)
 			.find({ step, radius })
 	}),
@@ -874,8 +874,8 @@ export const assignDenPrograms = Object.freeze({
 			.match(AssignStep, { root, step, kind: "Decide", scope })
 			.match(AssignResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", AssignScope.fields.root)),
-				r.eq(scope, r.param("scope", AssignScope.fields.scope))
+				g.Logic.eq(root, g.param("root", AssignScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", AssignScope.fields.scope))
 			)
 			.find({ step })
 	})
@@ -891,13 +891,13 @@ export const assignCoordinatorPrograms = Object.freeze({
 				r
 					.where(
 						r.not(AssignServed, {
-							environment: r.param("environment", AssignServed.fields.environment)
+							environment: g.param("environment", AssignServed.fields.environment)
 						})
 					)
 					.find({
-						environment: r.param("environment", AssignServed.fields.environment),
-						at: r.param("denNow", AssignServed.fields.at),
-						deployment: r.param("deployment", AssignServed.fields.deployment)
+						environment: g.param("environment", AssignServed.fields.environment),
+						at: g.param("denNow", AssignServed.fields.at),
+						deployment: g.param("deployment", AssignServed.fields.deployment)
 					})
 			)
 		),
@@ -911,15 +911,15 @@ export const assignCoordinatorPrograms = Object.freeze({
 				return r
 					.match(
 						assignLatestServed.bind({
-							environment: r.param("environment", AssignServed.fields.environment)
+							environment: g.param("environment", AssignServed.fields.environment)
 						}),
 						{ environment, at: latest }
 					)
-					.where(r.eq(latest, r.param("after", AssignServed.fields.at)))
+					.where(g.Logic.eq(latest, g.param("after", AssignServed.fields.at)))
 					.find({
 						environment,
-						at: r.param("denNow", AssignServed.fields.at),
-						deployment: r.param("deployment", AssignServed.fields.deployment)
+						at: g.param("denNow", AssignServed.fields.at),
+						deployment: g.param("deployment", AssignServed.fields.deployment)
 					})
 			})
 		),
@@ -1043,7 +1043,7 @@ export const assignRetirerWorkload = g.workload(AssignRetirer, assignRetirerProg
 /** The commits and declared reads of the flow Assign, over its app role Loader, and a read of the database's instant that says the role's login is let in. */
 export const assignCommitPrograms = Object.freeze({
 	assignAuthenticated: g.clocked(
-		g.query(assignGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(assignGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	assignCommitEmbed: g.clocked(
@@ -1081,11 +1081,11 @@ export const assignCommitPrograms = Object.freeze({
 						kind,
 						scope,
 						due: g.Type.cast(
-							g.Num.add(g.Type.base(r.param("denNow", DenInstant)), g.Type.base(delay)),
+							g.Num.add(g.Type.base(g.param("denNow", DenInstant)), g.Type.base(delay)),
 							DenInstant,
 							denInstantKey
 						),
-						root: r.param("root", AssignStep.fields.root)
+						root: g.param("root", AssignStep.fields.root)
 					})
 				})
 			),

@@ -306,9 +306,15 @@ interface Used {
 	readonly attempts: number
 }
 
-/** The law a refusal names first, by its identity, as a Refusal row records it. */
+/**
+ * What refused a write, as a Refusal row records it: the law the refusal names first, by its identity, or `missing`
+ * for an update at a key its relation holds no row at, which names no law.
+ */
 const lawOf = (error: Extract<Settled, { readonly _tag: "refused" }>): string =>
-	String(gRuntime.namedLaws(error.refused)[0].id)
+	Arr.match(gRuntime.namedLaws(error.refused), {
+		onEmpty: () => error.refused.kind,
+		onNonEmpty: ([first]) => String(first.id)
+	})
 
 /**
  * A write within `deadline`, judged at a reading of the database's instant `clock` takes: none where it was still
@@ -316,9 +322,9 @@ const lawOf = (error: Extract<Settled, { readonly _tag: "refused" }>): string =>
  */
 export const written = <A, R>(
 	write: Effect.Effect<A, Settled, R>,
-	clock: Effect.Effect<Instant, Settled>,
+	clock: Effect.Effect<Instant, Settled, gRuntime.CallDeadline>,
 	deadline: Instant
-): Effect.Effect<Option.Option<A>, Settled, R> =>
+): Effect.Effect<Option.Option<A>, Settled, R | gRuntime.CallDeadline> =>
 	Effect.flatMap(clock, (at) => Effect.timeoutOption(write, delayTo(at, deadline)))
 
 /**
@@ -326,17 +332,17 @@ export const written = <A, R>(
  * for a step that commits through a ChangeSet, that ChangeSet's input, and its typed failure.
  */
 export interface StepPort<I, Rows, D, E> {
-	readonly input: (at: StepKey) => Effect.Effect<Option.Option<I>, Settled>
-	readonly read: (input: I) => Effect.Effect<Rows, Settled>
+	readonly input: (at: StepKey) => Effect.Effect<Option.Option<I>, Settled, gRuntime.CallDeadline>
+	readonly read: (input: I) => Effect.Effect<Rows, Settled, gRuntime.CallDeadline>
 	readonly commit: (
 		done: { readonly turn: Turn; readonly input: I; readonly rows: Rows } & D
-	) => Effect.Effect<Committed, Settled>
+	) => Effect.Effect<Committed, Settled, gRuntime.CallDeadline>
 	readonly fail: (failed: {
 		readonly turn: Turn
 		readonly input: I
 		readonly rows: Rows
 		readonly error: E
-	}) => Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled>
+	}) => Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled, gRuntime.CallDeadline>
 }
 
 /**
@@ -375,7 +381,7 @@ export const runnerOf = <I, Rows, D, E, R>(
 	run: Effect.fn(`den.turn.${runnable.name}`)(function* (
 		turn: Turn,
 		at: Instant,
-		clock: Effect.Effect<Instant, Settled>
+		clock: Effect.Effect<Instant, Settled, gRuntime.CallDeadline>
 	) {
 		const input = yield* Effect.result(port.input(turn))
 		if (input._tag === "Failure") {
@@ -426,9 +432,9 @@ export const runnerOf = <I, Rows, D, E, R>(
 
 /** The reads a turn needs, any failure but the deployment's fault a wait with no attempt spent. */
 const readOr = <A, F extends string>(
-	read: Effect.Effect<A, Settled>,
+	read: Effect.Effect<A, Settled, gRuntime.CallDeadline>,
 	wake: Wake<F>
-): Effect.Effect<A, Ending<F>> =>
+): Effect.Effect<A, Ending<F>, gRuntime.CallDeadline> =>
 	Effect.mapError(read, (error) =>
 		fencedOr(error, wake, { kind: "waiting", wake, why: "unread", until: Option.none() })
 	)
@@ -454,7 +460,7 @@ const unwritten = <F extends string>(
 const rootOf = <R, F extends string>(
 	ledger: Ledger<R, F>,
 	root: g.Sha256
-): Effect.Effect<Option.Option<RootView>, Settled> =>
+): Effect.Effect<Option.Option<RootView>, Settled, gRuntime.CallDeadline> =>
 	Effect.map(
 		ledger.scopeOf({ root, scope: root }),
 		Option.filter((s): s is RootView => s.place === "root")
@@ -471,7 +477,8 @@ const gate = <R, F extends string>(
 	at: Instant
 ): Effect.Effect<
 	Option.Option<{ readonly why: Wait; readonly until: Option.Option<Instant> }>,
-	Settled
+	Settled,
+	gRuntime.CallDeadline
 > =>
 	Effect.gen(function* () {
 		const window = Option.map(root, (r) => r.runner.window)
@@ -501,7 +508,7 @@ const gate = <R, F extends string>(
 const nextWake = <R, F extends string>(
 	ledger: Ledger<R, F>,
 	step: StepKey
-): Effect.Effect<Option.Option<Onward<F>>, Settled> =>
+): Effect.Effect<Option.Option<Onward<F>>, Settled, gRuntime.CallDeadline> =>
 	Effect.gen(function* () {
 		const at = yield* ledger.now
 		const result = yield* ledger.resultOf(step)
@@ -548,7 +555,7 @@ const spawnedRings = <R, F extends string>(
 	ledger: Ledger<R, F>,
 	root: g.Sha256,
 	spawned: Spawned
-): Effect.Effect<ReadonlyArray<Onward<F>>> =>
+): Effect.Effect<ReadonlyArray<Onward<F>>, never, gRuntime.CallDeadline> =>
 	Effect.map(
 		Arr.some(spawned.steps, (s) => s.due.kind === "at")
 			? Effect.option(ledger.now)
@@ -575,7 +582,7 @@ const settled = <R, F extends string>(
 	runner: StepRunner<R>,
 	{ root, scope }: ScopeKey,
 	spawned: Spawned
-): Effect.Effect<ReadonlyArray<Onward<F>>> =>
+): Effect.Effect<ReadonlyArray<Onward<F>>, never, gRuntime.CallDeadline> =>
 	Effect.gen(function* () {
 		const children = yield* spawnedRings(ledger, root, spawned)
 		const ready = (s: g.Sha256) =>
@@ -624,7 +631,7 @@ const ended = <R, F extends string>(
 	used: Used,
 	how: Unfinished,
 	wake: Wake<F>
-): Effect.Effect<Ending<F>> =>
+): Effect.Effect<Ending<F>, never, gRuntime.CallDeadline> =>
 	Effect.gen(function* () {
 		const at = yield* readOr(ledger.now, wake)
 		const next = stepWake(ledger.flow, turn, turn.attempt + 1n)
@@ -690,10 +697,10 @@ const ended = <R, F extends string>(
 /** The ending a write's outcome gives: `ok` once written, lost when another fact holds its key, else a wait. */
 const recorded = <R, F extends string>(
 	ledger: Ledger<R, F>,
-	write: Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled>,
+	write: Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled, gRuntime.CallDeadline>,
 	wake: Wake<F>,
 	ok: Ending<F>
-): Effect.Effect<Ending<F>> =>
+): Effect.Effect<Ending<F>, never, gRuntime.CallDeadline> =>
 	Effect.match(write, {
 		onFailure: (error) => unwritten(ledger.lost, error, wake),
 		onSuccess: (): Ending<F> => ok
@@ -707,7 +714,7 @@ const endingOf = <R, F extends string>(
 	ran: Ran,
 	used: Used,
 	wake: Wake<F>
-): Effect.Effect<Ending<F>> => {
+): Effect.Effect<Ending<F>, never, gRuntime.CallDeadline> => {
 	switch (ran.kind) {
 		case "committed":
 			return Effect.succeed({ kind: "done", wake, spawned: ran.committed.spawned })
@@ -786,7 +793,7 @@ const claimSeated = <R, F extends string>(
 	wake: Wake<F>,
 	claim: Rooted<Omit<ClaimOf, "seats">>,
 	seated: ReadonlyArray<Resource>
-): Effect.Effect<Claimed<F>, Ending<F>> =>
+): Effect.Effect<Claimed<F>, Ending<F>, gRuntime.CallDeadline> =>
 	Effect.gen(function* () {
 		const live = Arr.isReadonlyArrayEmpty(seated) ? [] : yield* readOr(ledger.holds, wake)
 		const taken = seatsFor(seated, live, at)
@@ -832,7 +839,7 @@ const serveStep = <R, F extends string>(
 	ledger: Ledger<R, F>,
 	wake: Extract<Wake<F>, { readonly _tag: "Step" }>,
 	ends: Instant
-): Effect.Effect<Served<F>, Ending<F>, R> =>
+): Effect.Effect<Served<F>, Ending<F>, R | gRuntime.CallDeadline> =>
 	Effect.gen(function* () {
 		const { step, root } = wake
 		const at = yield* readOr(ledger.now, wake)
@@ -950,7 +957,7 @@ const writtenBy = (outcome: gRuntime.WriteOutcome<unknown, string>): ReadonlyArr
 const readiedBy = <R, F extends string>(
 	ledgers: Ledgers<R, F>,
 	wrote: ReadonlyArray<string>
-): Effect.Effect<ReadonlyArray<Onward<F>>> =>
+): Effect.Effect<ReadonlyArray<Onward<F>>, never, gRuntime.CallDeadline> =>
 	Effect.map(
 		Effect.forEach(
 			Arr.filter(ledgersIn(ledgers), (l) =>
@@ -978,7 +985,7 @@ const readiedBy = <R, F extends string>(
 const waitersOf = <R, F extends string>(
 	ledger: Ledger<R, F>,
 	freed: ReadonlyArray<SeatAt>
-): Effect.Effect<ReadonlyArray<Onward<F>>> =>
+): Effect.Effect<ReadonlyArray<Onward<F>>, never, gRuntime.CallDeadline> =>
 	Arr.isReadonlyArrayEmpty(freed)
 		? Effect.succeed([])
 		: Effect.zipWith(ledger.snapshot, ledger.now, (snapshot, at) => {
@@ -1010,7 +1017,7 @@ const waitersOf = <R, F extends string>(
 const queuedOn = <R, F extends string>(
 	ledger: Ledger<R, F>,
 	freed: ReadonlyArray<ExclusiveRow>
-): Effect.Effect<ReadonlyArray<Onward<F>>> =>
+): Effect.Effect<ReadonlyArray<Onward<F>>, never, gRuntime.CallDeadline> =>
 	Effect.map(
 		Effect.forEach(freed, (f) =>
 			Effect.map(ledger.queueHead({ key: f.key, from: f.at }), (head): ReadonlyArray<Onward<F>> =>
@@ -1036,13 +1043,16 @@ const settledOn = <R, F extends string>(
 	scope: ScopeKey,
 	ending: Ending<F>,
 	freed: ReadonlyArray<SeatAt>
-): Effect.Effect<ReadonlyArray<Onward<F>>> => {
-	const ringAt = (wake: Wake<F>, until: Instant): Effect.Effect<ReadonlyArray<Onward<F>>> =>
+): Effect.Effect<ReadonlyArray<Onward<F>>, never, gRuntime.CallDeadline> => {
+	const ringAt = (
+		wake: Wake<F>,
+		until: Instant
+	): Effect.Effect<ReadonlyArray<Onward<F>>, never, gRuntime.CallDeadline> =>
 		Effect.match(ledger.now, {
 			onFailure: (): ReadonlyArray<Onward<F>> => [],
 			onSuccess: (at) => [{ wake, delay: delayTo(at, until) }]
 		})
-	const own = ((): Effect.Effect<ReadonlyArray<Onward<F>>> => {
+	const own = ((): Effect.Effect<ReadonlyArray<Onward<F>>, never, gRuntime.CallDeadline> => {
 		switch (ending.kind) {
 			case "done":
 				return settled(ledger, runner, scope, ending.spawned)
@@ -1078,7 +1088,7 @@ const settledOn = <R, F extends string>(
 const serveAdmit = <R, F extends string>(
 	ledger: Ledger<R, F>,
 	wake: Extract<Wake<F>, { readonly _tag: "Admit" }>
-): Effect.Effect<Served<F>, Ending<F>> =>
+): Effect.Effect<Served<F>, Ending<F>, gRuntime.CallDeadline> =>
 	Effect.gen(function* () {
 		const scope = wake.scope
 		const at = yield* readOr(ledger.now, wake)
@@ -1177,7 +1187,7 @@ export const ledgersIn = <R, F extends string>(
 const serveCensus = <R, F extends string>(
 	ledgers: Ledgers<R, F>,
 	wake: Extract<Wake<F>, { readonly _tag: "Census" }>
-): Effect.Effect<Served<F>> =>
+): Effect.Effect<Served<F>, never, gRuntime.CallDeadline> =>
 	census(ledgersIn(ledgers)).pipe(
 		Effect.match({
 			onFailure: (): Served<F> => ({ ending: { kind: "censused", wake, rung: 0 }, onward: [] }),
@@ -1199,7 +1209,7 @@ export const serve = <R, F extends string>(
 	ledgers: Ledgers<R, F>,
 	wake: Wake<F>,
 	ends: Instant
-): Effect.Effect<Served<F>, never, R> => {
+): Effect.Effect<Served<F>, never, R | gRuntime.CallDeadline> => {
 	switch (wake._tag) {
 		case "Census":
 			return serveCensus(ledgers, wake)
@@ -1229,7 +1239,7 @@ export const serve = <R, F extends string>(
 export const promoteIf = <R, F extends string, E, RS>(
 	ledgers: Ledgers<R, F>,
 	serves: Effect.Effect<boolean, E, RS>
-): Effect.Effect<void, Settled | E, Host | RS> =>
+): Effect.Effect<void, Settled | E, Host | RS | gRuntime.CallDeadline> =>
 	Effect.gen(function* () {
 		const host = yield* Host
 		const asked = yield* Effect.cached(serves)
@@ -1259,19 +1269,32 @@ export const promoteIf = <R, F extends string, E, RS>(
  */
 export const promote = <R, F extends string>(
 	ledgers: Ledgers<R, F>
-): Effect.Effect<void, Settled, Host> => promoteIf(ledgers, Effect.succeed(true))
+): Effect.Effect<void, Settled, Host | gRuntime.CallDeadline> =>
+	promoteIf(ledgers, Effect.succeed(true))
 
 /**
  * One invocation of `budget`: serves the wake it was woken for, then continues with the first of each turn's onward
  * wakes due at once while a turn's deadline and margin still fit, and rings the rest through the transport as each turn
  * ends, so no step waits for a delivery its invocation could have run itself. Its end is its first reading of the
- * database's instant plus its budget, and each turn's fit is judged at a reading of its own.
+ * database's instant plus its budget, and each turn's fit is judged at a reading of its own. The budget is every
+ * grizzle call's deadline too: the invocation is den's request, so no call of it outlives the invocation.
  */
 export const invoke = <R, F extends string>(
 	ledgers: Ledgers<R, F>,
 	wake: Wake<F>,
 	budget: Duration.Duration
 ): Effect.Effect<ReadonlyArray<Ending<F>>, never, R | Transport | Host> =>
+	Effect.gen(function* () {
+		const deadline = yield* gRuntime.Sla.parse(budget).pipe(Effect.fromResult, Effect.orDie)
+		return yield* invoked(ledgers, wake, budget).pipe(gRuntime.Deadline.provide(deadline))
+	})
+
+/** An invocation's turns (invoke), each grizzle call of them by the invocation's deadline. */
+const invoked = <R, F extends string>(
+	ledgers: Ledgers<R, F>,
+	wake: Wake<F>,
+	budget: Duration.Duration
+): Effect.Effect<ReadonlyArray<Ending<F>>, never, R | Transport | Host | gRuntime.CallDeadline> =>
 	Effect.gen(function* () {
 		const transport = yield* Transport
 		const host = yield* Host
@@ -1281,7 +1304,10 @@ export const invoke = <R, F extends string>(
 		 * of one whose environment serves another deployment, which ends this deployment's chain there, writing nothing and
 		 * ringing nothing.
 		 */
-		const judged = (ledger: Ledger<R, F>, serving: Wake<F>): Effect.Effect<Instant, Ending<F>> =>
+		const judged = (
+			ledger: Ledger<R, F>,
+			serving: Wake<F>
+		): Effect.Effect<Instant, Ending<F>, gRuntime.CallDeadline> =>
 			Effect.flatMap(readOr(ledger.reading(host.environment), serving), (reading) =>
 				Option.match(reading.serving, {
 					onNone: () => Effect.fail<Ending<F>>({ kind: "unserved", wake: serving }),
@@ -1291,7 +1317,9 @@ export const invoke = <R, F extends string>(
 							: Effect.fail<Ending<F>>({ kind: "replaced", wake: serving, by: deployment })
 				})
 			)
-		const readingOf = (serving: Wake<F>): Effect.Effect<Instant, Ending<F>> => {
+		const readingOf = (
+			serving: Wake<F>
+		): Effect.Effect<Instant, Ending<F>, gRuntime.CallDeadline> => {
 			switch (serving._tag) {
 				case "Census":
 					return judged(Arr.headNonEmpty(ledgersIn(ledgers)), serving)
@@ -1305,7 +1333,7 @@ export const invoke = <R, F extends string>(
 			at: Instant,
 			end: Instant,
 			endings: ReadonlyArray<Ending<F>>
-		): Effect.Effect<ReadonlyArray<Ending<F>>, never, R | Transport> =>
+		): Effect.Effect<ReadonlyArray<Ending<F>>, never, R | Transport | gRuntime.CallDeadline> =>
 			Effect.gen(function* () {
 				const cause = { _tag: "Turn", by: serving, at: Number(at) } as const
 				if (Number(at) + leaseMarginMillis >= Number(end)) {

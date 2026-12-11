@@ -4,6 +4,7 @@ import * as g from "@bjornpagen/grizzle"
 import { App } from "#integration/slice/app.ts"
 import { chainRequests, chainRequestWrites } from "#integration/slice/generated/chain.programs.ts"
 import { fanRequests, fanRequestWrites } from "#integration/slice/generated/fan.programs.ts"
+import { sliceLoginConnections, sliceLoginSla } from "#integration/slice/logins.ts"
 import { Order, Want } from "#integration/slice/relations.ts"
 
 /**
@@ -49,5 +50,7 @@ const composerPrograms = (composer: typeof Composer) =>
 
 /** The app's composing login: the composing role alone, running its programs. */
 export const Composing = g.login(App, "composing", [Composer], {
+	connections: sliceLoginConnections,
+	sla: sliceLoginSla,
 	workload: [composerPrograms(Composer)]
 })

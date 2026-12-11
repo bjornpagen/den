@@ -90,7 +90,10 @@ const PendingReads = reads(
 			const { child, stage, path } = g.v(Pending, "pending")
 			return r
 				.match(Pending, { child, stage, path })
-				.where(r.eq(child, r.param("child", Text)), r.eq(stage, r.param("stage", SittingKey)))
+				.where(
+					g.Logic.eq(child, g.param("child", Text)),
+					g.Logic.eq(stage, g.param("stage", SittingKey))
+				)
 				.find({ child, stage, path })
 		})
 	},

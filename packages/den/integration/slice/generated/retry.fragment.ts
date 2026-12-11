@@ -262,7 +262,7 @@ export const retryGraph = g.fragment(
 		RetryUnhurriedFinishOutput
 	],
 	[
-		g.unit("DenRoot", { root: g.sha256 }),
+		g.unit("DenRoot", { root: g.sha256 }, "keyed"),
 		g.key(g.on(RetryScope, "scope")),
 		g.key(g.on(RetryStep, "step")),
 		g.contained(g.on(RetryAdmitted, "root", "scope"), g.on(RetryScope, "root", "scope")),
@@ -288,7 +288,7 @@ export const retryGraph = g.fragment(
 			{ name: "RetryClaimAfterEnd", source: "den lower/fragment.ts" },
 			g.contained(
 				g.on(
-					g.select(RetryClaim, (row) => row.ge(row.attempt, 1n)),
+					g.select(RetryClaim, (row) => g.Logic.ge(row.attempt, 1n)),
 					"root",
 					"step",
 					g.pred("attempt")
@@ -313,7 +313,7 @@ export const retryGraph = g.fragment(
 		g.contained(
 			g.on(RetryDone, "root", "step"),
 			g.on(
-				g.select(RetryResult, (row) => row.eq(row.outcome, "done")),
+				g.select(RetryResult, (row) => g.Logic.eq(row.outcome, "done")),
 				"root",
 				"step"
 			)
@@ -321,7 +321,7 @@ export const retryGraph = g.fragment(
 		g.contained(
 			g.on(RetryFailed, "root", "step"),
 			g.on(
-				g.select(RetryResult, (row) => row.eq(row.outcome, "failed")),
+				g.select(RetryResult, (row) => g.Logic.eq(row.outcome, "failed")),
 				"root",
 				"step"
 			)
@@ -330,21 +330,21 @@ export const retryGraph = g.fragment(
 		g.contained(g.on(RetryExhausted, "root", "step"), g.on(RetryFailed, "root", "step")),
 		g.contained(
 			g.on(
-				g.select(RetryRoot, (row) => row.eq(row.kind, "Ladders")),
+				g.select(RetryRoot, (row) => g.Logic.eq(row.kind, "Ladders")),
 				"root"
 			),
 			g.on(RetryRequestedWith, "root")
 		),
 		g.contained(
 			g.on(
-				g.select(RetryRoot, (row) => row.eq(row.kind, "Throttled")),
+				g.select(RetryRoot, (row) => g.Logic.eq(row.kind, "Throttled")),
 				"root"
 			),
 			g.on(RetryRequestedWith, "root")
 		),
 		g.contained(
 			g.on(
-				g.select(RetryRoot, (row) => row.eq(row.kind, "Unhurried")),
+				g.select(RetryRoot, (row) => g.Logic.eq(row.kind, "Unhurried")),
 				"root"
 			),
 			g.on(RetryRequestedWith, "root")
@@ -352,7 +352,7 @@ export const retryGraph = g.fragment(
 		g.contained(
 			g.on(RetrySteadfastInput, "root", "step"),
 			g.on(
-				g.select(RetryStep, (row) => row.eq(row.kind, "Steadfast")),
+				g.select(RetryStep, (row) => g.Logic.eq(row.kind, "Steadfast")),
 				"root",
 				"step"
 			)
@@ -360,7 +360,7 @@ export const retryGraph = g.fragment(
 		g.contained(
 			g.on(RetryBrittleInput, "root", "step"),
 			g.on(
-				g.select(RetryStep, (row) => row.eq(row.kind, "Brittle")),
+				g.select(RetryStep, (row) => g.Logic.eq(row.kind, "Brittle")),
 				"root",
 				"step"
 			)
@@ -368,7 +368,7 @@ export const retryGraph = g.fragment(
 		g.contained(
 			g.on(RetryPoliteInput, "root", "step"),
 			g.on(
-				g.select(RetryStep, (row) => row.eq(row.kind, "Polite")),
+				g.select(RetryStep, (row) => g.Logic.eq(row.kind, "Polite")),
 				"root",
 				"step"
 			)
@@ -376,7 +376,7 @@ export const retryGraph = g.fragment(
 		g.contained(
 			g.on(RetryPatientInput, "root", "step"),
 			g.on(
-				g.select(RetryStep, (row) => row.eq(row.kind, "Patient")),
+				g.select(RetryStep, (row) => g.Logic.eq(row.kind, "Patient")),
 				"root",
 				"step"
 			)
@@ -384,21 +384,21 @@ export const retryGraph = g.fragment(
 		g.contained(
 			g.on(RetryLaddersInput, "scope"),
 			g.on(
-				g.select(RetryRoot, (row) => row.eq(row.kind, "Ladders")),
+				g.select(RetryRoot, (row) => g.Logic.eq(row.kind, "Ladders")),
 				"root"
 			)
 		),
 		g.contained(
 			g.on(RetryThrottledInput, "scope"),
 			g.on(
-				g.select(RetryRoot, (row) => row.eq(row.kind, "Throttled")),
+				g.select(RetryRoot, (row) => g.Logic.eq(row.kind, "Throttled")),
 				"root"
 			)
 		),
 		g.contained(
 			g.on(RetryUnhurriedInput, "scope"),
 			g.on(
-				g.select(RetryRoot, (row) => row.eq(row.kind, "Unhurried")),
+				g.select(RetryRoot, (row) => g.Logic.eq(row.kind, "Unhurried")),
 				"root"
 			)
 		),
@@ -491,7 +491,7 @@ export const retryCoordination = g.fragment(
 	[
 		g.contained(g.on(RetryResumed, "target", "turn"), g.on(RetryPaused, "target", "turn")),
 		g.contained(g.on(RetryPaused, "target", g.pred("turn")), g.on(RetryResumed, "target", "turn")),
-		g.unit("DenPromotion", { environment: DenEnvironment })
+		g.unit("DenPromotion", { environment: DenEnvironment }, "keyed")
 	]
 )
 

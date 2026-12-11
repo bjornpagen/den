@@ -219,7 +219,7 @@ export const writebackGraph = g.fragment(
 		WritebackWritebackFinishOutput
 	],
 	[
-		g.unit("DenRoot", { root: g.sha256 }),
+		g.unit("DenRoot", { root: g.sha256 }, "keyed"),
 		g.key(g.on(WritebackScope, "scope")),
 		g.key(g.on(WritebackStep, "step")),
 		g.contained(g.on(WritebackAdmitted, "root", "scope"), g.on(WritebackScope, "root", "scope")),
@@ -248,7 +248,7 @@ export const writebackGraph = g.fragment(
 			{ name: "WritebackClaimAfterEnd", source: "den lower/fragment.ts" },
 			g.contained(
 				g.on(
-					g.select(WritebackClaim, (row) => row.ge(row.attempt, 1n)),
+					g.select(WritebackClaim, (row) => g.Logic.ge(row.attempt, 1n)),
 					"root",
 					"step",
 					g.pred("attempt")
@@ -273,7 +273,7 @@ export const writebackGraph = g.fragment(
 		g.contained(
 			g.on(WritebackDone, "root", "step"),
 			g.on(
-				g.select(WritebackResult, (row) => row.eq(row.outcome, "done")),
+				g.select(WritebackResult, (row) => g.Logic.eq(row.outcome, "done")),
 				"root",
 				"step"
 			)
@@ -281,7 +281,7 @@ export const writebackGraph = g.fragment(
 		g.contained(
 			g.on(WritebackFailed, "root", "step"),
 			g.on(
-				g.select(WritebackResult, (row) => row.eq(row.outcome, "failed")),
+				g.select(WritebackResult, (row) => g.Logic.eq(row.outcome, "failed")),
 				"root",
 				"step"
 			)
@@ -290,7 +290,7 @@ export const writebackGraph = g.fragment(
 		g.contained(g.on(WritebackExhausted, "root", "step"), g.on(WritebackFailed, "root", "step")),
 		g.contained(
 			g.on(
-				g.select(WritebackRoot, (row) => row.eq(row.kind, "Writeback")),
+				g.select(WritebackRoot, (row) => g.Logic.eq(row.kind, "Writeback")),
 				"root"
 			),
 			g.on(WritebackRequestedWith, "root")
@@ -298,7 +298,7 @@ export const writebackGraph = g.fragment(
 		g.contained(
 			g.on(WritebackDeliverInput, "root", "step"),
 			g.on(
-				g.select(WritebackStep, (row) => row.eq(row.kind, "Deliver")),
+				g.select(WritebackStep, (row) => g.Logic.eq(row.kind, "Deliver")),
 				"root",
 				"step"
 			)
@@ -306,7 +306,7 @@ export const writebackGraph = g.fragment(
 		g.contained(
 			g.on(WritebackWritebackInput, "scope"),
 			g.on(
-				g.select(WritebackRoot, (row) => row.eq(row.kind, "Writeback")),
+				g.select(WritebackRoot, (row) => g.Logic.eq(row.kind, "Writeback")),
 				"root"
 			)
 		),
@@ -383,7 +383,7 @@ export const writebackCoordination = g.fragment(
 			g.on(WritebackPaused, "target", g.pred("turn")),
 			g.on(WritebackResumed, "target", "turn")
 		),
-		g.unit("DenPromotion", { environment: DenEnvironment })
+		g.unit("DenPromotion", { environment: DenEnvironment }, "keyed")
 	]
 )
 

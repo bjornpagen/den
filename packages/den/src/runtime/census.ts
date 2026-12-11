@@ -1,3 +1,4 @@
+import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Clock, Cron, Duration, Effect } from "effect"
 import { censusPeriodSeconds } from "#algebra/kinds.ts"
 import { eligible } from "#runtime/eligible.ts"
@@ -43,7 +44,11 @@ export interface Tick {
  */
 const dueOf = <R, F extends string>(
 	ledger: Ledger<R, F>
-): Effect.Effect<{ readonly at: Instant; readonly wakes: ReadonlyArray<Wake<F>> }, Settled> =>
+): Effect.Effect<
+	{ readonly at: Instant; readonly wakes: ReadonlyArray<Wake<F>> },
+	Settled,
+	gRuntime.CallDeadline
+> =>
 	Effect.gen(function* () {
 		const at = yield* ledger.now
 		yield* Effect.forEach(ledger.scheduled, (s) =>
@@ -59,7 +64,9 @@ const dueOf = <R, F extends string>(
 	})
 
 /** One census tick of one flow, at a reading of the database's instant: its due wakes rung at once. */
-export const tick = <R>(ledger: Ledger<R, string>): Effect.Effect<Tick, Settled, Transport> =>
+export const tick = <R>(
+	ledger: Ledger<R, string>
+): Effect.Effect<Tick, Settled, Transport | gRuntime.CallDeadline> =>
 	Effect.gen(function* () {
 		const { at, wakes } = yield* dueOf(ledger)
 		const rings = Arr.map(wakes, (wake): Ring => ({
@@ -75,7 +82,7 @@ export const tick = <R>(ledger: Ledger<R, string>): Effect.Effect<Tick, Settled,
 /** The census's rings of several flows, each ticked at a reading of its own, in their order. */
 export const tickAll = <R>(
 	ledgers: ReadonlyArray<Ledger<R, string>>
-): Effect.Effect<ReadonlyArray<Ring>, Settled, Transport> =>
+): Effect.Effect<ReadonlyArray<Ring>, Settled, Transport | gRuntime.CallDeadline> =>
 	Effect.map(
 		Effect.forEach(ledgers, (ledger) => tick(ledger)),
 		(ticks) => Arr.flatMap(ticks, (t) => t.rings)
@@ -155,7 +162,7 @@ export interface Censused<F extends string> {
  */
 export const census = <R, F extends string>(
 	ledgers: Arr.NonEmptyReadonlyArray<Ledger<R, F>>
-): Effect.Effect<Censused<F>, Settled> =>
+): Effect.Effect<Censused<F>, Settled, gRuntime.CallDeadline> =>
 	Effect.gen(function* () {
 		const due = yield* Effect.forEach(ledgers, (ledger) =>
 			Effect.tap(dueOf(ledger), () => Effect.ignore(retire(ledger))).pipe(

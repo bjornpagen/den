@@ -1,4 +1,5 @@
 import * as g from "@bjornpagen/grizzle"
+import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect, Option } from "effect"
 import type { Contended, Resource } from "#algebra/kinds.ts"
 import { type Instant, instantOf } from "#runtime/identity.ts"
@@ -91,7 +92,7 @@ export type Seated =
 export const holdExclusive = <R>(
 	ledger: Ledger<R, string>,
 	seat: ExclusiveAt & { readonly scope: g.Sha256; readonly at: Instant }
-): Effect.Effect<Seated, Settled> =>
+): Effect.Effect<Seated, Settled, gRuntime.CallDeadline> =>
 	Effect.gen(function* () {
 		const latest = yield* ledger.coordination.seatTurn(seat)
 		if (Option.isSome(latest) && !(yield* ledger.coordination.released(latest.value))) {
@@ -125,7 +126,11 @@ export const queueFrom = (latest: Option.Option<ExclusiveRow>): Instant =>
 export const queueHeadOf = <R>(
 	ledger: Ledger<R, string>,
 	seat: ExclusiveAt
-): Effect.Effect<Option.Option<{ readonly scope: g.Sha256; readonly at: Instant }>, Settled> =>
+): Effect.Effect<
+	Option.Option<{ readonly scope: g.Sha256; readonly at: Instant }>,
+	Settled,
+	gRuntime.CallDeadline
+> =>
 	Effect.flatMap(ledger.coordination.seatTurn(seat), (latest) =>
 		ledger.queueHead({ key: seat.key, from: queueFrom(latest) })
 	)
@@ -183,7 +188,7 @@ export const heldByAnother = (
 export const releaseExclusive = <R>(
 	ledger: Ledger<R, string>,
 	rows: ReadonlyArray<ExclusiveTurn>
-): Effect.Effect<void> =>
+): Effect.Effect<void, never, gRuntime.CallDeadline> =>
 	Arr.isReadonlyArrayEmpty(rows)
 		? Effect.void
 		: ledger.coordination.releaseExclusive(rows).pipe(Effect.ignore)
@@ -196,7 +201,7 @@ export const releaseExclusive = <R>(
 export const exclusiveOf = <R>(
 	ledger: Ledger<R, string>,
 	at: ScopeKey
-): Effect.Effect<ReadonlyArray<ExclusiveRow>, Settled> =>
+): Effect.Effect<ReadonlyArray<ExclusiveRow>, Settled, gRuntime.CallDeadline> =>
 	Effect.flatMap(ledger.scopeOf(at), (viewed) =>
 		viewed.pipe(
 			Option.flatMap((view) =>
@@ -231,10 +236,10 @@ export const exclusiveOf = <R>(
 export interface PauseChains<T extends string> {
 	/** Whether a pause was refused because another pauser took its turn first: the pauses' key, by its name. */
 	readonly taken: (error: Settled) => boolean
-	readonly turns: Effect.Effect<ReadonlyArray<PauseOf<T>>, Settled>
-	readonly live: Effect.Effect<ReadonlyArray<PauseOf<T>>, Settled>
-	readonly pause: (row: PauseOf<T>) => Effect.Effect<void, Settled>
-	readonly resume: (row: PauseOf<T>) => Effect.Effect<void, Settled>
+	readonly turns: Effect.Effect<ReadonlyArray<PauseOf<T>>, Settled, gRuntime.CallDeadline>
+	readonly live: Effect.Effect<ReadonlyArray<PauseOf<T>>, Settled, gRuntime.CallDeadline>
+	readonly pause: (row: PauseOf<T>) => Effect.Effect<void, Settled, gRuntime.CallDeadline>
+	readonly resume: (row: PauseOf<T>) => Effect.Effect<void, Settled, gRuntime.CallDeadline>
 }
 
 /** A pause's turn of a target T of the flow's. */
@@ -250,7 +255,7 @@ interface PauseOf<T extends string> {
  */
 export const pauseIn =
 	<T extends string>(chains: PauseChains<T>) =>
-	(target: T): Effect.Effect<void, Settled> =>
+	(target: T): Effect.Effect<void, Settled, gRuntime.CallDeadline> =>
 		Effect.gen(function* () {
 			const live = yield* chains.live
 			if (Arr.some(live, (row) => row.target === target)) {
@@ -271,7 +276,7 @@ export const pauseIn =
  */
 export const resumeIn =
 	<T extends string>(chains: PauseChains<T>) =>
-	(target: T): Effect.Effect<void, Settled> =>
+	(target: T): Effect.Effect<void, Settled, gRuntime.CallDeadline> =>
 		Effect.flatMap(chains.live, (live) =>
 			Effect.forEach(
 				Arr.filter(live, (row) => row.target === target),

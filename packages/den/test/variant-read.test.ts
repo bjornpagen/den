@@ -74,7 +74,7 @@ const QtiValue = g.variant(
 		pair: { greatest: Word, least: Word },
 		string: { value: Word }
 	},
-	{ pair: (a) => a.le(a.least, a.greatest) }
+	{ pair: (a) => g.Logic.le(a.least, a.greatest) }
 )
 
 /** A sitting, with a value cell of its own. */
@@ -108,7 +108,7 @@ const readAt = (place: Place): g.RecordedQuery => {
 		const { child, stage } = g.v(Sitting, "sitting")
 		return r
 			.match(Sitting, { child, stage })
-			.where(r.eq(child, r.param("child", Word)), r.eq(stage, r.param("stage", g.int8)))
+			.where(g.Logic.eq(child, g.param("child", Word)), g.Logic.eq(stage, g.param("stage", g.int8)))
 			.find({ child, stage })
 	})
 	switch (place) {
@@ -117,7 +117,10 @@ const readAt = (place: Place): g.RecordedQuery => {
 				const { child, stage, value } = g.v(Sitting, "sitting")
 				return r
 					.match(Sitting, { child, stage, value })
-					.where(r.eq(child, r.param("child", Word)), r.eq(stage, r.param("stage", g.int8)))
+					.where(
+						g.Logic.eq(child, g.param("child", Word)),
+						g.Logic.eq(stage, g.param("stage", g.int8))
+					)
 					.find({ child, stage, value })
 			})
 		case "array":
@@ -142,7 +145,7 @@ const readAt = (place: Place): g.RecordedQuery => {
 							const { child, stage, path } = g.v(Carried, "carried")
 							return r
 								.match(Carried, { child, stage, path })
-								.where(r.eq(child, at.child), r.eq(stage, at.stage))
+								.where(g.Logic.eq(child, at.child), g.Logic.eq(stage, at.stage))
 								.find({ child, stage, path })
 						})
 						.attach(

@@ -163,24 +163,24 @@ const reviewLatestServed = g.query(reviewCoordination).rule((r) => {
 	const { environment, at } = g.v(ReviewServed, "served")
 	return r
 		.match(ReviewServed, { environment, at })
-		.where(r.eq(environment, r.param("environment", ReviewServed.fields.environment)))
+		.where(g.Logic.eq(environment, g.param("environment", ReviewServed.fields.environment)))
 		.find({ environment, at: r.max(at) })
 })
 
 export const reviewDenPrograms = Object.freeze({
 	reviewNow: g.clocked(
-		g.query(reviewGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(reviewGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewReading: g.clocked(
 		g.query(ReviewDen).reads({
-			now: g.query(reviewGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+			now: g.query(reviewGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 			serving: g.query(ReviewDen).rule((r) => {
 				const { environment, at, deployment } = g.v(ReviewServed, "served")
 				return r
 					.match(
 						reviewLatestServed.bind({
-							environment: r.param("environment", ReviewServed.fields.environment)
+							environment: g.param("environment", ReviewServed.fields.environment)
 						}),
 						{ environment, at }
 					)
@@ -223,18 +223,18 @@ export const reviewDenPrograms = Object.freeze({
 				ReviewRetry,
 				g.query(reviewGraph).rule((r) =>
 					r.find({
-						step: r.param("step", ReviewRetry.fields.step),
-						attempt: r.param("attempt", ReviewRetry.fields.attempt),
+						step: g.param("step", ReviewRetry.fields.step),
+						attempt: g.param("attempt", ReviewRetry.fields.attempt),
 						at: g.Type.cast(
 							g.Num.add(
-								g.Type.base(r.param("denNow", DenInstant)),
-								g.Type.base(r.param("delay", DenDelay))
+								g.Type.base(g.param("denNow", DenInstant)),
+								g.Type.base(g.param("delay", DenDelay))
 							),
 							DenInstant,
 							denInstantKey
 						),
-						why: r.param("why", ReviewRetry.fields.why),
-						root: r.param("root", ReviewRetry.fields.root)
+						why: g.param("why", ReviewRetry.fields.why),
+						root: g.param("root", ReviewRetry.fields.root)
 					})
 				)
 			),
@@ -288,11 +288,11 @@ export const reviewDenPrograms = Object.freeze({
 						kind,
 						scope,
 						due: g.Type.cast(
-							g.Num.add(g.Type.base(r.param("denNow", DenInstant)), g.Type.base(delay)),
+							g.Num.add(g.Type.base(g.param("denNow", DenInstant)), g.Type.base(delay)),
 							DenInstant,
 							denInstantKey
 						),
-						root: r.param("root", ReviewStep.fields.root)
+						root: g.param("root", ReviewStep.fields.root)
 					})
 				})
 			),
@@ -304,8 +304,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewSkipped, { root, scope, by })
 			.where(
-				r.eq(root, r.param("root", ReviewSkipped.fields.root)),
-				r.eq(scope, r.param("scope", ReviewSkipped.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewSkipped.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewSkipped.fields.scope))
 			)
 			.find({ root, scope, by })
 	}),
@@ -314,8 +314,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewStep, { root, step, kind, scope, due })
 			.where(
-				r.eq(root, r.param("root", ReviewStep.fields.root)),
-				r.eq(step, r.param("step", ReviewStep.fields.step))
+				g.Logic.eq(root, g.param("root", ReviewStep.fields.root)),
+				g.Logic.eq(step, g.param("step", ReviewStep.fields.step))
 			)
 			.find({ root, step, kind, scope, due })
 	}),
@@ -324,8 +324,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewResult, { root, step, outcome })
 			.where(
-				r.eq(root, r.param("root", ReviewResult.fields.root)),
-				r.eq(step, r.param("step", ReviewResult.fields.step))
+				g.Logic.eq(root, g.param("root", ReviewResult.fields.root)),
+				g.Logic.eq(step, g.param("step", ReviewResult.fields.step))
 			)
 			.find({ root, step, outcome })
 	}),
@@ -334,8 +334,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewHeld, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", ReviewHeld.fields.root)),
-				r.eq(step, r.param("step", ReviewHeld.fields.step))
+				g.Logic.eq(root, g.param("root", ReviewHeld.fields.root)),
+				g.Logic.eq(step, g.param("step", ReviewHeld.fields.step))
 			)
 			.find({ root, step, attempt })
 	}),
@@ -344,8 +344,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewWithin, { root, scope, parent, kind })
 			.where(
-				r.eq(root, r.param("root", ReviewWithin.fields.root)),
-				r.eq(scope, r.param("scope", ReviewWithin.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewWithin.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewWithin.fields.scope))
 			)
 			.find({ root, scope, parent, kind })
 	}),
@@ -354,8 +354,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewAdmitted, { root, scope })
 			.where(
-				r.eq(root, r.param("root", ReviewAdmitted.fields.root)),
-				r.eq(scope, r.param("scope", ReviewAdmitted.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewAdmitted.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewAdmitted.fields.scope))
 			)
 			.find({ root, scope })
 	}),
@@ -365,7 +365,7 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewRoot, { root: scope, kind, key, at })
 			.match(ReviewScope, { root: scope, scope })
-			.where(r.eq(scope, r.param("root", ReviewRoot.fields.root)))
+			.where(g.Logic.eq(scope, g.param("root", ReviewRoot.fields.root)))
 			.find({ scope, kind, key, at })
 	}),
 	reviewFinishedRoots: g
@@ -386,8 +386,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewClaim, { root, step, attempt, until })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(step, r.param("step", ReviewStep.fields.step))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(step, g.param("step", ReviewStep.fields.step))
 			)
 			.find({ step, attempt, until })
 	}),
@@ -396,8 +396,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewRetry, { root, step, attempt, at, why })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(step, r.param("step", ReviewStep.fields.step))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(step, g.param("step", ReviewStep.fields.step))
 			)
 			.find({ step, attempt, at, why })
 	}),
@@ -406,8 +406,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewFenced, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(step, r.param("step", ReviewStep.fields.step))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(step, g.param("step", ReviewStep.fields.step))
 			)
 			.find({ step, attempt })
 	}),
@@ -416,8 +416,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewStep, { root, step, scope })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(scope, r.param("scope", ReviewScope.fields.scope)),
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewScope.fields.scope)),
 				r.not(ReviewResult, { root, step }),
 				r.not(ReviewFinish, { root, scope, step })
 			)
@@ -430,8 +430,8 @@ export const reviewDenPrograms = Object.freeze({
 			.match(ReviewWithin, { root, scope, parent })
 			.match(ReviewFinish, { root, scope, step })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(parent, r.param("scope", ReviewScope.fields.scope)),
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(parent, g.param("scope", ReviewScope.fields.scope)),
 				r.not(ReviewResult, { root, step })
 			)
 			.find({ child: scope })
@@ -442,8 +442,8 @@ export const reviewDenPrograms = Object.freeze({
 			.match(ReviewFinish, { root, scope, step })
 			.match(ReviewResult, { root, step })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(scope, r.param("scope", ReviewScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -519,8 +519,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewGatherInput, { root, step, review })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(step, r.param("step", ReviewStep.fields.step)),
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(step, g.param("step", ReviewStep.fields.step)),
 				r.not(ReviewResult, { root, step }),
 				r.not(App.relations.Delivered, { attempt: review })
 			)
@@ -539,8 +539,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewAnalyzeInput, { root, step, review, group, question })
 			.where(
-				r.eq(root, r.param("root", ReviewAnalyzeInput.fields.root)),
-				r.eq(step, r.param("step", ReviewAnalyzeInput.fields.step))
+				g.Logic.eq(root, g.param("root", ReviewAnalyzeInput.fields.root)),
+				g.Logic.eq(step, g.param("step", ReviewAnalyzeInput.fields.step))
 			)
 			.find({ root, step, review, group, question })
 	}),
@@ -549,8 +549,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewGatherInput, { root, step, review })
 			.where(
-				r.eq(root, r.param("root", ReviewGatherInput.fields.root)),
-				r.eq(step, r.param("step", ReviewGatherInput.fields.step))
+				g.Logic.eq(root, g.param("root", ReviewGatherInput.fields.root)),
+				g.Logic.eq(step, g.param("step", ReviewGatherInput.fields.step))
 			)
 			.find({ root, step, review })
 	}),
@@ -559,8 +559,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewGatherInputSizes, { root, step, ordinal, value })
 			.where(
-				r.eq(root, r.param("root", ReviewGatherInputSizes.fields.root)),
-				r.eq(step, r.param("step", ReviewGatherInputSizes.fields.step))
+				g.Logic.eq(root, g.param("root", ReviewGatherInputSizes.fields.root)),
+				g.Logic.eq(step, g.param("step", ReviewGatherInputSizes.fields.step))
 			)
 			.find({ root, step, ordinal, value })
 	}),
@@ -569,8 +569,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewSaveInput, { root, step, review, group, count, total })
 			.where(
-				r.eq(root, r.param("root", ReviewSaveInput.fields.root)),
-				r.eq(step, r.param("step", ReviewSaveInput.fields.step))
+				g.Logic.eq(root, g.param("root", ReviewSaveInput.fields.root)),
+				g.Logic.eq(step, g.param("step", ReviewSaveInput.fields.step))
 			)
 			.find({ root, step, review, group, count, total })
 	}),
@@ -579,8 +579,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewQuestionsInput, { root, scope, review, group, size })
 			.where(
-				r.eq(root, r.param("root", ReviewQuestionsInput.fields.root)),
-				r.eq(scope, r.param("scope", ReviewQuestionsInput.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewQuestionsInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewQuestionsInput.fields.scope))
 			)
 			.find({ root, scope, review, group, size })
 	}),
@@ -591,8 +591,8 @@ export const reviewDenPrograms = Object.freeze({
 			.match(ReviewStep, { root, step, kind: "Analyze", scope })
 			.match(ReviewAnalyzeOutput, { root, step, score })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(scope, r.param("scope", ReviewScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewScope.fields.scope))
 			)
 			.find({ step, score })
 	}),
@@ -603,8 +603,8 @@ export const reviewDenPrograms = Object.freeze({
 			.match(ReviewStep, { root, step, kind: "Analyze", scope })
 			.match(ReviewAnalyzeInput, { root, step, review, group, question })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(scope, r.param("scope", ReviewScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewScope.fields.scope))
 			)
 			.find({ step, review, group, question })
 	}),
@@ -614,8 +614,8 @@ export const reviewDenPrograms = Object.freeze({
 			.match(ReviewStep, { root, step, kind: "Analyze", scope })
 			.match(ReviewResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(scope, r.param("scope", ReviewScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -624,8 +624,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewReviewRunInput, { root, scope, review })
 			.where(
-				r.eq(root, r.param("root", ReviewReviewRunInput.fields.root)),
-				r.eq(scope, r.param("scope", ReviewReviewRunInput.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewReviewRunInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewReviewRunInput.fields.scope))
 			)
 			.find({ root, scope, review })
 	}),
@@ -634,8 +634,8 @@ export const reviewDenPrograms = Object.freeze({
 		return r
 			.match(ReviewReviewRunInputSizes, { root, scope, ordinal, value })
 			.where(
-				r.eq(root, r.param("root", ReviewReviewRunInputSizes.fields.root)),
-				r.eq(scope, r.param("scope", ReviewReviewRunInputSizes.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewReviewRunInputSizes.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewReviewRunInputSizes.fields.scope))
 			)
 			.find({ root, scope, ordinal, value })
 	}),
@@ -727,15 +727,15 @@ export const reviewDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("reviewReviewRunScope", ReviewRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("reviewReviewRunScope", ReviewRoot.fields.root)),
 							r.not(ReviewRoot, { root })
 						)
 						.find({
 							root,
 							kind: ReviewRootKind.handle("ReviewRun"),
-							key: r.param("reviewReviewRunKey", ReviewRoot.fields.key),
-							at: r.param("denNow", ReviewRoot.fields.at)
+							key: g.param("reviewReviewRunKey", ReviewRoot.fields.key),
+							at: g.param("denNow", ReviewRoot.fields.at)
 						})
 				})
 			),
@@ -750,8 +750,8 @@ export const reviewDenPrograms = Object.freeze({
 			.match(ReviewFinish, { root, scope, step })
 			.match(ReviewQuestionsFinishOutput, { root, step, count, total })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(parent, r.param("scope", ReviewScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(parent, g.param("scope", ReviewScope.fields.scope))
 			)
 			.find({ step, count, total })
 	}),
@@ -764,8 +764,8 @@ export const reviewDenPrograms = Object.freeze({
 			.match(ReviewFinish, { root, scope, step })
 			.match(ReviewQuestionsInput, { root, scope, review, group, size })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(parent, r.param("scope", ReviewScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(parent, g.param("scope", ReviewScope.fields.scope))
 			)
 			.find({ step, review, group, size })
 	}),
@@ -777,8 +777,8 @@ export const reviewDenPrograms = Object.freeze({
 			.match(ReviewFinish, { root, scope, step })
 			.match(ReviewResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(parent, r.param("scope", ReviewScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(parent, g.param("scope", ReviewScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -789,8 +789,8 @@ export const reviewDenPrograms = Object.freeze({
 			.match(ReviewStep, { root, step, kind: "Save", scope })
 			.match(ReviewSaveOutput, { root, step, total })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(scope, r.param("scope", ReviewScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewScope.fields.scope))
 			)
 			.find({ step, total })
 	}),
@@ -801,8 +801,8 @@ export const reviewDenPrograms = Object.freeze({
 			.match(ReviewStep, { root, step, kind: "Save", scope })
 			.match(ReviewSaveInput, { root, step, review, group, count, total })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(scope, r.param("scope", ReviewScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewScope.fields.scope))
 			)
 			.find({ step, review, group, count, total })
 	}),
@@ -812,8 +812,8 @@ export const reviewDenPrograms = Object.freeze({
 			.match(ReviewStep, { root, step, kind: "Save", scope })
 			.match(ReviewResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", ReviewScope.fields.root)),
-				r.eq(scope, r.param("scope", ReviewScope.fields.scope))
+				g.Logic.eq(root, g.param("root", ReviewScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", ReviewScope.fields.scope))
 			)
 			.find({ step })
 	})
@@ -829,13 +829,13 @@ export const reviewCoordinatorPrograms = Object.freeze({
 				r
 					.where(
 						r.not(ReviewServed, {
-							environment: r.param("environment", ReviewServed.fields.environment)
+							environment: g.param("environment", ReviewServed.fields.environment)
 						})
 					)
 					.find({
-						environment: r.param("environment", ReviewServed.fields.environment),
-						at: r.param("denNow", ReviewServed.fields.at),
-						deployment: r.param("deployment", ReviewServed.fields.deployment)
+						environment: g.param("environment", ReviewServed.fields.environment),
+						at: g.param("denNow", ReviewServed.fields.at),
+						deployment: g.param("deployment", ReviewServed.fields.deployment)
 					})
 			)
 		),
@@ -849,15 +849,15 @@ export const reviewCoordinatorPrograms = Object.freeze({
 				return r
 					.match(
 						reviewLatestServed.bind({
-							environment: r.param("environment", ReviewServed.fields.environment)
+							environment: g.param("environment", ReviewServed.fields.environment)
 						}),
 						{ environment, at: latest }
 					)
-					.where(r.eq(latest, r.param("after", ReviewServed.fields.at)))
+					.where(g.Logic.eq(latest, g.param("after", ReviewServed.fields.at)))
 					.find({
 						environment,
-						at: r.param("denNow", ReviewServed.fields.at),
-						deployment: r.param("deployment", ReviewServed.fields.deployment)
+						at: g.param("denNow", ReviewServed.fields.at),
+						deployment: g.param("deployment", ReviewServed.fields.deployment)
 					})
 			})
 		),
@@ -968,7 +968,7 @@ export const reviewRetirerWorkload = g.workload(ReviewRetirer, reviewRetirerProg
 /** The commits and declared reads of the flow Review, over its app role Loader, and a read of the database's instant that says the role's login is let in. */
 export const reviewCommitPrograms = Object.freeze({
 	reviewAuthenticated: g.clocked(
-		g.query(reviewGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(reviewGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	reviewCommitAnalyze: g.ChangeSet.empty(reviewGraph)
@@ -1010,11 +1010,11 @@ export const reviewCommitPrograms = Object.freeze({
 						kind,
 						scope,
 						due: g.Type.cast(
-							g.Num.add(g.Type.base(r.param("denNow", DenInstant)), g.Type.base(delay)),
+							g.Num.add(g.Type.base(g.param("denNow", DenInstant)), g.Type.base(delay)),
 							DenInstant,
 							denInstantKey
 						),
-						root: r.param("root", ReviewStep.fields.root)
+						root: g.param("root", ReviewStep.fields.root)
 					})
 				})
 			),
@@ -1062,11 +1062,11 @@ export const reviewCommitPrograms = Object.freeze({
 						kind,
 						scope,
 						due: g.Type.cast(
-							g.Num.add(g.Type.base(r.param("denNow", DenInstant)), g.Type.base(delay)),
+							g.Num.add(g.Type.base(g.param("denNow", DenInstant)), g.Type.base(delay)),
 							DenInstant,
 							denInstantKey
 						),
-						root: r.param("root", ReviewStep.fields.root)
+						root: g.param("root", ReviewStep.fields.root)
 					})
 				})
 			),

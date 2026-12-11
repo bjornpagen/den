@@ -84,7 +84,7 @@ const wantedOf = g.query(Wants).rule((r) => {
 	const { batch, size } = g.v(Want, "want")
 	return r
 		.match(Want, { batch, size })
-		.where(r.eq(batch, r.param("batch", Text)))
+		.where(g.Logic.eq(batch, g.param("batch", Text)))
 		.find({ batch, size: r.max(size) })
 })
 
@@ -268,7 +268,7 @@ const sizedBy = <const N extends string>(param: N) =>
 		Want,
 		g
 			.query(Wants)
-			.rule((r) => r.find({ batch: r.param("batch", Text), size: r.param(param, g.int8) }))
+			.rule((r) => r.find({ batch: g.param("batch", Text), size: g.param(param, g.int8) }))
 	)
 
 /** What `through`'s parameter makes of a step's ChangeSet `C`: `C`, beside the refusal where it names den's. */
@@ -288,14 +288,14 @@ const everyWant = g.query(Wants).rule((r) => {
 	const { batch, size } = g.v(Want, "want")
 	return r
 		.match(Want, { batch, size })
-		.where(r.eq(batch, r.param("batch", Text)))
+		.where(g.Logic.eq(batch, g.param("batch", Text)))
 		.find({ batch, size })
 })
 
 /** A schedule's batch run, read of no relation: its member's batch at its instant's size. */
 const hourOf = g
 	.query(Wants)
-	.rule((r) => r.find({ batch: r.param("member", Text), size: r.param("at", g.int8) }))
+	.rule((r) => r.find({ batch: g.param("member", Text), size: g.param("at", g.int8) }))
 
 /** The trigger of a schedule of one member. */
 const hourly = schedule(Cron.parseUnsafe("0 * * * *"), ["east"])

@@ -126,24 +126,24 @@ const writebackLatestServed = g.query(writebackCoordination).rule((r) => {
 	const { environment, at } = g.v(WritebackServed, "served")
 	return r
 		.match(WritebackServed, { environment, at })
-		.where(r.eq(environment, r.param("environment", WritebackServed.fields.environment)))
+		.where(g.Logic.eq(environment, g.param("environment", WritebackServed.fields.environment)))
 		.find({ environment, at: r.max(at) })
 })
 
 export const writebackDenPrograms = Object.freeze({
 	writebackNow: g.clocked(
-		g.query(writebackGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(writebackGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	writebackReading: g.clocked(
 		g.query(WritebackDen).reads({
-			now: g.query(writebackGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+			now: g.query(writebackGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 			serving: g.query(WritebackDen).rule((r) => {
 				const { environment, at, deployment } = g.v(WritebackServed, "served")
 				return r
 					.match(
 						writebackLatestServed.bind({
-							environment: r.param("environment", WritebackServed.fields.environment)
+							environment: g.param("environment", WritebackServed.fields.environment)
 						}),
 						{ environment, at }
 					)
@@ -186,18 +186,18 @@ export const writebackDenPrograms = Object.freeze({
 				WritebackRetry,
 				g.query(writebackGraph).rule((r) =>
 					r.find({
-						step: r.param("step", WritebackRetry.fields.step),
-						attempt: r.param("attempt", WritebackRetry.fields.attempt),
+						step: g.param("step", WritebackRetry.fields.step),
+						attempt: g.param("attempt", WritebackRetry.fields.attempt),
 						at: g.Type.cast(
 							g.Num.add(
-								g.Type.base(r.param("denNow", DenInstant)),
-								g.Type.base(r.param("delay", DenDelay))
+								g.Type.base(g.param("denNow", DenInstant)),
+								g.Type.base(g.param("delay", DenDelay))
 							),
 							DenInstant,
 							denInstantKey
 						),
-						why: r.param("why", WritebackRetry.fields.why),
-						root: r.param("root", WritebackRetry.fields.root)
+						why: g.param("why", WritebackRetry.fields.why),
+						root: g.param("root", WritebackRetry.fields.root)
 					})
 				)
 			),
@@ -238,11 +238,11 @@ export const writebackDenPrograms = Object.freeze({
 						kind,
 						scope,
 						due: g.Type.cast(
-							g.Num.add(g.Type.base(r.param("denNow", DenInstant)), g.Type.base(delay)),
+							g.Num.add(g.Type.base(g.param("denNow", DenInstant)), g.Type.base(delay)),
 							DenInstant,
 							denInstantKey
 						),
-						root: r.param("root", WritebackStep.fields.root)
+						root: g.param("root", WritebackStep.fields.root)
 					})
 				})
 			),
@@ -254,8 +254,8 @@ export const writebackDenPrograms = Object.freeze({
 		return r
 			.match(WritebackSkipped, { root, scope, by })
 			.where(
-				r.eq(root, r.param("root", WritebackSkipped.fields.root)),
-				r.eq(scope, r.param("scope", WritebackSkipped.fields.scope))
+				g.Logic.eq(root, g.param("root", WritebackSkipped.fields.root)),
+				g.Logic.eq(scope, g.param("scope", WritebackSkipped.fields.scope))
 			)
 			.find({ root, scope, by })
 	}),
@@ -264,8 +264,8 @@ export const writebackDenPrograms = Object.freeze({
 		return r
 			.match(WritebackStep, { root, step, kind, scope, due })
 			.where(
-				r.eq(root, r.param("root", WritebackStep.fields.root)),
-				r.eq(step, r.param("step", WritebackStep.fields.step))
+				g.Logic.eq(root, g.param("root", WritebackStep.fields.root)),
+				g.Logic.eq(step, g.param("step", WritebackStep.fields.step))
 			)
 			.find({ root, step, kind, scope, due })
 	}),
@@ -274,8 +274,8 @@ export const writebackDenPrograms = Object.freeze({
 		return r
 			.match(WritebackResult, { root, step, outcome })
 			.where(
-				r.eq(root, r.param("root", WritebackResult.fields.root)),
-				r.eq(step, r.param("step", WritebackResult.fields.step))
+				g.Logic.eq(root, g.param("root", WritebackResult.fields.root)),
+				g.Logic.eq(step, g.param("step", WritebackResult.fields.step))
 			)
 			.find({ root, step, outcome })
 	}),
@@ -284,8 +284,8 @@ export const writebackDenPrograms = Object.freeze({
 		return r
 			.match(WritebackHeld, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", WritebackHeld.fields.root)),
-				r.eq(step, r.param("step", WritebackHeld.fields.step))
+				g.Logic.eq(root, g.param("root", WritebackHeld.fields.root)),
+				g.Logic.eq(step, g.param("step", WritebackHeld.fields.step))
 			)
 			.find({ root, step, attempt })
 	}),
@@ -294,8 +294,8 @@ export const writebackDenPrograms = Object.freeze({
 		return r
 			.match(WritebackAdmitted, { root, scope })
 			.where(
-				r.eq(root, r.param("root", WritebackAdmitted.fields.root)),
-				r.eq(scope, r.param("scope", WritebackAdmitted.fields.scope))
+				g.Logic.eq(root, g.param("root", WritebackAdmitted.fields.root)),
+				g.Logic.eq(scope, g.param("scope", WritebackAdmitted.fields.scope))
 			)
 			.find({ root, scope })
 	}),
@@ -305,7 +305,7 @@ export const writebackDenPrograms = Object.freeze({
 		return r
 			.match(WritebackRoot, { root: scope, kind, key, at })
 			.match(WritebackScope, { root: scope, scope })
-			.where(r.eq(scope, r.param("root", WritebackRoot.fields.root)))
+			.where(g.Logic.eq(scope, g.param("root", WritebackRoot.fields.root)))
 			.find({ scope, kind, key, at })
 	}),
 	writebackFinishedRoots: g
@@ -326,8 +326,8 @@ export const writebackDenPrograms = Object.freeze({
 		return r
 			.match(WritebackClaim, { root, step, attempt, until })
 			.where(
-				r.eq(root, r.param("root", WritebackScope.fields.root)),
-				r.eq(step, r.param("step", WritebackStep.fields.step))
+				g.Logic.eq(root, g.param("root", WritebackScope.fields.root)),
+				g.Logic.eq(step, g.param("step", WritebackStep.fields.step))
 			)
 			.find({ step, attempt, until })
 	}),
@@ -336,8 +336,8 @@ export const writebackDenPrograms = Object.freeze({
 		return r
 			.match(WritebackRetry, { root, step, attempt, at, why })
 			.where(
-				r.eq(root, r.param("root", WritebackScope.fields.root)),
-				r.eq(step, r.param("step", WritebackStep.fields.step))
+				g.Logic.eq(root, g.param("root", WritebackScope.fields.root)),
+				g.Logic.eq(step, g.param("step", WritebackStep.fields.step))
 			)
 			.find({ step, attempt, at, why })
 	}),
@@ -346,8 +346,8 @@ export const writebackDenPrograms = Object.freeze({
 		return r
 			.match(WritebackFenced, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", WritebackScope.fields.root)),
-				r.eq(step, r.param("step", WritebackStep.fields.step))
+				g.Logic.eq(root, g.param("root", WritebackScope.fields.root)),
+				g.Logic.eq(step, g.param("step", WritebackStep.fields.step))
 			)
 			.find({ step, attempt })
 	}),
@@ -356,8 +356,8 @@ export const writebackDenPrograms = Object.freeze({
 		return r
 			.match(WritebackStep, { root, step, scope })
 			.where(
-				r.eq(root, r.param("root", WritebackScope.fields.root)),
-				r.eq(scope, r.param("scope", WritebackScope.fields.scope)),
+				g.Logic.eq(root, g.param("root", WritebackScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", WritebackScope.fields.scope)),
 				r.not(WritebackResult, { root, step }),
 				r.not(WritebackFinish, { root, scope, step })
 			)
@@ -369,8 +369,8 @@ export const writebackDenPrograms = Object.freeze({
 			.match(WritebackFinish, { root, scope, step })
 			.match(WritebackResult, { root, step })
 			.where(
-				r.eq(root, r.param("root", WritebackScope.fields.root)),
-				r.eq(scope, r.param("scope", WritebackScope.fields.scope))
+				g.Logic.eq(root, g.param("root", WritebackScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", WritebackScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -423,8 +423,8 @@ export const writebackDenPrograms = Object.freeze({
 		return r
 			.match(WritebackDeliverInput, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", WritebackDeliverInput.fields.root)),
-				r.eq(step, r.param("step", WritebackDeliverInput.fields.step))
+				g.Logic.eq(root, g.param("root", WritebackDeliverInput.fields.root)),
+				g.Logic.eq(step, g.param("step", WritebackDeliverInput.fields.step))
 			)
 			.find({ root, step, attempt })
 	}),
@@ -433,8 +433,8 @@ export const writebackDenPrograms = Object.freeze({
 		return r
 			.match(WritebackWritebackInput, { root, scope, attempt })
 			.where(
-				r.eq(root, r.param("root", WritebackWritebackInput.fields.root)),
-				r.eq(scope, r.param("scope", WritebackWritebackInput.fields.scope))
+				g.Logic.eq(root, g.param("root", WritebackWritebackInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", WritebackWritebackInput.fields.scope))
 			)
 			.find({ root, scope, attempt })
 	}),
@@ -510,15 +510,15 @@ export const writebackDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("writebackWritebackScope", WritebackRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("writebackWritebackScope", WritebackRoot.fields.root)),
 							r.not(WritebackRoot, { root })
 						)
 						.find({
 							root,
 							kind: WritebackRootKind.handle("Writeback"),
-							key: r.param("writebackWritebackKey", WritebackRoot.fields.key),
-							at: r.param("denNow", WritebackRoot.fields.at)
+							key: g.param("writebackWritebackKey", WritebackRoot.fields.key),
+							at: g.param("denNow", WritebackRoot.fields.at)
 						})
 				})
 			),
@@ -536,13 +536,13 @@ export const writebackCoordinatorPrograms = Object.freeze({
 				r
 					.where(
 						r.not(WritebackServed, {
-							environment: r.param("environment", WritebackServed.fields.environment)
+							environment: g.param("environment", WritebackServed.fields.environment)
 						})
 					)
 					.find({
-						environment: r.param("environment", WritebackServed.fields.environment),
-						at: r.param("denNow", WritebackServed.fields.at),
-						deployment: r.param("deployment", WritebackServed.fields.deployment)
+						environment: g.param("environment", WritebackServed.fields.environment),
+						at: g.param("denNow", WritebackServed.fields.at),
+						deployment: g.param("deployment", WritebackServed.fields.deployment)
 					})
 			)
 		),
@@ -556,15 +556,15 @@ export const writebackCoordinatorPrograms = Object.freeze({
 				return r
 					.match(
 						writebackLatestServed.bind({
-							environment: r.param("environment", WritebackServed.fields.environment)
+							environment: g.param("environment", WritebackServed.fields.environment)
 						}),
 						{ environment, at: latest }
 					)
-					.where(r.eq(latest, r.param("after", WritebackServed.fields.at)))
+					.where(g.Logic.eq(latest, g.param("after", WritebackServed.fields.at)))
 					.find({
 						environment,
-						at: r.param("denNow", WritebackServed.fields.at),
-						deployment: r.param("deployment", WritebackServed.fields.deployment)
+						at: g.param("denNow", WritebackServed.fields.at),
+						deployment: g.param("deployment", WritebackServed.fields.deployment)
 					})
 			})
 		),
@@ -653,7 +653,7 @@ export const writebackRetirerWorkload = g.workload(WritebackRetirer, writebackRe
 /** The commits and declared reads of the flow Writeback, over its app role Loader, and a read of the database's instant that says the role's login is let in. */
 export const writebackCommitPrograms = Object.freeze({
 	writebackAuthenticated: g.clocked(
-		g.query(writebackGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(writebackGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	writebackCommitDeliver: g.ChangeSet.union(

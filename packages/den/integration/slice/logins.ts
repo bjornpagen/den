@@ -1,3 +1,4 @@
+import { invocationBudgetMillis } from "@bjornpagen/den/runtime/turn"
 import * as g from "@bjornpagen/grizzle"
 import {
 	appWorkload,
@@ -81,6 +82,29 @@ import {
 } from "#integration/slice/generated/writeback.programs.ts"
 import { Loader } from "#integration/slice/roles.ts"
 
+/**
+ * The most sessions PostgreSQL admits of each of the slice's logins at once (its `CONNECTION LIMIT`): the slice is
+ * served by one process at a time, whose pool keeps at most this many sessions of a login.
+ *
+ * @limitKind provisional
+ * @owner den's integration slice (packages/den/integration/slice/logins.ts)
+ * @unit sessions
+ * @scope each of the slice's logins, across every process serving an installation of it
+ * @guards grizzle requires every login to state its connection limit, so the server's sessions are a sum known before
+ *   it deploys
+ * @measure serve the slice from its deployment's processes and make it their pools' `max` times the instances live or
+ *   suspended within the server's keepalive window
+ * @origin written with no evidence by lane DEN-R3 when grizzle made every login state its limit (2026-12-10)
+ * @recorded 2026-12-10
+ */
+export const sliceLoginConnections = 2
+
+/**
+ * The most any one call of the slice's logins may take: every call of them is a call of one of den's invocations, den's
+ * commits beside the app's writes among them, which lives no longer than its budget.
+ */
+export const sliceLoginSla = { millis: invocationBudgetMillis } as const
+
 /** den's runtime login: each flow's den role, coordinator role and retiring role. */
 export const Worker = g.login(
 	App,
@@ -112,6 +136,8 @@ export const Worker = g.login(
 		ClockRetirer
 	],
 	{
+		connections: sliceLoginConnections,
+		sla: sliceLoginSla,
 		workload: [
 			chainDenWorkload,
 			chainCoordinatorWorkload,
@@ -146,6 +172,8 @@ export const Worker = g.login(
  * editor.
  */
 export const AppLogin = g.login(App, "app", [Loader, Auditor, Editor], {
+	connections: sliceLoginConnections,
+	sla: sliceLoginSla,
 	workload: [
 		chainCommits,
 		fanCommits,

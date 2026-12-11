@@ -29,8 +29,8 @@ export type Settled = Exclude<gRuntime.CallError, Transient>
  * Isolation, Serializable Isolation Level), and a deadlock aborts one of its transactions so the other goes on, so each
  * attempt after the first starts past work that committed, and the system advances whatever the attempts number. No
  * count of attempts is defensible: any bound refuses a call that its next attempt completes. Nor is a delay: the
- * conflicting work has already committed, so the next attempt is due at once. A caller that answers by a deadline
- * states it on the call itself (`Effect.timeout`), its own decision, never this combinator's.
+ * conflicting work has already committed, so the next attempt is due at once. Every attempt runs by the one deadline
+ * its caller provides (grizzle's CallDeadline), so the attempts together end by it.
  *
  * The failure keeps the call's own kinds but `transient`, so a call that fails with fewer kinds than every CallError
  * keeps them; over every kind it is Settled.

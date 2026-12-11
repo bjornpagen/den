@@ -127,21 +127,21 @@ export const Seen = g.relation("Seen", { learner: Name, passage: Name }, ["learn
  * A passage's unit, its key: the editor rewrites a passage in place under its exclusive borrow, and nothing else is
  * keyed by a passage.
  */
-export const PassageUnit = g.unit("Passage", { passage: Name })
+export const PassageUnit = g.unit("Passage", { passage: Name }, "keyed")
 
 /**
  * A learner's unit, its key: the passages it has seen, its assignment and its assignment's conclusion, each keyed by
  * the learner first, so the editor's taking back of a seen passage and an assignment's commit of its learner's rows
  * hold one lock.
  */
-export const LearnerUnit = g.unit("Learner", { learner: Name })
+export const LearnerUnit = g.unit("Learner", { learner: Name }, "keyed")
 
 /**
  * A batch's unit, its key: the sizes the app wants a batch at (Want) and its settled mark (Settled), each keyed by the
  * batch first, so a want of a batch and the fan request that reads the batch's greatest wanted size take one lock, and
  * a request never decides on a set of wants another call is still adding to.
  */
-export const BatchUnit = g.unit("Batch", { batch: Name })
+export const BatchUnit = g.unit("Batch", { batch: Name }, "keyed")
 
 /** The passage an assignment gave a learner. */
 export const Assigned = g.relation("Assigned", { learner: Name, passage: Name }, ["learner"])

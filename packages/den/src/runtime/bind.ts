@@ -198,9 +198,12 @@ export const derivedKey = (
  * A watch's events as the relay's signals: a change for every row event and `ready`, the CallError for `error`, and
  * nothing for `reset` and `end`.
  */
-export const signals = <E extends { readonly _tag: string; readonly error?: gRuntime.CallError }>(
-	events: Stream.Stream<E>
-): Stream.Stream<Option.Option<gRuntime.CallError>> =>
+export const signals = <
+	E extends { readonly _tag: string; readonly error?: gRuntime.CallError },
+	R
+>(
+	events: Stream.Stream<E, never, R>
+): Stream.Stream<Option.Option<gRuntime.CallError>, never, R> =>
 	events.pipe(
 		Stream.filter((event) => event._tag !== "reset" && event._tag !== "end"),
 		Stream.map((event) => Option.fromNullishOr(event.error))
@@ -214,12 +217,12 @@ export const signals = <E extends { readonly _tag: string; readonly error?: gRun
  * request of a key already requested, a retired root's included, adds nothing, and one whose input it gives of another
  * input under its kind's same input heading is refused on its record's key (RequestedWith).
  */
-export const fresh = (
-	write: Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled>
-): Effect.Effect<boolean, Settled> => Effect.map(write, (outcome) => outcome._tag === "accepted")
+export const fresh = <R>(
+	write: Effect.Effect<gRuntime.WriteOutcome<unknown, string>, Settled, R>
+): Effect.Effect<boolean, Settled, R> => Effect.map(write, (outcome) => outcome._tag === "accepted")
 
 /** Whether a read found any row. */
-export const any = <A>(
-	read: Effect.Effect<Iterable<A>, Settled>
-): Effect.Effect<boolean, Settled> =>
+export const any = <A, R>(
+	read: Effect.Effect<Iterable<A>, Settled, R>
+): Effect.Effect<boolean, Settled, R> =>
 	Effect.map(read, (rows) => Arr.isReadonlyArrayNonEmpty(Arr.fromIterable(rows)))

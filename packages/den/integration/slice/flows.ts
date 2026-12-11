@@ -522,8 +522,8 @@ const Build = step(
 					Built,
 					g.query(role).rule((r) =>
 						r.find({
-							build: r.param("build", Built.fields.build),
-							at: r.param("builtAt", Built.fields.at)
+							build: g.param("build", Built.fields.build),
+							at: g.param("builtAt", Built.fields.at)
 						})
 					)
 				),

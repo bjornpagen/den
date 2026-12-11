@@ -339,7 +339,7 @@ export const reviewGraph = g.fragment(
 		ReviewHold
 	],
 	[
-		g.unit("DenRoot", { root: g.sha256 }),
+		g.unit("DenRoot", { root: g.sha256 }, "keyed"),
 		g.key(g.on(ReviewScope, "scope")),
 		g.key(g.on(ReviewStep, "step")),
 		g.contained(g.on(ReviewWithin, "root", "scope"), g.on(ReviewScope, "root", "scope")),
@@ -370,7 +370,7 @@ export const reviewGraph = g.fragment(
 			{ name: "ReviewClaimAfterEnd", source: "den lower/fragment.ts" },
 			g.contained(
 				g.on(
-					g.select(ReviewClaim, (row) => row.ge(row.attempt, 1n)),
+					g.select(ReviewClaim, (row) => g.Logic.ge(row.attempt, 1n)),
 					"root",
 					"step",
 					g.pred("attempt")
@@ -395,7 +395,7 @@ export const reviewGraph = g.fragment(
 		g.contained(
 			g.on(ReviewDone, "root", "step"),
 			g.on(
-				g.select(ReviewResult, (row) => row.eq(row.outcome, "done")),
+				g.select(ReviewResult, (row) => g.Logic.eq(row.outcome, "done")),
 				"root",
 				"step"
 			)
@@ -403,7 +403,7 @@ export const reviewGraph = g.fragment(
 		g.contained(
 			g.on(ReviewFailed, "root", "step"),
 			g.on(
-				g.select(ReviewResult, (row) => row.eq(row.outcome, "failed")),
+				g.select(ReviewResult, (row) => g.Logic.eq(row.outcome, "failed")),
 				"root",
 				"step"
 			)
@@ -412,7 +412,7 @@ export const reviewGraph = g.fragment(
 		g.contained(g.on(ReviewExhausted, "root", "step"), g.on(ReviewFailed, "root", "step")),
 		g.contained(
 			g.on(
-				g.select(ReviewRoot, (row) => row.eq(row.kind, "ReviewRun")),
+				g.select(ReviewRoot, (row) => g.Logic.eq(row.kind, "ReviewRun")),
 				"root"
 			),
 			g.on(ReviewRequestedWith, "root")
@@ -420,7 +420,7 @@ export const reviewGraph = g.fragment(
 		g.contained(
 			g.on(ReviewAnalyzeInput, "root", "step"),
 			g.on(
-				g.select(ReviewStep, (row) => row.eq(row.kind, "Analyze")),
+				g.select(ReviewStep, (row) => g.Logic.eq(row.kind, "Analyze")),
 				"root",
 				"step"
 			)
@@ -428,7 +428,7 @@ export const reviewGraph = g.fragment(
 		g.contained(
 			g.on(ReviewGatherInput, "root", "step"),
 			g.on(
-				g.select(ReviewStep, (row) => row.eq(row.kind, "Gather")),
+				g.select(ReviewStep, (row) => g.Logic.eq(row.kind, "Gather")),
 				"root",
 				"step"
 			)
@@ -439,7 +439,7 @@ export const reviewGraph = g.fragment(
 		),
 		g.contained(
 			g.on(
-				g.select(ReviewGatherInputSizes, (row) => row.ge(row.ordinal, 1n)),
+				g.select(ReviewGatherInputSizes, (row) => g.Logic.ge(row.ordinal, 1n)),
 				"root",
 				"step",
 				g.pred("ordinal")
@@ -449,7 +449,7 @@ export const reviewGraph = g.fragment(
 		g.contained(
 			g.on(ReviewSaveInput, "root", "step"),
 			g.on(
-				g.select(ReviewStep, (row) => row.eq(row.kind, "Save")),
+				g.select(ReviewStep, (row) => g.Logic.eq(row.kind, "Save")),
 				"root",
 				"step"
 			)
@@ -457,7 +457,7 @@ export const reviewGraph = g.fragment(
 		g.contained(
 			g.on(ReviewQuestionsInput, "root", "scope"),
 			g.on(
-				g.select(ReviewWithin, (row) => row.eq(row.kind, "Questions")),
+				g.select(ReviewWithin, (row) => g.Logic.eq(row.kind, "Questions")),
 				"root",
 				"scope"
 			)
@@ -465,7 +465,7 @@ export const reviewGraph = g.fragment(
 		g.contained(
 			g.on(ReviewReviewRunInput, "scope"),
 			g.on(
-				g.select(ReviewRoot, (row) => row.eq(row.kind, "ReviewRun")),
+				g.select(ReviewRoot, (row) => g.Logic.eq(row.kind, "ReviewRun")),
 				"root"
 			)
 		),
@@ -475,7 +475,7 @@ export const reviewGraph = g.fragment(
 		),
 		g.contained(
 			g.on(
-				g.select(ReviewReviewRunInputSizes, (row) => row.ge(row.ordinal, 1n)),
+				g.select(ReviewReviewRunInputSizes, (row) => g.Logic.ge(row.ordinal, 1n)),
 				"root",
 				"scope",
 				g.pred("ordinal")
@@ -508,7 +508,7 @@ export const reviewGraph = g.fragment(
 		),
 		g.contained(g.on(ReviewSaved, "root", "to"), g.on(ReviewSaveInput, "root", "step")),
 		g.key(g.on(ReviewSaved, "root", "to")),
-		g.unit("ReviewSeat", { resource: g.closedId(ReviewResource) }),
+		g.unit("ReviewSeat", { resource: g.closedId(ReviewResource) }, "keyed"),
 		g.ordered(g.on(ReviewHold, "root", "step", "attempt", "at"), g.fin(ReviewClaim, "holds")),
 		g.mutable(ReviewHold),
 		g.contained(g.on(ReviewScope, "root"), g.on(ReviewRoot, "root")),
@@ -604,7 +604,7 @@ export const reviewCoordination = g.fragment(
 			g.on(ReviewPaused, "target", g.pred("turn")),
 			g.on(ReviewResumed, "target", "turn")
 		),
-		g.unit("DenPromotion", { environment: DenEnvironment })
+		g.unit("DenPromotion", { environment: DenEnvironment }, "keyed")
 	]
 )
 
@@ -634,7 +634,7 @@ export const reviewSeatLevel = {
 			g.key(g.on(ReviewLive, "resource", "seat"))
 		),
 		g.check("ReviewSeatBelowCount", ReviewLive, (row) =>
-			row.lt(row.seat, ReviewSeats.at("seats", row.resource))
+			g.Logic.lt(row.seat, ReviewSeats.at("seats", row.resource))
 		)
 	]
 } as const

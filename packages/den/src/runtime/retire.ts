@@ -1,4 +1,5 @@
 import * as g from "@bjornpagen/grizzle"
+import type * as gRuntime from "@bjornpagen/grizzle/runtime"
 import { Array as Arr, Effect } from "effect"
 import type { Ledger } from "#runtime/ledger.ts"
 import type { Settled } from "#runtime/settled.ts"
@@ -31,7 +32,7 @@ export type Retirement =
 /** Retires every ended root of one flow nothing still needs, each by a call of its own. */
 export const retire = <R>(
 	ledger: Ledger<R, string>
-): Effect.Effect<ReadonlyArray<Retirement>, Settled> =>
+): Effect.Effect<ReadonlyArray<Retirement>, Settled, gRuntime.CallDeadline> =>
 	Effect.gen(function* () {
 		const finished = yield* ledger.finishedRoots
 		const holding = yield* ledger.coordination.exclusives
@@ -53,5 +54,5 @@ export const retire = <R>(
 /** The retirements of several flows, in their order. */
 export const retireAll = <R>(
 	ledgers: ReadonlyArray<Ledger<R, string>>
-): Effect.Effect<ReadonlyArray<Retirement>, Settled> =>
+): Effect.Effect<ReadonlyArray<Retirement>, Settled, gRuntime.CallDeadline> =>
 	Effect.map(Effect.forEach(ledgers, retire), Arr.flatten)

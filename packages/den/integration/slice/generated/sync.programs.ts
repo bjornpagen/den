@@ -159,24 +159,24 @@ const syncLatestServed = g.query(syncCoordination).rule((r) => {
 	const { environment, at } = g.v(SyncServed, "served")
 	return r
 		.match(SyncServed, { environment, at })
-		.where(r.eq(environment, r.param("environment", SyncServed.fields.environment)))
+		.where(g.Logic.eq(environment, g.param("environment", SyncServed.fields.environment)))
 		.find({ environment, at: r.max(at) })
 })
 
 export const syncDenPrograms = Object.freeze({
 	syncNow: g.clocked(
-		g.query(syncGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(syncGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	syncReading: g.clocked(
 		g.query(SyncDen).reads({
-			now: g.query(syncGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+			now: g.query(syncGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 			serving: g.query(SyncDen).rule((r) => {
 				const { environment, at, deployment } = g.v(SyncServed, "served")
 				return r
 					.match(
 						syncLatestServed.bind({
-							environment: r.param("environment", SyncServed.fields.environment)
+							environment: g.param("environment", SyncServed.fields.environment)
 						}),
 						{ environment, at }
 					)
@@ -219,18 +219,18 @@ export const syncDenPrograms = Object.freeze({
 				SyncRetry,
 				g.query(syncGraph).rule((r) =>
 					r.find({
-						step: r.param("step", SyncRetry.fields.step),
-						attempt: r.param("attempt", SyncRetry.fields.attempt),
+						step: g.param("step", SyncRetry.fields.step),
+						attempt: g.param("attempt", SyncRetry.fields.attempt),
 						at: g.Type.cast(
 							g.Num.add(
-								g.Type.base(r.param("denNow", DenInstant)),
-								g.Type.base(r.param("delay", DenDelay))
+								g.Type.base(g.param("denNow", DenInstant)),
+								g.Type.base(g.param("delay", DenDelay))
 							),
 							DenInstant,
 							denInstantKey
 						),
-						why: r.param("why", SyncRetry.fields.why),
-						root: r.param("root", SyncRetry.fields.root)
+						why: g.param("why", SyncRetry.fields.why),
+						root: g.param("root", SyncRetry.fields.root)
 					})
 				)
 			),
@@ -270,11 +270,11 @@ export const syncDenPrograms = Object.freeze({
 						kind,
 						scope,
 						due: g.Type.cast(
-							g.Num.add(g.Type.base(r.param("denNow", DenInstant)), g.Type.base(delay)),
+							g.Num.add(g.Type.base(g.param("denNow", DenInstant)), g.Type.base(delay)),
 							DenInstant,
 							denInstantKey
 						),
-						root: r.param("root", SyncStep.fields.root)
+						root: g.param("root", SyncStep.fields.root)
 					})
 				})
 			),
@@ -286,8 +286,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncSkipped, { root, scope, by })
 			.where(
-				r.eq(root, r.param("root", SyncSkipped.fields.root)),
-				r.eq(scope, r.param("scope", SyncSkipped.fields.scope))
+				g.Logic.eq(root, g.param("root", SyncSkipped.fields.root)),
+				g.Logic.eq(scope, g.param("scope", SyncSkipped.fields.scope))
 			)
 			.find({ root, scope, by })
 	}),
@@ -296,8 +296,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncStep, { root, step, kind, scope, due })
 			.where(
-				r.eq(root, r.param("root", SyncStep.fields.root)),
-				r.eq(step, r.param("step", SyncStep.fields.step))
+				g.Logic.eq(root, g.param("root", SyncStep.fields.root)),
+				g.Logic.eq(step, g.param("step", SyncStep.fields.step))
 			)
 			.find({ root, step, kind, scope, due })
 	}),
@@ -306,8 +306,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncResult, { root, step, outcome })
 			.where(
-				r.eq(root, r.param("root", SyncResult.fields.root)),
-				r.eq(step, r.param("step", SyncResult.fields.step))
+				g.Logic.eq(root, g.param("root", SyncResult.fields.root)),
+				g.Logic.eq(step, g.param("step", SyncResult.fields.step))
 			)
 			.find({ root, step, outcome })
 	}),
@@ -316,8 +316,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncHeld, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", SyncHeld.fields.root)),
-				r.eq(step, r.param("step", SyncHeld.fields.step))
+				g.Logic.eq(root, g.param("root", SyncHeld.fields.root)),
+				g.Logic.eq(step, g.param("step", SyncHeld.fields.step))
 			)
 			.find({ root, step, attempt })
 	}),
@@ -326,8 +326,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncAdmitted, { root, scope })
 			.where(
-				r.eq(root, r.param("root", SyncAdmitted.fields.root)),
-				r.eq(scope, r.param("scope", SyncAdmitted.fields.scope))
+				g.Logic.eq(root, g.param("root", SyncAdmitted.fields.root)),
+				g.Logic.eq(scope, g.param("scope", SyncAdmitted.fields.scope))
 			)
 			.find({ root, scope })
 	}),
@@ -337,7 +337,7 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncRoot, { root: scope, kind, key, at })
 			.match(SyncScope, { root: scope, scope })
-			.where(r.eq(scope, r.param("root", SyncRoot.fields.root)))
+			.where(g.Logic.eq(scope, g.param("root", SyncRoot.fields.root)))
 			.find({ scope, kind, key, at })
 	}),
 	syncExclusiveKeyOf: g.query(syncGraph).rule((r) => {
@@ -345,8 +345,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncExclusiveKey, { root, scope, key, id, at })
 			.where(
-				r.eq(root, r.param("root", SyncExclusiveKey.fields.root)),
-				r.eq(scope, r.param("scope", SyncExclusiveKey.fields.scope))
+				g.Logic.eq(root, g.param("root", SyncExclusiveKey.fields.root)),
+				g.Logic.eq(scope, g.param("scope", SyncExclusiveKey.fields.scope))
 			)
 			.find({ root, scope, key, id, at })
 	}),
@@ -357,9 +357,9 @@ export const syncDenPrograms = Object.freeze({
 			return r
 				.match(SyncExclusiveKey, { root, scope, key, id, at })
 				.where(
-					r.eq(scope, root),
-					r.eq(id, r.param("id", SyncExclusiveKey.fields.id)),
-					r.ge(at, r.param("from", SyncExclusiveKey.fields.at)),
+					g.Logic.eq(scope, root),
+					g.Logic.eq(id, g.param("id", SyncExclusiveKey.fields.id)),
+					g.Logic.ge(at, g.param("from", SyncExclusiveKey.fields.at)),
 					r.not(SyncAdmitted, { root, scope: root }),
 					r.not(SyncSkipped, { root, scope: root })
 				)
@@ -385,8 +385,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncClaim, { root, step, attempt, until })
 			.where(
-				r.eq(root, r.param("root", SyncScope.fields.root)),
-				r.eq(step, r.param("step", SyncStep.fields.step))
+				g.Logic.eq(root, g.param("root", SyncScope.fields.root)),
+				g.Logic.eq(step, g.param("step", SyncStep.fields.step))
 			)
 			.find({ step, attempt, until })
 	}),
@@ -395,8 +395,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncRetry, { root, step, attempt, at, why })
 			.where(
-				r.eq(root, r.param("root", SyncScope.fields.root)),
-				r.eq(step, r.param("step", SyncStep.fields.step))
+				g.Logic.eq(root, g.param("root", SyncScope.fields.root)),
+				g.Logic.eq(step, g.param("step", SyncStep.fields.step))
 			)
 			.find({ step, attempt, at, why })
 	}),
@@ -405,8 +405,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncFenced, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", SyncScope.fields.root)),
-				r.eq(step, r.param("step", SyncStep.fields.step))
+				g.Logic.eq(root, g.param("root", SyncScope.fields.root)),
+				g.Logic.eq(step, g.param("step", SyncStep.fields.step))
 			)
 			.find({ step, attempt })
 	}),
@@ -415,8 +415,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncStep, { root, step, scope })
 			.where(
-				r.eq(root, r.param("root", SyncScope.fields.root)),
-				r.eq(scope, r.param("scope", SyncScope.fields.scope)),
+				g.Logic.eq(root, g.param("root", SyncScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", SyncScope.fields.scope)),
 				r.not(SyncResult, { root, step }),
 				r.not(SyncFinish, { root, scope, step })
 			)
@@ -428,8 +428,8 @@ export const syncDenPrograms = Object.freeze({
 			.match(SyncFinish, { root, scope, step })
 			.match(SyncResult, { root, step })
 			.where(
-				r.eq(root, r.param("root", SyncScope.fields.root)),
-				r.eq(scope, r.param("scope", SyncScope.fields.scope))
+				g.Logic.eq(root, g.param("root", SyncScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", SyncScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -496,8 +496,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncCopyInput, { root, step, relation, run })
 			.where(
-				r.eq(root, r.param("root", SyncCopyInput.fields.root)),
-				r.eq(step, r.param("step", SyncCopyInput.fields.step))
+				g.Logic.eq(root, g.param("root", SyncCopyInput.fields.root)),
+				g.Logic.eq(step, g.param("step", SyncCopyInput.fields.step))
 			)
 			.find({ root, step, relation, run })
 	}),
@@ -506,8 +506,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncBuildInput, { root, step, build })
 			.where(
-				r.eq(root, r.param("root", SyncBuildInput.fields.root)),
-				r.eq(step, r.param("step", SyncBuildInput.fields.step))
+				g.Logic.eq(root, g.param("root", SyncBuildInput.fields.root)),
+				g.Logic.eq(step, g.param("step", SyncBuildInput.fields.step))
 			)
 			.find({ root, step, build })
 	}),
@@ -516,8 +516,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncSyncRunInput, { root, scope, relation, run })
 			.where(
-				r.eq(root, r.param("root", SyncSyncRunInput.fields.root)),
-				r.eq(scope, r.param("scope", SyncSyncRunInput.fields.scope))
+				g.Logic.eq(root, g.param("root", SyncSyncRunInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", SyncSyncRunInput.fields.scope))
 			)
 			.find({ root, scope, relation, run })
 	}),
@@ -550,7 +550,7 @@ export const syncDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope, key, id })
 						.where(r.not(SyncRoot, { root }))
-						.find({ root, scope, key, id, at: r.param("denNow", SyncExclusiveKey.fields.at) })
+						.find({ root, scope, key, id, at: g.param("denNow", SyncExclusiveKey.fields.at) })
 				})
 			)
 			.insert(
@@ -610,15 +610,15 @@ export const syncDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("syncSyncRunScope", SyncRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("syncSyncRunScope", SyncRoot.fields.root)),
 							r.not(SyncRoot, { root })
 						)
 						.find({
 							root,
 							kind: SyncRootKind.handle("SyncRun"),
-							key: r.param("syncSyncRunKey", SyncRoot.fields.key),
-							at: r.param("denNow", SyncRoot.fields.at)
+							key: g.param("syncSyncRunKey", SyncRoot.fields.key),
+							at: g.param("denNow", SyncRoot.fields.at)
 						})
 				})
 			),
@@ -629,8 +629,8 @@ export const syncDenPrograms = Object.freeze({
 		return r
 			.match(SyncGoldInput, { root, scope, build })
 			.where(
-				r.eq(root, r.param("root", SyncGoldInput.fields.root)),
-				r.eq(scope, r.param("scope", SyncGoldInput.fields.scope))
+				g.Logic.eq(root, g.param("root", SyncGoldInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", SyncGoldInput.fields.scope))
 			)
 			.find({ root, scope, build })
 	}),
@@ -663,7 +663,7 @@ export const syncDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope, key, id })
 						.where(r.not(SyncRoot, { root }))
-						.find({ root, scope, key, id, at: r.param("denNow", SyncExclusiveKey.fields.at) })
+						.find({ root, scope, key, id, at: g.param("denNow", SyncExclusiveKey.fields.at) })
 				})
 			)
 			.insert(
@@ -722,15 +722,15 @@ export const syncDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("syncGoldScope", SyncRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("syncGoldScope", SyncRoot.fields.root)),
 							r.not(SyncRoot, { root })
 						)
 						.find({
 							root,
 							kind: SyncRootKind.handle("Gold"),
-							key: r.param("syncGoldKey", SyncRoot.fields.key),
-							at: r.param("denNow", SyncRoot.fields.at)
+							key: g.param("syncGoldKey", SyncRoot.fields.key),
+							at: g.param("denNow", SyncRoot.fields.at)
 						})
 				})
 			),
@@ -750,8 +750,8 @@ export const syncCoordinatorPrograms = Object.freeze({
 			return r
 				.match(SyncExclusive, { kind, key, turn, scope, at })
 				.where(
-					r.eq(kind, r.param("kind", SyncExclusive.fields.kind)),
-					r.eq(key, r.param("key", SyncExclusive.fields.key))
+					g.Logic.eq(kind, g.param("kind", SyncExclusive.fields.kind)),
+					g.Logic.eq(key, g.param("key", SyncExclusive.fields.key))
 				)
 				.find({ turn, scope, at })
 		})
@@ -762,9 +762,9 @@ export const syncCoordinatorPrograms = Object.freeze({
 		return r
 			.match(SyncReleased, { kind, key, turn })
 			.where(
-				r.eq(kind, r.param("kind", SyncReleased.fields.kind)),
-				r.eq(key, r.param("key", SyncReleased.fields.key)),
-				r.eq(turn, r.param("turn", SyncReleased.fields.turn))
+				g.Logic.eq(kind, g.param("kind", SyncReleased.fields.kind)),
+				g.Logic.eq(key, g.param("key", SyncReleased.fields.key)),
+				g.Logic.eq(turn, g.param("turn", SyncReleased.fields.turn))
 			)
 			.find({ turn })
 	}),
@@ -782,13 +782,13 @@ export const syncCoordinatorPrograms = Object.freeze({
 				r
 					.where(
 						r.not(SyncServed, {
-							environment: r.param("environment", SyncServed.fields.environment)
+							environment: g.param("environment", SyncServed.fields.environment)
 						})
 					)
 					.find({
-						environment: r.param("environment", SyncServed.fields.environment),
-						at: r.param("denNow", SyncServed.fields.at),
-						deployment: r.param("deployment", SyncServed.fields.deployment)
+						environment: g.param("environment", SyncServed.fields.environment),
+						at: g.param("denNow", SyncServed.fields.at),
+						deployment: g.param("deployment", SyncServed.fields.deployment)
 					})
 			)
 		),
@@ -802,15 +802,15 @@ export const syncCoordinatorPrograms = Object.freeze({
 				return r
 					.match(
 						syncLatestServed.bind({
-							environment: r.param("environment", SyncServed.fields.environment)
+							environment: g.param("environment", SyncServed.fields.environment)
 						}),
 						{ environment, at: latest }
 					)
-					.where(r.eq(latest, r.param("after", SyncServed.fields.at)))
+					.where(g.Logic.eq(latest, g.param("after", SyncServed.fields.at)))
 					.find({
 						environment,
-						at: r.param("denNow", SyncServed.fields.at),
-						deployment: r.param("deployment", SyncServed.fields.deployment)
+						at: g.param("denNow", SyncServed.fields.at),
+						deployment: g.param("deployment", SyncServed.fields.deployment)
 					})
 			})
 		),
@@ -906,7 +906,7 @@ export const syncRetirerWorkload = g.workload(SyncRetirer, syncRetirerPrograms)
 /** The commits and declared reads of the flow Sync, over its app role Loader, and a read of the database's instant that says the role's login is let in. */
 export const syncCommitPrograms = Object.freeze({
 	syncAuthenticated: g.clocked(
-		g.query(syncGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(syncGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	syncCommitCopy: g.ChangeSet.union(

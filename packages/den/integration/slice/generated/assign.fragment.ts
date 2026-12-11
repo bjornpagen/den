@@ -405,7 +405,7 @@ export const assignGraph = g.fragment(
 		...AssignDecideReadSeenRecords.relations
 	],
 	[
-		g.unit("DenRoot", { root: g.sha256 }),
+		g.unit("DenRoot", { root: g.sha256 }, "keyed"),
 		g.key(g.on(AssignScope, "scope")),
 		g.key(g.on(AssignStep, "step")),
 		g.contained(g.on(AssignAdmitted, "root", "scope"), g.on(AssignScope, "root", "scope")),
@@ -431,7 +431,7 @@ export const assignGraph = g.fragment(
 			{ name: "AssignClaimAfterEnd", source: "den lower/fragment.ts" },
 			g.contained(
 				g.on(
-					g.select(AssignClaim, (row) => row.ge(row.attempt, 1n)),
+					g.select(AssignClaim, (row) => g.Logic.ge(row.attempt, 1n)),
 					"root",
 					"step",
 					g.pred("attempt")
@@ -456,7 +456,7 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignDone, "root", "step"),
 			g.on(
-				g.select(AssignResult, (row) => row.eq(row.outcome, "done")),
+				g.select(AssignResult, (row) => g.Logic.eq(row.outcome, "done")),
 				"root",
 				"step"
 			)
@@ -464,7 +464,7 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignFailed, "root", "step"),
 			g.on(
-				g.select(AssignResult, (row) => row.eq(row.outcome, "failed")),
+				g.select(AssignResult, (row) => g.Logic.eq(row.outcome, "failed")),
 				"root",
 				"step"
 			)
@@ -473,7 +473,7 @@ export const assignGraph = g.fragment(
 		g.contained(g.on(AssignExhausted, "root", "step"), g.on(AssignFailed, "root", "step")),
 		g.contained(
 			g.on(
-				g.select(AssignRoot, (row) => row.eq(row.kind, "Assignment")),
+				g.select(AssignRoot, (row) => g.Logic.eq(row.kind, "Assignment")),
 				"root"
 			),
 			g.on(AssignRequestedWith, "root")
@@ -481,7 +481,7 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignEmbedInput, "root", "step"),
 			g.on(
-				g.select(AssignStep, (row) => row.eq(row.kind, "Embed")),
+				g.select(AssignStep, (row) => g.Logic.eq(row.kind, "Embed")),
 				"root",
 				"step"
 			)
@@ -489,7 +489,7 @@ export const assignGraph = g.fragment(
 		g.contained(g.on(AssignEmbedInputNear, "root", "step"), g.on(AssignEmbedInput, "root", "step")),
 		g.contained(
 			g.on(
-				g.select(AssignEmbedInputNear, (row) => row.ge(row.ordinal, 1n)),
+				g.select(AssignEmbedInputNear, (row) => g.Logic.ge(row.ordinal, 1n)),
 				"root",
 				"step",
 				g.pred("ordinal")
@@ -503,7 +503,7 @@ export const assignGraph = g.fragment(
 		),
 		g.contained(
 			g.on(
-				g.select(AssignEmbedInputExclude, (row) => row.ge(row.ordinal, 1n)),
+				g.select(AssignEmbedInputExclude, (row) => g.Logic.ge(row.ordinal, 1n)),
 				"root",
 				"step",
 				g.pred("ordinal")
@@ -513,14 +513,14 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignEmbedInputModeNearest, "root", "step"),
 			g.on(
-				g.select(AssignEmbedInput, (row) => row.eq(row.mode, "Nearest")),
+				g.select(AssignEmbedInput, (row) => g.Logic.eq(row.mode, "Nearest")),
 				"root",
 				"step"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(AssignEmbedInput, (row) => row.eq(row.mode, "Nearest")),
+				g.select(AssignEmbedInput, (row) => g.Logic.eq(row.mode, "Nearest")),
 				"root",
 				"step"
 			),
@@ -529,14 +529,14 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignEmbedInputModeWithin, "root", "step"),
 			g.on(
-				g.select(AssignEmbedInput, (row) => row.eq(row.mode, "Within")),
+				g.select(AssignEmbedInput, (row) => g.Logic.eq(row.mode, "Within")),
 				"root",
 				"step"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(AssignEmbedInput, (row) => row.eq(row.mode, "Within")),
+				g.select(AssignEmbedInput, (row) => g.Logic.eq(row.mode, "Within")),
 				"root",
 				"step"
 			),
@@ -546,7 +546,7 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignDecideInput, "root", "step"),
 			g.on(
-				g.select(AssignStep, (row) => row.eq(row.kind, "Decide")),
+				g.select(AssignStep, (row) => g.Logic.eq(row.kind, "Decide")),
 				"root",
 				"step"
 			)
@@ -557,7 +557,7 @@ export const assignGraph = g.fragment(
 		),
 		g.contained(
 			g.on(
-				g.select(AssignDecideInputExclude, (row) => row.ge(row.ordinal, 1n)),
+				g.select(AssignDecideInputExclude, (row) => g.Logic.ge(row.ordinal, 1n)),
 				"root",
 				"step",
 				g.pred("ordinal")
@@ -567,14 +567,14 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignDecideInputModeNearest, "root", "step"),
 			g.on(
-				g.select(AssignDecideInput, (row) => row.eq(row.mode, "Nearest")),
+				g.select(AssignDecideInput, (row) => g.Logic.eq(row.mode, "Nearest")),
 				"root",
 				"step"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(AssignDecideInput, (row) => row.eq(row.mode, "Nearest")),
+				g.select(AssignDecideInput, (row) => g.Logic.eq(row.mode, "Nearest")),
 				"root",
 				"step"
 			),
@@ -583,14 +583,14 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignDecideInputModeWithin, "root", "step"),
 			g.on(
-				g.select(AssignDecideInput, (row) => row.eq(row.mode, "Within")),
+				g.select(AssignDecideInput, (row) => g.Logic.eq(row.mode, "Within")),
 				"root",
 				"step"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(AssignDecideInput, (row) => row.eq(row.mode, "Within")),
+				g.select(AssignDecideInput, (row) => g.Logic.eq(row.mode, "Within")),
 				"root",
 				"step"
 			),
@@ -600,7 +600,7 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignAssignmentInput, "scope"),
 			g.on(
-				g.select(AssignRoot, (row) => row.eq(row.kind, "Assignment")),
+				g.select(AssignRoot, (row) => g.Logic.eq(row.kind, "Assignment")),
 				"root"
 			)
 		),
@@ -610,7 +610,7 @@ export const assignGraph = g.fragment(
 		),
 		g.contained(
 			g.on(
-				g.select(AssignAssignmentInputNear, (row) => row.ge(row.ordinal, 1n)),
+				g.select(AssignAssignmentInputNear, (row) => g.Logic.ge(row.ordinal, 1n)),
 				"root",
 				"scope",
 				g.pred("ordinal")
@@ -624,7 +624,7 @@ export const assignGraph = g.fragment(
 		),
 		g.contained(
 			g.on(
-				g.select(AssignAssignmentInputExclude, (row) => row.ge(row.ordinal, 1n)),
+				g.select(AssignAssignmentInputExclude, (row) => g.Logic.ge(row.ordinal, 1n)),
 				"root",
 				"scope",
 				g.pred("ordinal")
@@ -634,14 +634,14 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignAssignmentInputModeNearest, "root", "scope"),
 			g.on(
-				g.select(AssignAssignmentInput, (row) => row.eq(row.mode, "Nearest")),
+				g.select(AssignAssignmentInput, (row) => g.Logic.eq(row.mode, "Nearest")),
 				"root",
 				"scope"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(AssignAssignmentInput, (row) => row.eq(row.mode, "Nearest")),
+				g.select(AssignAssignmentInput, (row) => g.Logic.eq(row.mode, "Nearest")),
 				"root",
 				"scope"
 			),
@@ -650,14 +650,14 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignAssignmentInputModeWithin, "root", "scope"),
 			g.on(
-				g.select(AssignAssignmentInput, (row) => row.eq(row.mode, "Within")),
+				g.select(AssignAssignmentInput, (row) => g.Logic.eq(row.mode, "Within")),
 				"root",
 				"scope"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(AssignAssignmentInput, (row) => row.eq(row.mode, "Within")),
+				g.select(AssignAssignmentInput, (row) => g.Logic.eq(row.mode, "Within")),
 				"root",
 				"scope"
 			),
@@ -675,7 +675,7 @@ export const assignGraph = g.fragment(
 		),
 		g.contained(
 			g.on(
-				g.select(AssignDecideOutputWeighed, (row) => row.ge(row.ordinal, 1n)),
+				g.select(AssignDecideOutputWeighed, (row) => g.Logic.ge(row.ordinal, 1n)),
 				"root",
 				"step",
 				g.pred("ordinal")
@@ -686,14 +686,14 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignDecideOutputStageServe, "root", "step"),
 			g.on(
-				g.select(AssignDecideOutput, (row) => row.eq(row.stage, "Serve")),
+				g.select(AssignDecideOutput, (row) => g.Logic.eq(row.stage, "Serve")),
 				"root",
 				"step"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(AssignDecideOutput, (row) => row.eq(row.stage, "Serve")),
+				g.select(AssignDecideOutput, (row) => g.Logic.eq(row.stage, "Serve")),
 				"root",
 				"step"
 			),
@@ -703,14 +703,14 @@ export const assignGraph = g.fragment(
 		g.contained(
 			g.on(AssignDecideOutputStageRest, "root", "step"),
 			g.on(
-				g.select(AssignDecideOutput, (row) => row.eq(row.stage, "Rest")),
+				g.select(AssignDecideOutput, (row) => g.Logic.eq(row.stage, "Rest")),
 				"root",
 				"step"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(AssignDecideOutput, (row) => row.eq(row.stage, "Rest")),
+				g.select(AssignDecideOutput, (row) => g.Logic.eq(row.stage, "Rest")),
 				"root",
 				"step"
 			),
@@ -862,7 +862,7 @@ export const assignCoordination = g.fragment(
 			g.on(AssignPaused, "target", g.pred("turn")),
 			g.on(AssignResumed, "target", "turn")
 		),
-		g.unit("DenPromotion", { environment: DenEnvironment })
+		g.unit("DenPromotion", { environment: DenEnvironment }, "keyed")
 	]
 )
 

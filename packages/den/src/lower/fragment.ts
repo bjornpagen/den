@@ -186,6 +186,11 @@ export type LawIR =
 				{ readonly name: string; readonly type: FieldType },
 				...Array<{ readonly name: string; readonly type: FieldType }>
 			]
+			/**
+			 * How grizzle's calls borrow it: "keyed", a call taking each key it writes, or "bulk", a call that writes many
+			 * keys at once taking the unit's own lock beside or instead of them.
+			 */
+			readonly borrows: "keyed" | "bulk"
 	  }
 	| { readonly kind: "mutable"; readonly relation: string }
 	| {
@@ -1472,7 +1477,7 @@ export const lower = (flow: AnyFlow): Lowered => {
 			key: ["resource", "root", "step", "attempt"]
 		})
 		laws.push(
-			{ kind: "unit", name: name("Seat"), heading: [resource] },
+			{ kind: "unit", name: name("Seat"), heading: [resource], borrows: "keyed" },
 			{
 				kind: "ordered",
 				member: side(Hold, ["root", "step", "attempt", "at"]),
@@ -1537,7 +1542,8 @@ export const lower = (flow: AnyFlow): Lowered => {
 	laws.push({
 		kind: "unit",
 		name: "DenPromotion",
-		heading: [{ name: "environment", type: { kind: "key", contract: "DenEnvironment" } }]
+		heading: [{ name: "environment", type: { kind: "key", contract: "DenEnvironment" } }],
+		borrows: "keyed"
 	})
 
 	const spawning = [
@@ -1655,7 +1661,7 @@ export const lower = (flow: AnyFlow): Lowered => {
 				sameSide(stated.to, law.to)
 		)
 	const rootedLaws: ReadonlyArray<LawIR> = [
-		{ kind: "unit", name: "DenRoot", heading: [rootField] },
+		{ kind: "unit", name: "DenRoot", heading: [rootField], borrows: "keyed" },
 		keyOf(Scope, ["scope"]),
 		keyOf(Step, ["step"]),
 		...flowLaws,

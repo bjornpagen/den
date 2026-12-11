@@ -270,7 +270,7 @@ type Started = typeof Started.Type
 /** The hour a schedule's key derives: the instant and the member it names, a read of no relation, over the empty level. */
 const hourOf = g
 	.query(g.schema.empty)
-	.rule((r) => r.find({ hour: r.param("at", g.int8), bell: r.param("member", Text) }))
+	.rule((r) => r.find({ hour: g.param("at", g.int8), bell: g.param("member", Text) }))
 
 /** An hour of the clock, and the bell that chimes it. */
 const Hour = Schema.Struct({ hour: Schema.BigInt, bell: Schema.String })

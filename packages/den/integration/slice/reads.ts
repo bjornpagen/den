@@ -26,7 +26,7 @@ import {
  */
 export const HourlyOf = g
 	.query(g.schema.empty)
-	.rule((r) => r.find({ hour: r.param("at", g.int8), bell: r.param("member", Text) }))
+	.rule((r) => r.find({ hour: g.param("at", g.int8), bell: g.param("member", Text) }))
 
 /**
  * An hour a bell rang, derived from its key, the hour and the bell: a read of the derived Rung over the slice's base,
@@ -38,8 +38,8 @@ export const RechimeOf = g.query(SliceBase).rule((r) => {
 	return r
 		.match(Rung, { hour, bell })
 		.where(
-			r.eq(hour, r.param("hour", Chimed.fields.hour)),
-			r.eq(bell, r.param("bell", Chimed.fields.bell))
+			g.Logic.eq(hour, g.param("hour", Chimed.fields.hour)),
+			g.Logic.eq(bell, g.param("bell", Chimed.fields.bell))
 		)
 		.find({ hour, bell })
 })
@@ -52,7 +52,7 @@ export const WantedOf = g.query(SliceBase).rule((r) => {
 	const { batch, size } = g.v(Want, "want")
 	return r
 		.match(Want, { batch, size })
-		.where(r.eq(batch, r.param("batch", Text)))
+		.where(g.Logic.eq(batch, g.param("batch", Text)))
 		.find({ batch, size: r.max(size) })
 })
 
@@ -74,14 +74,14 @@ export const PageReads = reads(
 			const { feed, factor } = g.v(Weight, "weight")
 			return r
 				.match(Weight, { feed, factor })
-				.where(r.eq(feed, r.param("feed", Weight.fields.feed)))
+				.where(g.Logic.eq(feed, g.param("feed", Weight.fields.feed)))
 				.find({ feed, factor })
 		}),
 		earlier: g.query(SliceBase).rule((r) => {
 			const { feed, seq, n } = g.v(Item, "item")
 			return r
 				.match(Item, { feed, seq, n })
-				.where(r.eq(feed, r.param("feed", Item.fields.feed)))
+				.where(g.Logic.eq(feed, g.param("feed", Item.fields.feed)))
 				.find({ feed, seq, n })
 		}),
 		tree: g
@@ -90,7 +90,7 @@ export const PageReads = reads(
 				const { feed, factor } = g.v(Weight, "weight")
 				return r
 					.match(Weight, { feed, factor })
-					.where(r.eq(feed, r.param("feed", Weight.fields.feed)))
+					.where(g.Logic.eq(feed, g.param("feed", Weight.fields.feed)))
 					.find({ feed, factor })
 			})
 			.attach(
@@ -102,7 +102,7 @@ export const PageReads = reads(
 							const { feed, seq, n } = g.v(Item, "item")
 							return r
 								.match(Item, { feed, seq, n })
-								.where(r.eq(feed, weight.feed))
+								.where(g.Logic.eq(feed, weight.feed))
 								.find({ feed, seq, n })
 						})
 						.attach(
@@ -138,11 +138,11 @@ export const DecideReads = reads(
 				const { passage, topic, embedding } = g.v(Passage, "passage")
 				return r
 					.match(Passage, { passage, topic, embedding })
-					.where(r.eq(topic, r.param("topic", Passage.fields.topic)))
+					.where(g.Logic.eq(topic, g.param("topic", Passage.fields.topic)))
 					.find({
 						passage,
 						topic,
-						distance: g.Distance.cosine(embedding, r.param("query", Passage.fields.embedding))
+						distance: g.Distance.cosine(embedding, g.param("query", Passage.fields.embedding))
 					})
 			})
 			.approximateNearest({ by: "distance", take: assignedAmong }),
@@ -150,7 +150,7 @@ export const DecideReads = reads(
 			const { learner, passage } = g.v(Seen, "seen")
 			return r
 				.match(Seen, { learner, passage })
-				.where(r.eq(learner, r.param("learner", Seen.fields.learner)))
+				.where(g.Logic.eq(learner, g.param("learner", Seen.fields.learner)))
 				.find({ learner, passage })
 		})
 	},

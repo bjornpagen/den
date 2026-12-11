@@ -264,7 +264,7 @@ export const syncGraph = g.fragment(
 		SyncGoldFinishOutput
 	],
 	[
-		g.unit("DenRoot", { root: g.sha256 }),
+		g.unit("DenRoot", { root: g.sha256 }, "keyed"),
 		g.key(g.on(SyncScope, "scope")),
 		g.key(g.on(SyncStep, "step")),
 		g.contained(g.on(SyncExclusiveKey, "root", "scope"), g.on(SyncScope, "root", "scope")),
@@ -291,7 +291,7 @@ export const syncGraph = g.fragment(
 			{ name: "SyncClaimAfterEnd", source: "den lower/fragment.ts" },
 			g.contained(
 				g.on(
-					g.select(SyncClaim, (row) => row.ge(row.attempt, 1n)),
+					g.select(SyncClaim, (row) => g.Logic.ge(row.attempt, 1n)),
 					"root",
 					"step",
 					g.pred("attempt")
@@ -316,7 +316,7 @@ export const syncGraph = g.fragment(
 		g.contained(
 			g.on(SyncDone, "root", "step"),
 			g.on(
-				g.select(SyncResult, (row) => row.eq(row.outcome, "done")),
+				g.select(SyncResult, (row) => g.Logic.eq(row.outcome, "done")),
 				"root",
 				"step"
 			)
@@ -324,7 +324,7 @@ export const syncGraph = g.fragment(
 		g.contained(
 			g.on(SyncFailed, "root", "step"),
 			g.on(
-				g.select(SyncResult, (row) => row.eq(row.outcome, "failed")),
+				g.select(SyncResult, (row) => g.Logic.eq(row.outcome, "failed")),
 				"root",
 				"step"
 			)
@@ -333,14 +333,14 @@ export const syncGraph = g.fragment(
 		g.contained(g.on(SyncExhausted, "root", "step"), g.on(SyncFailed, "root", "step")),
 		g.contained(
 			g.on(
-				g.select(SyncRoot, (row) => row.eq(row.kind, "SyncRun")),
+				g.select(SyncRoot, (row) => g.Logic.eq(row.kind, "SyncRun")),
 				"root"
 			),
 			g.on(SyncRequestedWith, "root")
 		),
 		g.contained(
 			g.on(
-				g.select(SyncRoot, (row) => row.eq(row.kind, "Gold")),
+				g.select(SyncRoot, (row) => g.Logic.eq(row.kind, "Gold")),
 				"root"
 			),
 			g.on(SyncRequestedWith, "root")
@@ -348,7 +348,7 @@ export const syncGraph = g.fragment(
 		g.contained(
 			g.on(SyncCopyInput, "root", "step"),
 			g.on(
-				g.select(SyncStep, (row) => row.eq(row.kind, "Copy")),
+				g.select(SyncStep, (row) => g.Logic.eq(row.kind, "Copy")),
 				"root",
 				"step"
 			)
@@ -356,7 +356,7 @@ export const syncGraph = g.fragment(
 		g.contained(
 			g.on(SyncBuildInput, "root", "step"),
 			g.on(
-				g.select(SyncStep, (row) => row.eq(row.kind, "Build")),
+				g.select(SyncStep, (row) => g.Logic.eq(row.kind, "Build")),
 				"root",
 				"step"
 			)
@@ -364,14 +364,14 @@ export const syncGraph = g.fragment(
 		g.contained(
 			g.on(SyncSyncRunInput, "scope"),
 			g.on(
-				g.select(SyncRoot, (row) => row.eq(row.kind, "SyncRun")),
+				g.select(SyncRoot, (row) => g.Logic.eq(row.kind, "SyncRun")),
 				"root"
 			)
 		),
 		g.contained(
 			g.on(SyncGoldInput, "scope"),
 			g.on(
-				g.select(SyncRoot, (row) => row.eq(row.kind, "Gold")),
+				g.select(SyncRoot, (row) => g.Logic.eq(row.kind, "Gold")),
 				"root"
 			)
 		),
@@ -455,7 +455,7 @@ export const syncCoordination = g.fragment(
 		),
 		g.contained(g.on(SyncResumed, "target", "turn"), g.on(SyncPaused, "target", "turn")),
 		g.contained(g.on(SyncPaused, "target", g.pred("turn")), g.on(SyncResumed, "target", "turn")),
-		g.unit("DenPromotion", { environment: DenEnvironment })
+		g.unit("DenPromotion", { environment: DenEnvironment }, "keyed")
 	]
 )
 

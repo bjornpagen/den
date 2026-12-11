@@ -143,24 +143,24 @@ const retryLatestServed = g.query(retryCoordination).rule((r) => {
 	const { environment, at } = g.v(RetryServed, "served")
 	return r
 		.match(RetryServed, { environment, at })
-		.where(r.eq(environment, r.param("environment", RetryServed.fields.environment)))
+		.where(g.Logic.eq(environment, g.param("environment", RetryServed.fields.environment)))
 		.find({ environment, at: r.max(at) })
 })
 
 export const retryDenPrograms = Object.freeze({
 	retryNow: g.clocked(
-		g.query(retryGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(retryGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	retryReading: g.clocked(
 		g.query(RetryDen).reads({
-			now: g.query(retryGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+			now: g.query(retryGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 			serving: g.query(RetryDen).rule((r) => {
 				const { environment, at, deployment } = g.v(RetryServed, "served")
 				return r
 					.match(
 						retryLatestServed.bind({
-							environment: r.param("environment", RetryServed.fields.environment)
+							environment: g.param("environment", RetryServed.fields.environment)
 						}),
 						{ environment, at }
 					)
@@ -203,18 +203,18 @@ export const retryDenPrograms = Object.freeze({
 				RetryRetry,
 				g.query(retryGraph).rule((r) =>
 					r.find({
-						step: r.param("step", RetryRetry.fields.step),
-						attempt: r.param("attempt", RetryRetry.fields.attempt),
+						step: g.param("step", RetryRetry.fields.step),
+						attempt: g.param("attempt", RetryRetry.fields.attempt),
 						at: g.Type.cast(
 							g.Num.add(
-								g.Type.base(r.param("denNow", DenInstant)),
-								g.Type.base(r.param("delay", DenDelay))
+								g.Type.base(g.param("denNow", DenInstant)),
+								g.Type.base(g.param("delay", DenDelay))
 							),
 							DenInstant,
 							denInstantKey
 						),
-						why: r.param("why", RetryRetry.fields.why),
-						root: r.param("root", RetryRetry.fields.root)
+						why: g.param("why", RetryRetry.fields.why),
+						root: g.param("root", RetryRetry.fields.root)
 					})
 				)
 			),
@@ -256,11 +256,11 @@ export const retryDenPrograms = Object.freeze({
 						kind,
 						scope,
 						due: g.Type.cast(
-							g.Num.add(g.Type.base(r.param("denNow", DenInstant)), g.Type.base(delay)),
+							g.Num.add(g.Type.base(g.param("denNow", DenInstant)), g.Type.base(delay)),
 							DenInstant,
 							denInstantKey
 						),
-						root: r.param("root", RetryStep.fields.root)
+						root: g.param("root", RetryStep.fields.root)
 					})
 				})
 			),
@@ -272,8 +272,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetrySkipped, { root, scope, by })
 			.where(
-				r.eq(root, r.param("root", RetrySkipped.fields.root)),
-				r.eq(scope, r.param("scope", RetrySkipped.fields.scope))
+				g.Logic.eq(root, g.param("root", RetrySkipped.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetrySkipped.fields.scope))
 			)
 			.find({ root, scope, by })
 	}),
@@ -282,8 +282,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryStep, { root, step, kind, scope, due })
 			.where(
-				r.eq(root, r.param("root", RetryStep.fields.root)),
-				r.eq(step, r.param("step", RetryStep.fields.step))
+				g.Logic.eq(root, g.param("root", RetryStep.fields.root)),
+				g.Logic.eq(step, g.param("step", RetryStep.fields.step))
 			)
 			.find({ root, step, kind, scope, due })
 	}),
@@ -292,8 +292,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryResult, { root, step, outcome })
 			.where(
-				r.eq(root, r.param("root", RetryResult.fields.root)),
-				r.eq(step, r.param("step", RetryResult.fields.step))
+				g.Logic.eq(root, g.param("root", RetryResult.fields.root)),
+				g.Logic.eq(step, g.param("step", RetryResult.fields.step))
 			)
 			.find({ root, step, outcome })
 	}),
@@ -302,8 +302,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryHeld, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", RetryHeld.fields.root)),
-				r.eq(step, r.param("step", RetryHeld.fields.step))
+				g.Logic.eq(root, g.param("root", RetryHeld.fields.root)),
+				g.Logic.eq(step, g.param("step", RetryHeld.fields.step))
 			)
 			.find({ root, step, attempt })
 	}),
@@ -312,8 +312,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryAdmitted, { root, scope })
 			.where(
-				r.eq(root, r.param("root", RetryAdmitted.fields.root)),
-				r.eq(scope, r.param("scope", RetryAdmitted.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryAdmitted.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryAdmitted.fields.scope))
 			)
 			.find({ root, scope })
 	}),
@@ -323,7 +323,7 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryRoot, { root: scope, kind, key, at })
 			.match(RetryScope, { root: scope, scope })
-			.where(r.eq(scope, r.param("root", RetryRoot.fields.root)))
+			.where(g.Logic.eq(scope, g.param("root", RetryRoot.fields.root)))
 			.find({ scope, kind, key, at })
 	}),
 	retryFinishedRoots: g
@@ -344,8 +344,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryClaim, { root, step, attempt, until })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(step, r.param("step", RetryStep.fields.step))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(step, g.param("step", RetryStep.fields.step))
 			)
 			.find({ step, attempt, until })
 	}),
@@ -354,8 +354,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryRetry, { root, step, attempt, at, why })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(step, r.param("step", RetryStep.fields.step))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(step, g.param("step", RetryStep.fields.step))
 			)
 			.find({ step, attempt, at, why })
 	}),
@@ -364,8 +364,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryFenced, { root, step, attempt })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(step, r.param("step", RetryStep.fields.step))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(step, g.param("step", RetryStep.fields.step))
 			)
 			.find({ step, attempt })
 	}),
@@ -374,8 +374,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryStep, { root, step, scope })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope)),
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope)),
 				r.not(RetryResult, { root, step }),
 				r.not(RetryFinish, { root, scope, step })
 			)
@@ -387,8 +387,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryFinish, { root, scope, step })
 			.match(RetryResult, { root, step })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -441,8 +441,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetrySteadfastInput, { root, step, key })
 			.where(
-				r.eq(root, r.param("root", RetrySteadfastInput.fields.root)),
-				r.eq(step, r.param("step", RetrySteadfastInput.fields.step))
+				g.Logic.eq(root, g.param("root", RetrySteadfastInput.fields.root)),
+				g.Logic.eq(step, g.param("step", RetrySteadfastInput.fields.step))
 			)
 			.find({ root, step, key })
 	}),
@@ -451,8 +451,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryBrittleInput, { root, step, key })
 			.where(
-				r.eq(root, r.param("root", RetryBrittleInput.fields.root)),
-				r.eq(step, r.param("step", RetryBrittleInput.fields.step))
+				g.Logic.eq(root, g.param("root", RetryBrittleInput.fields.root)),
+				g.Logic.eq(step, g.param("step", RetryBrittleInput.fields.step))
 			)
 			.find({ root, step, key })
 	}),
@@ -461,8 +461,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryPoliteInput, { root, step, key })
 			.where(
-				r.eq(root, r.param("root", RetryPoliteInput.fields.root)),
-				r.eq(step, r.param("step", RetryPoliteInput.fields.step))
+				g.Logic.eq(root, g.param("root", RetryPoliteInput.fields.root)),
+				g.Logic.eq(step, g.param("step", RetryPoliteInput.fields.step))
 			)
 			.find({ root, step, key })
 	}),
@@ -471,8 +471,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryPatientInput, { root, step, key })
 			.where(
-				r.eq(root, r.param("root", RetryPatientInput.fields.root)),
-				r.eq(step, r.param("step", RetryPatientInput.fields.step))
+				g.Logic.eq(root, g.param("root", RetryPatientInput.fields.root)),
+				g.Logic.eq(step, g.param("step", RetryPatientInput.fields.step))
 			)
 			.find({ root, step, key })
 	}),
@@ -481,8 +481,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryLaddersInput, { root, scope, steadfast, brittle })
 			.where(
-				r.eq(root, r.param("root", RetryLaddersInput.fields.root)),
-				r.eq(scope, r.param("scope", RetryLaddersInput.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryLaddersInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryLaddersInput.fields.scope))
 			)
 			.find({ root, scope, steadfast, brittle })
 	}),
@@ -559,15 +559,15 @@ export const retryDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("retryLaddersScope", RetryRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("retryLaddersScope", RetryRoot.fields.root)),
 							r.not(RetryRoot, { root })
 						)
 						.find({
 							root,
 							kind: RetryRootKind.handle("Ladders"),
-							key: r.param("retryLaddersKey", RetryRoot.fields.key),
-							at: r.param("denNow", RetryRoot.fields.at)
+							key: g.param("retryLaddersKey", RetryRoot.fields.key),
+							at: g.param("denNow", RetryRoot.fields.at)
 						})
 				})
 			),
@@ -580,8 +580,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryStep, { root, step, kind: "Steadfast", scope })
 			.match(RetrySteadfastOutput, { root, step, key })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step, key })
 	}),
@@ -592,8 +592,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryStep, { root, step, kind: "Steadfast", scope })
 			.match(RetrySteadfastInput, { root, step, key })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step, key })
 	}),
@@ -603,8 +603,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryStep, { root, step, kind: "Steadfast", scope })
 			.match(RetryResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -615,8 +615,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryStep, { root, step, kind: "Brittle", scope })
 			.match(RetryBrittleOutput, { root, step, key })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step, key })
 	}),
@@ -627,8 +627,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryStep, { root, step, kind: "Brittle", scope })
 			.match(RetryBrittleInput, { root, step, key })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step, key })
 	}),
@@ -638,8 +638,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryStep, { root, step, kind: "Brittle", scope })
 			.match(RetryResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -648,8 +648,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryThrottledInput, { root, scope, key })
 			.where(
-				r.eq(root, r.param("root", RetryThrottledInput.fields.root)),
-				r.eq(scope, r.param("scope", RetryThrottledInput.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryThrottledInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryThrottledInput.fields.scope))
 			)
 			.find({ root, scope, key })
 	}),
@@ -725,15 +725,15 @@ export const retryDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("retryThrottledScope", RetryRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("retryThrottledScope", RetryRoot.fields.root)),
 							r.not(RetryRoot, { root })
 						)
 						.find({
 							root,
 							kind: RetryRootKind.handle("Throttled"),
-							key: r.param("retryThrottledKey", RetryRoot.fields.key),
-							at: r.param("denNow", RetryRoot.fields.at)
+							key: g.param("retryThrottledKey", RetryRoot.fields.key),
+							at: g.param("denNow", RetryRoot.fields.at)
 						})
 				})
 			),
@@ -746,8 +746,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryStep, { root, step, kind: "Polite", scope })
 			.match(RetryPoliteOutput, { root, step, key })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step, key })
 	}),
@@ -758,8 +758,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryStep, { root, step, kind: "Polite", scope })
 			.match(RetryPoliteInput, { root, step, key })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step, key })
 	}),
@@ -769,8 +769,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryStep, { root, step, kind: "Polite", scope })
 			.match(RetryResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step })
 	}),
@@ -779,8 +779,8 @@ export const retryDenPrograms = Object.freeze({
 		return r
 			.match(RetryUnhurriedInput, { root, scope, key })
 			.where(
-				r.eq(root, r.param("root", RetryUnhurriedInput.fields.root)),
-				r.eq(scope, r.param("scope", RetryUnhurriedInput.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryUnhurriedInput.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryUnhurriedInput.fields.scope))
 			)
 			.find({ root, scope, key })
 	}),
@@ -856,15 +856,15 @@ export const retryDenPrograms = Object.freeze({
 					return r
 						.match(requested, { root, scope })
 						.where(
-							r.eq(scope, root),
-							r.eq(root, r.param("retryUnhurriedScope", RetryRoot.fields.root)),
+							g.Logic.eq(scope, root),
+							g.Logic.eq(root, g.param("retryUnhurriedScope", RetryRoot.fields.root)),
 							r.not(RetryRoot, { root })
 						)
 						.find({
 							root,
 							kind: RetryRootKind.handle("Unhurried"),
-							key: r.param("retryUnhurriedKey", RetryRoot.fields.key),
-							at: r.param("denNow", RetryRoot.fields.at)
+							key: g.param("retryUnhurriedKey", RetryRoot.fields.key),
+							at: g.param("denNow", RetryRoot.fields.at)
 						})
 				})
 			),
@@ -877,8 +877,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryStep, { root, step, kind: "Patient", scope })
 			.match(RetryPatientOutput, { root, step, key })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step, key })
 	}),
@@ -889,8 +889,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryStep, { root, step, kind: "Patient", scope })
 			.match(RetryPatientInput, { root, step, key })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step, key })
 	}),
@@ -900,8 +900,8 @@ export const retryDenPrograms = Object.freeze({
 			.match(RetryStep, { root, step, kind: "Patient", scope })
 			.match(RetryResult, { root, step, outcome: "failed" })
 			.where(
-				r.eq(root, r.param("root", RetryScope.fields.root)),
-				r.eq(scope, r.param("scope", RetryScope.fields.scope))
+				g.Logic.eq(root, g.param("root", RetryScope.fields.root)),
+				g.Logic.eq(scope, g.param("scope", RetryScope.fields.scope))
 			)
 			.find({ step })
 	})
@@ -917,13 +917,13 @@ export const retryCoordinatorPrograms = Object.freeze({
 				r
 					.where(
 						r.not(RetryServed, {
-							environment: r.param("environment", RetryServed.fields.environment)
+							environment: g.param("environment", RetryServed.fields.environment)
 						})
 					)
 					.find({
-						environment: r.param("environment", RetryServed.fields.environment),
-						at: r.param("denNow", RetryServed.fields.at),
-						deployment: r.param("deployment", RetryServed.fields.deployment)
+						environment: g.param("environment", RetryServed.fields.environment),
+						at: g.param("denNow", RetryServed.fields.at),
+						deployment: g.param("deployment", RetryServed.fields.deployment)
 					})
 			)
 		),
@@ -937,15 +937,15 @@ export const retryCoordinatorPrograms = Object.freeze({
 				return r
 					.match(
 						retryLatestServed.bind({
-							environment: r.param("environment", RetryServed.fields.environment)
+							environment: g.param("environment", RetryServed.fields.environment)
 						}),
 						{ environment, at: latest }
 					)
-					.where(r.eq(latest, r.param("after", RetryServed.fields.at)))
+					.where(g.Logic.eq(latest, g.param("after", RetryServed.fields.at)))
 					.find({
 						environment,
-						at: r.param("denNow", RetryServed.fields.at),
-						deployment: r.param("deployment", RetryServed.fields.deployment)
+						at: g.param("denNow", RetryServed.fields.at),
+						deployment: g.param("deployment", RetryServed.fields.deployment)
 					})
 			})
 		),
@@ -1051,7 +1051,7 @@ export const retryRetirerWorkload = g.workload(RetryRetirer, retryRetirerProgram
 /** The commits and declared reads of the flow Retry, over its app role Loader, and a read of the database's instant that says the role's login is let in. */
 export const retryCommitPrograms = Object.freeze({
 	retryAuthenticated: g.clocked(
-		g.query(retryGraph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })),
+		g.query(retryGraph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })),
 		{ denNow: { unit: "millis", keys: [denInstantKey] } }
 	),
 	retryCommitSteadfast: g.ChangeSet.empty(retryGraph)

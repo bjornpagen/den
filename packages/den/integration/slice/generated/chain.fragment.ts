@@ -335,7 +335,7 @@ export const chainGraph = g.fragment(
 		...ChainPageReadTreeRecords.relations
 	],
 	[
-		g.unit("DenRoot", { root: g.sha256 }),
+		g.unit("DenRoot", { root: g.sha256 }, "keyed"),
 		g.key(g.on(ChainScope, "scope")),
 		g.key(g.on(ChainStep, "step")),
 		g.contained(g.on(ChainAdmitted, "root", "scope"), g.on(ChainScope, "root", "scope")),
@@ -361,7 +361,7 @@ export const chainGraph = g.fragment(
 			{ name: "ChainClaimAfterEnd", source: "den lower/fragment.ts" },
 			g.contained(
 				g.on(
-					g.select(ChainClaim, (row) => row.ge(row.attempt, 1n)),
+					g.select(ChainClaim, (row) => g.Logic.ge(row.attempt, 1n)),
 					"root",
 					"step",
 					g.pred("attempt")
@@ -386,7 +386,7 @@ export const chainGraph = g.fragment(
 		g.contained(
 			g.on(ChainDone, "root", "step"),
 			g.on(
-				g.select(ChainResult, (row) => row.eq(row.outcome, "done")),
+				g.select(ChainResult, (row) => g.Logic.eq(row.outcome, "done")),
 				"root",
 				"step"
 			)
@@ -394,7 +394,7 @@ export const chainGraph = g.fragment(
 		g.contained(
 			g.on(ChainFailed, "root", "step"),
 			g.on(
-				g.select(ChainResult, (row) => row.eq(row.outcome, "failed")),
+				g.select(ChainResult, (row) => g.Logic.eq(row.outcome, "failed")),
 				"root",
 				"step"
 			)
@@ -403,14 +403,14 @@ export const chainGraph = g.fragment(
 		g.contained(g.on(ChainExhausted, "root", "step"), g.on(ChainFailed, "root", "step")),
 		g.contained(
 			g.on(
-				g.select(ChainRoot, (row) => row.eq(row.kind, "ChainRun")),
+				g.select(ChainRoot, (row) => g.Logic.eq(row.kind, "ChainRun")),
 				"root"
 			),
 			g.on(ChainRequestedWith, "root")
 		),
 		g.contained(
 			g.on(
-				g.select(ChainRoot, (row) => row.eq(row.kind, "Ordered")),
+				g.select(ChainRoot, (row) => g.Logic.eq(row.kind, "Ordered")),
 				"root"
 			),
 			g.on(ChainRequestedWith, "root")
@@ -418,7 +418,7 @@ export const chainGraph = g.fragment(
 		g.contained(
 			g.on(ChainPageInput, "root", "step"),
 			g.on(
-				g.select(ChainStep, (row) => row.eq(row.kind, "Page")),
+				g.select(ChainStep, (row) => g.Logic.eq(row.kind, "Page")),
 				"root",
 				"step"
 			)
@@ -426,14 +426,14 @@ export const chainGraph = g.fragment(
 		g.contained(
 			g.on(ChainPageInputFromStart, "root", "step"),
 			g.on(
-				g.select(ChainPageInput, (row) => row.eq(row.from, "Start")),
+				g.select(ChainPageInput, (row) => g.Logic.eq(row.from, "Start")),
 				"root",
 				"step"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(ChainPageInput, (row) => row.eq(row.from, "Start")),
+				g.select(ChainPageInput, (row) => g.Logic.eq(row.from, "Start")),
 				"root",
 				"step"
 			),
@@ -442,14 +442,14 @@ export const chainGraph = g.fragment(
 		g.contained(
 			g.on(ChainPageInputFromAfter, "root", "step"),
 			g.on(
-				g.select(ChainPageInput, (row) => row.eq(row.from, "After")),
+				g.select(ChainPageInput, (row) => g.Logic.eq(row.from, "After")),
 				"root",
 				"step"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(ChainPageInput, (row) => row.eq(row.from, "After")),
+				g.select(ChainPageInput, (row) => g.Logic.eq(row.from, "After")),
 				"root",
 				"step"
 			),
@@ -458,14 +458,14 @@ export const chainGraph = g.fragment(
 		g.contained(
 			g.on(ChainChainRunInput, "scope"),
 			g.on(
-				g.select(ChainRoot, (row) => row.eq(row.kind, "ChainRun")),
+				g.select(ChainRoot, (row) => g.Logic.eq(row.kind, "ChainRun")),
 				"root"
 			)
 		),
 		g.contained(
 			g.on(ChainOrderedInput, "scope"),
 			g.on(
-				g.select(ChainRoot, (row) => row.eq(row.kind, "Ordered")),
+				g.select(ChainRoot, (row) => g.Logic.eq(row.kind, "Ordered")),
 				"root"
 			)
 		),
@@ -474,14 +474,14 @@ export const chainGraph = g.fragment(
 		g.contained(
 			g.on(ChainPageOutputNextLast, "root", "step"),
 			g.on(
-				g.select(ChainPageOutput, (row) => row.eq(row.next, "Last")),
+				g.select(ChainPageOutput, (row) => g.Logic.eq(row.next, "Last")),
 				"root",
 				"step"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(ChainPageOutput, (row) => row.eq(row.next, "Last")),
+				g.select(ChainPageOutput, (row) => g.Logic.eq(row.next, "Last")),
 				"root",
 				"step"
 			),
@@ -490,14 +490,14 @@ export const chainGraph = g.fragment(
 		g.contained(
 			g.on(ChainPageOutputNextNext, "root", "step"),
 			g.on(
-				g.select(ChainPageOutput, (row) => row.eq(row.next, "Next")),
+				g.select(ChainPageOutput, (row) => g.Logic.eq(row.next, "Next")),
 				"root",
 				"step"
 			)
 		),
 		g.contained(
 			g.on(
-				g.select(ChainPageOutput, (row) => row.eq(row.next, "Next")),
+				g.select(ChainPageOutput, (row) => g.Logic.eq(row.next, "Next")),
 				"root",
 				"step"
 			),
@@ -597,7 +597,7 @@ export const chainCoordination = g.fragment(
 	[
 		g.contained(g.on(ChainResumed, "target", "turn"), g.on(ChainPaused, "target", "turn")),
 		g.contained(g.on(ChainPaused, "target", g.pred("turn")), g.on(ChainResumed, "target", "turn")),
-		g.unit("DenPromotion", { environment: DenEnvironment })
+		g.unit("DenPromotion", { environment: DenEnvironment }, "keyed")
 	]
 )
 

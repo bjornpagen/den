@@ -25,7 +25,7 @@ for the coordination group, and DBCLOCK:
   One outcome moved: **lowering a resource's seat count.** The provisioned seats let the census remove a seat once its
   hold was given back. A hold whose attempt ended now stays a row until its graph retires, so the seat bound is over the
   live holds alone: `<P>Live`, a derived relation of the holds whose claim's attempt has neither an `<P>Ended` nor a
-  `<P>Held`, keyed by `(resource, seat)` and under `check("<P>SeatBelowCount", <P>Live, (row) => row.lt(row.seat,
+  `<P>Held`, keyed by `(resource, seat)` and under `check("<P>SeatBelowCount", <P>Live, (row) => g.Logic.lt(row.seat,
   <P>Seats.at("seats", row.resource)))`, rules over a query. A fragment declares no derived relation, so the fragment
   module exports them as `<p>SeatLevel`, and the schema that lists the graph states them on a level over itself (the
   slice's `App`, `schema.extend([Listed], "SliceSeats", …)`). den's role reads the live holds through a query entry over
@@ -54,7 +54,7 @@ for the coordination group, and DBCLOCK:
 - **DBCLOCK (44cade74, 6172e92c, 8081e6ce).** `clocked(program, { <param>: unit })` binds each parameter
   it names to `transaction_timestamp()`, one reading per call. Each flow's den role serves a clocked read
   of the database's instant alone,
-  `<p>Now: clocked(query(<p>Graph).rule((r) => r.find({ now: r.param("denNow", DenInstant) })), { denNow: "millis" })`,
+  `<p>Now: clocked(query(<p>Graph).rule((r) => r.find({ now: g.param("denNow", DenInstant) })), { denNow: "millis" })`,
   and the ledger port answers it as `now`. The census's tick and the relay's pass read it once each and judge leases,
   due instants and windows at that reading; a turn judges its claim and its gates at a reading, and the timers it rings
   are its delays and the durations between two readings. A retry's due instant and every spawned step's are computed in

@@ -339,9 +339,9 @@ const sideExpr = (side: SideIR): string => {
 			case "all":
 				return side.relation
 			case "handle":
-				return `g.select(${side.relation}, (row) => row.eq(row.${side.selection.field}, ${q(side.selection.handle)}))`
+				return `g.select(${side.relation}, (row) => g.Logic.eq(row.${side.selection.field}, ${q(side.selection.handle)}))`
 			case "atLeast":
-				return `g.select(${side.relation}, (row) => row.ge(row.${side.selection.field}, ${side.selection.bound}n))`
+				return `g.select(${side.relation}, (row) => g.Logic.ge(row.${side.selection.field}, ${side.selection.bound}n))`
 		}
 	})()
 	const terms = Arr.map(side.terms, (t) => (t.pred ? `g.pred(${q(t.field)})` : q(t.field)))
@@ -385,12 +385,12 @@ const lawExpr = (law: LawIR): string => {
 		case "check":
 			switch (law.holds.kind) {
 				case "atLeast":
-					return `g.check(${q(law.name)}, ${law.relation}, (row) => row.ge(row.${law.field}, ${law.holds.bound}n))`
+					return `g.check(${q(law.name)}, ${law.relation}, (row) => g.Logic.ge(row.${law.field}, ${law.holds.bound}n))`
 				case "finite":
 					return `g.check(${q(law.name)}, ${law.relation}, (row) => g.Num.isFinite(row.${law.field}))`
 			}
 		case "unit":
-			return `g.unit(${q(law.name)}, { ${commas(Arr.map(law.heading, (f) => `${f.name}: ${fieldExpr(f.type)}`))} })`
+			return `g.unit(${q(law.name)}, { ${commas(Arr.map(law.heading, (f) => `${f.name}: ${fieldExpr(f.type)}`))} }, ${q(law.borrows)})`
 		case "mutable":
 			return `g.mutable(${law.relation})`
 		case "ordered":
@@ -549,7 +549,7 @@ const keyParamName = (P: string, j: JoinIR, field: string): string =>
 
 /** A derived root's key's field `field` as a rule's term: its request's parameter, of its key relation's type. */
 const keyParamOf = (P: string, j: JoinIR, key: KeyIR, field: string): string =>
-	`r.param(${q(keyParamName(P, j, field))}, ${key.relation}.fields.${field})`
+	`g.param(${q(keyParamName(P, j, field))}, ${key.relation}.fields.${field})`
 
 /** The variable a rule binds a derived root's read's column `field` to. */
 const derivedColumn = (field: string): string => `derived${Str.capitalize(field)}`
@@ -713,7 +713,7 @@ const requestOfRoot = (l: Lowered, j: JoinIR, over: string): string => {
 		const fields = Arr.filter(fieldNamesOf(l, relation), (f) => !Arr.contains(stamped, f))
 		const found = [
 			...Arr.map(fields, entry),
-			...Arr.map(stamped, (f) => `${f}: r.param("${denClock}", ${relation}.fields.${f})`)
+			...Arr.map(stamped, (f) => `${f}: g.param("${denClock}", ${relation}.fields.${f})`)
 		]
 		return `.insert(${relation}, g.query(${over}).rule((r) => {
 	${relationOf(relation, fields)}${derived.declare}
@@ -732,7 +732,7 @@ const requestOfRoot = (l: Lowered, j: JoinIR, over: string): string => {
 				found: string
 			) => `.insert(${relation}, g.query(${over}).rule((r) => {
 	${relationOf(scope, ["root", "scope"])}${derived.declare}
-	return r.match(requested, { root, scope })${derived.match}.where(r.eq(scope, root), r.not(${root}, { root })).find(${found})
+	return r.match(requested, { root, scope })${derived.match}.where(g.Logic.eq(scope, root), r.not(${root}, { root })).find(${found})
 }))`
 			return `${atRoot(key.relation, `{ root, ${commas(Arr.map(key.fields, (f) => `${f}: ${keyParamOf(P, j, key, f)}`))} }`)}${atRoot(j.input.relation, `{ scope, root, ${commas(Arr.map(derived.columns, (c) => `${c}: ${derivedColumn(c)}`))} }`)}`
 		}
@@ -755,8 +755,8 @@ const requestOfRoot = (l: Lowered, j: JoinIR, over: string): string => {
 	const { root, scope } = g.v(requested, "requested")${derived.declare}
 	return r
 		.match(requested, { root, scope })${derived.match}
-		.where(r.eq(scope, root), r.eq(root, r.param(${q(params.scope)}, ${root}.fields.root)), r.not(${root}, { root }))
-		.find({ root, kind: ${P}RootKind.handle(${q(j.name)}), key: r.param(${q(params.key)}, ${root}.fields.key), at: r.param("${denClock}", ${root}.fields.at) })
+		.where(g.Logic.eq(scope, root), g.Logic.eq(root, g.param(${q(params.scope)}, ${root}.fields.root)), r.not(${root}, { root }))
+		.find({ root, kind: ${P}RootKind.handle(${q(j.name)}), key: g.param(${q(params.key)}, ${root}.fields.key), at: g.param("${denClock}", ${root}.fields.at) })
 }))`
 }
 
@@ -1018,7 +1018,7 @@ export const printFragment = (l: Lowered, place: Placement): string => {
 }))`,
 			"",
 			`/** The flow's seat level: its live holds, at most one a seat, each held below its resource's count. A fragment declares no derived relation, so the schema that lists \`${n.graph}\` states these on a level over itself, \`schema.extend([listing], name, [...${n.seatLevel}.relations], [...${n.seatLevel}.laws])\`. */`,
-			`export const ${n.seatLevel} = { relations: [${st.live}], laws: [${entered({ kind: "declared", name: st.live }, `g.key(g.on(${st.live}, "resource", "seat"))`)}, g.check(${q(st.bound)}, ${st.live}, (row) => row.lt(row.seat, ${st.counts.name}.at(${q(st.counts.count)}, row.${st.counts.key.field})))] } as const`,
+			`export const ${n.seatLevel} = { relations: [${st.live}], laws: [${entered({ kind: "declared", name: st.live }, `g.key(g.on(${st.live}, "resource", "seat"))`)}, g.check(${q(st.bound)}, ${st.live}, (row) => g.Logic.lt(row.seat, ${st.counts.name}.at(${q(st.counts.count)}, row.${st.counts.key.field})))] } as const`,
 			""
 		]),
 		`/** The den relations the flow's app role \`${l.writer}\` inserts into: each step's commit's, and each app root's request's. */`,
@@ -1058,7 +1058,7 @@ const ownedBy = (l: Lowered, role: string, relation: string, owner: string): str
 	const fields = fieldNamesOf(l, relation)
 	return `g.query(${role}).rule((r) => {
 	const { ${entries(fields)} } = g.v(${relation}, ${q(lower1(relation))})
-	return r.match(${relation}, { ${entries(fields)} }).where(r.eq(${bound("root")}, r.param("root", ${relation}.fields.root)), r.eq(${bound(owner)}, r.param(${q(owner)}, ${relation}.fields.${owner}))).find({ ${entries(fields)} })
+	return r.match(${relation}, { ${entries(fields)} }).where(g.Logic.eq(${bound("root")}, g.param("root", ${relation}.fields.root)), g.Logic.eq(${bound(owner)}, g.param(${q(owner)}, ${relation}.fields.${owner}))).find({ ${entries(fields)} })
 })`
 }
 
@@ -1094,7 +1094,7 @@ const queueHeadOf = (role: string, r: (s: string) => string): string => {
 	const keys = r("ExclusiveKey")
 	return `g.query(${role}).rule((r) => {
 	const { root, scope, key, id, at } = g.v(${keys}, ${q(lower1(keys))})
-	return r.match(${keys}, { root, scope, key, id, at }).where(r.eq(scope, root), r.eq(id, r.param("id", ${keys}.fields.id)), r.ge(at, r.param("from", ${keys}.fields.at)), r.not(${r("Admitted")}, { root, scope: root }), r.not(${r("Skipped")}, { root, scope: root })).find({ root, at })
+	return r.match(${keys}, { root, scope, key, id, at }).where(g.Logic.eq(scope, root), g.Logic.eq(id, g.param("id", ${keys}.fields.id)), g.Logic.ge(at, g.param("from", ${keys}.fields.at)), r.not(${r("Admitted")}, { root, scope: root }), r.not(${r("Skipped")}, { root, scope: root })).find({ root, at })
 }).orderBy(["at", "asc"], ["root", "asc"]).take(1)`
 }
 
@@ -1102,14 +1102,14 @@ const queueHeadOf = (role: string, r: (s: string) => string): string => {
 const seatTurnOf = (role: string, held: string): string =>
 	`g.query(${role}).rule((r) => {
 	const { kind, key, turn, scope, at } = g.v(${held}, ${q(lower1(held))})
-	return r.match(${held}, { kind, key, turn, scope, at }).where(r.eq(kind, r.param("kind", ${held}.fields.kind)), r.eq(key, r.param("key", ${held}.fields.key))).find({ turn, scope, at })
+	return r.match(${held}, { kind, key, turn, scope, at }).where(g.Logic.eq(kind, g.param("kind", ${held}.fields.kind)), g.Logic.eq(key, g.param("key", ${held}.fields.key))).find({ turn, scope, at })
 }).orderBy(["turn", "desc"]).take(1)`
 
 /** A query over `role` of whether an exclusivity seat's turn was released: its row, by its whole key. */
 const releasedOf = (role: string, ended: string): string =>
 	`g.query(${role}).rule((r) => {
 	const { kind, key, turn } = g.v(${ended}, ${q(lower1(ended))})
-	return r.match(${ended}, { kind, key, turn }).where(r.eq(kind, r.param("kind", ${ended}.fields.kind)), r.eq(key, r.param("key", ${ended}.fields.key)), r.eq(turn, r.param("turn", ${ended}.fields.turn))).find({ turn })
+	return r.match(${ended}, { kind, key, turn }).where(g.Logic.eq(kind, g.param("kind", ${ended}.fields.kind)), g.Logic.eq(key, g.param("key", ${ended}.fields.key)), g.Logic.eq(turn, g.param("turn", ${ended}.fields.turn))).find({ turn })
 })`
 
 /** A live hold's fields: its seat, the claim that holds it and its claim's lease. */
@@ -1237,8 +1237,8 @@ const spawnedStepsOf = (graph: string, step: string, timed: boolean): string => 
 				step,
 				kind,
 				scope,
-				due: g.Type.cast(g.Num.add(g.Type.base(r.param("${denClock}", DenInstant)), g.Type.base(delay)), DenInstant, denInstantKey),
-				root: r.param("root", ${step}.fields.root)
+				due: g.Type.cast(g.Num.add(g.Type.base(g.param("${denClock}", DenInstant)), g.Type.base(delay)), DenInstant, denInstantKey),
+				root: g.param("root", ${step}.fields.root)
 			})
 	})${
 		timed
@@ -1246,7 +1246,7 @@ const spawnedStepsOf = (graph: string, step: string, timed: boolean): string => 
 	.rule((r) => {
 		const timed = r.relation("timed", { step: ${step}.fields.step, kind: ${step}.fields.kind, scope: ${step}.fields.scope, due: ${step}.fields.due })
 		const { step, kind, scope, due } = g.v(timed, "timed")
-		return r.match(timed, { step, kind, scope, due }).find({ step, kind, scope, due, root: r.param("root", ${step}.fields.root) })
+		return r.match(timed, { step, kind, scope, due }).find({ step, kind, scope, due, root: g.param("root", ${step}.fields.root) })
 	})`
 			: ""
 	}
@@ -1281,10 +1281,10 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 		Arr.filter(l.joins, (j) => isDerived(j) && !isApp(j)),
 		(j) => `...g.wholeEntriesOf(declaredFlow.kinds[${String(j.index)}].from.over)`
 	)
-	const scopeParam = `r.param("scope", ${r("Scope")}.fields.scope)`
-	const stepParam = `r.param("step", ${r("Step")}.fields.step)`
+	const scopeParam = `g.param("scope", ${r("Scope")}.fields.scope)`
+	const stepParam = `g.param("step", ${r("Step")}.fields.step)`
 	/** The root of the graph a read by step or by scope reads: the unit's key, which every graph relation leads with. */
-	const rootParam = `r.param("root", ${r("Scope")}.fields.root)`
+	const rootParam = `g.param("root", ${r("Scope")}.fields.root)`
 	const den = denRelationsOf(l)
 	const idleEntries = Arr.flatMap(l.idle, (f) => [
 		`${f}Step: ${app}.relations.${f}Step`,
@@ -1407,7 +1407,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	const { environment, at } = g.v(${r("Served")}, "served")
 	return r
 		.match(${r("Served")}, { environment, at })
-		.where(r.eq(environment, r.param("environment", ${r("Served")}.fields.environment)))
+		.where(g.Logic.eq(environment, g.param("environment", ${r("Served")}.fields.environment)))
 		.find({ environment, at: r.max(at) })
 })`
 	] as const
@@ -1466,7 +1466,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 		[
 			n.program("Now"),
 			clockedOf(
-				`g.query(${n.graph}).rule((r) => r.find({ now: r.param("${denClock}", DenInstant) }))`,
+				`g.query(${n.graph}).rule((r) => r.find({ now: g.param("${denClock}", DenInstant) }))`,
 				[denEntry(denClock)]
 			)
 		],
@@ -1474,11 +1474,11 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 			n.program("Reading"),
 			clockedOf(
 				`g.query(${n.den}).reads({
-		now: g.query(${n.graph}).rule((r) => r.find({ now: r.param("${denClock}", DenInstant) })),
+		now: g.query(${n.graph}).rule((r) => r.find({ now: g.param("${denClock}", DenInstant) })),
 		serving: g.query(${n.den}).rule((r) => {
 			const { environment, at, deployment } = g.v(${r("Served")}, "served")
 			return r
-				.match(${latestServed[0]}.bind({ environment: r.param("environment", ${r("Served")}.fields.environment) }), { environment, at })
+				.match(${latestServed[0]}.bind({ environment: g.param("environment", ${r("Served")}.fields.environment) }), { environment, at })
 				.match(${r("Served")}, { environment, at, deployment })
 				.find({ deployment, at })
 		})
@@ -1496,11 +1496,11 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 			${r("Retry")},
 			g.query(${n.graph}).rule((r) =>
 				r.find({
-					step: r.param("step", ${r("Retry")}.fields.step),
-					attempt: r.param("attempt", ${r("Retry")}.fields.attempt),
-					at: g.Type.cast(g.Num.add(g.Type.base(r.param("${denClock}", DenInstant)), g.Type.base(r.param("delay", DenDelay))), DenInstant, denInstantKey),
-					why: r.param("why", ${r("Retry")}.fields.why),
-					root: r.param("root", ${r("Retry")}.fields.root)
+					step: g.param("step", ${r("Retry")}.fields.step),
+					attempt: g.param("attempt", ${r("Retry")}.fields.attempt),
+					at: g.Type.cast(g.Num.add(g.Type.base(g.param("${denClock}", DenInstant)), g.Type.base(g.param("delay", DenDelay))), DenInstant, denInstantKey),
+					why: g.param("why", ${r("Retry")}.fields.why),
+					root: g.param("root", ${r("Retry")}.fields.root)
 				})
 			)
 		)`,
@@ -1543,7 +1543,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 		[n.program("AdmittedOf"), ownedBy(l, n.graph, r("Admitted"), "scope")],
 		[
 			n.program("RootOf"),
-			standingRootsOf(n.graph, r, [`r.eq(scope, r.param("root", ${r("Root")}.fields.root))`])
+			standingRootsOf(n.graph, r, [`g.Logic.eq(scope, g.param("root", ${r("Root")}.fields.root))`])
 		],
 		...(exclusiveKeys
 			? [
@@ -1567,21 +1567,21 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 			n.program("ClaimsOf"),
 			`g.query(${n.graph}).rule((r) => {
 	const { root, step, attempt, until } = g.v(${r("Claim")}, "claim")
-	return r.match(${r("Claim")}, { root, step, attempt, until }).where(r.eq(root, ${rootParam}), r.eq(step, ${stepParam})).find({ step, attempt, until })
+	return r.match(${r("Claim")}, { root, step, attempt, until }).where(g.Logic.eq(root, ${rootParam}), g.Logic.eq(step, ${stepParam})).find({ step, attempt, until })
 })`
 		],
 		[
 			n.program("RetriesOf"),
 			`g.query(${n.graph}).rule((r) => {
 	const { root, step, attempt, at, why } = g.v(${r("Retry")}, "retry")
-	return r.match(${r("Retry")}, { root, step, attempt, at, why }).where(r.eq(root, ${rootParam}), r.eq(step, ${stepParam})).find({ step, attempt, at, why })
+	return r.match(${r("Retry")}, { root, step, attempt, at, why }).where(g.Logic.eq(root, ${rootParam}), g.Logic.eq(step, ${stepParam})).find({ step, attempt, at, why })
 })`
 		],
 		[
 			n.program("FencedOf"),
 			`g.query(${n.graph}).rule((r) => {
 	const { root, step, attempt } = g.v(${r("Fenced")}, "fenced")
-	return r.match(${r("Fenced")}, { root, step, attempt }).where(r.eq(root, ${rootParam}), r.eq(step, ${stepParam})).find({ step, attempt })
+	return r.match(${r("Fenced")}, { root, step, attempt }).where(g.Logic.eq(root, ${rootParam}), g.Logic.eq(step, ${stepParam})).find({ step, attempt })
 })`
 		],
 		[
@@ -1590,7 +1590,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	const { root, step, scope } = g.v(${r("Step")}, "step")
 	return r
 		.match(${r("Step")}, { root, step, scope })
-		.where(r.eq(root, ${rootParam}), r.eq(scope, ${scopeParam}), r.not(${r("Result")}, { root, step }), r.not(${r("Finish")}, { root, scope, step }))
+		.where(g.Logic.eq(root, ${rootParam}), g.Logic.eq(scope, ${scopeParam}), r.not(${r("Result")}, { root, step }), r.not(${r("Finish")}, { root, scope, step }))
 		.find({ step })
 })`
 		],
@@ -1604,7 +1604,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	return r
 		.match(${r("Within")}, { root, scope, parent })
 		.match(${r("Finish")}, { root, scope, step })
-		.where(r.eq(root, ${rootParam}), r.eq(parent, ${scopeParam}), r.not(${r("Result")}, { root, step }))
+		.where(g.Logic.eq(root, ${rootParam}), g.Logic.eq(parent, ${scopeParam}), r.not(${r("Result")}, { root, step }))
 		.find({ child: scope })
 })`
 					] as const
@@ -1614,7 +1614,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 			n.program("Finished"),
 			`g.query(${n.graph}).rule((r) => {
 	const { root, scope, step } = g.v(${r("Finish")}, "finish")
-	return r.match(${r("Finish")}, { root, scope, step }).match(${r("Result")}, { root, step }).where(r.eq(root, ${rootParam}), r.eq(scope, ${scopeParam})).find({ step })
+	return r.match(${r("Finish")}, { root, scope, step }).match(${r("Result")}, { root, step }).where(g.Logic.eq(root, ${rootParam}), g.Logic.eq(scope, ${scopeParam})).find({ step })
 })`
 		],
 		[n.program("Pending"), shared.pending],
@@ -1634,7 +1634,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 			? [
 					[
 						n.program("AwaitingOf"),
-						awaitingOf([`r.eq(root, ${rootParam})`, `r.eq(step, ${stepParam})`])
+						awaitingOf([`g.Logic.eq(root, ${rootParam})`, `g.Logic.eq(step, ${stepParam})`])
 					] as const,
 					[n.program("Ready"), readyOf] as const
 				]
@@ -1714,7 +1714,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	return r
 		${ofKind.match}
 		.match(${relation}, { ${entries(["root", by, ...fields])} })
-		.where(r.eq(root, ${rootParam}), r.eq(${ofKind.owner}, ${scopeParam}))
+		.where(g.Logic.eq(root, ${rootParam}), g.Logic.eq(${ofKind.owner}, ${scopeParam}))
 		.find({ ${entries(["step", ...fields])} })
 })`
 			/**
@@ -1774,7 +1774,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 	return r
 		${ofKind.match}
 		.match(${r("Result")}, { root, step, outcome: "failed" })
-		.where(r.eq(root, ${rootParam}), r.eq(${ofKind.owner}, ${scopeParam}))
+		.where(g.Logic.eq(root, ${rootParam}), g.Logic.eq(${ofKind.owner}, ${scopeParam}))
 		.find({ step })
 })`
 			])
@@ -1800,7 +1800,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 		[
 			n.program("PromoteFirst"),
 			clockedOf(
-				`g.ChangeSet.empty(${n.coordination}).insert(${r("Served")}, g.query(${n.coordination}).rule((r) => r.where(r.not(${r("Served")}, { environment: r.param("environment", ${r("Served")}.fields.environment) })).find({ environment: r.param("environment", ${r("Served")}.fields.environment), at: r.param("${denClock}", ${r("Served")}.fields.at), deployment: r.param("deployment", ${r("Served")}.fields.deployment) })))`,
+				`g.ChangeSet.empty(${n.coordination}).insert(${r("Served")}, g.query(${n.coordination}).rule((r) => r.where(r.not(${r("Served")}, { environment: g.param("environment", ${r("Served")}.fields.environment) })).find({ environment: g.param("environment", ${r("Served")}.fields.environment), at: g.param("${denClock}", ${r("Served")}.fields.at), deployment: g.param("deployment", ${r("Served")}.fields.deployment) })))`,
 				[denEntry(denClock)]
 			)
 		],
@@ -1810,9 +1810,9 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 				`g.ChangeSet.empty(${n.coordination}).insert(${r("Served")}, g.query(${n.coordination}).rule((r) => {
 	const { environment, at: latest } = g.v(${r("Served")}, "served")
 	return r
-		.match(${latestServed[0]}.bind({ environment: r.param("environment", ${r("Served")}.fields.environment) }), { environment, at: latest })
-		.where(r.eq(latest, r.param("after", ${r("Served")}.fields.at)))
-		.find({ environment, at: r.param("${denClock}", ${r("Served")}.fields.at), deployment: r.param("deployment", ${r("Served")}.fields.deployment) })
+		.match(${latestServed[0]}.bind({ environment: g.param("environment", ${r("Served")}.fields.environment) }), { environment, at: latest })
+		.where(g.Logic.eq(latest, g.param("after", ${r("Served")}.fields.at)))
+		.find({ environment, at: g.param("${denClock}", ${r("Served")}.fields.at), deployment: g.param("deployment", ${r("Served")}.fields.deployment) })
 }))`,
 				[denEntry(denClock)]
 			)
@@ -1827,7 +1827,7 @@ export const printPrograms = (l: Lowered, place: Placement): string => {
 		[
 			n.program("Authenticated"),
 			clockedOf(
-				`g.query(${n.graph}).rule((r) => r.find({ now: r.param("${denClock}", DenInstant) }))`,
+				`g.query(${n.graph}).rule((r) => r.find({ now: g.param("${denClock}", DenInstant) }))`,
 				[denEntry(denClock)]
 			)
 		]
@@ -2111,7 +2111,7 @@ const ownedOf = (
 	const all = ["root", v.owner, ...fields]
 	return `g.query(${graph}).rule((r) => {
 	const { ${entries(all)} } = g.v(${relation}, "part")
-	return r.match(${relation}, { ${entries(all)} }).where(r.eq(${bound("root")}, r.param("root", ${relation}.fields.root)), r.eq(${bound(v.owner)}, r.param(${q(v.owner)}, ${relation}.fields.${v.owner}))).find({ ${entries(all)} })
+	return r.match(${relation}, { ${entries(all)} }).where(g.Logic.eq(${bound("root")}, g.param("root", ${relation}.fields.root)), g.Logic.eq(${bound(v.owner)}, g.param(${q(v.owner)}, ${relation}.fields.${v.owner}))).find({ ${entries(all)} })
 })`
 }
 

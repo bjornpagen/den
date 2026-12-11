@@ -88,7 +88,9 @@ const textOf = <R>(snapshot: Snapshot<R>): string => {
  * falls out of eligibility and back in is rung again. A step whose latest attempt was fenced waits on the deployment,
  * which the census asks after, never the relay.
  */
-export const relay = <R>(ledger: Ledger<R, string>): Effect.Effect<RelayEnd, never, Transport> =>
+export const relay = <R>(
+	ledger: Ledger<R, string>
+): Effect.Effect<RelayEnd, never, Transport | gRuntime.CallDeadline | gRuntime.ReadSla> =>
 	Effect.gen(function* () {
 		const transport = yield* Transport
 		const rung = yield* Ref.make(HashSet.empty<string>())
@@ -118,7 +120,7 @@ export const relay = <R>(ledger: Ledger<R, string>): Effect.Effect<RelayEnd, nev
 			),
 			Option.flatten
 		)
-		const watch = (): Effect.Effect<RelayEnd> =>
+		const watch = (): Effect.Effect<RelayEnd, never, gRuntime.CallDeadline | gRuntime.ReadSla> =>
 			Effect.filterOrElse(
 				watched,
 				(ended) => !Option.exists(ended, (error) => error.retry === "safe"),
