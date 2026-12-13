@@ -42,7 +42,7 @@ import {
 	releaseExclusive,
 	seatsFor
 } from "#runtime/seats.ts"
-import type { Settled } from "#runtime/settled.ts"
+import { callsWithin, type Settled } from "#runtime/settled.ts"
 import { AttemptNumber, Host, type Ring, Transport, type Wake } from "#transport.ts"
 
 /**
@@ -181,8 +181,9 @@ export interface Onward<F extends string> {
  * and `transport`, which change nothing, spend an attempt, as every
  * other refusal of the call does; `refused` is `lost` when the law is a key another fact already holds, and `failed`
  * naming the law otherwise; `stale` and `credentialRefused` are the deployment's faults (Fault), on which this
- * deployment spends nothing, acknowledges its wake and exits. A defect is no state of its own: the attempt ends spent,
- * and its detail goes to the turn's span.
+ * deployment spends nothing, acknowledges its wake and exits. A stale refusal of a migration still running is no fault:
+ * the call goes again on the same pool, paced, within its deadline (settled.ts staleOutcomes), and a turn meets it
+ * only once that deadline leaves no room for another attempt, where it fences as on any stale refusal. A defect is no state of its own: the attempt ends spent, and its detail goes to the turn's span.
  */
 
 /** Why a turn waits without spending an attempt. */
@@ -230,12 +231,16 @@ export type Ending<F extends string> =
 	| { readonly kind: "replaced"; readonly wake: Wake<F>; readonly by: string }
 
 /**
- * The deployment's faults: `stale`, the database holds another snapshot than this deployment's, and
+ * The deployment's faults: `stale`, the database holds another snapshot than this deployment's, a migration to which
+ * completed (`migrated`), or the call's wire names another form than the one served (`wireOther`); and
  * `credentialRefused`, the database does not let one of this deployment's logins in. A call that meets either changed
  * nothing, and no retry of it can succeed until the deployment changes, so a turn that meets one fences: it spends no
  * attempt, which would turn one misconfiguration into a run of failed steps, records a claimed attempt as fenced, waiting
  * on the deployment, where its own login still can (`ended`), rings nothing, and names the fault in its ending. A stale
  * deployment's record never lands, since its every call meets `stale`: its claim's lapse spends the attempt, as before.
+ * A migration still running (`migrating`) is no fault while its call's deadline lasts: the same pool serves this
+ * deployment once the migration to its snapshot commits, so its call goes again within its deadline (settled.ts
+ * staleOutcomes, paced) and a turn meets the refusal only once the deadline leaves no room for another attempt.
  */
 export type Fault = Extract<Settled, { readonly _tag: "stale" | "credentialRefused" }>
 
@@ -1277,17 +1282,15 @@ export const promote = <R, F extends string>(
  * wakes due at once while a turn's deadline and margin still fit, and rings the rest through the transport as each turn
  * ends, so no step waits for a delivery its invocation could have run itself. Its end is its first reading of the
  * database's instant plus its budget, and each turn's fit is judged at a reading of its own. The budget is every
- * grizzle call's deadline too: the invocation is den's request, so no call of it outlives the invocation.
+ * grizzle call's deadline too, and the end of every wait between a call's attempts (callsWithin): the invocation is
+ * den's request, so no call of it outlives the invocation.
  */
 export const invoke = <R, F extends string>(
 	ledgers: Ledgers<R, F>,
 	wake: Wake<F>,
 	budget: Duration.Duration
 ): Effect.Effect<ReadonlyArray<Ending<F>>, never, R | Transport | Host> =>
-	Effect.gen(function* () {
-		const deadline = yield* gRuntime.Sla.parse(budget).pipe(Effect.fromResult, Effect.orDie)
-		return yield* invoked(ledgers, wake, budget).pipe(gRuntime.Deadline.provide(deadline))
-	})
+	invoked(ledgers, wake, budget).pipe(callsWithin(budget))
 
 /** An invocation's turns (invoke), each grizzle call of them by the invocation's deadline. */
 const invoked = <R, F extends string>(

@@ -195,10 +195,25 @@
   runs a grizzle call again at once while it is refused as `transient`, and the failure it ends with (`Settled`, every
   CallError but `transient`), are den's (`runtime/settled.ts`, @bjornpagen/den/runtime/settled): every printed
   binding runs its calls through it, and an app runs its own calls to its served programs through it too. It keeps no
-  count and no delay ([build/repin.md](build/repin.md), Certificates); a caller that answers by a deadline states it
+  count, and no delay past a transient refusal ([build/repin.md](build/repin.md), Certificates); a caller that answers by a deadline states it
   on its call (`Effect.timeout`).
   - Rejected: grizzle's `settled`, a retry inside the library under den; a copy in each app, a second spelling of one
     concept.
+- **A call goes again past a migration still running, within its deadline, and ends at once on a completed one (Bjorn,
+  2026-12-13).** Bjorn, verbatim, choice (a): "den retries migrating refusals within the turn's deadline, and gives up
+  at once only on migrated." While a grizzle migration runs (or stopped part-way), every call meets `stale` with cause
+  `migrating`, and the same pool serves this deployment's call once the migration to its snapshot commits; so a stale
+  refusal's cause decides what `settled` does with it, by a table over every cause grizzle names (`staleOutcomes`):
+  `migrating` goes again on the same pool, holding no session while it waits, each wait drawn evenly between the
+  attempt's own round trip and the smaller of as long again as the call has already waited and what its deadline
+  leaves for one more attempt, so refused calls spread apart and none waits past a commit it could still catch; where
+  the deadline leaves no room, or den gave the call none, it ends with the refusal and the turn fences. `migrated`
+  (another snapshot is installed) and `wireOther` end the call at once, and a turn meeting either fences. A transient
+  refusal still goes again at once.
+  - Rejected: fencing every `stale`, which ended every turn of a deployment that would serve once the migration
+    commits; a count of attempts, a fixed delay or a fixed cap, which no source publishes (a migration runs as long as
+    its data takes); waits in lockstep, which bring every refused call back to the pool in the instant the migration
+    commits; a second retry loop in the turn beside `settled`.
 - **A schedule starts a root per member of its roster (settled by the plan's need, 2026-11-20).** `schedule(cron,
   members)` starts one root per member at each instant its cron names, keyed by the instant and the member
   (`scheduleKey`), so a nightly copy of each of W1's relations or each of W3's collections is one schedule, not a root
