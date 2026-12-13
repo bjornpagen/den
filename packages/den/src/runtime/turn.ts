@@ -120,6 +120,24 @@ export const invocationBudgetMillis = functionLifetimeSeconds * 1000
 export const longestLeaseMillis = invocationBudgetMillis
 
 /**
+ * The longest span of a turn's work before its deadline: from its invocation's start to the deadline, which is the
+ * invocation's end less the lease margin. No grizzle call a turn makes can still be awaited once this long has passed
+ * since its invocation began, so a login that runs den's turns may take it as its SLA (PostgreSQL's transaction_timeout,
+ * armed as each transaction starts): a transaction still running that long is one no turn is waiting on, and the server
+ * ends it. It does not by itself keep a call inside its own turn's lease, since a call opened late in a turn has less of
+ * the lease left than this: the call's own deadline (callsWithin, grizzle's CallDeadline) does that.
+ *
+ * @limitKind derived
+ * @owner den's claim protocol (packages/den/src/runtime/turn.ts)
+ * @unit milliseconds
+ * @scope a turn's work, from its invocation's start to its deadline, at its longest
+ * @derivation every turn's deadline is its invocation's end less leaseMarginMillis, and an invocation ends at most
+ *   invocationBudgetMillis after it starts
+ * @from {@link invocationBudgetMillis}, {@link leaseMarginMillis}
+ */
+export const turnBudgetMillis = invocationBudgetMillis - leaseMarginMillis
+
+/**
  * The first instant after the longest lease at which its step may be claimed again: a lease holds through its `until`,
  * and the caller's clock reads whole milliseconds, so the next instant it can read is one millisecond later.
  *
