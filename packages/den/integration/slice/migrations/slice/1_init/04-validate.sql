@@ -6706,30 +6706,6 @@ $$;
 
 REVOKE EXECUTE ON FUNCTION "slice"."__probe_fan_result_in_fan_step_d3767s236p"("slice"."__delta_news_fan_result_ez2o7fkb4s"[]) FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION "slice"."__probe_fan_result_d4tpsegxlg"() RETURNS "pg_catalog"."trigger"
-LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
-AS $$
-DECLARE
-  "__delta_news_fan_result_ez2o7fkb4s" "slice"."__delta_news_fan_result_ez2o7fkb4s"[];
-  "__delta_olds_fan_result_t34ao3277b" "slice"."__delta_olds_fan_result_t34ao3277b"[];
-  "__selection_olds_fan_result_jkj2yeklmn" "slice"."__delta_olds_fan_result_t34ao3277b"[];
-  "__selection_olds_fan_result_ppjgp2xpzk" "slice"."__delta_olds_fan_result_t34ao3277b"[];
-  "__group_key_1" smallint;
-  "__group_rows_1" "slice"."__delta_olds_fan_result_t34ao3277b"[];
-BEGIN
-  IF TG_OP = 'INSERT'::"pg_catalog"."text" THEN SELECT COALESCE("pg_catalog"."array_agg"((NEW."outcome", NEW."root", NEW."step", 1::smallint)::"slice"."__delta_news_fan_result_ez2o7fkb4s"), '{}'::"slice"."__delta_news_fan_result_ez2o7fkb4s"[]) INTO "__delta_news_fan_result_ez2o7fkb4s"; "__delta_olds_fan_result_t34ao3277b" := '{}'::"slice"."__delta_olds_fan_result_t34ao3277b"[]; ELSIF TG_OP = 'UPDATE'::"pg_catalog"."text" THEN IF (OLD."root", OLD."step") <> (NEW."root", NEW."step") THEN SELECT COALESCE("pg_catalog"."array_agg"((NEW."outcome", NEW."root", NEW."step", 1::smallint)::"slice"."__delta_news_fan_result_ez2o7fkb4s"), '{}'::"slice"."__delta_news_fan_result_ez2o7fkb4s"[]) INTO "__delta_news_fan_result_ez2o7fkb4s"; ELSE "__delta_news_fan_result_ez2o7fkb4s" := '{}'::"slice"."__delta_news_fan_result_ez2o7fkb4s"[]; END IF; IF (OLD."root", OLD."step", OLD."outcome") <> (NEW."root", NEW."step", NEW."outcome") THEN SELECT COALESCE("pg_catalog"."array_agg"((OLD."outcome", OLD."root", OLD."step")::"slice"."__delta_olds_fan_result_t34ao3277b"), '{}'::"slice"."__delta_olds_fan_result_t34ao3277b"[]) INTO "__delta_olds_fan_result_t34ao3277b"; ELSE "__delta_olds_fan_result_t34ao3277b" := '{}'::"slice"."__delta_olds_fan_result_t34ao3277b"[]; END IF; ELSIF TG_OP = 'DELETE'::"pg_catalog"."text" THEN "__delta_news_fan_result_ez2o7fkb4s" := '{}'::"slice"."__delta_news_fan_result_ez2o7fkb4s"[]; SELECT COALESCE("pg_catalog"."array_agg"((OLD."outcome", OLD."root", OLD."step")::"slice"."__delta_olds_fan_result_t34ao3277b"), '{}'::"slice"."__delta_olds_fan_result_t34ao3277b"[]) INTO "__delta_olds_fan_result_t34ao3277b"; END IF;
-  SELECT '{}'::"slice"."__delta_olds_fan_result_t34ao3277b"[] AS "c1", '{}'::"slice"."__delta_olds_fan_result_t34ao3277b"[] AS "c2" INTO "__selection_olds_fan_result_jkj2yeklmn", "__selection_olds_fan_result_ppjgp2xpzk";
-  FOR "__group_key_1", "__group_rows_1" IN SELECT "r1"."outcome" AS "c1", "pg_catalog"."array_agg"(("r1"."outcome", "r1"."root", "r1"."step")::"slice"."__delta_olds_fan_result_t34ao3277b") AS "c2" FROM "pg_catalog"."unnest"("__delta_olds_fan_result_t34ao3277b") AS "r1" WHERE "r1"."outcome" IN (0::smallint, 1::smallint) GROUP BY "r1"."outcome" LOOP CASE "__group_key_1" WHEN 0::smallint THEN "__selection_olds_fan_result_jkj2yeklmn" := "__group_rows_1"; WHEN 1::smallint THEN "__selection_olds_fan_result_ppjgp2xpzk" := "__group_rows_1"; END CASE; END LOOP;
-  IF "pg_catalog"."cardinality"("__selection_olds_fan_result_jkj2yeklmn") > 0 THEN PERFORM "slice"."__probe_fan_done_in_fan_result_gjnasmlmuo"("__selection_olds_fan_result_jkj2yeklmn"); END IF;
-  IF "pg_catalog"."cardinality"("__delta_news_fan_result_ez2o7fkb4s") > 0 THEN PERFORM "slice"."__probe_fan_result_in_fan_step_d3767s236p"("__delta_news_fan_result_ez2o7fkb4s"); END IF;
-  IF "pg_catalog"."cardinality"("__delta_olds_fan_result_t34ao3277b") > 0 THEN PERFORM "slice"."__probe_fan_held_in_fan_result_y4rqcfjvcx"("__delta_olds_fan_result_t34ao3277b"); END IF;
-  IF "pg_catalog"."cardinality"("__selection_olds_fan_result_ppjgp2xpzk") > 0 THEN PERFORM "slice"."__probe_fan_failed_in_fan_result_f67zmwfkp7"("__selection_olds_fan_result_ppjgp2xpzk"); END IF;
-  RETURN NEW;
-END
-$$;
-
-REVOKE EXECUTE ON FUNCTION "slice"."__probe_fan_result_d4tpsegxlg"() FROM PUBLIC;
-
 CREATE OR REPLACE FUNCTION "slice"."__probe_fan_result_in_fan_step_ocdubxjyoc"("__delta_olds_fan_step_4ot52pweyf" "slice"."__delta_olds_fan_step_4ot52pweyf"[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'NO_GATHER(r3@r2) INDEX_ONLY_SCAN(r6@r5 slice_den.__fan_result_pk_yeear352sx) NO_GATHER(r6@r5) JOIN_ORDER(r2@r1 r5@r1) NESTED_LOOP_PLAIN(r5@r1) NO_GATHER(r2@r1) NO_GATHER(r5@r1) INDEX_ONLY_SCAN(r8@r7 slice_den.__fan_step_pk_2f4tcxnofk) NO_GATHER(r8@r7) NO_GATHER(r1)'
 AS $$
@@ -6979,6 +6955,86 @@ END
 $$;
 
 REVOKE EXECUTE ON FUNCTION "slice"."__probe_fan_square_output_in_fan_step_ys5gq6ij6t"("slice"."__delta_olds_fan_step_4ot52pweyf"[]) FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION "slice"."__probe_fan_square_read_weights_in_fan_result_xfp3l3jkw5"("__delta_olds_fan_result_t34ao3277b" "slice"."__delta_olds_fan_result_t34ao3277b"[]) RETURNS "pg_catalog"."void"
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'NO_GATHER(r4@r3) INDEX_ONLY_SCAN(r7@r6 slice_den.__fan_square_read_weights_pk_ud7xb7oxor) NO_GATHER(r7@r6) JOIN_ORDER(r3@r2 r6@r2) NESTED_LOOP_PLAIN(r6@r2) NO_GATHER(r3@r2) NO_GATHER(r6@r2) INDEX_ONLY_SCAN(r9@r8 slice_den.__fan_result_pk_yeear352sx) NO_GATHER(r9@r8) NO_GATHER(r2@r1) NO_GATHER(r1)'
+AS $$
+BEGIN
+  PERFORM 1 FROM (SELECT "r1"."c42", "r1"."c43" FROM (SELECT DISTINCT "r2"."c24", "r2"."c25" FROM (SELECT "r3"."c9", "r3"."c10" FROM (SELECT DISTINCT "r4"."c7", "r4"."c8" FROM (SELECT "r5"."c2", "r5"."c3" FROM "pg_catalog"."unnest"("__delta_olds_fan_result_t34ao3277b") AS "r5"("c1", "c2", "c3") OFFSET 0) AS "r4"("c7", "c8")) AS "r3"("c9", "c10") CROSS JOIN LATERAL (SELECT true FROM "slice_den"."__fan_square_read_weights_cklyqzyxuu" AS "r7" WHERE "r7"."root" = "r3"."c9" AND "r7"."step" = "r3"."c10" LIMIT 1) AS "r6"("c19") OFFSET 0) AS "r2"("c24", "c25") WHERE NOT EXISTS (SELECT 1 FROM (SELECT true FROM "slice_den"."fan_result" AS "r9" WHERE "r9"."root" = "r2"."c24" AND "r9"."step" = "r2"."c25" LIMIT 1) AS "r8"("c35"))) AS "r1"("c42", "c43")) AS "found"; IF FOUND THEN RAISE EXCEPTION 'a write breaks a rule over a query' USING ERRCODE = 'foreign_key_violation'::"pg_catalog"."text", CONSTRAINT = '__rule_fan_square_read_weights_in_fan_result_swulebauck'::"pg_catalog"."text", SCHEMA = 'slice_den'::"pg_catalog"."text", TABLE = 'fan_result'::"pg_catalog"."text"; END IF;
+END
+$$;
+
+REVOKE EXECUTE ON FUNCTION "slice"."__probe_fan_square_read_weights_in_fan_result_xfp3l3jkw5"("slice"."__delta_olds_fan_result_t34ao3277b"[]) FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION "slice"."__probe_fan_result_d4tpsegxlg"() RETURNS "pg_catalog"."trigger"
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
+AS $$
+DECLARE
+  "__delta_news_fan_result_ez2o7fkb4s" "slice"."__delta_news_fan_result_ez2o7fkb4s"[];
+  "__delta_olds_fan_result_t34ao3277b" "slice"."__delta_olds_fan_result_t34ao3277b"[];
+  "__selection_olds_fan_result_jkj2yeklmn" "slice"."__delta_olds_fan_result_t34ao3277b"[];
+  "__selection_olds_fan_result_ppjgp2xpzk" "slice"."__delta_olds_fan_result_t34ao3277b"[];
+  "__group_key_1" smallint;
+  "__group_rows_1" "slice"."__delta_olds_fan_result_t34ao3277b"[];
+BEGIN
+  IF TG_OP = 'INSERT'::"pg_catalog"."text" THEN SELECT COALESCE("pg_catalog"."array_agg"((NEW."outcome", NEW."root", NEW."step", 1::smallint)::"slice"."__delta_news_fan_result_ez2o7fkb4s"), '{}'::"slice"."__delta_news_fan_result_ez2o7fkb4s"[]) INTO "__delta_news_fan_result_ez2o7fkb4s"; "__delta_olds_fan_result_t34ao3277b" := '{}'::"slice"."__delta_olds_fan_result_t34ao3277b"[]; ELSIF TG_OP = 'UPDATE'::"pg_catalog"."text" THEN IF (OLD."root", OLD."step") <> (NEW."root", NEW."step") THEN SELECT COALESCE("pg_catalog"."array_agg"((NEW."outcome", NEW."root", NEW."step", 1::smallint)::"slice"."__delta_news_fan_result_ez2o7fkb4s"), '{}'::"slice"."__delta_news_fan_result_ez2o7fkb4s"[]) INTO "__delta_news_fan_result_ez2o7fkb4s"; ELSE "__delta_news_fan_result_ez2o7fkb4s" := '{}'::"slice"."__delta_news_fan_result_ez2o7fkb4s"[]; END IF; IF (OLD."root", OLD."step", OLD."outcome") <> (NEW."root", NEW."step", NEW."outcome") THEN SELECT COALESCE("pg_catalog"."array_agg"((OLD."outcome", OLD."root", OLD."step")::"slice"."__delta_olds_fan_result_t34ao3277b"), '{}'::"slice"."__delta_olds_fan_result_t34ao3277b"[]) INTO "__delta_olds_fan_result_t34ao3277b"; ELSE "__delta_olds_fan_result_t34ao3277b" := '{}'::"slice"."__delta_olds_fan_result_t34ao3277b"[]; END IF; ELSIF TG_OP = 'DELETE'::"pg_catalog"."text" THEN "__delta_news_fan_result_ez2o7fkb4s" := '{}'::"slice"."__delta_news_fan_result_ez2o7fkb4s"[]; SELECT COALESCE("pg_catalog"."array_agg"((OLD."outcome", OLD."root", OLD."step")::"slice"."__delta_olds_fan_result_t34ao3277b"), '{}'::"slice"."__delta_olds_fan_result_t34ao3277b"[]) INTO "__delta_olds_fan_result_t34ao3277b"; END IF;
+  SELECT '{}'::"slice"."__delta_olds_fan_result_t34ao3277b"[] AS "c1", '{}'::"slice"."__delta_olds_fan_result_t34ao3277b"[] AS "c2" INTO "__selection_olds_fan_result_jkj2yeklmn", "__selection_olds_fan_result_ppjgp2xpzk";
+  FOR "__group_key_1", "__group_rows_1" IN SELECT "r1"."outcome" AS "c1", "pg_catalog"."array_agg"(("r1"."outcome", "r1"."root", "r1"."step")::"slice"."__delta_olds_fan_result_t34ao3277b") AS "c2" FROM "pg_catalog"."unnest"("__delta_olds_fan_result_t34ao3277b") AS "r1" WHERE "r1"."outcome" IN (0::smallint, 1::smallint) GROUP BY "r1"."outcome" LOOP CASE "__group_key_1" WHEN 0::smallint THEN "__selection_olds_fan_result_jkj2yeklmn" := "__group_rows_1"; WHEN 1::smallint THEN "__selection_olds_fan_result_ppjgp2xpzk" := "__group_rows_1"; END CASE; END LOOP;
+  IF "pg_catalog"."cardinality"("__selection_olds_fan_result_jkj2yeklmn") > 0 THEN PERFORM "slice"."__probe_fan_done_in_fan_result_gjnasmlmuo"("__selection_olds_fan_result_jkj2yeklmn"); END IF;
+  IF "pg_catalog"."cardinality"("__delta_olds_fan_result_t34ao3277b") > 0 THEN PERFORM "slice"."__probe_fan_square_read_weights_in_fan_result_xfp3l3jkw5"("__delta_olds_fan_result_t34ao3277b"); END IF;
+  IF "pg_catalog"."cardinality"("__delta_news_fan_result_ez2o7fkb4s") > 0 THEN PERFORM "slice"."__probe_fan_result_in_fan_step_d3767s236p"("__delta_news_fan_result_ez2o7fkb4s"); END IF;
+  IF "pg_catalog"."cardinality"("__delta_olds_fan_result_t34ao3277b") > 0 THEN PERFORM "slice"."__probe_fan_held_in_fan_result_y4rqcfjvcx"("__delta_olds_fan_result_t34ao3277b"); END IF;
+  IF "pg_catalog"."cardinality"("__selection_olds_fan_result_ppjgp2xpzk") > 0 THEN PERFORM "slice"."__probe_fan_failed_in_fan_result_f67zmwfkp7"("__selection_olds_fan_result_ppjgp2xpzk"); END IF;
+  RETURN NEW;
+END
+$$;
+
+REVOKE EXECUTE ON FUNCTION "slice"."__probe_fan_result_d4tpsegxlg"() FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION "slice"."__probe_fan_square_read_weights_in_fan_result_gvp4th6s3t"("__delta_news_fan_square_read_weights_4z7eysv6zw" "slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"[]) RETURNS "pg_catalog"."void"
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'INDEX_ONLY_SCAN(r4@r3 slice_den.__fan_square_read_weights_pk_ud7xb7oxor) NO_GATHER(r4@r3) JOIN_ORDER(r2@r1 r3@r1) NESTED_LOOP_PLAIN(r3@r1) NO_GATHER(r3@r1) INDEX_ONLY_SCAN(r8@r7 slice_den.__fan_result_pk_yeear352sx) NO_GATHER(r8@r7) NO_GATHER(r5)'
+AS $$
+BEGIN
+  PERFORM 1 FROM (SELECT "r5"."c5", "r5"."c6" FROM (SELECT DISTINCT "r6"."c3", "r6"."c4" FROM "pg_catalog"."unnest"("__delta_news_fan_square_read_weights_4z7eysv6zw") AS "r6"("c1", "c2", "c3", "c4")) AS "r5"("c5", "c6") WHERE NOT EXISTS (SELECT 1 FROM (SELECT "r8"."root" FROM "slice_den"."fan_result" AS "r8" WHERE "r8"."root" = "r5"."c5" AND "r8"."step" = "r5"."c6" OFFSET 0) AS "r7"("c11"))) AS "found"; IF FOUND THEN IF EXISTS (SELECT FROM (SELECT FROM "pg_catalog"."unnest"("__delta_news_fan_square_read_weights_4z7eysv6zw") AS "r2" CROSS JOIN LATERAL (SELECT "r4"."ordinal" FROM "slice_den"."__fan_square_read_weights_cklyqzyxuu" AS "r4" WHERE "r4"."root" = "r2"."root" AND "r4"."step" = "r2"."step" AND "r4"."ordinal" = "r2"."ordinal" LIMIT 1) AS "r3"("ordinal") OFFSET 0) AS "r1") THEN RAISE EXCEPTION 'a write breaks a rule over a query' USING ERRCODE = 'foreign_key_violation'::"pg_catalog"."text", CONSTRAINT = '__rule_fan_square_read_weights_in_fan_result_swulebauck'::"pg_catalog"."text", SCHEMA = 'slice_den'::"pg_catalog"."text", TABLE = '__fan_square_read_weights_cklyqzyxuu'::"pg_catalog"."text"; END IF; END IF;
+END
+$$;
+
+REVOKE EXECUTE ON FUNCTION "slice"."__probe_fan_square_read_weights_in_fan_result_gvp4th6s3t"("slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"[]) FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION "slice"."__probe_fan_square_read_weights_in_fan_step_ichzv5zbap"("__delta_news_fan_square_read_weights_4z7eysv6zw" "slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"[]) RETURNS "pg_catalog"."void"
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'INDEX_ONLY_SCAN(r4@r3 slice_den.__fan_square_read_weights_pk_ud7xb7oxor) NO_GATHER(r4@r3) JOIN_ORDER(r2@r1 r3@r1) NESTED_LOOP_PLAIN(r3@r1) NO_GATHER(r3@r1) INDEX_ONLY_SCAN(r8@r7 slice_den.__fan_step_pk_2f4tcxnofk) NO_GATHER(r8@r7) NO_GATHER(r5)'
+AS $$
+BEGIN
+  PERFORM 1 FROM (SELECT "r5"."c5", "r5"."c6" FROM (SELECT DISTINCT "r6"."c3", "r6"."c4" FROM "pg_catalog"."unnest"("__delta_news_fan_square_read_weights_4z7eysv6zw") AS "r6"("c1", "c2", "c3", "c4")) AS "r5"("c5", "c6") WHERE NOT EXISTS (SELECT 1 FROM (SELECT "r8"."root" FROM "slice_den"."fan_step" AS "r8" WHERE "r8"."root" = "r5"."c5" AND "r8"."step" = "r5"."c6" OFFSET 0) AS "r7"("c11"))) AS "found"; IF FOUND THEN IF EXISTS (SELECT FROM (SELECT FROM "pg_catalog"."unnest"("__delta_news_fan_square_read_weights_4z7eysv6zw") AS "r2" CROSS JOIN LATERAL (SELECT "r4"."ordinal" FROM "slice_den"."__fan_square_read_weights_cklyqzyxuu" AS "r4" WHERE "r4"."root" = "r2"."root" AND "r4"."step" = "r2"."step" AND "r4"."ordinal" = "r2"."ordinal" LIMIT 1) AS "r3"("ordinal") OFFSET 0) AS "r1") THEN RAISE EXCEPTION 'a write breaks a rule over a query' USING ERRCODE = 'foreign_key_violation'::"pg_catalog"."text", CONSTRAINT = '__rule_fan_square_read_weights_in_fan_step_hixwpq3t6r'::"pg_catalog"."text", SCHEMA = 'slice_den'::"pg_catalog"."text", TABLE = '__fan_square_read_weights_cklyqzyxuu'::"pg_catalog"."text"; END IF; END IF;
+END
+$$;
+
+REVOKE EXECUTE ON FUNCTION "slice"."__probe_fan_square_read_weights_in_fan_step_ichzv5zbap"("slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"[]) FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION "slice"."__probe_fan_square_read_weights_infd3vqqwk"() RETURNS "pg_catalog"."trigger"
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
+AS $$
+DECLARE
+  "__delta_news_fan_square_read_weights_4z7eysv6zw" "slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"[];
+BEGIN
+  IF TG_OP = 'INSERT'::"pg_catalog"."text" THEN SELECT COALESCE("pg_catalog"."array_agg"((NEW."digest", NEW."ordinal", NEW."root", NEW."step", 1::smallint)::"slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"), '{}'::"slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"[]) INTO "__delta_news_fan_square_read_weights_4z7eysv6zw"; ELSIF TG_OP = 'UPDATE'::"pg_catalog"."text" THEN IF (OLD."root", OLD."step", OLD."ordinal") <> (NEW."root", NEW."step", NEW."ordinal") THEN SELECT COALESCE("pg_catalog"."array_agg"((NEW."digest", NEW."ordinal", NEW."root", NEW."step", 1::smallint)::"slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"), '{}'::"slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"[]) INTO "__delta_news_fan_square_read_weights_4z7eysv6zw"; ELSE "__delta_news_fan_square_read_weights_4z7eysv6zw" := '{}'::"slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"[]; END IF; ELSIF TG_OP = 'DELETE'::"pg_catalog"."text" THEN "__delta_news_fan_square_read_weights_4z7eysv6zw" := '{}'::"slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"[]; END IF;
+  IF "pg_catalog"."cardinality"("__delta_news_fan_square_read_weights_4z7eysv6zw") > 0 THEN PERFORM "slice"."__probe_fan_square_read_weights_in_fan_result_gvp4th6s3t"("__delta_news_fan_square_read_weights_4z7eysv6zw"); END IF;
+  IF "pg_catalog"."cardinality"("__delta_news_fan_square_read_weights_4z7eysv6zw") > 0 THEN PERFORM "slice"."__probe_fan_square_read_weights_in_fan_step_ichzv5zbap"("__delta_news_fan_square_read_weights_4z7eysv6zw"); END IF;
+  RETURN NEW;
+END
+$$;
+
+REVOKE EXECUTE ON FUNCTION "slice"."__probe_fan_square_read_weights_infd3vqqwk"() FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION "slice"."__probe_fan_square_read_weights_in_fan_step_q6intyspbu"("__delta_olds_fan_step_4ot52pweyf" "slice"."__delta_olds_fan_step_4ot52pweyf"[]) RETURNS "pg_catalog"."void"
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'NO_GATHER(r4@r3) INDEX_ONLY_SCAN(r7@r6 slice_den.__fan_square_read_weights_pk_ud7xb7oxor) NO_GATHER(r7@r6) JOIN_ORDER(r3@r2 r6@r2) NESTED_LOOP_PLAIN(r6@r2) NO_GATHER(r3@r2) NO_GATHER(r6@r2) INDEX_ONLY_SCAN(r9@r8 slice_den.__fan_step_pk_2f4tcxnofk) NO_GATHER(r9@r8) NO_GATHER(r2@r1) NO_GATHER(r1)'
+AS $$
+BEGIN
+  PERFORM 1 FROM (SELECT "r1"."c42", "r1"."c43" FROM (SELECT DISTINCT "r2"."c24", "r2"."c25" FROM (SELECT "r3"."c9", "r3"."c10" FROM (SELECT DISTINCT "r4"."c7", "r4"."c8" FROM (SELECT "r5"."c3", "r5"."c5" FROM "pg_catalog"."unnest"("__delta_olds_fan_step_4ot52pweyf") AS "r5"("c1", "c2", "c3", "c4", "c5") OFFSET 0) AS "r4"("c7", "c8")) AS "r3"("c9", "c10") CROSS JOIN LATERAL (SELECT true FROM "slice_den"."__fan_square_read_weights_cklyqzyxuu" AS "r7" WHERE "r7"."root" = "r3"."c9" AND "r7"."step" = "r3"."c10" LIMIT 1) AS "r6"("c19") OFFSET 0) AS "r2"("c24", "c25") WHERE NOT EXISTS (SELECT 1 FROM (SELECT true FROM "slice_den"."fan_step" AS "r9" WHERE "r9"."root" = "r2"."c24" AND "r9"."step" = "r2"."c25" LIMIT 1) AS "r8"("c35"))) AS "r1"("c42", "c43")) AS "found"; IF FOUND THEN RAISE EXCEPTION 'a write breaks a rule over a query' USING ERRCODE = 'foreign_key_violation'::"pg_catalog"."text", CONSTRAINT = '__rule_fan_square_read_weights_in_fan_step_hixwpq3t6r'::"pg_catalog"."text", SCHEMA = 'slice_den'::"pg_catalog"."text", TABLE = 'fan_step'::"pg_catalog"."text"; END IF;
+END
+$$;
+
+REVOKE EXECUTE ON FUNCTION "slice"."__probe_fan_square_read_weights_in_fan_step_q6intyspbu"("slice"."__delta_olds_fan_step_4ot52pweyf"[]) FROM PUBLIC;
 
 CREATE OR REPLACE FUNCTION "slice"."__probe_fan_start_scope_in_fan_scope_6ar5wu44kz"("__delta_olds_fan_scope_wbhw5qqpmm" "slice"."__delta_olds_fan_scope_wbhw5qqpmm"[]) RETURNS "pg_catalog"."void"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = 'NO_GATHER(r3@r2) INDEX_ONLY_SCAN(r6@r5 slice_den.__fan_start_scope_key_root_child_7zmuuriysl) NO_GATHER(r6@r5) JOIN_ORDER(r2@r1 r5@r1) NESTED_LOOP_PLAIN(r5@r1) NO_GATHER(r2@r1) NO_GATHER(r5@r1) INDEX_ONLY_SCAN(r8@r7 slice_den.__fan_scope_pk_7bvjfihnef) NO_GATHER(r8@r7) NO_GATHER(r1)'
@@ -7355,6 +7411,7 @@ BEGIN
   IF "pg_catalog"."cardinality"("__delta_olds_fan_step_4ot52pweyf") > 0 THEN PERFORM "slice"."__probe_fan_dust_input_in_fan_step_2sgcfjqbpo"("__delta_olds_fan_step_4ot52pweyf"); END IF;
   IF "pg_catalog"."cardinality"("__delta_olds_fan_step_4ot52pweyf") > 0 THEN PERFORM "slice"."__probe_fan_wanted_finish_output_in_fan_step_sj5whpoikm"("__delta_olds_fan_step_4ot52pweyf"); END IF;
   IF "pg_catalog"."cardinality"("__delta_olds_fan_step_4ot52pweyf") > 0 THEN PERFORM "slice"."__probe_fan_square_output_in_fan_step_ys5gq6ij6t"("__delta_olds_fan_step_4ot52pweyf"); END IF;
+  IF "pg_catalog"."cardinality"("__delta_olds_fan_step_4ot52pweyf") > 0 THEN PERFORM "slice"."__probe_fan_square_read_weights_in_fan_step_q6intyspbu"("__delta_olds_fan_step_4ot52pweyf"); END IF;
   IF "pg_catalog"."cardinality"("__delta_olds_fan_step_4ot52pweyf") > 0 THEN PERFORM "slice"."__probe_fan_result_in_fan_step_ocdubxjyoc"("__delta_olds_fan_step_4ot52pweyf"); END IF;
   IF "pg_catalog"."cardinality"("__delta_olds_fan_step_4ot52pweyf") > 0 THEN PERFORM "slice"."__probe_fan_held_in_fan_step_lxft6w4m47"("__delta_olds_fan_step_4ot52pweyf"); END IF;
   IF "pg_catalog"."cardinality"("__delta_olds_fan_step_4ot52pweyf") > 0 THEN PERFORM "slice"."__probe_fan_start_step_in_fan_step_hu7tcgy5mk"("__delta_olds_fan_step_4ot52pweyf"); END IF;
@@ -17043,6 +17100,12 @@ CREATE CONSTRAINT TRIGGER "__row_probe"
   EXECUTE FUNCTION "slice"."__probe_fan_square_output_cusuaxfm33"();
 
 CREATE CONSTRAINT TRIGGER "__row_probe"
+  AFTER INSERT OR UPDATE OF "ordinal", "root", "step" ON "slice_den"."__fan_square_read_weights_cklyqzyxuu"
+  DEFERRABLE INITIALLY DEFERRED
+  FOR EACH ROW
+  EXECUTE FUNCTION "slice"."__probe_fan_square_read_weights_infd3vqqwk"();
+
+CREATE CONSTRAINT TRIGGER "__row_probe"
   AFTER INSERT OR UPDATE OF "root", "step" ON "slice_den"."__fan_sweep_finish_output_x6kmrogoe4"
   DEFERRABLE INITIALLY DEFERRED
   FOR EACH ROW
@@ -17789,6 +17852,18 @@ $$;
 
 REVOKE EXECUTE ON FUNCTION "slice"."__immutable_fan_served_hnwasosc5f"() FROM PUBLIC;
 
+CREATE OR REPLACE FUNCTION "slice"."__immutable_fan_square_read_weights_row_lbvzgmcxcu"() RETURNS "pg_catalog"."trigger"
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
+AS $$
+BEGIN
+  IF TG_OP = 'DELETE'::"pg_catalog"."text" THEN RAISE EXCEPTION 'a DELETE of an immutable relation removes its row' USING ERRCODE = 'insufficient_privilege'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'declare mutable(FanSquareReadWeightsRow) among the schema''s rules: a closed relation''s facts are never removed'::"pg_catalog"."text"; END IF;
+  IF "pg_catalog"."record_image_ne"((OLD."digest", OLD."feed", OLD."factor"), (NEW."digest", NEW."feed", NEW."factor")) THEN RAISE EXCEPTION 'an UPDATE of an immutable relation changes its row' USING ERRCODE = 'insufficient_privilege'::"pg_catalog"."text", SCHEMA = TG_TABLE_SCHEMA, TABLE = TG_TABLE_NAME, HINT = 'declare mutable(FanSquareReadWeightsRow) among the schema''s rules, or insert a fact that supersedes it'::"pg_catalog"."text"; END IF;
+  RETURN NEW;
+END
+$$;
+
+REVOKE EXECUTE ON FUNCTION "slice"."__immutable_fan_square_read_weights_row_lbvzgmcxcu"() FROM PUBLIC;
+
 CREATE OR REPLACE FUNCTION "slice"."__immutable_fan_wanted_key_pytp3s7jla"() RETURNS "pg_catalog"."trigger"
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = "pg_catalog", "pg_temp" SET pg_plan_advice.advice = ''
 AS $$
@@ -18456,6 +18531,10 @@ CREATE TRIGGER "__immutable"
 CREATE TRIGGER "__immutable"
   BEFORE UPDATE OR DELETE ON "slice_den"."__clock_rechime_key_klesyahidt"
   FOR EACH ROW EXECUTE FUNCTION "slice"."__immutable_clock_rechime_key_auy2u3abcx"();
+
+CREATE TRIGGER "__immutable"
+  BEFORE UPDATE OR DELETE ON "slice_den"."__fan_square_read_weights_eidey2ydan"
+  FOR EACH ROW EXECUTE FUNCTION "slice"."__immutable_fan_square_read_weights_row_lbvzgmcxcu"();
 
 CREATE TRIGGER "__immutable"
   BEFORE UPDATE OR DELETE ON "slice_den"."__fan_wanted_key_zqopchzdok"
@@ -19617,8 +19696,6 @@ COMMENT ON FUNCTION "slice"."__probe_fan_refusal_in_fan_step_b6adua2l5w"("slice"
 
 COMMENT ON FUNCTION "slice"."__probe_fan_result_in_fan_step_d3767s236p"("slice"."__delta_news_fan_result_ez2o7fkb4s"[]) IS 'the row probe of rule FanResult(root, step) in FanStep(root, step) over the rows a write adds to FanResult';
 
-COMMENT ON FUNCTION "slice"."__probe_fan_result_d4tpsegxlg"() IS 'row probe of FanResult';
-
 COMMENT ON FUNCTION "slice"."__probe_fan_result_in_fan_step_ocdubxjyoc"("slice"."__delta_olds_fan_step_4ot52pweyf"[]) IS 'the row probe of rule FanResult(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
 
 COMMENT ON FUNCTION "slice"."__probe_fan_retry_in_fan_step_qtkvteihev"("slice"."__delta_news_fan_retry_4etcnsjavn"[]) IS 'the row probe of rule FanRetry(root, step) in FanStep(root, step) over the rows a write adds to FanRetry';
@@ -19662,6 +19739,18 @@ COMMENT ON FUNCTION "slice"."__probe_fan_square_output_in_fan_step_lbt2yijypp"("
 COMMENT ON FUNCTION "slice"."__probe_fan_square_output_cusuaxfm33"() IS 'row probe of FanSquareOutput';
 
 COMMENT ON FUNCTION "slice"."__probe_fan_square_output_in_fan_step_ys5gq6ij6t"("slice"."__delta_olds_fan_step_4ot52pweyf"[]) IS 'the row probe of rule FanSquareOutput(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_read_weights_in_fan_result_xfp3l3jkw5"("slice"."__delta_olds_fan_result_t34ao3277b"[]) IS 'the row probe of rule FanSquareReadWeights(root, step) in FanResult(root, step) over the rows a write removes from FanResult';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_result_d4tpsegxlg"() IS 'row probe of FanResult';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_read_weights_in_fan_result_gvp4th6s3t"("slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"[]) IS 'the row probe of rule FanSquareReadWeights(root, step) in FanResult(root, step) over the rows a write adds to FanSquareReadWeights';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_read_weights_in_fan_step_ichzv5zbap"("slice"."__delta_news_fan_square_read_weights_4z7eysv6zw"[]) IS 'the row probe of rule FanSquareReadWeights(root, step) in FanStep(root, step) over the rows a write adds to FanSquareReadWeights';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_read_weights_infd3vqqwk"() IS 'row probe of FanSquareReadWeights';
+
+COMMENT ON FUNCTION "slice"."__probe_fan_square_read_weights_in_fan_step_q6intyspbu"("slice"."__delta_olds_fan_step_4ot52pweyf"[]) IS 'the row probe of rule FanSquareReadWeights(root, step) in FanStep(root, step) over the rows a write removes from FanStep';
 
 COMMENT ON FUNCTION "slice"."__probe_fan_start_scope_in_fan_scope_6ar5wu44kz"("slice"."__delta_olds_fan_scope_wbhw5qqpmm"[]) IS 'the row probe of rule FanStartScope(root, child) in FanScope(root, scope) over the rows a write removes from FanScope';
 
@@ -21134,6 +21223,8 @@ COMMENT ON FUNCTION "slice"."__immutable_fan_resumed_4iwa3aihmh"() IS 'immutabil
 COMMENT ON FUNCTION "slice"."__immutable_fan_root_uakstjocel"() IS 'immutability guard of FanRoot';
 
 COMMENT ON FUNCTION "slice"."__immutable_fan_served_hnwasosc5f"() IS 'immutability guard of FanServed';
+
+COMMENT ON FUNCTION "slice"."__immutable_fan_square_read_weights_row_lbvzgmcxcu"() IS 'immutability guard of FanSquareReadWeightsRow';
 
 COMMENT ON FUNCTION "slice"."__immutable_fan_wanted_key_pytp3s7jla"() IS 'immutability guard of FanWantedKey';
 

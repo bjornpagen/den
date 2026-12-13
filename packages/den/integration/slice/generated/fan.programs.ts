@@ -1,6 +1,7 @@
 import { DenDelay, DenInstant, denInstantKey } from "@bjornpagen/den/lower/keys"
 /** The programs den lowered the flow Fan to, over its fragments, and its roles over the schema App; `den generate` writes them, and nothing edits them. */
 import * as g from "@bjornpagen/grizzle"
+import { Array as Arr } from "effect"
 import { App } from "#integration/slice/app.ts"
 import { fan as declaredFlow } from "#integration/slice/flows.ts"
 import {
@@ -47,11 +48,13 @@ import {
 	FanFanRunFinishOutput,
 	FanSweepFinishOutput,
 	FanWantedFinishOutput,
+	FanSquareReadWeights,
 	FanExclusive,
 	FanReleased,
 	FanPaused,
 	FanResumed,
 	FanServed,
+	FanSquareReadWeightsRecords,
 	fanGraph,
 	fanCoordination
 } from "#integration/slice/generated/fan.fragment.ts"
@@ -110,7 +113,12 @@ export const FanDen = g.role(
 			FanFanRunFinishOutput: "insert",
 			FanSweepFinishOutput: "insert",
 			FanWantedFinishOutput: "insert",
-			FanHold: "insert"
+			FanSquareReadWeights: "insert",
+			FanHold: "insert",
+			...g.writesUnder(
+				"insert",
+				Arr.map(FanSquareReadWeightsRecords.relations, (rel) => rel.name)
+			)
 		},
 		contexts: [],
 		scope: {}
@@ -1044,6 +1052,7 @@ export const FanRetirer = g.role(
 			FanFanRunFinishOutput: "write",
 			FanSweepFinishOutput: "write",
 			FanWantedFinishOutput: "write",
+			FanSquareReadWeights: "write",
 			FanHold: "write"
 		},
 		contexts: [],
@@ -1085,7 +1094,8 @@ export const fanRetirerPrograms = Object.freeze({
 		FanBatchFinishOutput: { root: g.param("root", FanRoot.fields.root) },
 		FanFanRunFinishOutput: { root: g.param("root", FanRoot.fields.root) },
 		FanSweepFinishOutput: { root: g.param("root", FanRoot.fields.root) },
-		FanWantedFinishOutput: { root: g.param("root", FanRoot.fields.root) }
+		FanWantedFinishOutput: { root: g.param("root", FanRoot.fields.root) },
+		FanSquareReadWeights: { root: g.param("root", FanRoot.fields.root) }
 	})
 })
 
@@ -1101,7 +1111,10 @@ export const fanCommitPrograms = Object.freeze({
 		.insert(FanResult, [])
 		.insert(FanDone, [])
 		.insert(FanHeld, [])
-		.insert(FanSquareOutput, []),
+		.insert(FanSquareOutput, [])
+		.insert(FanSquareReadWeights, [])
+		.insertAll(g.recordsFacts(fanGraph, FanSquareReadWeightsRecords)([])),
+	fanReadSquare: g.query(Loader).reads(declaredFlow.kinds[0].reads.named),
 	fanCommitDust: g.ChangeSet.empty(fanGraph)
 		.insert(FanResult, [])
 		.insert(FanDone, [])

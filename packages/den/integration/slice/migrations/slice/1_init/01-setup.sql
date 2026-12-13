@@ -1589,6 +1589,10 @@ CREATE TYPE "slice"."__delta_news_fan_square_output_a256t27qxk" AS ("root" "pg_c
 
 REVOKE ALL ON TYPE "slice"."__delta_news_fan_square_output_a256t27qxk" FROM PUBLIC;
 
+CREATE TYPE "slice"."__delta_news_fan_square_read_weights_4z7eysv6zw" AS ("digest" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "step" "pg_catalog"."bytea", "__count" smallint);
+
+REVOKE ALL ON TYPE "slice"."__delta_news_fan_square_read_weights_4z7eysv6zw" FROM PUBLIC;
+
 CREATE TYPE "slice"."__delta_news_fan_start_scope_hjnfmgauar" AS ("child" "pg_catalog"."bytea", "ordinal" bigint, "root" "pg_catalog"."bytea", "scope" "pg_catalog"."bytea", "__count" smallint);
 
 REVOKE ALL ON TYPE "slice"."__delta_news_fan_start_scope_hjnfmgauar" FROM PUBLIC;
@@ -3057,6 +3061,8 @@ COMMENT ON TYPE "slice"."__delta_news_fan_square_input_2aa5a5kprv" IS 'delta of 
 COMMENT ON TYPE "slice"."__delta_olds_fan_square_input_qnn6a7dhsk" IS 'delta of olds of FanSquareInput';
 
 COMMENT ON TYPE "slice"."__delta_news_fan_square_output_a256t27qxk" IS 'delta of news of FanSquareOutput';
+
+COMMENT ON TYPE "slice"."__delta_news_fan_square_read_weights_4z7eysv6zw" IS 'delta of news of FanSquareReadWeights';
 
 COMMENT ON TYPE "slice"."__delta_news_fan_start_scope_hjnfmgauar" IS 'delta of news of FanStartScope';
 

@@ -10,6 +10,7 @@ import {
 	one,
 	only,
 	readingOf,
+	recordText,
 	refusedOf,
 	rowsOf,
 	signals,
@@ -23,6 +24,7 @@ import {
 	codecTextsOf,
 	inputDigest,
 	inputFingerprint,
+	rowDigest,
 	startedScope,
 	startedStep
 } from "@bjornpagen/den/runtime/identity"
@@ -53,6 +55,8 @@ import {
 	FanRootKind,
 	FanPausable,
 	FanResource,
+	FanSquareReadWeightsRecords,
+	fanGraph,
 	FanFanRunInput,
 	FanSweepInput
 } from "#integration/slice/generated/fan.fragment.ts"
@@ -79,6 +83,8 @@ import type {
 /** The names the app's schema declares for its laws, which every name the port reads a refusal by is one of. */
 type Laws = g.LawNameOf<typeof App>
 
+/** The text of a row step Square's read `weights` found, its digest's input. */
+const FanSquareReadWeightsText = recordText(fan.kinds[0].reads.named.weights)
 /** The codec text of each declared field of FanFanRunInput, a request's input row, bound once (grizzle's codecText). */
 const fanFanRunInputTexts = Object.freeze({
 	batch: gCompile.codecText(FanFanRunInput.fields.batch),
@@ -559,10 +565,19 @@ export const fanLedger = (h: FanHandles) => {
 			fan.kinds[0],
 			{
 				input: ({ root, step }) => readFanSquareInput(root, step),
-				read: () => Effect.succeed({}),
+				read: () => h.commits.fanReadSquare.once().pipe(settled, Effect.flatMap(only)),
 				commit: (done) =>
 					Effect.gen(function* () {
 						const grown = nothingGrown
+						const recordedWeights = yield* Effect.forEach(done.rows.weights, (row) =>
+							Effect.map(FanSquareReadWeightsText(row), (text) => ({
+								row,
+								digest: rowDigest("weights", text)
+							}))
+						)
+						const uniqueWeights = Arr.dedupeWith(recordedWeights, (a, b) =>
+							g.Sha256.equals(a.digest, b.digest)
+						)
 						const outcome = yield* settled(
 							h.commits.fanCommitSquare.once({
 								params: {},
@@ -575,7 +590,22 @@ export const fanLedger = (h: FanHandles) => {
 										],
 										FanSquareOutput: [
 											{ step: done.turn.step, root: done.turn.root, square: done.output.square }
-										]
+										],
+										...g.recordsFacts(
+											fanGraph,
+											FanSquareReadWeightsRecords
+										)(
+											Arr.map(
+												uniqueWeights,
+												(found) => [{ digest: found.digest }, found.row] as const
+											)
+										),
+										FanSquareReadWeights: Arr.map(recordedWeights, (found, ordinal) => ({
+											step: done.turn.step,
+											root: done.turn.root,
+											ordinal: BigInt(ordinal),
+											digest: found.digest
+										}))
 									}
 								}
 							})

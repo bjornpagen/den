@@ -1,4 +1,4 @@
-import { reads } from "@bjornpagen/den/algebra/kinds"
+import { fixedReads, reads } from "@bjornpagen/den/algebra/kinds"
 import { Text } from "@bjornpagen/den/lower/keys"
 import * as g from "@bjornpagen/grizzle"
 import { Rung, SliceBase } from "#integration/slice/base.ts"
@@ -61,6 +61,17 @@ export const WantedOf = g.query(SliceBase).rule((r) => {
  * suite draws, so a topic holds more passages than are found as often as fewer.
  */
 export const assignedAmong = 3
+
+/**
+ * A square's reads: every feed's weight, bound by no parameter, so the same for every input: the slice's one read that
+ * takes no argument, whose binding calls its program with none.
+ */
+export const SquareReads = fixedReads(SliceBase, {
+	weights: g.query(SliceBase).rule((r) => {
+		const { feed, factor } = g.v(Weight, "weight")
+		return r.match(Weight, { feed, factor }).find({ feed, factor })
+	})
+})
 
 /**
  * A page's reads: its feed's weight, the items its feed holds so far, and the weight once more as a tree, the items so

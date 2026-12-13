@@ -1,7 +1,9 @@
 import { DenDeployment, DenEnvironment, DenInstant, Text } from "@bjornpagen/den/lower/keys"
 /** The fragment den lowered the flow Fan to; `den generate` writes it, and nothing edits it. */
 import * as g from "@bjornpagen/grizzle"
+import { Array as Arr } from "effect"
 import type { Flow } from "#integration/slice/generated/roster.ts"
+import { SquareReads } from "#integration/slice/reads.ts"
 
 /** The flow's name, one of its app's roster: a fragment of a flow the roster omits fails to compile. */
 export const fanRostered = "Fan" satisfies Flow
@@ -234,6 +236,13 @@ export const FanSweepFinishOutput = g
 export const FanWantedFinishOutput = g
 	.derivedName({ stem: "Fan", path: ["WantedFinishOutput"] })
 	.relation("FanWantedFinishOutput", { root: g.sha256, step: g.sha256 }, ["root", "step"])
+export const FanSquareReadWeights = g
+	.derivedName({ stem: "Fan", path: ["SquareReadWeights"] })
+	.relation(
+		"FanSquareReadWeights",
+		{ root: g.sha256, step: g.sha256, ordinal: g.natural, digest: g.sha256 },
+		["root", "step", "ordinal"]
+	)
 const FanHold = g.law(
 	{ name: "FanHold", source: "den lower/fragment.ts" },
 	g.relation(
@@ -288,6 +297,15 @@ export const FanServed = g.law(
 	)
 )
 
+/** The records of the rows step Square's read `weights` found, grizzle's of its query: each column the query's own field, each attachment a relation under its owner, its name grizzle's, keyed by a row's digest alone, so every root that found a row shares it. */
+export const FanSquareReadWeightsRecords = g.records(
+	"FanSquareReadWeights",
+	SquareReads.named.weights,
+	{ digest: g.sha256 },
+	["digest"]
+)
+export const FanSquareReadWeightsRow = FanSquareReadWeightsRecords.row
+
 /** The flow's graph: its rosters, its graph relations and their laws, which den's role and its app role `loader` hold whole. */
 export const fanGraph = g.fragment(
 	[
@@ -334,7 +352,9 @@ export const fanGraph = g.fragment(
 		FanFanRunFinishOutput,
 		FanSweepFinishOutput,
 		FanWantedFinishOutput,
-		FanHold
+		FanSquareReadWeights,
+		FanHold,
+		...FanSquareReadWeightsRecords.relations
 	],
 	[
 		g.unit("DenRoot", { root: g.sha256 }, "keyed"),
@@ -501,6 +521,8 @@ export const fanGraph = g.fragment(
 		g.contained(g.on(FanFanRunFinishOutput, "root", "step"), g.on(FanDone, "root", "step")),
 		g.contained(g.on(FanSweepFinishOutput, "root", "step"), g.on(FanDone, "root", "step")),
 		g.contained(g.on(FanWantedFinishOutput, "root", "step"), g.on(FanDone, "root", "step")),
+		g.contained(g.on(FanSquareReadWeights, "root", "step"), g.on(FanResult, "root", "step")),
+		g.contained(g.on(FanSquareReadWeights, "digest"), g.on(FanSquareReadWeightsRow, "digest")),
 		g.unit("FanSeat", { resource: g.closedId(FanResource) }, "keyed"),
 		g.ordered(g.on(FanHold, "root", "step", "attempt", "at"), g.fin(FanClaim, "holds")),
 		g.mutable(FanHold),
@@ -564,7 +586,10 @@ export const fanGraph = g.fragment(
 		g.contained(g.on(FanSweepFinishOutput, "root", "step"), g.on(FanStep, "root", "step")),
 		g.mutable(FanSweepFinishOutput),
 		g.contained(g.on(FanWantedFinishOutput, "root", "step"), g.on(FanStep, "root", "step")),
-		g.mutable(FanWantedFinishOutput)
+		g.mutable(FanWantedFinishOutput),
+		g.contained(g.on(FanSquareReadWeights, "root", "step"), g.on(FanStep, "root", "step")),
+		g.mutable(FanSquareReadWeights),
+		...FanSquareReadWeightsRecords.rules
 	]
 )
 
@@ -640,9 +665,14 @@ export const fanWriter = {
 	FanFanRunFinishOutput: "insert",
 	FanSweepFinishOutput: "insert",
 	FanWantedFinishOutput: "insert",
+	FanSquareReadWeights: "insert",
 	FanScope: "insert",
 	FanExclusiveKey: "insert",
 	FanWantedKey: "insert",
 	FanWantedInput: "insert",
-	FanRoot: "insert"
+	FanRoot: "insert",
+	...g.writesUnder(
+		"insert",
+		Arr.map(FanSquareReadWeightsRecords.relations, (rel) => rel.name)
+	)
 } as const

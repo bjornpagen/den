@@ -309,6 +309,8 @@ export interface StepIR {
 	readonly output: ValueIR
 	readonly error: Option.Option<ValueIR>
 	readonly reads: ReadonlyArray<ReadIR>
+	/** How its reads take their parameters: from its input, or none where its queries bind none (FixedReads). */
+	readonly readParams: "input" | "none"
 	readonly awaits: ReadonlyArray<AwaitIR>
 	readonly writes: CommitIR
 	readonly edges: ReadonlyArray<EdgeIR>
@@ -1347,6 +1349,7 @@ export const lower = (flow: AnyFlow): Lowered => {
 			output,
 			error,
 			reads: readsOf(s),
+			readParams: s.reads.kind === "query" ? "input" : "none",
 			awaits: awaitsOf(s, input),
 			writes: writesOf(s.writes),
 			edges: Arr.filter(edgesIR, (e) => e.from === s.name),

@@ -2373,8 +2373,12 @@ export const printBinding = (l: Lowered, place: Placement): string => {
 		})
 
 	const stepRunner = (s: StepIR): string => {
+		const once =
+			s.readParams === "input"
+				? `once({ params: ${kindAt(s.index)}.reads.params(input), facts: {} })`
+				: "once()"
 		const read = Arr.isReadonlyArrayNonEmpty(s.reads)
-			? `read: (input) => h.commits.${n.program(`Read${s.name}`)}.once({ params: ${kindAt(s.index)}.reads.params(input), facts: {} }).pipe(settled, Effect.flatMap(only))`
+			? `read: (${s.readParams === "input" ? "input" : ""}) => h.commits.${n.program(`Read${s.name}`)}.${once}.pipe(settled, Effect.flatMap(only))`
 			: "read: () => Effect.succeed({})"
 		return lines([
 			`runnerOf(${kindAt(s.index)}, {`,

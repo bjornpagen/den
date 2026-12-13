@@ -2069,6 +2069,21 @@ CREATE TABLE "slice_den"."__fan_square_output_gjyqmfzpg4" (
   CONSTRAINT "__fan_square_output_pk_wcgarjqvhr" PRIMARY KEY ("root", "step")
 );
 
+CREATE TABLE "slice_den"."__fan_square_read_weights_cklyqzyxuu" (
+  "root" "slice"."__sha256" COMPRESSION lz4 NOT NULL,
+  "step" "slice"."__sha256" COMPRESSION lz4 NOT NULL,
+  "ordinal" "slice"."__domain_4rhue24ldm" NOT NULL,
+  "digest" "slice"."__sha256" COMPRESSION lz4 NOT NULL,
+  CONSTRAINT "__fan_square_read_weights_pk_ud7xb7oxor" PRIMARY KEY ("root", "step", "ordinal")
+);
+
+CREATE TABLE "slice_den"."__fan_square_read_weights_eidey2ydan" (
+  "digest" "slice"."__sha256" COMPRESSION lz4 NOT NULL,
+  "feed" "slice"."feed" NOT NULL,
+  "factor" "slice"."__domain_4rhue24ldm" NOT NULL,
+  CONSTRAINT "__fan_square_read_weights_row_pk_4cnblv4zgc" PRIMARY KEY ("digest")
+);
+
 CREATE TABLE "slice_den"."__fan_sweep_finish_output_x6kmrogoe4" (
   "root" "slice"."__sha256" COMPRESSION lz4 NOT NULL,
   "step" "slice"."__sha256" COMPRESSION lz4 NOT NULL,
@@ -3515,6 +3530,14 @@ CREATE TRIGGER "__truncate"
   FOR EACH STATEMENT EXECUTE FUNCTION "slice"."__truncate_guard"();
 
 CREATE TRIGGER "__truncate"
+  BEFORE TRUNCATE ON "slice_den"."__fan_square_read_weights_cklyqzyxuu"
+  FOR EACH STATEMENT EXECUTE FUNCTION "slice"."__truncate_guard"();
+
+CREATE TRIGGER "__truncate"
+  BEFORE TRUNCATE ON "slice_den"."__fan_square_read_weights_eidey2ydan"
+  FOR EACH STATEMENT EXECUTE FUNCTION "slice"."__truncate_guard"();
+
+CREATE TRIGGER "__truncate"
   BEFORE TRUNCATE ON "slice_den"."__fan_sweep_finish_output_x6kmrogoe4"
   FOR EACH STATEMENT EXECUTE FUNCTION "slice"."__truncate_guard"();
 
@@ -3835,6 +3858,8 @@ ALTER TABLE "slice_den"."__chain_page_read_weights_as4vhffas4" SET (autovacuum_f
 ALTER TABLE "slice_den"."__clock_hourly_key_ntq5bjzb5f" SET (autovacuum_freeze_min_age = 0, toast.autovacuum_freeze_min_age = 0);
 
 ALTER TABLE "slice_den"."__clock_rechime_key_klesyahidt" SET (autovacuum_freeze_min_age = 0, toast.autovacuum_freeze_min_age = 0);
+
+ALTER TABLE "slice_den"."__fan_square_read_weights_eidey2ydan" SET (autovacuum_freeze_min_age = 0, toast.autovacuum_freeze_min_age = 0);
 
 ALTER TABLE "slice_den"."__fan_wanted_key_zqopchzdok" SET (autovacuum_freeze_min_age = 0, toast.autovacuum_freeze_min_age = 0);
 
@@ -4196,6 +4221,8 @@ ALTER TABLE "slice_den"."__clock_rechime_input_4apbico7xo" ADD CONSTRAINT "__clo
 ALTER TABLE "slice_den"."__clock_sitting_input_rjgg4hnzuz" ADD CONSTRAINT "__clock_sitting_input_fk_scope_tag_kind_sitting_v4ep6mjxje" FOREIGN KEY ("scope", "__tag_kind_sitting_zbhu3onph5") REFERENCES "slice_den"."clock_root" ("root", "kind") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE "slice_den"."__fan_fan_run_input_lbk743wucv" ADD CONSTRAINT "__fan_fan_run_input_fk_scope_tag_kind_fan_run_nkgxbb32ui" FOREIGN KEY ("scope", "__tag_kind_fan_run_2liqlumqkj") REFERENCES "slice_den"."fan_root" ("root", "kind") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
+
+ALTER TABLE "slice_den"."__fan_square_read_weights_cklyqzyxuu" ADD CONSTRAINT "__fan_square_read_weights_fk_digest_rnvv6wpz4y" FOREIGN KEY ("digest") REFERENCES "slice_den"."__fan_square_read_weights_eidey2ydan" ("digest") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE "slice_den"."__fan_sweep_input_zh2fwcaxpj" ADD CONSTRAINT "__fan_sweep_input_fk_scope_tag_kind_sweep_m67ubjgrsc" FOREIGN KEY ("scope", "__tag_kind_sweep_4lmrlblufr") REFERENCES "slice_den"."fan_root" ("root", "kind") MATCH SIMPLE DEFERRABLE INITIALLY DEFERRED;
 
@@ -5079,6 +5106,14 @@ COMMENT ON TABLE "slice_den"."__fan_square_output_gjyqmfzpg4" IS 'relation FanSq
 
 COMMENT ON CONSTRAINT "__fan_square_output_pk_wcgarjqvhr" ON "slice_den"."__fan_square_output_gjyqmfzpg4" IS 'primary key of FanSquareOutput';
 
+COMMENT ON TABLE "slice_den"."__fan_square_read_weights_cklyqzyxuu" IS 'relation FanSquareReadWeights';
+
+COMMENT ON CONSTRAINT "__fan_square_read_weights_pk_ud7xb7oxor" ON "slice_den"."__fan_square_read_weights_cklyqzyxuu" IS 'primary key of FanSquareReadWeights';
+
+COMMENT ON TABLE "slice_den"."__fan_square_read_weights_eidey2ydan" IS 'relation FanSquareReadWeightsRow';
+
+COMMENT ON CONSTRAINT "__fan_square_read_weights_row_pk_4cnblv4zgc" ON "slice_den"."__fan_square_read_weights_eidey2ydan" IS 'primary key of FanSquareReadWeightsRow';
+
 COMMENT ON TABLE "slice_den"."__fan_sweep_finish_output_x6kmrogoe4" IS 'relation FanSweepFinishOutput';
 
 COMMENT ON CONSTRAINT "__fan_sweep_finish_output_pk_7dvx2ngckn" ON "slice_den"."__fan_sweep_finish_output_x6kmrogoe4" IS 'primary key of FanSweepFinishOutput';
@@ -5644,6 +5679,8 @@ COMMENT ON CONSTRAINT "__clock_rechime_input_fk_scope_tag_kind_rechime_4vcrpzgvz
 COMMENT ON CONSTRAINT "__clock_sitting_input_fk_scope_tag_kind_sitting_v4ep6mjxje" ON "slice_den"."__clock_sitting_input_rjgg4hnzuz" IS 'foreign key ClockSittingInput(scope, tag ClockRoot.kind = Sitting) to ClockRoot(root, kind)';
 
 COMMENT ON CONSTRAINT "__fan_fan_run_input_fk_scope_tag_kind_fan_run_nkgxbb32ui" ON "slice_den"."__fan_fan_run_input_lbk743wucv" IS 'foreign key FanFanRunInput(scope, tag FanRoot.kind = FanRun) to FanRoot(root, kind)';
+
+COMMENT ON CONSTRAINT "__fan_square_read_weights_fk_digest_rnvv6wpz4y" ON "slice_den"."__fan_square_read_weights_cklyqzyxuu" IS 'foreign key FanSquareReadWeights(digest) to FanSquareReadWeightsRow(digest)';
 
 COMMENT ON CONSTRAINT "__fan_sweep_input_fk_scope_tag_kind_sweep_m67ubjgrsc" ON "slice_den"."__fan_sweep_input_zh2fwcaxpj" IS 'foreign key FanSweepInput(scope, tag FanRoot.kind = Sweep) to FanRoot(root, kind)';
 

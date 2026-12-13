@@ -36,7 +36,14 @@ import * as g from "@bjornpagen/grizzle"
 import { Array as Arr, Context, Cron, Effect, Option, Order, Schema } from "effect"
 import { SliceBase } from "#integration/slice/base.ts"
 import { buildNumberMint } from "#integration/slice/contracts.ts"
-import { DecideReads, HourlyOf, PageReads, RechimeOf, WantedOf } from "#integration/slice/reads.ts"
+import {
+	DecideReads,
+	HourlyOf,
+	PageReads,
+	RechimeOf,
+	SquareReads,
+	WantedOf
+} from "#integration/slice/reads.ts"
 import {
 	Assigned,
 	BuildNumber,
@@ -264,14 +271,14 @@ const poolSeats = 2
 /** The fan flow's one resource, its Pool. */
 const pool = resource("Pool", poolSeats)
 
-/** Squares one number of a batch, holding a seat of the Pool while it runs. */
+/** Squares one number of a batch, holding a seat of the Pool while it runs, after reading every feed's weight. */
 const Square = step(
 	"Square",
 	{
 		input: Schema.Struct({ batch: Schema.String, n: Schema.BigInt }),
 		output: Schema.Struct({ square: Schema.BigInt }),
 		error: Schema.Never,
-		reads: noReads,
+		reads: SquareReads,
 		awaits: [],
 		uses: [pool],
 		retry: untilSettled,

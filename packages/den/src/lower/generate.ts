@@ -29,7 +29,7 @@ export interface Printed {
  */
 export const printed = (flow: AnyFlow, place: Placement): Printed => {
 	Arr.forEach(stepsOf(flow.kinds), (step) => {
-		if (step.reads.kind === "query" && place.reads.exports[readsExport(step.name)] !== step.reads) {
+		if (step.reads.kind !== "none" && place.reads.exports[readsExport(step.name)] !== step.reads) {
 			throw new Refused({
 				declaration: `step ${step.name}`,
 				why: `its reads are not ${place.reads.from}'s export ${readsExport(step.name)}, which den's fragment builds its records from`

@@ -464,9 +464,25 @@ export interface Reads<L, N extends g.ReadsChildren, I> {
 	readonly params: (input: I) => g.ParamArg<g.ParamsOf<g.ReadsQuery<L, N>>>
 }
 
+/**
+ * A step's reads whose queries bind no parameter: grizzle's program of them takes no argument, so they are a kind of
+ * their own, which no `params` can be given to and the binding calls with none.
+ */
+export interface FixedReads<L, N extends g.ReadsChildren> {
+	readonly kind: "fixed"
+	readonly over: L
+	/** The named queries over `over`. */
+	readonly named: N
+}
+
 /** A step's reads over its input `I`, whatever level and queries they name. */
 export type ReadsOver<I> =
 	| { readonly kind: "none" }
+	| {
+			readonly kind: "fixed"
+			readonly over: unknown
+			readonly named: { readonly [name: string]: g.RecordedQuery }
+	  }
 	| {
 			readonly kind: "query"
 			readonly over: unknown
@@ -481,6 +497,11 @@ export type ReadsOver<I> =
 export type AnyReads =
 	| { readonly kind: "none" }
 	| {
+			readonly kind: "fixed"
+			readonly over: unknown
+			readonly named: { readonly [name: string]: g.RecordedQuery }
+	  }
+	| {
 			readonly kind: "query"
 			readonly over: unknown
 			readonly named: { readonly [name: string]: g.RecordedQuery }
@@ -490,19 +511,36 @@ export type AnyReads =
 /** A step that reads nothing before its body. */
 export const noReads: { readonly kind: "none" } = { kind: "none" }
 
+/** Whether the queries `N` over `L` bind no parameter at all. */
+type Unbound<L, N extends g.ReadsChildren> = [keyof g.ParamsOf<g.ReadsQuery<L, N>>] extends [never]
+	? true
+	: false
+
 /**
  * A step's reads: the named queries `queries` over the level `over`, their parameters from the step's input, each
  * `<name>.<parameter>`. Their records are den's relations, named by den alone (lower/names.ts): a flow names none.
+ * Queries that bind no parameter are fixedReads', so `params` is refused for them by type.
  */
 export const reads = <L, const N extends g.ReadsChildren, I>(
 	over: L,
 	queries: N,
-	params: (input: I) => NoInfer<g.ParamArg<g.ParamsOf<g.ReadsQuery<L, N>>>>
+	params: Unbound<L, N> extends true
+		? never
+		: (input: I) => NoInfer<g.ParamArg<g.ParamsOf<g.ReadsQuery<L, N>>>>
 ): Reads<L, N, I> => ({ kind: "query", over, named: queries, params })
+
+/**
+ * A step's reads whose queries bind no parameter: the named queries `queries` over the level `over`, read the same for
+ * every input. Queries that bind a parameter are reads', so they are refused here by type.
+ */
+export const fixedReads = <L, const N extends g.ReadsChildren>(
+	over: L,
+	queries: N & (Unbound<L, N> extends true ? unknown : never)
+): FixedReads<L, N> => ({ kind: "fixed", over, named: queries })
 
 /** What a body sees of its declared reads: each named query's rows, exactly as the query delivers them. */
 export type Found<D> = D extends {
-	readonly kind: "query"
+	readonly kind: "query" | "fixed"
 	readonly over: infer L
 	readonly named: infer N extends g.ReadsChildren
 }
@@ -695,7 +733,7 @@ export const step = <
 ): StepKind<Name, IS, OS, ES, D, T, R> => {
 	named("step", name)
 	handled(`step ${name}`, name)
-	Arr.forEach(shape.reads.kind === "query" ? Rec.keys(shape.reads.named) : [], (read) =>
+	Arr.forEach(shape.reads.kind === "none" ? [] : Rec.keys(shape.reads.named), (read) =>
 		readNamed(`step ${name}`, read)
 	)
 	return { _tag: "Step", name, ...shape, body, of: spawnOf(name) }
