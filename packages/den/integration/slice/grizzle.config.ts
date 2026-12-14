@@ -15,11 +15,11 @@ class RolePrefixRefused extends Data.TaggedError("RolePrefixRefused")<{ readonly
  * templatePrefixOf), so the longest prefix is 13 bytes (rolePrefixBytes). Each login signs in by a password the owner's
  * derives, the owner's password and then the login's role, so only who holds the owner's password knows it and each
  * login's differs from every other's. Its database is a suite's on this machine's PostgreSQL 19, which preloads
- * pg_plan_advice (planAdvice). Its installations (installations.ts) are imported only by the commands that
- * compile them.
+ * pg_plan_advice (planAdvice). Its one installation, keyed `slice` (installations.ts), is imported only by the commands
+ * that compile it.
  */
 export default g.defineConfig({
-	installations: () => import("#integration/slice/installations.ts"),
+	installations: { slice: () => import("#integration/slice/installations.ts") },
 	migrations: "migrations",
 	rolePrefixBytes: 13,
 	planAdvice: "pinned",

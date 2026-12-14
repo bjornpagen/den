@@ -435,7 +435,11 @@ const namesHold = (d: Drawn, declaredFlow: AnyFlow, lowered: Lowered, what: stri
 		Arr.flatMap(records, (made) => made.rules)
 	)
 	gCompile.lawsOf(level)
-	Arr.forEach(gCompile.installedIdentifiersOf(level), ({ identifier, display }) =>
+	const key = g.parseInstallationKey("names")
+	if (!key.ok) {
+		assert.fail(g.installationKeyFaultText(key.error))
+	}
+	Arr.forEach(gCompile.installedIdentifiersOf(level, key.value), ({ identifier, display }) =>
 		assert.isAtMost(
 			new TextEncoder().encode(identifier).length,
 			nameBytes,
