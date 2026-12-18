@@ -1,18 +1,10 @@
-# den
+# den (archived)
 
-Durable execution as typed facts: a fully declared computation graph held in the app's own grizzle schema on
-PostgreSQL 19, each step's writes committed with its result in one call, its functions woken by Vercel Queues.
+**This repository is archived.** Den has moved permanently into **[grizzle](https://github.com/bjornpagen/grizzle)**:
 
-den is being built. Read [docs/proposal.md](docs/proposal.md) for the design and [AGENTS.md](AGENTS.md) for how to
-work here.
+- Compiler & flow lowering: `compiler/src/Den/`
+- Schema DSL: `packages/schema/src/flow.ts`
+- Runtime & Vercel Queues adapter: `packages/run/src/den.ts`, `packages/run/src/den-queue.ts`
+- Reference model: `packages/den-model/`
 
-```bash
-git submodule update --init
-pnpm install
-pnpm types            # after every edit: every project's typecheck
-pnpm check            # the gate, which a push runs
-pnpm check:full       # the same past turbo's cache, which a push runs once a day
-pnpm test             # the suites that need no database
-```
-
-Requires Node 26 or later and pnpm at the version `packageManager` pins.
+Nothing new should depend on this repository.
